@@ -434,7 +434,7 @@
   function registerWorker() {
     if (window.__PERIODIC_DISABLE_SW__) return;
     if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
-      navigator.serviceWorker.register("./service-worker.js");
+      Promise.resolve() /* Test Hub staging: no service worker */;
     }
   }
 
