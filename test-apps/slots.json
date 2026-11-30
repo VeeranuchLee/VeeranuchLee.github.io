@@ -1,5 +1,15 @@
 [
   {
+    "path": "magic-math-scene",
+    "title": "Magic Math: a place for each group of games",
+    "side": "experiment",
+    "status": "your-turn",
+    "note": "Step 2 of the menu redesign. The first screen of each world is now a scene: seven places (planets in Space, flowers and the unicorn in Unicorn, shells and the treasure chest in Mermaid), each with a small badge above it showing that group's game pictures and name. Tap a place to open its games. Play again sits in the corner. The two other views, Groups and All games, are still on the switch under the title. The pictures are art each world already has; painted scenes can replace them later.",
+    "ready_for_you": "2026-11-30",
+    "ask": "Open Space, Unicorn and Mermaid on the iPad: can you and the kids find a game from the places, and should the old Groups view stay on the switch?",
+    "thumb": "thumbs/magic-math-scene.webp"
+  },
+  {
     "path": "periodic-table",
     "thumb": "thumbs/periodic-table.webp",
     "title": "Chemistry app: hub room and Chemistry Around Us room",
@@ -126,12 +136,14 @@
     "path": "math-scratchpad-size",
     "title": "Magic Math: bigger Ask & Answer scratchpad",
     "side": "experiment",
-    "status": "your-turn",
-    "ask": "Open Ask & Answer and draw on the scratchpad, sideways and upright: is it big enough now?",
+    "status": "retired",
     "note": "The scratchpad is now at least as big as Number Toys'. Sideways its drawing space went from 300x150 to 360x343, upright from 600x150 to 700x352. The middle size is bigger still; upright it hides the title and player names, like the big size already did.",
     "ready_for_you": "2026-11-07",
     "staged": true,
-    "entry": "space-math.html#play-aa1"
+    "entry": "space-math.html#play-aa1",
+    "archived": true,
+    "answered": "2026-11-27",
+    "answer": "Released without your look: the bigger scratchpad shipped in Magic Math v72 (27 Nov). Say if it needs changing."
   },
   {
     "path": "animal-underground",
@@ -202,9 +214,9 @@
     "title": "Living Things Lab: all ten topics",
     "side": "candidate",
     "status": "your-turn",
-    "ask": "Open the room: does each of the ten topics now have its own object, and do you like the new painting? Should the terrarium open something or stay as decoration? May I re-record the three wrong names (Beak, Femur, Feet) and the four doubtful ones (Jaw, Lungs, Heart, Bud)? It costs very little voice credit.",
-    "note": "15 Nov: new room painting. Before, the microscope and the butterfly case each carried two topics and Parts of a Bird was a window with no bird. Now every topic has its own object and its name sits under it; checked on both iPad sizes: tapping each of the ten objects opens its own topic. The earlier ask still stands: in Inside the body, does each organ light up only on its own picture, and please listen to Beak, Lungs, Tail fin, Jaw, Femur, Antennae, Abdomen and Anther. Names were checked by a blind listener (78 clips): Tail fin, Antennae, Abdomen and Anther are heard correctly, so you can skip those. Likely wrong and worth a new take: Beak (heard as bake), Femur (heard as fay-mer), Feet (heard as fate). Possibly only a British accent: Jaw (Joe), Lungs (longs), Heart (hot), Bud (but).",
-    "ready_for_you": "2026-11-15"
+    "ask": "Open Inside the Body and try both pictures: does each organ light up only on its own picture, and do you like the two-picture split? Still open from before: should the terrarium open something or stay as decoration, and may I re-record Beak, Femur and Feet (heard wrong) and Jaw, Lungs, Heart, Bud (maybe only accent)? It costs very little voice credit.",
+    "note": "24 Nov: Inside the Body is now two pictures you switch between at the top: Food & Water (food pipe, stomach, liver, gallbladder, pancreas, kidneys, intestines, bladder) and Breathe, Pump, Think (brain, windpipe, lungs, heart, diaphragm, blood vessels, nerves), each with its own name and fact. Checked 25 Nov on both iPad sizes: each organ's tap area now sits on its own picture. Not fixed yet: on Skeleton the hand, rib and thigh-bone tap areas still take in empty space around the bones, so skip Skeleton for now. The room (15 Nov painting, ten objects, ten topics) is unchanged.",
+    "ready_for_you": "2026-11-24"
   },
   {
     "path": "princess-dress-up",
@@ -1476,13 +1488,26 @@
     "removed": true
   },
   {
-    "path": "magic-math-voice",
-    "title": "Magic Math: find what cuts the robot voice off",
+    "path": "magic-math-menu",
+    "title": "Magic Math: fewer cards, a card view, and Quick Answer",
     "side": "experiment",
-    "status": "your-turn",
-    "note": "You answered on 23 Nov: the robot voice still cuts off on the iPad Air 13\". The timer fix was real but not the whole cause, and the iPad simulator on the Mac reads the whole number without cutting off, so the cause shows only on a real iPad. This copy adds a small black log in the corner that records every start, stop and cut of the voice.",
+    "status": "retired",
+    "note": "Step 1 of the menu redesign: 30 cards become 24. Five cards now hold related games behind a switch at the top of the game (Make 10 & 100; Fractions explore/quiz; Times Tables practise/chart/count by; Add & Take Away / Carry & Borrow / Number Line; Which is Bigger? / Put in Order). A new button under the title shows every game as one page of cards. Play again now keeps the last three games. Add & Take Away and Carry & Borrow have a Quick Answer way: type the whole number, then tick. The painted scene comes in step 2.",
     "ready_for_you": "2026-11-24",
-    "ask": "On the iPad open space-math.html?speechlog=1, go to Read Big Numbers, type a long number, tap Read it, and screenshot the black log after it cuts off. Then do the same with ?speechlog=keep and say whether that one still cuts off."
+    "answered": "2026-11-24",
+    "answer": "Released: live in Magic Math v72 (27 Nov), with your approval.",
+    "archived": true
+  },
+  {
+    "path": "magic-math-voice",
+    "title": "Magic Math: the robot and the storyteller read every number",
+    "side": "experiment",
+    "status": "retired",
+    "note": "Your iPad cannot speak through Safari reliably, so every spoken number now plays from recordings: the Read Big Numbers robot in its own toy voice (your pick), and the storyteller voice for Number Toys and the other modes. After your 24 Nov 'too slow' the robot's words are sped up 1.4x with the same voice and play with no gap between them (1,234,007 now takes about 5 seconds).",
+    "ready_for_you": "2026-11-24",
+    "answered": "2026-11-24",
+    "answer": "Released: live in Magic Math v72 (27 Nov), with your approval. Robot speed OK: \"it works, faster now\".",
+    "archived": true
   },
   {
     "path": "hub-math-shop",
