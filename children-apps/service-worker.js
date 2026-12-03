@@ -158,8 +158,12 @@
  *                  Magic Math's three-world painting (maths-room/scene.webp replaces
  *                  books-room/scene.webp) with Space, Unicorn and Mermaid in Room and Cards;
  *                  Lemonade Stand moves to the main room's Shop / Business stall.
+ *   v51 2026-12-03  Spelling Stars (new app at /spelling-stars/) joins the Homework room on
+ *                  the C-A-T letter blocks and the Homework Cards view (owner: "spelling
+ *                  star -> approve to be on public. i think we can add to homework
+ *                  section."). Its tile `assets/spelling-stars.webp` joins the shell.
  */
-const CACHE_NAME = "children-apps-v50";
+const CACHE_NAME = "children-apps-v51";
 
 /* Everything needed to render the hub with no network at all. Keep in step with
    index.html — a missing entry fails install and ships a broken offline page. */
@@ -191,6 +195,7 @@ const SHELL = [
   "./assets/number-lab.webp",
   "./assets/october-homework.webp",
   "./assets/read-write.webp",
+  "./assets/spelling-stars.webp",
   "./playroom/playroom.css",
   "./playroom/playroom.js",
   "./cg-update.js",

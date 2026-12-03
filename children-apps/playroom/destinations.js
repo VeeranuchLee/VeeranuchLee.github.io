@@ -211,9 +211,12 @@ window.PLAYROOM = {
           points: [[3.0,44.0],[8.5,40.0],[20.5,41.0],[23.5,48.5],[22.0,70.0],[18.0,73.0],[5.0,70.0],[2.5,63.0]] },
         { app: "read-write",
           badgeAt: [50.0, 57.0],
-          points: [[40.0,49.0],[44.0,47.0],[58.5,47.5],[60.0,53.0],[59.0,68.0],[55.0,71.0],[41.0,69.0],[39.5,63.0]] }
+          points: [[40.0,49.0],[44.0,47.0],[58.5,47.5],[60.0,53.0],[59.0,68.0],[55.0,71.0],[41.0,69.0],[39.5,63.0]] },
+        { app: "spelling-stars",   /* the C-A-T letter blocks (2026-12-03) */
+          badgeAt: [32.0, 52.0],
+          points: [[24.0,57.0],[29.0,49.5],[35.0,47.5],[38.8,52.0],[38.8,62.0],[37.0,66.5],[26.0,67.0],[24.0,64.0]] }
       ],
-      unmatched: ["C-A-T blocks", "checklist clipboard", "book rack"]
+      unmatched: ["checklist clipboard", "book rack"]
     },
     music: {
       /* The owner's "Whimsical Pastel Music Studio" plate, supplied 2026-10-07 (4:3, 1448x1086;
@@ -332,7 +335,9 @@ window.PLAYROOM = {
     { id: "october-homework", landmark: "homework", cards: false, name: "การบ้านปิดเทอม ป.2", desc: "October homework: 20 missions, 200 answers",
       href: "../magic-math/october-homework.html", tile: "./assets/october-homework.webp", tone: ["#5a6fd6", "#3a4aa0", "#e8ecff"] },
     { id: "read-write", landmark: "homework", cards: false, name: "การบ้านปิดเทอม Read & Write", desc: "School-break homework: 20 days of reading and writing",
-      href: "../read-write/", tile: "./assets/read-write.webp", tone: ["#2f8f9d", "#1d6570", "#e3f5f7"] }
+      href: "../read-write/", tile: "./assets/read-write.webp", tone: ["#2f8f9d", "#1d6570", "#e3f5f7"] },
+    { id: "spelling-stars", landmark: "homework", cards: false, name: "Spelling Stars", desc: "This term's spelling words, ready for Friday's dictation",
+      href: "../spelling-stars/", tile: "./assets/spelling-stars.webp", tone: ["#d04f97", "#a33574", "#fde8f3"] }
   ]
 };
 
