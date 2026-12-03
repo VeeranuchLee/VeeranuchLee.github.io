@@ -1,5 +1,15 @@
 [
   {
+    "path": "color-garden-fast",
+    "title": "Little Color Garden: opens faster",
+    "side": "experiment",
+    "status": "your-turn",
+    "note": "Same app and the same art, loaded differently. Opening it used to download 443 pictures and sounds (21.6 MB) before you had picked anything; now it is 67 (3.4 MB). Each mode loads its pictures the first time you open it, so a mode may take a moment the first time. Also fixed: the offline copy had been broken since 5 Nov, so the iPad re-downloaded everything on every open; it now installs and the second open is instant.",
+    "ready_for_you": "2026-12-03",
+    "ask": "Open it on the iPad: does the first screen come up quickly, and do Stamping, Mosaic and Blank Page still show all their stickers?",
+    "thumb": "thumbs/color-garden-fast.webp"
+  },
+  {
     "path": "magic-math-scene",
     "title": "Magic Math: a place for each group of games",
     "side": "experiment",
@@ -1513,9 +1523,11 @@
     "path": "hub-math-shop",
     "title": "Main hub: Math room with Mermaid, Lemonade at the Shop stall",
     "side": "candidate",
-    "status": "your-turn",
+    "status": "retired",
     "note": "From your 24 Nov report. The Math room now uses Magic Math's three-world painting with Space, Unicorn and Mermaid Math; its Cards view lists the same three. Lemonade Stand moved to the Shop stall in the main room, which is now switched on and opens it directly.",
     "ready_for_you": "2026-11-24",
-    "ask": "Open the main room: tap the Shop stall (it should open Lemonade Stand), then open Math and check Room and Cards both show Space, Unicorn and Mermaid."
+    "answered": "2026-12-03",
+    "archived": true,
+    "answer": "Released: live in hub v50 (3 Dec), with your approval (\"Approve d39bc1b11\")."
   }
 ]
