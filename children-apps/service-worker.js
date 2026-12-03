@@ -154,8 +154,12 @@
  *   v49 2026-11-06  Princess Dress Up joins Cards and the Art room, while Lemonade Stand
  *                  joins the Math room's Cards view and the main Cards view. Both approved
  *                  painted app assets join the offline shell in this single cache bump.
+ *   v50 2026-11-30  Owner (24 Nov): the Math room showed only Unicorn and Space. It now uses
+ *                  Magic Math's three-world painting (maths-room/scene.webp replaces
+ *                  books-room/scene.webp) with Space, Unicorn and Mermaid in Room and Cards;
+ *                  Lemonade Stand moves to the main room's Shop / Business stall.
  */
-const CACHE_NAME = "children-apps-v49";
+const CACHE_NAME = "children-apps-v50";
 
 /* Everything needed to render the hub with no network at all. Keep in step with
    index.html — a missing entry fails install and ships a broken offline page. */
@@ -209,7 +213,7 @@ const SHELL = [
   "./music.html",
   "./puzzles.html",
   "./science-world.html",
-  "./books-room/scene.webp",
+  "./maths-room/scene.webp",
   "./art-room/scene.webp",
   "./words-books-room/scene.webp",
   "./homework-room/scene.webp",

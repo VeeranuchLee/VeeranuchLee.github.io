@@ -80,6 +80,12 @@ window.PLAYROOM = {
     { id: "music", name: "Music", tagline: "Play, listen & explore",
       href: "./music.html", landmarks: ["music"], badgeAt: [92.5, 39.1],
       tile: "./assets/music.webp" },
+    /* One app so far, so the stall opens it directly (like Space). When a second shop game
+       arrives, give this area an href and a hub page instead (owner 2026-11-24: Lemonade
+       belongs with shop/business, not Math). */
+    { id: "shop", name: "Shop", tagline: "Shops, money and making things",
+      app: "lemonade-stand", landmarks: ["shop"], badgeAt: [87.5, 63.0],
+      tile: "./assets/lemonade-stand.webp", cutout: true },
     { id: "puzzles", name: "Puzzles", tagline: "Mazes, matching and games",
       href: "./puzzles.html", landmarks: ["arcade"], badgeAt: [65.0, 66.0],
       tile: "./assets/our-maze.webp" }
@@ -110,7 +116,7 @@ window.PLAYROOM = {
       boxes: [[56.6, 55.2, 18.4, 21.6], [55.2, 76.9, 11.9, 12.4]] },   /* the star arcade cabinet and its stool */
     { id: "toy-box", name: "Toy Box", tagline: "Blocks, toys and building", active: false,
       boxes: [[21.1, 40.5, 15.0, 9.9], [67.2, 77.2, 8.3, 12.6]] },   /* the toy blocks and stacking toy on the low shelf, and the dinosaur */
-    { id: "shop", name: "Shop / Business", tagline: "Shops, money and making things", active: false,
+    { id: "shop", area: "shop", name: "Shop / Business", tagline: "Shops, money and making things", active: true,
       boxes: [[75.5, 60.0, 24.5, 31.6]] }   /* the market stall with the striped awning and cash register */
   ],
 
@@ -177,23 +183,24 @@ window.PLAYROOM = {
       unmatched: []
     },
     maths: {
-      /* The pop-up book is Magic Math's two-world plate: rocket/space on the left and
-         unicorn castle on the right. The main Cards view keeps the combined Magic Math card. */
-      image: "./books-room/scene.webp",
+      /* Magic Math's three-world pop-up book (owner 2026-11-24): space on the left, the unicorn
+         castle in the middle, the mermaid palace on the right -- the same painting and the same
+         three shapes as the Magic Math hub itself (math-app/js/math-hub.js landscapePoints).
+         Lemonade Stand lives at the Shop stall in the main room, not here. */
+      image: "./maths-room/scene.webp",
       objects: [
         { id: "space-math", name: "Space Math", desc: "Maths games in space",
           href: "../magic-math/space-math.html", tile: "./assets/space-math.webp",
-          tone: ["#3f6fe0", "#284ba5", "#e8efff"], badgeAt: [29.0, 48.0],
-          points: [[7.0,80.0],[11.5,58.0],[18.0,42.0],[26.0,32.0],[38.5,33.0],[49.5,48.0],[49.8,85.5],[42.0,83.0],[31.0,78.0],[17.0,83.0]] },
+          tone: ["#3f6fe0", "#284ba5", "#e8efff"], badgeAt: [18.5, 40.0],
+          points: [[4,30],[13,35],[23,29],[33,34],[33,84],[23,79],[13,85],[4,80]] },
         { id: "unicorn-math", name: "Unicorn Math", desc: "Maths games in a magical world",
           href: "../magic-math/unicorn-math.html", tile: "./assets/unicorn-math.webp",
-          tone: ["#e5559a", "#a93870", "#ffe9f4"], badgeAt: [73.0, 45.0],
-          points: [[50.2,48.0],[58.0,38.0],[67.0,30.5],[79.0,30.0],[88.0,43.0],[94.0,62.0],[94.2,80.0],[82.0,82.0],[69.0,77.0],[58.0,83.0],[50.2,85.5]] },
-        /* The two-world painting has no lemonade object to turn into an honest hotspot.
-           Keep the app in this room's Cards view using its own approved cup cutout. */
-        { id: "lemonade-stand", cardsOnly: true, name: "Lemonade Stand", desc: "Make drinks and count up to give change",
-          href: "../lemonade-stand/", tile: "./assets/lemonade-stand.webp", cutout: true,
-          tone: ["#e0a72d", "#9c6b1e", "#fff3c7"] }
+          tone: ["#e5559a", "#a93870", "#ffe9f4"], badgeAt: [51.0, 40.0],
+          points: [[34,34],[39,29],[49,34],[57,29],[68,34],[68,84],[57,79],[49,85],[39,80],[34,84]] },
+        { id: "mermaid-math", name: "Mermaid Math", desc: "Maths games under the sea",
+          href: "../magic-math/mermaid-math.html", tile: "./assets/mermaid-math.webp",
+          tone: ["#1fa5c4", "#147a91", "#e3f8fc"], badgeAt: [83.0, 40.0],
+          points: [[69,34],[77,29],[87,34],[97,31],[97,80],[87,85],[77,79],[69,84]] }
       ]
     },
     homework: {
@@ -271,7 +278,7 @@ window.PLAYROOM = {
   apps: [
     { id: "magic-math", landmark: "math", name: "Magic Math", desc: "Pick your world and play",
       href: "../magic-math/", tile: "./assets/magic-math.webp", tone: ["#a855c7", "#7b3a90", "#f8e8fb"] },
-    { id: "lemonade-stand", landmark: "math", name: "Lemonade Stand", desc: "Make drinks and count up to give change",
+    { id: "lemonade-stand", landmark: "shop", name: "Lemonade Stand", desc: "Make drinks and count up to give change",
       href: "../lemonade-stand/", tile: "./assets/lemonade-stand.webp", cutout: true, tone: ["#e0a72d", "#9c6b1e", "#fff3c7"] },
     { id: "word-book", landmark: "words", name: "Our Word Book", desc: "Read, spell, write and discover words",
       href: "../word-book/", tile: "./assets/our-word-book.webp", tone: ["#c2557d", "#93325a", "#ffe9f1"] },
