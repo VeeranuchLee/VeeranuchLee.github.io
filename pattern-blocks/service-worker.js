@@ -18,7 +18,11 @@
 //        the tap, while a multi-finger pinch is never touched. It has to be IN
 //        this list, not merely fetched at runtime: a shell list is only read when
 //        CACHE_NAME changes, so an offline install without it would have no guard.
-const CACHE_NAME = "pattern-blocks-v10";
+// v11 2026-11-01: ./safe-storage.js -- with Safari's "Block All Cookies" on, the
+//        bare sound-setting read threw while app.js loaded and the toy never mounted.
+//        The shared helper never throws; it is in the shell for the same reason the
+//        zoom guard is.
+const CACHE_NAME = "pattern-blocks-v11";
 
 const SHELL = [
   "./",
@@ -30,6 +34,7 @@ const SHELL = [
   "./cg-update.js",
   "./fonts.css",
   "./tap-zoom-guard.js",
+  "./safe-storage.js",
   "./app.js",
   "./geometry.js",
   "./cards.js",

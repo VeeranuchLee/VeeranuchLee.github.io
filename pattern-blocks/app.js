@@ -22,7 +22,7 @@
   var sound = (function () {
     var KEY = 'toybox.sound';
     var ctx = null;
-    var enabled = localStorage.getItem(KEY) !== 'off';
+    var enabled = SafeStorage.local.getItem(KEY) !== 'off';
 
     function ac() {
       if (!ctx) {
@@ -75,7 +75,7 @@
       get enabled() { return enabled; },
       toggle: function () {
         enabled = !enabled;
-        localStorage.setItem(KEY, enabled ? 'on' : 'off');
+        SafeStorage.local.setItem(KEY, enabled ? 'on' : 'off');
         if (enabled) SOUNDS.tap();
         return enabled;
       },
