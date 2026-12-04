@@ -278,6 +278,10 @@ body[data-toy="rock"] {
 @keyframes recpulse { 50% { box-shadow: 0 4px 0 #8e1a16, 0 0 0 6px rgba(255,120,110,.45); } }
 @keyframes nudge { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 @keyframes pop { 50% { transform: scale(1.08); } }
+/* Already chosen (2026-11-01 audit): a tap on the lit guitar or tone answers with a
+   small bounce and one soft pluck (app.js answerChosen) instead of nothing. */
+@keyframes chosen-again { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.1); } 70% { transform: scale(.97); } }
+.chosen-again { animation: chosen-again .45s ease-out 1; }
 
 /* ---- the toy's own controls ---- */
 .toyctl { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; gap: 10px; align-items: stretch; }
@@ -480,4 +484,5 @@ body[data-toy="rock"] {
 
 @media (prefers-reduced-motion: reduce) {
   .tbtn.rec[aria-pressed="true"], .tbtn.nudge, .transport.is-finished .record-status { animation: none; }
+  .chosen-again { animation: none; outline: 3px solid rgba(255, 214, 92, .95); outline-offset: 2px; }
 }

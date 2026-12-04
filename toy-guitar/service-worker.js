@@ -1,4 +1,5 @@
-const CACHE_NAME = "toy-guitar-v6";
+// v7 2026-11-01: re-tapping the lit guitar or tone answers (bounce + one soft pluck).
+const CACHE_NAME = "toy-guitar-v7";
 
 const SHELL = [
   "./", "./index.html", "./styles.css",

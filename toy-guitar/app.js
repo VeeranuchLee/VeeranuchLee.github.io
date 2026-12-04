@@ -383,7 +383,11 @@ function wireControls() {
       clearTimeout(bar._lit); bar._lit = setTimeout(() => bar.classList.remove('lit'), 200);
     });
   }
-  railA.querySelectorAll('.tone').forEach((b) => b.addEventListener('click', () => { shell.resume(); session.setTone(b.dataset.tone); }));
+  railA.querySelectorAll('.tone').forEach((b) => b.addEventListener('click', () => {
+    shell.resume();
+    if (session.current.tone === b.dataset.tone) { answerChosen(b); return; }
+    session.setTone(b.dataset.tone);
+  }));
   railA.querySelectorAll('.fx').forEach((b) => b.addEventListener('click', () => {
     shell.resume(); session.setFx(b.dataset.fx, !session.current.fx[b.dataset.fx]);
   }));
@@ -454,9 +458,22 @@ TOY_ORDER.forEach((id) => {
   b.innerHTML = `<span class="chip" aria-hidden="true">${drawChip(modelById(id))}</span><span class="word">${TOYS[id].word}</span>`;
   // A tab tap is a gesture: also the chance to get the audio context iOS
   // hands out only on one.
-  b.addEventListener('click', () => { shell.resume(); session.select(id); });
+  b.addEventListener('click', () => { shell.resume(); if (session.select(id) === false) answerChosen(b); });
   ribbon.appendChild(b);
 });
+
+// ALREADY CHOSEN (2026-11-01 audit, silent controls). Tapping the guitar or tone
+// that is already lit used to change nothing a child could see or hear, and a tap
+// that does nothing reads as broken. Now it answers with a small bounce and one
+// soft pluck in the current sound, which rings a string on screen: the next
+// thing to touch. inner.pluck is the picture-and-sound half only, so the answer
+// never lands in a take.
+function answerChosen(button) {
+  button.classList.remove('chosen-again'); void button.offsetWidth;
+  button.classList.add('chosen-again');
+  clearTimeout(button._chosen); button._chosen = setTimeout(() => button.classList.remove('chosen-again'), 500);
+  inner.pluck(3, 0, { velocity: 0.45, via: 'pick' });
+}
 function paintRibbon() {
   ribbon.querySelectorAll('.toytab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.toy === session.model)));
 }
