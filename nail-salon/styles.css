@@ -255,3 +255,12 @@ html.wall-open,html.wall-open body{overflow:hidden}
 .light-glint{opacity:.88;transform:none}.shine-band{opacity:.78;transform:translateX(90%)}.holo-drift{opacity:.82;transform:none}
 .select-glow{animation:none!important;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 5px #ffd75f)}
 }
+/* Nothing to undo or clear yet (2026-11-01 audit; app.js pointAtTray): Undo stays
+   tappable and only looks dimmed, and the tapped button gives a small no-shake while
+   the tray glows once. Declared after .feedback so the shake wins that moment. */
+.action.not-ready{opacity:.45}
+@keyframes nothing-yet{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.nothing-yet{animation:nothing-yet .4s ease-in-out}
+@keyframes tray-point{0%,100%{box-shadow:0 7px 22px #964b8030,0 0 0 0 #ef5bab00}40%{box-shadow:0 7px 22px #964b8030,0 0 0 7px #ef5bab99}}
+.tray-wrap.point-here .tray{animation:tray-point .8s ease-out}
+@media (prefers-reduced-motion:reduce){.tray-wrap.point-here .tray{box-shadow:0 7px 22px #964b8030,0 0 0 6px #ef5bab99}}

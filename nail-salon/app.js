@@ -122,7 +122,8 @@
       hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit.click();}});
       group.append(hit); nailsRoot.append(group);
     });
-    renderAccessories(); undoButton.disabled=!state.history.length;
+    /* Dimmed, never disabled: a disabled button swallows the tap (pointAtTray). */
+    renderAccessories(); undoButton.classList.toggle('not-ready',!state.history.length); undoButton.setAttribute('aria-disabled',String(!state.history.length));
   }
   function addPattern(group,nail,m,clipId){
     if(nail.pattern==='none')return;
@@ -434,13 +435,26 @@
     burst.classList.add('go');
   });
   document.querySelector('#applyAll').addEventListener('click',()=>{S.applyAll(state);renderNails();renderTray();});
-  undoButton.addEventListener('click',()=>{S.undo(state);renderNails();renderTray();});
+  /* NOTHING TO UNDO OR CLEAR YET (2026-11-01 audit, silent controls). A dimmed,
+     disabled Undo on a fresh visit and a Clear all that returned early on an empty
+     hand both swallowed the tap, and a tap that does nothing reads as broken. Both
+     answer now: the document's tap sound and burst (above) like any other button, a
+     small no-shake of the button, and one glow on the tray, where a design starts. */
+  let pointTimer=0;
+  function pointAtTray(button){
+    const tray=document.querySelector('#trayWrap');
+    [[button,'nothing-yet'],[tray,'point-here']].forEach(([node,cls])=>{node.classList.remove(cls);void node.offsetWidth;node.classList.add(cls);});
+    clearTimeout(pointTimer);
+    pointTimer=setTimeout(()=>{button.classList.remove('nothing-yet');tray.classList.remove('point-here');},900);
+  }
+  undoButton.addEventListener('click',()=>{if(!state.history.length){pointAtTray(undoButton);return;}S.undo(state);renderNails();renderTray();});
   document.querySelector('#reset').addEventListener('click',()=>{S.resetNail(state);renderNails();renderTray();});
 
   /* ══ CLEAR ALL ══
      First tap arms (button text -> "Tap again", voice plays). Second tap
      within 3 s confirms, saves to history, resets every nail and accessory.
-     On an empty hand the button does nothing. */
+     On an empty hand there is nothing to clear, so the tap answers the way Undo's
+     does with no history (pointAtTray) instead of doing nothing. */
   function handIsEmpty() {
     return state.nails.every(n =>
       n.polish === '#ef7caf' && n.finish === 'solid' && n.pattern === 'none' &&
@@ -481,6 +495,8 @@
     renderHistory();
   }
   clearAllButton.addEventListener('click', (e) => {
+    /* Not stopped here, so the document's tap sound and burst answer it too. */
+    if (!clearArmed && handIsEmpty()) { pointAtTray(clearAllButton); return; }
     e.stopPropagation();
     if (clearArmed) {
       confirmClearAll();

@@ -1,6 +1,8 @@
+// v14 2026-11-01: Undo with nothing to undo and Clear all on an empty hand answer the tap
+//   (sound, a small shake, a glow on the tray) instead of doing nothing.
 // v9 2026-10-20: the salon colour wall (owner: "I want more color").
 // v8 2026-10-01: the pointed almond nail shape is removed (owner: "it's dangerous in real life").
-const CACHE_NAME = 'nail-salon-v13';
+const CACHE_NAME = 'nail-salon-v14';
 const CACHE_PREFIX = 'nail-salon-v';
 const SHELL = ['./','./index.html','./styles.css',
   './cg-back.css',
