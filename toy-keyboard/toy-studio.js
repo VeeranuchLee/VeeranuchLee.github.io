@@ -266,6 +266,7 @@
       root.querySelectorAll(".voice").forEach((b) => {
         b.addEventListener("click", () => {
           KB.engine.ensureAudio();
+          if (b.dataset.voice === st.voice) { KB.answerChosen(b, st.voice); return; }
           st.voice = b.dataset.voice;
           KB.engine.setPatch(st.voice);
           KB.state.setToy("advanced", "sound", st.voice);
@@ -298,7 +299,9 @@
         b.addEventListener("click", () => {
           KB.engine.ensureAudio();
           const next = clamp(st.octave + Number(b.dataset.oct), OCT_MIN, OCT_MAX);
-          if (next === st.octave) return;
+          /* At the end of its range: the bounce and the highest (or lowest) C it
+             can reach, so the stepper says "this far" instead of nothing. */
+          if (next === st.octave) { KB.answerChosen(b, st.voice, 60 + st.octave * 12 + st.transpose); return; }
           st.octave = next;
           arpHeld.length = 0;
           KB.engine.panic("touch");
@@ -311,7 +314,7 @@
         b.addEventListener("click", () => {
           KB.engine.ensureAudio();
           const next = clamp(st.transpose + Number(b.dataset.trans), TRANS_MIN, TRANS_MAX);
-          if (next === st.transpose) return;
+          if (next === st.transpose) { KB.answerChosen(b, st.voice, 60 + st.octave * 12 + st.transpose); return; }
           /* Whatever is sounding was started at the old shift and would
              never be released at the new one. */
           KB.engine.panic("touch");

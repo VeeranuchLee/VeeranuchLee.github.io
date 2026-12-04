@@ -23,6 +23,25 @@
   const KB = (window.KB = window.KB || {});
   KB.toys = KB.toys || {};
 
+  /* ALREADY CHOSEN (2026-11-01 audit, silent controls). Tapping the sound, voice or
+     toy that is already lit used to rewrite the same state and change nothing a
+     child could see or hear -- and a tap that does nothing reads as broken. Now it
+     answers: the button gives a small bounce and the sound plays one short note,
+     which also lights that key on the keybed, the next thing to tap. The note's
+     source is "preview", which the recorder ignores, so a re-tap while recording
+     never lands in the take. `midi` defaults to middle C, drawn on every keybed. */
+  KB.answerChosen = function answerChosen(button, patch, midi) {
+    if (button) {
+      button.classList.remove("chosen-again");
+      void button.offsetWidth; // restart the bounce on a quick second tap
+      button.classList.add("chosen-again");
+      window.setTimeout(() => button.classList.remove("chosen-again"), 500);
+    }
+    const note = typeof midi === "number" ? midi : 60;
+    KB.engine.noteOn(note, { source: "preview", patch: patch });
+    window.setTimeout(() => KB.engine.noteOff(note, { source: "preview", pedal: false }), 280);
+  };
+
   function frag(html) {
     const t = document.createElement("div");
     t.innerHTML = html;
@@ -389,6 +408,11 @@
       }
       root.querySelectorAll(".picture-sound").forEach((b) => b.addEventListener("click", () => {
         KB.engine.ensureAudio();
+        if (b.dataset.voice === voice) {
+          const chosen = PRESCHOOL_VOICES.find((v) => v.id === voice);
+          KB.answerChosen(b, chosen && (chosen.patch || chosen.id));
+          return;
+        }
         setVoice(b.dataset.voice);
       }));
       setVoice(voice);
@@ -553,6 +577,11 @@
       root.querySelectorAll(".jewel").forEach((b) => {
         b.addEventListener("click", () => {
           KB.engine.ensureAudio();
+          if (b.dataset.voice === voice) {
+            const chosen = PRINCESS_VOICES.find((v) => v.id === voice);
+            KB.answerChosen(b, chosen && (chosen.patch || chosen.id));
+            return;
+          }
           setVoice(b.dataset.voice);
         });
       });
@@ -759,6 +788,7 @@
       root.querySelectorAll(".sound").forEach((b) => {
         b.addEventListener("click", () => {
           KB.engine.ensureAudio();
+          if (b.dataset.patch === patch) { KB.answerChosen(b, patch); return; }
           setPatch(b.dataset.patch);
         });
       });

@@ -90,6 +90,9 @@
       /* A tab tap is a gesture, so it is also a chance to get the audio
          context iOS only hands out on one. */
       KB.engine.ensureAudio();
+      /* The toy already on screen: answer the tap (a bounce and one note in
+         its current sound) rather than nothing. 2026-11-01 audit. */
+      if (id === currentId && KB.answerChosen) { KB.answerChosen(b); return; }
       switchTo(id);
     });
     ribbon.appendChild(b);

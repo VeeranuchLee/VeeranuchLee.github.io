@@ -944,7 +944,7 @@
    two change together. */
 body[data-toy="princess"] .vanity::before {
   background-image:
-    url("assets/stickers/princess/tiara-heart.png"),
+    url("assets/stickers/princess/tiara-heart.webp"),
     linear-gradient(180deg, #ffeaf6 0%, #ffd2ea 70%, #f7bcdd 100%);
   background-size: 104px auto, auto;
   background-position: center 12px, 0 0;
@@ -960,7 +960,7 @@ body[data-toy="princess"] .vanity::before {
    above. */
 body[data-toy="princess"] .turret.left {
   background-image:
-    url("assets/stickers/princess/bow-pink.png"),
+    url("assets/stickers/princess/bow-pink.webp"),
     linear-gradient(180deg, #ffe9f7, #f3b2d7);
   background-size: 44px auto, auto;
   background-position: center 132px, 0 0;
@@ -977,7 +977,7 @@ body[data-toy="princess"] .turret.left {
    of the keybed's edge. Gradient restated, as above. */
 body[data-toy="princess"] .vanity {
   background-image:
-    url("assets/stickers/princess/shell-pearl-purple.png"),
+    url("assets/stickers/princess/shell-pearl-purple.webp"),
     linear-gradient(180deg, #ffd7ee 0 50%, #ffc2e2 100%);
   background-size: 44px auto, auto;
   background-position: left 7px bottom 12px, 0 0;
@@ -1003,8 +1003,8 @@ body[data-toy="princess"] .vanity::after {
   pointer-events: none;
   transform: scaleX(-1);
   background-image:
-    url("assets/stickers/princess/bow-pink.png"),
-    url("assets/stickers/princess/shell-pearl-purple.png");
+    url("assets/stickers/princess/bow-pink.webp"),
+    url("assets/stickers/princess/shell-pearl-purple.webp");
   background-size: 44px auto, 44px auto;
   background-position: 34px 170px, left 7px bottom 12px;
   background-repeat: no-repeat, no-repeat;

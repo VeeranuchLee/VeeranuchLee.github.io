@@ -90,7 +90,10 @@
  *               cold offline install without it has no zoom fix at all.
 */
 
-const CACHE_NAME = "toy-keyboard-v17";
+// v18 2026-11-01: silent controls answer -- re-tapping the lit sound, voice or toy
+//      tab, or a Studio stepper at its limit, gives a small bounce and one short
+//      note (source "preview", never recorded) instead of nothing.
+const CACHE_NAME = "toy-keyboard-v18";
 
 const SHELL = [
   "./",
@@ -127,8 +130,8 @@ const SHELL = [
   "./assets/backgrounds/coral-whale.jpg",
   "./assets/backgrounds/classic.jpg",
   "./assets/backgrounds/woodland-mushroom.jpg",
-  "./assets/pianos/moon-bunny-shell.png",
-  "./assets/pianos/coral-whale-shell.png",
+  "./assets/pianos/moon-bunny-shell.webp",
+  "./assets/pianos/coral-whale-shell.webp",
 ];
 
 self.addEventListener("install", (event) => {

@@ -428,3 +428,17 @@ input, textarea, [contenteditable="true"] {
   user-select: text;
 }
 .tbtn svg,.star svg{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
+
+/* Already chosen (2026-11-01 audit): a tap on the sound, voice or toy that is
+   already lit answers with a small bounce and one note (toys.js answerChosen),
+   instead of nothing. Reduced motion keeps a still ring for the same moment, so
+   the tap still visibly lands. */
+@keyframes kb-chosen-again {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.1); }
+  70% { transform: scale(.97); }
+}
+.chosen-again { animation: kb-chosen-again .45s ease-out 1; }
+@media (prefers-reduced-motion: reduce) {
+  .chosen-again { animation: none; outline: 3px solid rgba(255, 214, 92, .95); outline-offset: 2px; }
+}

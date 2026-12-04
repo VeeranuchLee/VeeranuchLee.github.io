@@ -61,8 +61,9 @@
     if (mode !== "recording") return;
     /* "play" is this recorder's own playback — recording it would let a take
        overwrite itself. "metro" is Studio's metronome, which is a guide for
-       the player and not part of what they are playing. */
-    if (e.source === "play" || e.source === "metro") return;
+       the player and not part of what they are playing. "preview" is the one
+       short note that answers a tap on an already-chosen sound (toys.js). */
+    if (e.source === "play" || e.source === "metro" || e.source === "preview") return;
     if (take.length >= MAX_EVENTS) return;
     const t = KB.engine.time() - startedAt;
     if (e.type === "hit") {
