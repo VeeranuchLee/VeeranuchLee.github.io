@@ -97,6 +97,20 @@ body{
 .choice.pop{animation:pop .45s ease}
 @keyframes pop{0%{transform:scale(1)}55%{transform:scale(1.09)}100%{transform:scale(1)}}
 
+/* Landscape: the picture on the left with its question under it, the four shadows as a 2x2
+   on the right. Stacked, the question screen needed 898px against the iPad's 768, so the
+   bottom row of shadows was half cut off and the page scrolled -- and the right answer was
+   often in that row (2026-11-01 audit, games-02). Side by side it fits with room to spare,
+   so the tiles are sized from the height and grow a little. */
+@media (orientation:landscape) and (min-width:800px){
+  .stage{display:grid;grid-template-columns:auto auto;grid-template-areas:"subject choices" "ask choices";
+    justify-content:center;align-items:center;column-gap:clamp(28px,4vw,56px);row-gap:14px}
+  .stage .subject{grid-area:subject;align-self:end;width:min(44vh,340px);height:min(44vh,340px)}
+  .stage .askline{grid-area:ask;align-self:start;justify-self:center;max-width:min(44vh,340px)}
+  .stage .choices{grid-area:choices;width:auto;grid-template-columns:repeat(2,min(30vh,220px))}
+  .stage .choice{width:min(30vh,220px);height:min(30vh,220px)}
+}
+
 .done{text-align:center;padding:30px 10px;display:flex;flex-direction:column;gap:14px;align-items:center}
 .done h2{font-size:1.8rem}
 .actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
