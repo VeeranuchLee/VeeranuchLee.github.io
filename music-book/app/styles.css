@@ -2141,14 +2141,15 @@ button.rt-panel { cursor: pointer; }
 .rt-map-choice.is-correct::after, .rt-map-choice.is-revealed::after { content: '\2713'; background: #39724a; }
 .rt-map-choice.is-wrong { opacity: .48; filter: saturate(.55); animation: rt-map-gentle-shake .34s ease-in-out 2; }
 .rt-map-choice.is-wrong::after { content: '\00d7'; background: #8a4b45; }
-/* After two misses the matching contour quietly glows; after three, the tick
-   reveals it. These states teach, then answer, without changing the pending
-   spoken/visible feedback line. */
-.rt-map-choice.is-hint { box-shadow: 0 0 0 3px #5f86a8, 0 0 16px rgba(120,184,224,.75); }
-.rt-map-choice.is-hint .rt-contour { animation: rt-map-hint 1s ease-in-out infinite alternate; }
+/* After two misses the Hear the tune button glows, the "Listen once more" the
+   retry line already says: the rule (hear whether the tune climbs or falls), with
+   no choice singled out. After three, the tick reveals the matching shape. The
+   owner's ladder; until 2026-11-01 the matching contour itself glowed at two
+   misses, which gave the answer away one miss early. */
+.rt-map-hear.is-hint { box-shadow: 0 0 0 4px #5f86a8, 0 0 18px rgba(120,184,224,.85); animation: rt-map-hear-hint .8s ease-in-out 3 alternate; }
 .rt-map-choice.is-revealed { background: #fff3c9; box-shadow: 0 0 0 4px var(--gold), 0 0 20px rgba(255,211,82,.7); }
 @keyframes rt-map-gentle-shake { 0%,100% { translate: 0 0; } 35% { translate: -4px 0; } 70% { translate: 4px 0; } }
-@keyframes rt-map-hint { to { filter: drop-shadow(0 0 5px #5f86a8); } }
+@keyframes rt-map-hear-hint { to { scale: 1.06; } }
 .rt-map-feedback {
   position: absolute; box-sizing: border-box; left: 8%; top: 68%; width: 56%; min-height: 64px;
   margin: 0; padding: 10px 16px; display: flex; align-items: center;
@@ -2164,7 +2165,7 @@ button.rt-panel { cursor: pointer; }
 .rt-map-complete { position: absolute; display: flex; align-items: center; justify-content: center; margin: 0; border-radius: 20px; background: rgba(255,253,246,.96); box-shadow: 0 0 0 3px var(--gold); font-size: clamp(18px,2.4cqw,28px); font-weight: 900; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rt-map-choice.is-wrong, .rt-map-choice.is-hint .rt-contour { animation: none; }
+  .rt-map-choice.is-wrong, .rt-map-hear.is-hint { animation: none; }
 }
 
 /* Landscape: the plate leaves only its floor band, so the dialogue takes its

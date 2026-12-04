@@ -109,7 +109,9 @@
 
 /* CACHE_NAME is the variable the release pipeline reads (publish-app.sh matches
    /CACHE_NAME\s*=/). Do not rename it; see release/registry.json, music-book. */
-const CACHE_NAME = 'music-book-v16';
+// v17 2026-11-01: Map Bridge's two-miss hint glows the Hear the tune button instead of
+//   the matching shape, so the answer waits for the three-miss reveal (owner's ladder).
+const CACHE_NAME = 'music-book-v17';
 
 // Everything the app needs to START, plus every navigation screen a child sees
 // before a room: landing, World map, and the six wing maps. The app is one ES

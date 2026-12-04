@@ -831,7 +831,6 @@ export function createChapter(deps) {
         'rt-map-choice',
         state.mapCorrect && isAnswer ? 'is-correct' : '',
         !state.mapCorrect && state.mapWrongPiece === t.pieceId ? 'is-wrong' : '',
-        !state.mapCorrect && state.mapMisses === 2 && isAnswer ? 'is-hint' : '',
         !state.mapCorrect && state.mapMisses >= 3 && isAnswer ? 'is-revealed' : ''
       ].filter(Boolean).join(' ');
       return `<button class="${classes}"
@@ -843,7 +842,7 @@ export function createChapter(deps) {
       <div class="rt-scene rt-scene--mapdesk rt-scene--painted" style="background-image:url(${plate.art})">
         ${complete ? `<p class="rt-map-complete" style="${box({ x: 25, y: 43, w: 50, h: 22 })}">${esc(MAP_BRIDGE_CLIP_TEXTS['mapbridge-complete'])}</p>` : `
           <p class="rt-map-question">Which shape matches this tune? <span>${state.mapIndex + 1} of ${spr.tokens.length}</span></p>
-          <button class="rt-map-hear" data-rt-play="${current.pieceId}:${current.which}">${RT_PLAY} Hear the tune</button>
+          <button class="rt-map-hear${!state.mapCorrect && state.mapMisses === 2 ? ' is-hint' : ''}" data-rt-play="${current.pieceId}:${current.which}">${RT_PLAY} Hear the tune</button>
           <div class="rt-map-choices" role="group" aria-label="Choose one shape">${choices.map(choice).join('')}</div>
           <p class="rt-map-feedback" aria-live="polite">${esc(state.mapFeedback)}</p>
           ${state.mapCorrect ? '<button class="rt-map-next" data-rt-map-next>Next tune</button>' : ''}`}
