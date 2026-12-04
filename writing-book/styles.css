@@ -152,7 +152,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   position: absolute;
   top: -8px; left: -8px;
   width: 44px; height: 44px;
-  background: url('art/ui/say-bubble.png') center/contain no-repeat;
+  background: url('art/ui/say-bubble.webp') center/contain no-repeat;
   cursor: pointer;
   z-index: 2;
   filter: drop-shadow(0 2px 4px rgba(60, 48, 30, 0.28));
@@ -385,6 +385,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 }
 .control:active { transform: scale(0.95); }
 .control[hidden] { display: none; }
+/* Controls that carry one of the drawn icons (app.js, ICONS). */
+.control svg { width: 24px; height: 24px; display: block; }
 
 /* ---------- top bar ---------------------------------------------------- */
 
@@ -656,6 +658,12 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   25%      { transform: translateX(-7px) rotate(-3deg); }
   75%      { transform: translateX(7px) rotate(3deg); }
 }
+/* Spell it's hint ladder (2026-11-01 audit; vocab.js): after 2 misses the waiting box
+   pulses while the word is said again; after 3 the right key glows. */
+.box.is-asking { box-shadow: inset 0 -4px 0 rgba(44, 62, 99, 0.22), 0 0 0 4px #ffcf4a; animation: boxAsk 1s ease-in-out infinite; }
+@keyframes boxAsk { 50% { transform: scale(1.08); } }
+.key.is-hint { background: #fff3c2; box-shadow: 0 0 0 4px #ffcf4a, 0 0 18px 4px rgba(255, 207, 74, 0.8); }
+@media (prefers-reduced-motion: reduce) { .box.is-asking { animation: none; } }
 
 /* ---------- reward ------------------------------------------------------ */
 
@@ -780,3 +788,261 @@ input, textarea, [contenteditable="true"] {
 .gline-row{margin:8px auto 0;display:flex;align-items:center;justify-content:center;gap:8px}
 .greset{border:0;background:none;color:#b6bec9;font-size:.85rem;min-width:26px;min-height:26px;padding:0 4px;cursor:pointer}
 .greset:active{color:#8a93a0}
+
+/* ---------- my cards tray ----------------------------------------------- */
+
+/* One area for the child's own imported cards (owner, 2026-10-21: "the import
+   card stay on one area"), between the activity tabs and the fixed levels.
+   Everything about a sitting with those cards starts here. */
+.tray {
+  margin: 0 0 18px;
+  padding: 12px 14px 14px;
+  border-radius: var(--radius);
+  background: rgba(255, 253, 247, 0.9);
+  box-shadow: inset 0 0 0 2px rgba(44, 62, 99, 0.12);
+}
+
+.tray__head { display: flex; align-items: center; gap: 10px; }
+.tray__title { margin: 0; font-size: 21px; font-weight: 800; }
+/* Sits right of the title; the Import button follows it at the far edge. */
+.tray__count { margin-left: auto; font-size: 15px; font-weight: 800; color: var(--ink-soft); }
+.tray__count.is-full { color: #c0563c; animation: trayShake 420ms ease; }
+
+.tray__import {
+  min-height: 48px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(60, 48, 30, 0.16);
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: transform 120ms ease;
+}
+.tray__import:active { transform: scale(0.95); }
+.tray__import svg { width: 24px; height: 24px; display: block; }
+
+/* The thumbnails scroll, the tray does not grow: the cover must still show the
+   activity tabs and the first level cards on the 9.7" iPad in portrait. */
+.tray__scroll {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.traycard {
+  flex: 0 0 84px;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(60, 48, 30, 0.2);
+  padding: 6px 6px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: transform 120ms ease;
+}
+.traycard:active { transform: scale(0.94); }
+.traycard__pic {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.traycard__pic img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.traycard__word { font-size: 14px; font-weight: 800; line-height: 1; }
+
+.tray__empty { margin: 8px 0 0; font-size: 16px; color: var(--ink-soft); }
+
+/* The three activities, starting from the tray's own cards. Disabled is dimmed
+   rather than hidden: the child can see there is a Write it here even when the
+   tray's words cannot be traced yet. */
+.tray__acts { display: flex; gap: 8px; margin-top: 12px; }
+.trayact {
+  flex: 1 1 0;
+  min-height: 60px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(60, 48, 30, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  transition: transform 120ms ease, opacity 200ms ease;
+}
+.trayact:active { transform: scale(0.96); }
+.trayact svg { width: 26px; height: 26px; display: block; }
+.trayact:disabled { opacity: 0.4; box-shadow: none; pointer-events: none; }
+
+.tray__hint { margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); }
+
+/* ---------- the Import cards picker ------------------------------------- */
+
+/* An overlay, not a screen: it covers the page (never #screen) and is removed
+   on Done or the back arrow, leaving the cover exactly as it was. */
+.pick {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  background: var(--shell);
+}
+.pick .bar { padding: 10px 14px 0; }
+.pick__count { margin-left: auto; font-size: 18px; font-weight: 800; color: var(--ink-soft); }
+.pick__count.is-full { color: #c0563c; animation: trayShake 420ms ease; }
+
+.pick__tools {
+  padding: 10px 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+/* The one place a person types. user-select stays on for it (see touch hygiene
+   below) and the 52px height keeps it a thumb-sized target. */
+.pick__search {
+  min-height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px rgba(44, 62, 99, 0.18);
+  padding: 0 16px;
+  font: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+.pick__chips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+.pick__chip {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 0 0 2px rgba(44, 62, 99, 0.14);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+.pick__chip.is-on { background: #fff; box-shadow: inset 0 0 0 3px var(--start); }
+.pick__letters {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+.pick__letter {
+  flex: 0 0 auto;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 0 0 2px rgba(44, 62, 99, 0.14);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.pick__letter.is-on { background: var(--start); color: #fff; box-shadow: none; }
+.pickcard__check svg { width: 18px; height: 18px; display: block; }
+
+/* The grid is the only part that scrolls vertically; it fills what is left
+   between the tools and Done. auto-fill keeps the columns whole at both iPad
+   orientations without a second layout to maintain. */
+.pick__grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 9px;
+  padding: 10px 14px;
+  align-content: start;
+}
+.pickcard {
+  position: relative;
+  border-radius: 13px;
+  background: rgba(255, 253, 247, 0.95);
+  box-shadow: 0 2px 7px rgba(60, 48, 30, 0.2);
+  padding: 7px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: transform 120ms ease, box-shadow 140ms ease;
+}
+.pickcard:active { transform: scale(0.95); }
+.pickcard__pic {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.pickcard__pic img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pickcard__word {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+/* A chosen card wears the check until it is tapped off — the same green and the
+   same spring the worksheet's done-tick uses, so "this one is in" is one
+   visual language across both screens. */
+.pickcard__check {
+  position: absolute;
+  top: -6px; right: -6px;
+  width: 27px; height: 27px;
+  border-radius: 50%;
+  background: var(--start);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  display: grid; place-items: center;
+  transform: scale(0);
+  transition: transform 220ms cubic-bezier(0.2, 1.5, 0.4, 1);
+  box-shadow: 0 2px 6px rgba(60, 48, 30, 0.25);
+}
+.pickcard.is-in .pickcard__check { transform: scale(1); }
+.pickcard.is-in {
+  box-shadow: inset 0 0 0 3px var(--start), 0 2px 7px rgba(60, 48, 30, 0.2);
+}
+
+.pick__empty {
+  grid-column: 1 / -1;
+  margin: 24px 0 0;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+
+.pick__done { padding: 10px 14px 14px; display: flex; justify-content: center; }
+.pick__done .control { min-width: 220px; justify-content: center; }
+
+/* The tray-is-full shake: the counter, not the card, because the counter is
+   the thing that says why. Same soft rhythm as the keys' wiggle. */
+@keyframes trayShake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}

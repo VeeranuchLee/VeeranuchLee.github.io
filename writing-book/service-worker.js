@@ -22,7 +22,7 @@
  *
  * Read out of the code rather than off a directory listing:
  *   index.html           the seven scripts below, in load order, and styles.css
- *   styles.css:149       art/ui/say-bubble.png, the say badge
+ *   styles.css:149       art/ui/say-bubble.webp, the say badge
  *   words.js:216-218     art/words/picture/<slug>.jpg, art/words/card/<slug>.jpg,
  *                        art/paper/<name>.jpg
  *   app.js:129,133,262,288,460,491   the only caller of those three
@@ -102,7 +102,9 @@
 //        that asks for a guard the cache never got.
 // v6 2026-10-09: one narration at a time (stale screen callbacks cannot speak) plus
 //        a cheer and a ~1.35 s pause after each completed word; owner-approved "Good".
-const CACHE_NAME = "writing-book-v11";
+// v12 2026-11-01: Spell it gets the hint ladder -- the word again and a pulsing box at
+//        2 misses, the right key glowing and its letter said at 3 (2026-11-01 audit).
+const CACHE_NAME = "writing-book-v12";
 
 /* words.js is the single source of truth for the hundred words and the four papers.
    See THE SHELL above for why this is an import and not a copied list. */
@@ -128,10 +130,13 @@ const SHELL = [
   "./sentences.js",
   "./sound.js",
   "./vocab.js",
+  // My cards (owner 2026-10-21): the generated dictionary snapshot, then the tray.
+  "./dictionary-cards.js",
+  "./my-cards.js",
   "./app.js",
 
   // The say badge, from styles.css:149. The only piece of interface art.
-  "./art/ui/say-bubble.png"
+  "./art/ui/say-bubble.webp"
 ];
 
 Words.pages.forEach((page) => {

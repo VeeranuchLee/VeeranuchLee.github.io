@@ -213,6 +213,26 @@
     return null;
   }
 
+  /* The My cards page: the child's imported dictionary cards (my-cards.js),
+     owner 2026-10-21. It is NOT one of PAGES — the cover's level cards do not
+     list it and page() does not find it. Level 0 is its address, so the
+     stickers it gives live in their own bucket (collected["0"] in app.js) and
+     never touch a level's count. tracing is STATED (tier 1, the widest
+     corridor) rather than left to tracingLevel(): level 0 would map to 1 today,
+     but that would be the mapping deciding by accident — an imported word can
+     be up to twelve letters long and is new to the child's hand, and this is
+     the line that says so. */
+  function cardsPage(words) {
+    return {
+      level: 0,
+      title: 'My cards',
+      paper: 'unicorn',
+      tracing: 1,
+      cards: true,
+      words: words
+    };
+  }
+
   function picture(slug) { return 'art/words/picture/' + slug + '.jpg'; }
   function card(slug) { return 'art/words/card/' + slug + '.jpg'; }
   function paper(name) { return 'art/paper/' + name + '.jpg'; }
@@ -220,6 +240,7 @@
   global.WritingWords = {
     pages: PAGES,
     page: page,
+    cardsPage: cardsPage,
     picture: picture,
     card: card,
     paper: paper,

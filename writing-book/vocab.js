@@ -106,6 +106,7 @@
     var letters = [];      // the word's letters, as displayed
     var revealed = [];     // which boxes are open
     var next = 0;          // spell mode: the box waiting to be filled
+    var misses = 0;        // spell mode: wrong taps on that box
     var locked = false;
 
     function tell(text, good) {
@@ -115,7 +116,11 @@
 
     function hear() {
       Sound.unlock();
-      Sound.voice.word(entry.slug);
+      /* An imported card's clip is resolved by MyCards (the local word when the
+         book already carries it, otherwise the dictionary's); a book word keeps
+         its own slug. */
+      if (entry.imported) Sound.voice.card(entry);
+      else Sound.voice.word(entry.slug);
     }
 
     function wiggle(node) {
@@ -142,11 +147,15 @@
       letters = entry.word.split('');
       revealed = letters.map(function () { return false; });
       next = 0;
+      misses = 0;
       locked = false;
-      picture.src = Words.picture(entry.slug);
+      /* entry.pic is an imported card's picture (MyCards); a book word has none
+         and takes its own crop. Same rule either way: the picture/ crop, with
+         the word removed — never card/, which would hand over the answer. */
+      picture.src = entry.pic || Words.picture(entry.slug);
       picture.alt = '';
       Object.keys(keyNodes).forEach(function (k) {
-        keyNodes[k].classList.remove('is-spent', 'is-wrong');
+        keyNodes[k].classList.remove('is-spent', 'is-wrong', 'is-hint');
         keyNodes[k].disabled = false;
       });
       renderBoxes();
@@ -162,14 +171,16 @@
       screen.classList.add('is-celebrating');
       tell(entry.word + '!', true);
       /* §15: the completion says the spelling back in the proper order, which
-         matters most in `find` where the child discovered it out of order. */
+         matters most in `find` where the child discovered it out of order. An
+         imported card has no rendered recap (audio/spell/ holds only the book's
+         own hundred), so it goes straight to the cheer. */
       Sound.voice.completeWord(entry.slug, function () {
         boxes.classList.remove('is-complete');
         screen.classList.remove('is-celebrating');
         at++;
         if (at >= queue.length) options.onFinished(page);
         else loadWord();
-      });
+      }, entry.imported ? { recap: false } : null);
     }
 
     function tap(ch) {
@@ -207,6 +218,8 @@
 
       /* spell */
       if (letters[next].toLowerCase() === ch) {
+        misses = 0;
+        node.classList.remove('is-hint');
         revealed[next] = true;
         next++;
         Sound.play('strokeGood');
@@ -216,10 +229,27 @@
         if (next >= letters.length) finishWord();
       } else {
         /* §14: the letter does not go in, and the key stays available — the
-           child gets another attempt at the same box. */
+           child gets another attempt at the same box.
+           The owner's hint ladder (2026-11-01 audit: this used to say "Try another
+           letter." forever). At 2 misses the word is said again and its waiting box
+           pulses: listen for the next sound, nothing given away. At 3 the right key
+           glows and its letter is said: the reveal, and the child still taps it in. */
+        misses++;
         Sound.play('strokeRetry');
         wiggle(node);
-        tell('Try another letter.');
+        if (misses >= 3) {
+          var right = keyNodes[letters[next].toLowerCase()];
+          if (right) right.classList.add('is-hint');
+          Sound.voice.letter(letters[next]);
+          tell('Tap the glowing letter.');
+        } else if (misses === 2) {
+          hear();
+          var waiting = boxes.children[next];
+          if (waiting) waiting.classList.add('is-asking');
+          tell('Listen again. What comes next?');
+        } else {
+          tell('Try another letter.');
+        }
       }
     }
 

@@ -248,7 +248,7 @@
     return playVoice(path);
   }
 
-  function completeWord(slug, callback) {
+  function completeWord(slug, callback, opts) {
     if (completionActive) return;
     completionActive = true;
     var generation = screenGeneration;
@@ -272,8 +272,13 @@
     }
 
     /* Keep §15's spelling recap, then add the owner's cheer. Neither can
-       overlap because both use the single voice element in strict sequence. */
-    playVoice('audio/spell/' + slug + '.m4a', cheer);
+       overlap because both use the single voice element in strict sequence.
+       opts.recap === false skips the recap for a word that has none — an
+       imported dictionary card (MyCards): audio/spell/ holds only the book's
+       own hundred, and waiting on that 404 would add a dead pause the child
+       hears as nothing happening. */
+    if (opts && opts.recap === false) cheer();
+    else playVoice('audio/spell/' + slug + '.m4a', cheer);
   }
 
   var VOICE = {
@@ -284,6 +289,15 @@
        purpose: tapping the card says the word, tapping the badge says the sentence,
        and a child who only wants the word should never have to sit through one. */
     sentence: function (slug) { return say('audio/sentence/' + slug + '.m4a'); },
+    /* An imported dictionary card (MyCards). `entry.aud` is resolved once, at
+       join time: the local clip when the word is one of the book's own hundred,
+       otherwise the word-book clip — online-only like every clip under audio/,
+       the stated voice policy. No clip resolves to the same silence as any
+       unrendered line here; the child is never told a file is missing. */
+    card: function (entry) {
+      if (!entry || !entry.aud) return Promise.resolve(false);
+      return say(entry.aud);
+    },
     cue: function (name) {
       return say('audio/cues/' + name.toLowerCase().replace(/[^a-z]+/g, '-') + '.m4a');
     },
