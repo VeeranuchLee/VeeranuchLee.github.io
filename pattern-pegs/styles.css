@@ -389,3 +389,9 @@ input, textarea, [contenteditable="true"] {
   user-select: text;
 }
 .round-btn svg,.star svg,.pick-badge svg{width:1em;height:1em;display:block}
+
+/* Continue the Pattern / Decode the Card, 2 misses on a gap (2026-11-01 audit; app.js
+   teachGap): one whole repeat of the row glows -- the rule, with no piece singled out.
+   The reveal at 3 misses is the shared .choice-btn.hint-glow above. */
+.bead-row > .teach { border-radius: 50%; box-shadow: 0 0 0 5px rgba(232, 182, 76, 0.7), 0 0 18px 5px rgba(255, 215, 110, 0.8); animation: breathe 0.9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .bead-row > .teach { animation: none; } }

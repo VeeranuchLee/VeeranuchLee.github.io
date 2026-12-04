@@ -27,7 +27,11 @@
 //        CACHE_NAME changes, so an offline install without it would have no guard.
 //        tools/check-shell.mjs enforces that: it reads this list and this page's
 //        own references, and fails on a file referenced but not listed.
-const CACHE_NAME = "pattern-pegs-v13";
+// v14 2026-11-01: ./safe-storage.js -- with Safari's "Block All Cookies" on, the
+//        bare sound-setting read threw at load and the home screen was inert; the
+//        shared helper never throws. Also the hint ladder in Continue the Pattern and
+//        Decode the Card (teach at 2 misses, reveal at 3).
+const CACHE_NAME = "pattern-pegs-v14";
 
 const SHELL = [
   "./",
@@ -37,6 +41,7 @@ const SHELL = [
   "./cg-back.css",
   "./cg-update.js",
   "./tap-zoom-guard.js",
+  "./safe-storage.js",
   "./app.js",
   "./js/pattern-core.js",
   "./js/rule-icons.js",

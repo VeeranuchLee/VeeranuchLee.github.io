@@ -37,7 +37,7 @@
 
   var Sound = {
     ctx: null,
-    on: localStorage.getItem("pp.sound") !== "off",
+    on: SafeStorage.local.getItem("pp.sound") !== "off",
     ensure: function () {
       if (!this.ctx) {
         var AC = window.AudioContext || window.webkitAudioContext;
@@ -78,7 +78,7 @@
     },
     toggle: function () {
       this.on = !this.on;
-      localStorage.setItem("pp.sound", this.on ? "on" : "off");
+      SafeStorage.local.setItem("pp.sound", this.on ? "on" : "off");
       return this.on;
     },
   };
@@ -111,7 +111,7 @@
   };
 
   function loadLevel(activity) {
-    var v = parseInt(localStorage.getItem("pp.level." + activity) || "", 10);
+    var v = parseInt(SafeStorage.local.getItem("pp.level." + activity) || "", 10);
     var allowed = LEVELS[activity];
     if (!v || allowed.indexOf(v) === -1) v = allowed[0];
     return v;
@@ -119,7 +119,7 @@
 
   function setLevel(activity, v) {
     S.level[activity] = v;
-    localStorage.setItem("pp.level." + activity, String(v));
+    SafeStorage.local.setItem("pp.level." + activity, String(v));
   }
 
   function nextPuzzle(cleanExpected) {
@@ -228,7 +228,38 @@
     });
     boardPanel.appendChild(row);
     body.appendChild(boardPanel);
+    S.gapRow = row;
+    S.gapMisses = 0;
     markNextGap();
+  }
+
+  /* THE HINT LADDER in the two gap games (2026-11-01 audit: a wrong piece only shook,
+     forever). The house rule, as in the slot games below: at 2 misses on a gap the
+     stretch of the row that repeats glows -- the rule, with no piece singled out -- and
+     at 3 the right tray piece glows too (the reveal). The stretch is one whole repeat,
+     taken just before the gap, or just after it when the gap is near the start. */
+  function gapPeriod() {
+    var p = S.puzzle, k = 0;
+    var full = p.board.map(function (c) { return c === null ? p.answers[k++] : c; });
+    for (var n = 1; n < full.length; n++) {
+      var same = true;
+      for (var j = n; j < full.length && same; j++) same = full[j] === full[j - n];
+      if (same) return n;
+    }
+    return full.length;
+  }
+
+  function teachGap(i) {
+    var n = gapPeriod(), from = i >= n ? i - n : i + 1, cells = S.gapRow.children;
+    for (var j = from; j < from + n && j < cells.length; j++) {
+      if (!cells[j].classList.contains("gap-slot") || cells[j].classList.contains("filled")) cells[j].classList.add("teach");
+    }
+  }
+
+  function clearGapHints() {
+    S.gapMisses = 0;
+    document.querySelectorAll(".bead-row > .teach").forEach(function (c) { c.classList.remove("teach"); });
+    document.querySelectorAll(".choice-btn.hint-glow").forEach(function (b) { b.classList.remove("hint-glow"); });
   }
 
   function markNextGap() {
@@ -264,6 +295,7 @@
     var i = parseInt(slot.dataset.i, 10);
     var expected = S.puzzle.answers[S.puzzle.board.filter(function (c, j) { return c === null && j <= i; }).length - 1];
     if (choice === expected) {
+      clearGapHints();
       slot.classList.add("filled");
       slot.classList.remove("needs");
       slot.innerHTML = beadSVG(pieceShape(choice), pieceColour(choice));
@@ -273,6 +305,11 @@
       else markNextGap();
     } else {
       wrongTap(btn);
+      S.gapMisses++;
+      if (S.gapMisses >= 2) teachGap(i);
+      if (S.gapMisses >= 3) {
+        document.querySelectorAll(".choice-btn").forEach(function (b) { b.classList.toggle("hint-glow", b.getAttribute("aria-label") === expected); });
+      }
     }
   }
 
