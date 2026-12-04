@@ -12,7 +12,7 @@
   const VERSION = 4;
   const WIDTH = 900;
   const HEIGHT = 600;
-  const ASSET_VERSION = "r6-regions-20261021";
+  const ASSET_VERSION = "r7-regions-20261204";
   const ALL = "All designs";
   const CATEGORIES = ["Necklaces", "Bracelets", "Rings", "Earrings", "Hair ornaments"];
   const PALETTE = ["#d4a237", "#c5ccd6", "#2384d6", "#bf3c6e", "#2f977e", "#774db4", "#dc5837", "#f6ebda"];
@@ -39,8 +39,8 @@
     { id: "double-pearl-bracelet", title: "Double Pearl Bracelet", category: "Bracelets", regionCount: 50 },
     { id: "floral-vine-bracelet", title: "Floral Vine Bracelet", category: "Bracelets", regionCount: 50 },
     { id: "deco-link-bracelet", title: "Art Deco Link Bracelet", category: "Bracelets", regionCount: 52 },
-    { id: "round-solitaire", title: "Round Solitaire", category: "Rings", regionCount: 30 },
-    { id: "heart-ring", title: "Heart Ring", category: "Rings", regionCount: 28 },
+    { id: "round-solitaire", title: "Round Solitaire", category: "Rings", regionCount: 31 },
+    { id: "heart-ring", title: "Heart Ring", category: "Rings", regionCount: 29 },
     { id: "flower-cluster-ring", title: "Flower Cluster Ring", category: "Rings", regionCount: 34 },
     { id: "butterfly-ring", title: "Butterfly Ring", category: "Rings", regionCount: 36 },
     { id: "royal-crown-ring", title: "Royal Crown Ring", category: "Rings", regionCount: 46 },

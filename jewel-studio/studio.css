@@ -1,3 +1,5 @@
+/* The hidden attribute must win over any display rule (2026-11-06: an "invisible" tray covered Ice Cream Trader). */
+[hidden]{display:none!important}
 :root {
   font-family: Nunito, "Avenir Next", system-ui, sans-serif;
   color: #48364e;
@@ -151,8 +153,11 @@ button {
   color: #a05d78;
 }
 .workspace {
-  height: calc(100dvh - 316px);
-  min-height: 440px;
+  /* 334px = 76px header + 68px editor heading + 190px colour dock, whose top row is now
+     the hint toast. Below 774px of viewport height (iPad Safari landscape with its bars,
+     short laptops) the calc yields first and the artwork shrinks with the viewport. */
+  height: calc(100dvh - 334px);
+  min-height: min(440px, calc(100dvh - 334px));
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr) 238px;
   gap: 10px;
@@ -228,7 +233,9 @@ button {
 .paper {
   width: min(100%, 900px);
   height: calc(100% - 72px);
-  min-height: 360px;
+  /* 100dvh - 334px chrome - 20px workspace padding - 72px zoom row; below 786px tall the
+     artwork area shrinks with the viewport instead of forcing scroll. */
+  min-height: min(360px, calc(100dvh - 426px));
   background: #fff;
   overflow: auto;
   container: jewel-paper / size;
@@ -281,10 +288,12 @@ button {
   min-height: 64px;
 }
 .color-dock {
-  height: 172px;
-  min-height: 172px;
+  /* 190px: toast row 18 + metals fieldset ~84 + colour row 64 + two 4px gaps + padding,
+     with a little slack so a taller legend can never clip the colour row. */
+  height: 190px;
+  min-height: 190px;
   background: #fff;
-  padding: 8px 14px;
+  padding: 6px 14px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -407,13 +416,19 @@ button {
   background: #78506d;
   color: #fff;
 }
+/* The hint toast owns the dock's top row, in flow, so it can never sit on top of a
+   control. Measured 2026-11-14 on iPad: as a fixed bottom toast it covered the bottom
+   edge of the colour swatches (and earlier the metal buttons) at every size. */
 #message {
-  position: fixed;
-  bottom: 4px;
-  left: 50%;
-  transform: translateX(-50%);
+  max-width: 100%;
+  height: 18px;
   margin: 0;
-  padding: 3px 12px;
+  padding: 0 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 18px;
+  text-align: center;
   background: #52394de6;
   color: white;
   border-radius: 12px;
@@ -429,7 +444,7 @@ button {
    the paper so every 64px control remains simultaneously reachable. */
 @media (max-width: 920px) and (orientation: portrait) {
   .workspace {
-    height: calc(100dvh - 316px);
+    height: calc(100dvh - 334px);
     grid-template-columns: 1fr 170px;
     grid-template-rows: auto 1fr;
   }
@@ -465,6 +480,52 @@ button {
   .finish p { display: none; }
   .finish label { margin: 0; line-height: 14px; }
   .finish input { display: block; }
+}
+
+/* Short landscape: measured 2026-11-10 on live, the colour dock sat below the screen
+   under 748px of viewport height (iPad Safari landscape is about 1024x690 once its bars
+   are counted; laptops 1366x657). With the workspace minimum now yielding, the two side
+   columns must hold their controls in about 304-354px: the six tool buttons stack two per
+   row and the four effects share one row of four, so every control keeps a full 64px box
+   and the paper gives up the height instead. 1024x768 and 768x1024 never match this
+   block, so the approved layout there is untouched. */
+@media (orientation: landscape) and (max-height: 760px) {
+  .workspace {
+    grid-template-columns: 158px minmax(0, 1fr) 292px;
+  }
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-content: start;
+  }
+  .finish {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+  }
+  .finish .make-real,
+  .finish #effects,
+  .finish label,
+  #clearEffect {
+    grid-column: 1 / 3;
+  }
+  .finish #effects {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .finish #effects button {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .finish label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .finish label input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
 }
 /* Round 5 (2026-10-19): the picker says plainly how many designs exist so far. */
 #categories button {

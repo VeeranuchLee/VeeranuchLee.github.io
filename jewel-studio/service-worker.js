@@ -1,4 +1,6 @@
-const CACHE_NAME = "jewel-studio-v1";
+// v2 2026-12-04: Heart Ring and Round Solitaire centre stones take colour; controls
+//      fit short landscape; hint kept off the swatches.
+const CACHE_NAME = "jewel-studio-v2";
 const CACHE_PREFIX = "jewel-studio-v";
 
 const SHELL = [
