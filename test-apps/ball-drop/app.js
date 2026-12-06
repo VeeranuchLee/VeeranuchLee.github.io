@@ -40,7 +40,11 @@
   function save(k, v) { try { localStorage.setItem("bd." + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
   var prefersCalm = false;
   try { prefersCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* old browser */ }
-  var settings = { sound: load("sound", true), calm: load("calm", prefersCalm) };
+  // Sound starts ON every visit (round 5, 2026-12-06): a "sound off" saved on a shared iPad
+  // silently persisted into the next session, and a child cannot tell why nothing plays.
+  // The toggle still works for the visit; it is just not remembered.
+  var settings = { sound: true, calm: load("calm", prefersCalm) };
+  try { localStorage.removeItem("bd.sound"); } catch (e) { /* private mode */ }
   var progress = { unlocked: load("unlocked2", 1), level: load("level2", 1), solved: load("solved2", {}) };
   if (!progress.solved || typeof progress.solved !== "object") progress.solved = {};
   if (/[?&]unlock=all\b/.test(location.search)) progress.unlocked = LEVELS.length;
@@ -880,7 +884,12 @@
     setLevel(next); S.tap(); resize(); newRound();
   });
   hintBtn.addEventListener("click", helpCount);
-  $("sound-btn").addEventListener("click", function () { settings.sound = !settings.sound; save("sound", settings.sound); S.setEnabled(settings.sound); S.tap(); syncToggles(); });
+  $("sound-btn").addEventListener("click", function () {
+    settings.sound = !settings.sound;
+    S.setEnabled(settings.sound);
+    if (settings.sound) { S.unlock(); S.tap(); } else BDVoice.stop();
+    syncToggles();
+  });
   $("calm-btn").addEventListener("click", function () { settings.calm = !settings.calm; save("calm", settings.calm); S.tap(); syncToggles(); });
   window.addEventListener("resize", function () { if (phase !== "menu") resize(); else renderPreviews(); });
 

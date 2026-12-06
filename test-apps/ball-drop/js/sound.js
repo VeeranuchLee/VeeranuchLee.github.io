@@ -13,23 +13,70 @@
 
   function hz(semi) { return 523.25 * Math.pow(2, semi / 12); } // C5 base
 
-  function ensure() {
-    if (!enabled) return null;
-    if (!ctx) {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      try { ctx = new AC(); } catch (e) { return null; }
-      master = ctx.createGain();
-      master.gain.value = 0.55;
-      master.connect(ctx.destination);
-    }
-    if (ctx.state === "suspended") { try { ctx.resume(); } catch (e) { /* ignore */ } }
+  // ── The shared AudioContext (round 5, 2026-12-06: owner "why i can't hear sound now?") ──
+  // Created lazily INSIDE a user gesture (iOS Safari only lets a context start from one),
+  // resumed from ANY non-running state -- iOS reports "interrupted" after a lock, a call or
+  // backgrounding, and the old code only resumed "suspended", so the game stayed silent until a
+  // reload -- and kept awake by the repo's shared audio-wake.js (pointerdown/touchend/keydown,
+  // visibilitychange, pageshow; rebuilds a closed context). Voice (js/voice.js) plays on this
+  // same context.
+  var created = 0, scheduled = 0, primedFor = null;
+
+  function create() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { ctx = new AC(); } catch (e) { ctx = null; return null; }
+    created++;
+    master = ctx.createGain();
+    master.gain.value = 0.55;
+    master.connect(ctx.destination);
     return ctx;
+  }
+  function resume(c) {
+    if (c && c.state !== "running" && c.state !== "closed") {
+      try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) { /* ignore */ }
+    }
+  }
+  // Inside a gesture: create if needed, resume, and play one silent sample (the classic iOS
+  // unlock: a buffer started within the gesture), once per context.
+  function prime() {
+    if (!enabled) return null;
+    if (!ctx || ctx.state === "closed") create();
+    if (!ctx) return null;
+    resume(ctx);
+    if (primedFor !== ctx) {
+      primedFor = ctx;
+      try {
+        var b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource();
+        src.buffer = b; src.connect(ctx.destination); src.start(0);
+      } catch (e) { /* ignore */ }
+    }
+    return ctx;
+  }
+  // Outside a gesture: never create (a context born outside a gesture starts locked on iOS);
+  // just resume what exists.
+  function ensure() {
+    if (!enabled || !ctx) return null;
+    if (ctx.state === "closed") return null;
+    resume(ctx);
+    return ctx;
+  }
+  // First in line for every gesture, before any click handler runs.
+  ["pointerdown", "touchend", "keydown"].forEach(function (name) {
+    document.addEventListener(name, prime, { capture: true, passive: true });
+  });
+  if (window.AudioWake) {
+    window.AudioWake.attach(function () { return ctx; }, function () {
+      // closed: rebuild a fresh context and master; the next gesture primes it
+      ctx = null; master = null; primedFor = null;
+      if (enabled) create();
+    });
   }
 
   function tone(opts) {
     var c = ensure();
     if (!c) return;
+    scheduled++;
     var t = c.currentTime + (opts.delay || 0);
     var o = c.createOscillator();
     var g = c.createGain();
@@ -110,11 +157,14 @@
   };
 
   window.BDSound = {
-    setEnabled: function (on) { enabled = !!on; if (enabled) ensure(); },
+    // Not a gesture at start-up, so this never creates the context; the toggle's click is a
+    // gesture and calls unlock() itself.
+    setEnabled: function (on) { enabled = !!on; },
     isEnabled: function () { return enabled; },
-    unlock: function () { ensure(); },
+    unlock: function () { prime(); },
     // The shared context, for the spoken guide (js/voice.js) to schedule its clips on.
     context: function () { return ensure(); },
+    debug: function () { return { state: ctx ? ctx.state : "none", created: created, scheduled: scheduled, enabled: enabled }; },
     kit: function (name) {
       var k = KITS[name] || KITS.garden;
       return {
