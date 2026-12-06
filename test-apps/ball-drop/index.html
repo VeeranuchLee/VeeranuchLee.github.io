@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1c2a44">
-  <meta name="description" content="Launch the balls, watch them bounce into two baskets, and count how many altogether.">
+  <meta name="description" content="Drop the balls into scoring baskets and work out your score.">
   <title>Bounce &amp; Count</title>
-  <link rel="stylesheet" href="./styles.css?v=511242757-20261206000611">
-  <link rel="stylesheet" href="./cg-back.css?v=511242757-20261206000611">
+  <link rel="stylesheet" href="./styles.css?v=5ccb40617-20261206090921">
+  <link rel="stylesheet" href="./cg-back.css?v=5ccb40617-20261206090921">
 </head>
 <body>
   <!-- The way out (INTERACTION-DIRECTION.md): shared round back button. -->
@@ -29,12 +29,9 @@
   <section id="menu" class="screen menu" aria-labelledby="title">
     <header class="hero">
       <h1 id="title"><span class="t1">Bounce</span> <span class="amp">&amp;</span> <span class="t2">Count</span></h1>
-      <p class="sub">Launch the balls. Count them all!</p>
+      <p class="sub">Drop the balls. Every basket has its own score!</p>
     </header>
-    <div class="levels" role="group" aria-label="How big are the numbers?">
-      <button type="button" class="level" data-level="1" aria-pressed="true"><span class="lv-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Up to 5</button>
-      <button type="button" class="level" data-level="2" aria-pressed="false"><span class="lv-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Up to 10</button>
-    </div>
+    <div id="levels" class="levels" role="group" aria-label="Levels"></div>
     <div class="worlds">
       <button type="button" class="world-card" data-world-pick="garden">
         <canvas data-preview="garden" aria-hidden="true"></canvas>
@@ -52,24 +49,25 @@
   <section id="game" class="screen game" hidden aria-labelledby="world-name">
     <h2 id="world-name" class="sr">Lantern Garden</h2>
     <div id="stage" class="stage">
-      <canvas id="board" aria-label="Balls bounce into two baskets. Tap a ball to mark it while you count."></canvas>
+      <canvas id="board" aria-label="Balls bounce into a row of baskets, each worth a number of points. Tap a ball to mark it while you count."></canvas>
       <div id="banner" class="banner" hidden aria-hidden="true"></div>
     </div>
     <div id="dock" class="dock" data-phase="ready">
       <div class="dock-ready">
         <button id="launch" class="big-btn launch" type="button">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="30" r="9" fill="#ffd04a" stroke="#7a4a10" stroke-width="2"/><circle cx="32" cy="22" r="9" fill="#8fd47e" stroke="#2f6b3a" stroke-width="2"/><path d="M24 4v8M18 8l6-5 6 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="30" r="9" fill="#ffd04a" stroke="#7a4a10" stroke-width="2"/><circle cx="32" cy="22" r="9" fill="#ffd04a" stroke="#7a4a10" stroke-width="2"/><path d="M24 4v8M18 8l6-5 6 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Launch!</span>
         </button>
       </div>
       <div class="dock-flying"><p class="dock-text">Watch them bounce&hellip;</p></div>
+      <div class="dock-payoff"><p class="dock-text">Score <b id="score-count" class="score-count">0</b></p></div>
       <div class="dock-ask">
-        <button id="hint" class="hint-btn" type="button" hidden aria-label="Hint: show one group">
+        <button id="hint" class="hint-btn" type="button" hidden aria-label="Hint: show one basket at a time">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="currentColor"/><rect x="9" y="17.5" width="6" height="2" rx="1" fill="currentColor"/><rect x="10" y="20.5" width="4" height="1.6" rx=".8" fill="currentColor"/></svg>
           <span>Hint</span>
         </button>
         <div class="ask-main">
-          <p id="question" class="question">How many altogether?</p>
+          <p id="question" class="question">What&rsquo;s your score?</p>
           <div id="tiles" class="tiles" role="group" aria-label="Answers"></div>
         </div>
       </div>
@@ -79,7 +77,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Again!</span>
         </button>
-        <button id="level-up" class="big-btn level-up" type="button" hidden><span>Up to 10</span>
+        <button id="level-up" class="big-btn level-up" type="button" hidden><span id="level-up-label">Level 2</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
@@ -88,9 +86,9 @@
 
   <div id="live" class="sr" aria-live="polite"></div>
 
-  <script src="./tap-zoom-guard.js?v=511242757-20261206000611"></script>
-  <script src="./js/sound.js?v=511242757-20261206000611"></script>
-  <script src="./js/worlds.js?v=511242757-20261206000611"></script>
-  <script src="./app.js?v=511242757-20261206000611"></script>
+  <script src="./tap-zoom-guard.js?v=5ccb40617-20261206090921"></script>
+  <script src="./js/sound.js?v=5ccb40617-20261206090921"></script>
+  <script src="./js/worlds.js?v=5ccb40617-20261206090921"></script>
+  <script src="./app.js?v=5ccb40617-20261206090921"></script>
 </body>
 </html>

@@ -4,12 +4,13 @@
  * slots for launch route, collector art, sound and payoff, rather than six separate math
  * games"):
  *
- *   route      motion feel of the launch path (arc height, speed, float/sway, stagger)
- *   ramp       how the side ramps look (the path itself is computed by the game)
- *   collector  the two counting cups — both identical, mirrored, equally easy to read
- *   ball       the two group looks; each group has its own SHAPE MARK so colour is never
- *              needed to tell them apart
- *   payoff     the row of ten things that light up, one per counted ball, and the gate
+ *   route      motion feel of the drop (arc height, speed, float/sway, stagger)
+ *   launcher   where the balls come from
+ *   peg        the deflectors in the drop field
+ *   collector  the scoring baskets: one shared look, each with a value plate (numeral + pips)
+ *   plate      colours for that value plate
+ *   ball       the ball look
+ *   target     one light of the score meter (lantern / pearl shell), one per point
  *   sound      a kit name in js/sound.js
  *
  * The art here is vector stand-in art drawn on canvas. ART-NEEDED.md lists the painted
@@ -85,28 +86,11 @@
     return function () { s = s * 16807 % 2147483647; return (s - 1) / 2147483646; };
   }
 
-  // Shape marks: group 0 is always a STAR. Group 1 is a LEAF (garden) or a SPIRAL SHELL
-  // (lagoon). Drawn white with a dark keyline so they read on any ball colour.
+  // Every ball carries a star mark so it reads as a game piece against any background.
   function markStar(c, x, y, r) {
     star(c, x, y, r * 0.5);
     c.fillStyle = "#fffdf4"; c.fill();
     c.lineWidth = Math.max(1.5, r * 0.08); c.strokeStyle = "rgba(60,40,20,0.55)"; c.stroke();
-  }
-  function markLeaf(c, x, y, r) {
-    leafPath(c, x - r * 0.42, y + r * 0.22, r * 0.9, r * 0.32, -0.55);
-    c.fillStyle = "#fffdf4"; c.fill();
-    c.lineWidth = Math.max(1.5, r * 0.08); c.strokeStyle = "rgba(30,60,30,0.55)"; c.stroke();
-  }
-  function markShell(c, x, y, r) {
-    c.beginPath();
-    for (var i = 0; i <= 40; i++) {
-      var a = i / 40 * TAU * 1.6;
-      var rad = r * 0.08 + r * 0.38 * i / 40;
-      c.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad);
-    }
-    c.lineCap = "round";
-    c.lineWidth = r * 0.24; c.strokeStyle = "rgba(20,50,80,0.45)"; c.stroke();
-    c.lineWidth = r * 0.14; c.strokeStyle = "#fffdf4"; c.stroke();
   }
 
   function shadedBall(c, x, y, r, light, mid, dark) {
@@ -130,18 +114,52 @@
     c.stroke();
   }
 
+  // ---------- basket value plate: a big numeral AND a pip pattern ----------
+  // Pips let a child who does not read numerals yet still see what a basket is worth.
+  // Patterns are fixed: 1 centre, 2 diagonal, 3 diagonal, 5 dice-five, 10 two rows of five.
+  var PIPS = {
+    1: [[0, 0]],
+    2: [[-1, -1], [1, 1]],
+    3: [[-1, -1], [0, 0], [1, 1]],
+    4: [[-1, -1], [1, -1], [-1, 1], [1, 1]],
+    5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]],
+    10: [[-2, -0.6], [-1, -0.6], [0, -0.6], [1, -0.6], [2, -0.6], [-2, 0.6], [-1, 0.6], [0, 0.6], [1, 0.6], [2, 0.6]]
+  };
+  function pips(c, cx, cy, size, value, col) {
+    var pts = PIPS[value] || PIPS[1];
+    var wide = value === 10;
+    var step = wide ? size * 0.22 : size * 0.3;
+    var pr = wide ? size * 0.085 : size * 0.12;
+    c.fillStyle = col;
+    pts.forEach(function (p) { c.beginPath(); c.arc(cx + p[0] * step, cy + p[1] * step * (wide ? 1.3 : 1), pr, 0, TAU); c.fill(); });
+  }
+  function valuePlate(c, pl, value, st) {
+    var x = pl.x, y = pl.y, w = pl.w, h = pl.h;
+    c.fillStyle = "rgba(0,0,0,0.18)"; rr(c, x + 2, y + 3, w, h, h * 0.3); c.fill();
+    c.fillStyle = st.fill; rr(c, x, y, w, h, h * 0.3); c.fill();
+    c.lineWidth = 3; c.strokeStyle = st.edge; c.stroke();
+    var fs = Math.round(h * 0.82);
+    c.font = "900 " + fs + "px ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif";
+    c.textAlign = "center"; c.textBaseline = "middle";
+    var numW = c.measureText(String(value)).width;
+    var pipBox = Math.min(h * 0.86, w - numW - 18);
+    var total = numW + 10 + pipBox;
+    var nx = x + (w - total) / 2 + numW / 2;
+    c.fillStyle = st.ink; c.fillText(String(value), nx, y + h * 0.54);
+    // pip tile
+    var px = nx + numW / 2 + 10, py = y + (h - pipBox) / 2;
+    c.fillStyle = "rgba(255,255,255,0.85)"; rr(c, px, py, pipBox, pipBox, pipBox * 0.22); c.fill();
+    c.lineWidth = 1.5; c.strokeStyle = st.edge; c.stroke();
+    pips(c, px + pipBox / 2, py + pipBox / 2, pipBox, value, st.pip);
+  }
+
   // =====================================================================
   var garden = {
     id: "garden",
     name: "Lantern Garden",
     tagline: "Fireflies bounce off seed pods",
     kit: "garden",
-    route: { arc: 1, speed: 1, sway: 0, stagger: 0.32 },
-    rampStyle: "leaf",
-    groups: [
-      { name: "fireflies", mark: "star" },
-      { name: "seed pods", mark: "leaf" }
-    ],
+    route: { arc: 1, speed: 1, sway: 0, stagger: 0.34 },
     theme: { dock: "#21324f", dockInk: "#fff4dc", tile: "#fff6e3", tileInk: "#3b2a1f", accent: "#ffb347", page: "#1c2a44" },
 
     background: function (c, L, t, calm) {
@@ -161,8 +179,10 @@
         c.beginPath(); c.arc(sx, sy, 1 + rnd() * 1.4, 0, TAU); c.fill();
       }
       // moon
-      glow(c, W * 0.86, H * 0.2, 70, "rgba(255,240,200,A)", 0.35);
-      c.fillStyle = "#fff3d1"; c.beginPath(); c.arc(W * 0.86, H * 0.2, 22, 0, TAU); c.fill();
+      // moon sits below the score meter, at the side, clear of the pegs' middle
+      var my = (L.launcher ? L.launcher.y : H * 0.2) + 6, mx = W * 0.92;
+      glow(c, mx, my, 60, "rgba(255,240,200,A)", 0.35);
+      c.fillStyle = "#fff3d1"; c.beginPath(); c.arc(mx, my, 18, 0, TAU); c.fill();
       // hills
       var hy = L.groundY - H * 0.12;
       c.fillStyle = "#56609a";
@@ -266,19 +286,8 @@
       c.beginPath(); c.moveTo(p.x, p.y - p.r * 0.85); c.quadraticCurveTo(p.x + 3, p.y - p.r * 1.3, p.x + 6, p.y - p.r * 1.35); c.stroke();
     },
 
-    ramp: function (c, rp) {
-      // a long leaf lying along the ramp curve
-      var dx = rp.p2.x - rp.p0.x, dy = rp.p2.y - rp.p0.y;
-      var len = Math.hypot(dx, dy) * 1.18;
-      var ang = Math.atan2(dy, dx);
-      var sx = rp.p0.x - Math.cos(ang) * len * 0.08, sy = rp.p0.y - Math.sin(ang) * len * 0.08 + rp.r * 1.05;
-      leaf(c, sx, sy, len, rp.r * 0.75, ang, "#5aa86a", "rgba(230,255,220,0.5)");
-      c.strokeStyle = "rgba(30,70,40,0.55)"; c.lineWidth = 2;
-      leafPath(c, sx, sy, len, rp.r * 0.75, ang); c.stroke();
-    },
-
     collector: function (c, k, highlight) {
-      // woven basket bowl, identical for both groups
+      // woven basket bowl; every basket shares the art, only the value plate differs
       var x = k.x, y = k.y, w = k.w, h = k.h;
       c.fillStyle = "rgba(20,30,20,0.25)";
       c.beginPath(); c.ellipse(x + w / 2, y + h + 4, w * 0.52, 10, 0, 0, TAU); c.fill();
@@ -305,7 +314,8 @@
       rr(c, x - 8, y - 9, w + 16, 16, 8); c.fill();
       c.fillStyle = "rgba(255,220,170,0.5)";
       rr(c, x - 4, y - 7, w + 8, 5, 3); c.fill();
-      if (highlight) { c.strokeStyle = "#fff4b8"; c.lineWidth = 4; rr(c, x - 12, y - 14, w + 24, h + 24, 16); c.stroke(); }
+      if (k.plate) valuePlate(c, k.plate, k.value, this.plate);
+      if (highlight) { c.strokeStyle = "#fff4b8"; c.lineWidth = 5; rr(c, x - 8, y - 14, w + 16, h + 20, 16); c.stroke(); }
     },
 
     slotDimple: function (c, x, y, r) {
@@ -313,46 +323,13 @@
       c.beginPath(); c.arc(x, y, r * 0.92, 0, TAU); c.fill();
     },
 
-    gate: function (c, gt, open) {
-      // round moon gate in a hedge
-      var x = gt.x, y = gt.y, w = gt.w, h = gt.h;
-      c.fillStyle = "#2f6a48";
-      rr(c, x - w * 0.6, y + h * 0.1, w * 1.2, h * 0.9, 18); c.fill();
-      var cx = x, cy = y + h * 0.48, R = w * 0.42;
-      c.fillStyle = open > 0 ? "rgba(255,220,140," + (0.35 + 0.5 * open) + ")" : "#1d3b2c";
-      c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.fill();
-      if (open < 1) {
-        // two half-moon doors sliding apart
-        var d = open * R * 1.1;
-        c.fillStyle = "#8a5a35";
-        c.save(); c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.clip();
-        c.fillRect(cx - R - d, cy - R, R, R * 2);
-        c.fillRect(cx + d, cy - R, R, R * 2);
-        c.strokeStyle = "rgba(60,30,15,0.5)"; c.lineWidth = 2;
-        for (var i = 1; i < 4; i++) {
-          c.beginPath(); c.moveTo(cx - R - d + i * R / 4, cy - R); c.lineTo(cx - R - d + i * R / 4, cy + R); c.stroke();
-          c.beginPath(); c.moveTo(cx + d + i * R / 4, cy - R); c.lineTo(cx + d + i * R / 4, cy + R); c.stroke();
-        }
-        c.restore();
-      }
-      c.strokeStyle = "#c9b48a"; c.lineWidth = Math.max(6, w * 0.07);
-      c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.stroke();
-      for (i = 0; i < 7; i++) {
-        var a = -Math.PI * 0.95 + i * 0.32;
-        leaf(c, cx + Math.cos(a) * R, cy + Math.sin(a) * R, 18, 6, a + 1.2, "#5fb070");
-      }
+    ball: function (c, x, y, r, lit) {
+      glow(c, x, y, r * (lit ? 2.2 : 1.6), "rgba(255,220,100,A)", lit ? 0.6 : 0.35);
+      shadedBall(c, x, y, r, "#fff7c2", "#ffcf4a", "#d98a1c");
+      markStar(c, x, y + r * 0.04, r);
     },
 
-    ball: function (c, x, y, r, group, lit) {
-      if (group === 0) {
-        glow(c, x, y, r * (lit ? 2.2 : 1.6), "rgba(255,220,100,A)", lit ? 0.6 : 0.35);
-        shadedBall(c, x, y, r, "#fff7c2", "#ffcf4a", "#d98a1c");
-        markStar(c, x, y + r * 0.04, r);
-      } else {
-        shadedBall(c, x, y, r, "#e9ffd6", "#8fd47e", "#3f8f4f");
-        markLeaf(c, x, y, r);
-      }
-    },
+    plate: { fill: "#f6e3b8", edge: "#7a4a26", ink: "#4a2a14", pip: "#c0561e" },
 
     foreground: function () {}
   };
@@ -363,12 +340,7 @@
     name: "Coral Lagoon",
     tagline: "Bubbles float through coral arches",
     kit: "lagoon",
-    route: { arc: 0.7, speed: 1.35, sway: 7, stagger: 0.4 },
-    rampStyle: "arch",
-    groups: [
-      { name: "pearl bubbles", mark: "star" },
-      { name: "shell bubbles", mark: "shell" }
-    ],
+    route: { arc: 0.75, speed: 1.3, sway: 7, stagger: 0.42 },
     theme: { dock: "#11466b", dockInk: "#eafcff", tile: "#f2fdff", tileInk: "#163a52", accent: "#ff9db5", page: "#0e3a5a" },
 
     background: function (c, L, t, calm) {
@@ -527,29 +499,8 @@
       for (var i = 0; i < 4; i++) { c.beginPath(); c.arc(p.x + Math.cos(i * 1.7) * p.r * 0.5, p.y + Math.sin(i * 1.7) * p.r * 0.5, 1.6, 0, TAU); c.fill(); }
     },
 
-    ramp: function (c, rp) {
-      // a curved coral ledge the bubbles roll along, ending in a little arch they sweep through
-      c.lineCap = "round";
-      c.strokeStyle = "#e9785f"; c.lineWidth = rp.r * 0.62;
-      c.beginPath(); c.moveTo(rp.p0.x, rp.p0.y + rp.r * 1.2); c.quadraticCurveTo(rp.p1.x, rp.p1.y + rp.r * 1.2, rp.p2.x, rp.p2.y + rp.r * 1.2); c.stroke();
-      c.strokeStyle = "#ffb08f"; c.lineWidth = rp.r * 0.22;
-      c.beginPath(); c.moveTo(rp.p0.x, rp.p0.y + rp.r * 1.05); c.quadraticCurveTo(rp.p1.x, rp.p1.y + rp.r * 1.05, rp.p2.x, rp.p2.y + rp.r * 1.05); c.stroke();
-      // knobbly coral bumps along the ledge
-      c.fillStyle = "#ff9a7a";
-      for (var t = 0.1; t < 0.95; t += 0.2) {
-        var u = 1 - t, qx = u * u * rp.p0.x + 2 * u * t * rp.p1.x + t * t * rp.p2.x, qy = u * u * rp.p0.y + 2 * u * t * rp.p1.y + t * t * rp.p2.y;
-        c.beginPath(); c.arc(qx, qy + rp.r * 1.55, rp.r * 0.22, 0, TAU); c.fill();
-      }
-      // the arch over the ledge's lower end
-      var ax = rp.p2.x + (rp.p0.x - rp.p2.x) * 0.18, ay = rp.p2.y + rp.r * 1.2, R = rp.r * 1.75;
-      c.strokeStyle = "#ff8f7a"; c.lineWidth = rp.r * 0.5;
-      c.beginPath(); c.arc(ax, ay, R, Math.PI * 1.02, Math.PI * 1.98); c.stroke();
-      c.strokeStyle = "rgba(255,230,210,0.7)"; c.lineWidth = rp.r * 0.14;
-      c.beginPath(); c.arc(ax, ay, R - rp.r * 0.08, Math.PI * 1.1, Math.PI * 1.6); c.stroke();
-    },
-
     collector: function (c, k, highlight) {
-      // scalloped shell cup, identical for both groups
+      // scalloped shell cup; every cup shares the art, only the value plate differs
       var x = k.x, y = k.y, w = k.w, h = k.h;
       c.fillStyle = "rgba(10,40,60,0.25)";
       c.beginPath(); c.ellipse(x + w / 2, y + h + 4, w * 0.52, 10, 0, 0, TAU); c.fill();
@@ -574,7 +525,8 @@
       c.fillStyle = "rgba(255,250,245,0.85)";
       rr(c, k.inner.x, k.inner.y, k.inner.w, k.inner.h, 22); c.fill();
       c.restore();
-      if (highlight) { c.strokeStyle = "#ffffff"; c.lineWidth = 4; rr(c, x - 12, y - 20, w + 24, h + 30, 18); c.stroke(); }
+      if (k.plate) valuePlate(c, k.plate, k.value, this.plate);
+      if (highlight) { c.strokeStyle = "#ffffff"; c.lineWidth = 5; rr(c, x - 8, y - 20, w + 16, h + 26, 18); c.stroke(); }
     },
 
     slotDimple: function (c, x, y, r) {
@@ -582,45 +534,18 @@
       c.beginPath(); c.arc(x, y, r * 0.92, 0, TAU); c.fill();
     },
 
-    gate: function (c, gt, open) {
-      // reef gate: two coral pillars with a shell on top; kelp curtain parts when open
-      var x = gt.x, y = gt.y, w = gt.w, h = gt.h;
-      var pw = w * 0.2;
-      c.fillStyle = "#ff8f7a";
-      rr(c, x - w / 2, y + h * 0.15, pw, h * 0.85, pw / 2); c.fill();
-      rr(c, x + w / 2 - pw, y + h * 0.15, pw, h * 0.85, pw / 2); c.fill();
-      c.fillStyle = open > 0 ? "rgba(255,255,255," + (0.25 + 0.45 * open) + ")" : "rgba(10,40,70,0.55)";
-      c.fillRect(x - w / 2 + pw, y + h * 0.25, w - pw * 2, h * 0.75);
-      var d = open * (w / 2 - pw);
-      c.strokeStyle = "#2f9a6e"; c.lineWidth = 5; c.lineCap = "round";
-      for (var i = 0; i < 4; i++) {
-        var lx = x - w / 2 + pw + 5 + i * ((w / 2 - pw) / 4) - d;
-        var rx = x + 5 + i * ((w / 2 - pw) / 4) + d;
-        if (lx > x - w / 2 + pw - 2) { c.beginPath(); c.moveTo(lx, y + h * 0.25); c.quadraticCurveTo(lx + 6, y + h * 0.6, lx, y + h); c.stroke(); }
-        if (rx < x + w / 2 - pw + 2) { c.beginPath(); c.moveTo(rx, y + h * 0.25); c.quadraticCurveTo(rx + 6, y + h * 0.6, rx, y + h); c.stroke(); }
-      }
-      // shell crest
-      c.fillStyle = "#ffd7a8";
-      c.beginPath(); c.ellipse(x, y + h * 0.2, w * 0.45, h * 0.2, 0, Math.PI, TAU); c.fill();
-      c.strokeStyle = "rgba(170,100,60,0.5)"; c.lineWidth = 2;
-      for (i = 1; i < 6; i++) {
-        var a = Math.PI + i * Math.PI / 6;
-        c.beginPath(); c.moveTo(x, y + h * 0.2); c.lineTo(x + Math.cos(a) * w * 0.43, y + h * 0.2 + Math.sin(a) * h * 0.19); c.stroke();
-      }
-    },
-
-    ball: function (c, x, y, r, group, lit) {
+    ball: function (c, x, y, r, lit) {
       if (lit) glow(c, x, y, r * 2, "rgba(255,255,255,A)", 0.55);
-      if (group === 0) shadedBall(c, x, y, r, "#fff1f6", "#ffb3c8", "#d9668a");
-      else shadedBall(c, x, y, r, "#effffd", "#8fe3e0", "#2c9aa6");
-      // bubble rim shine
+      shadedBall(c, x, y, r, "#fff1f6", "#ffb3c8", "#d9668a");
       c.strokeStyle = "rgba(255,255,255,0.7)"; c.lineWidth = 2;
       c.beginPath(); c.arc(x, y, r * 0.8, Math.PI * 0.15, Math.PI * 0.55); c.stroke();
-      if (group === 0) markStar(c, x, y + r * 0.04, r); else markShell(c, x, y, r);
+      markStar(c, x, y + r * 0.04, r);
     },
+
+    plate: { fill: "#fff4ea", edge: "#c45f74", ink: "#123d5c", pip: "#1f86a3" },
 
     foreground: function () {}
   };
 
-  window.BDWorlds = { list: [garden, lagoon], byId: { garden: garden, lagoon: lagoon }, helpers: { rr: rr, glow: glow, star: star, leaf: leaf } };
+  window.BDWorlds = { list: [garden, lagoon], byId: { garden: garden, lagoon: lagoon }, helpers: { rr: rr, glow: glow, star: star, leaf: leaf, valuePlate: valuePlate, pips: pips } };
 })();

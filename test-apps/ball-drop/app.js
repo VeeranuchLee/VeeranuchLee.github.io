@@ -1,14 +1,20 @@
 /*
- * Bounce & Count — prototype (2026-12-05). Owner note: "Ball Drop - Add the Groups".
+ * Bounce & Count — prototype, round 2 (2026-12-06).
  *
- * Loop: tap Launch -> balls take short bouncy routes into two collectors -> "How many
- * altogether?" with three tiles (correct and its neighbours) -> correct: the balls go
- * through the gate and light that many lanterns, then "a + b = c"; miss: the balls stay,
- * gentle feedback, and an optional hint outlines one group at a time.
+ * Owner, 2026-12-06, on round 1 (two baskets, "how many altogether"): "it's too easy. i want
+ * it such that if it fall on different baskets, different score."
  *
- * Deliberately absent: timers, lives, scores, streaks, random prizes, jackpots.
- * Routes are scripted arcs (not a physics engine), so a ball can never get stuck and
- * every launch ends in exactly the problem that was chosen.
+ * Loop: tap Launch -> balls bounce down a peg field (Plinko-like, deflecting left and right)
+ * into a row of 3–5 baskets. Every basket shows its value as a big numeral AND a pip
+ * pattern. "What's your score?" = sum of (balls in basket × basket value), three tiles.
+ * Right: each ball flies up and lights its value's worth of score-meter lights, counting
+ * up basket by basket, then the sum sentence. Miss: balls stay, Hint shows one basket's
+ * subtotal at a time with a running total.
+ *
+ * Deliberately absent: timers, lives, high scores, leaderboards, streaks, random prizes.
+ * "Score" is the maths answer to this one drop, nothing more.
+ * Routes are scripted arcs, not physics: a ball never sticks and every drop ends in exactly
+ * the problem that was chosen.
  */
 (function () {
   "use strict";
@@ -16,12 +22,30 @@
   var S = window.BDSound;
   var TAU = Math.PI * 2;
 
+  // ---------- level ladder ----------
+  // Values left-to-right along the basket row. Repeats keep the row symmetric like a
+  // Plinko board. Balls 3–5 per drop, at most 4 per basket (a 2 × 2 nest), at least two
+  // baskets used, and at least one ball in a basket worth more than 1 so values matter.
+  var LEVELS = [
+    { id: 1, values: [1, 2, 1], balls: [3, 5], max: 10 },
+    { id: 2, values: [1, 2, 3, 2, 1], balls: [3, 5], max: 15 },
+    { id: 3, values: [1, 2, 5, 2, 1], balls: [3, 5], max: 20 },
+    { id: 4, values: [1, 5, 10, 5, 1], balls: [3, 5], max: 30 }
+  ];
+  var SOLVES_TO_UNLOCK = 3;
+  var CAP = 4;
+
   // ---------- settings (per-viewer conveniences only) ----------
   function load(k, d) { try { var v = localStorage.getItem("bd." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem("bd." + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
   var prefersCalm = false;
   try { prefersCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* old browser */ }
-  var settings = { sound: load("sound", true), calm: load("calm", prefersCalm), level: load("level", 1) };
+  var settings = { sound: load("sound", true), calm: load("calm", prefersCalm) };
+  var progress = { unlocked: load("unlocked2", 1), level: load("level2", 1), solved: load("solved2", {}) };
+  if (!progress.solved || typeof progress.solved !== "object") progress.solved = {};
+  if (/[?&]unlock=all\b/.test(location.search)) progress.unlocked = LEVELS.length;
+  progress.unlocked = Math.max(1, Math.min(LEVELS.length, progress.unlocked | 0));
+  progress.level = Math.max(1, Math.min(progress.unlocked, progress.level | 0));
   S.setEnabled(settings.sound);
 
   // ---------- DOM ----------
@@ -29,150 +53,162 @@
   var menu = $("menu"), game = $("game"), canvas = $("board"), ctx = canvas.getContext("2d");
   var stage = $("stage"), dock = $("dock"), banner = $("banner"), live = $("live");
   var tilesEl = $("tiles"), hintBtn = $("hint"), launchBtn = $("launch"), againBtn = $("again"), levelUpBtn = $("level-up");
-  var eqSmall = $("eq-small"), msg = $("question");
-  var ASK = "How many altogether?";
+  var eqSmall = $("eq-small"), msg = $("question"), scoreCount = $("score-count"), levelsEl = $("levels");
+  var ASK = "What’s your score?";
 
   // ---------- state ----------
   var world = W.byId.garden;
-  var L = null;                 // layout
+  var level = LEVELS[0];
+  var L = null;
   var balls = [];
   var pegFlash = {};
-  var phase = "menu";           // ready | flying | ask | payoff | solved
+  var phase = "menu";
   var problem = null;
-  var queued = [];              // test hook: forced problems
+  var queued = [];
   var recent = [];
-  var solvedAtLevel = { 1: 0, 2: 0 };
   var hintStep = 0;
-  var lit = [];                 // lantern lit times
-  var launcherOpen = 0, gateOpen = 0, gateTarget = 0;
+  var lit = [];
+  var launcherOpen = 0;
   var clock = 0, lastTs = 0;
   var lastTapBall = { i: -1, t: 0 };
   var timers = [];
+  var shownScore = 0;
 
   function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
   function say(text) { live.textContent = ""; setTimeout(function () { live.textContent = text; }, 30); }
   function rand(a, b) { return a + Math.random() * (b - a); }
+  function randInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
 
   // ---------- problems ----------
-  function pickProblem() {
-    if (queued.length) return queued.shift();
-    var lv = settings.level, opts = [];
-    for (var a = 1; a <= 9; a++) for (var b = 1; b <= 9; b++) {
-      var s = a + b;
-      if (lv === 1 ? (s >= 2 && s <= 5) : (s >= 6 && s <= 10)) opts.push({ a: a, b: b });
-    }
-    var fresh = opts.filter(function (p) { return !recent.some(function (r) { return r.a === p.a && r.b === p.b; }); });
-    var p = (fresh.length ? fresh : opts)[Math.floor(Math.random() * (fresh.length || opts.length))];
-    recent.push(p); if (recent.length > 4) recent.shift();
-    return p;
+  function makeProblem(counts) {
+    var total = 0, n = 0;
+    counts.forEach(function (c, i) { total += c * level.values[i]; n += c; });
+    return { counts: counts.slice(), values: level.values.slice(), total: total, n: n };
   }
-  function choicesFor(c) {
-    var max = settings.level === 1 ? 5 : 10;
-    var starts = [c - 2, c - 1, c].filter(function (s) { return s >= 1 && s + 2 <= max + 1; });
-    var s = starts[Math.floor(Math.random() * starts.length)];
-    return [s, s + 1, s + 2];
+  function fair(counts) {
+    var used = 0, big = false, total = 0;
+    for (var i = 0; i < counts.length; i++) {
+      if (counts[i] > CAP) return false;
+      if (counts[i]) { used++; if (level.values[i] > 1) big = true; }
+      total += counts[i] * level.values[i];
+    }
+    return used >= 2 && big && total <= level.max;
+  }
+  function pickProblem() {
+    if (queued.length) return makeProblem(queued.shift());
+    var nb = level.values.length;
+    var weights = level.values.map(function (_, i) { return (i === 0 || i === nb - 1) ? 2 : 3; });
+    for (var tries = 0; tries < 400; tries++) {
+      var n = randInt(level.balls[0], level.balls[1]);
+      var counts = level.values.map(function () { return 0; });
+      for (var k = 0; k < n; k++) {
+        var sum = 0, open = weights.map(function (w, i) { return counts[i] < CAP ? w : 0; });
+        open.forEach(function (w) { sum += w; });
+        var x = Math.random() * sum, i2 = 0;
+        while (x > open[i2]) { x -= open[i2]; i2++; }
+        counts[i2]++;
+      }
+      if (!fair(counts)) continue;
+      var sig = counts.join(",");
+      if (recent.indexOf(sig) >= 0 && tries < 300) continue;
+      recent.push(sig); if (recent.length > 5) recent.shift();
+      return makeProblem(counts);
+    }
+    return makeProblem(level.values.length === 3 ? [1, 1, 1] : [1, 0, 1, 0, 1]);
+  }
+  // Three tiles: the score, the plain ball count (what a child gets by ignoring the
+  // values), and the score off by one basket's value. Fallback ±1 / ±2.
+  function choicesFor(p) {
+    var T = p.total;
+    var out = [T];
+    function add(v) { if (v > 0 && out.indexOf(v) < 0 && out.length < 3) out.push(v); }
+    add(p.n);
+    var vals = [];
+    p.counts.forEach(function (c, i) { if (c && p.values[i] > 1 && vals.indexOf(p.values[i]) < 0) vals.push(p.values[i]); });
+    shuffle(vals);
+    var cands = [];
+    vals.forEach(function (v) { cands.push(T + v, T - v); });
+    shuffle(cands).forEach(add);
+    [T + 1, T - 1, T + 2, T - 2, T + 3].forEach(add);
+    return out.sort(function (a, b) { return a - b; });
   }
 
   // ---------- layout ----------
-  function layout(cw, ch) {
+  function layout(cw, ch, lv) {
     var o = { W: cw, H: ch };
-    var gateW = clamp(cw * 0.12, 76, 130);
-    var colW = Math.min(cw * 0.4, 430);
-    if (2 * colW + gateW + 40 > cw) colW = (cw - gateW - 40) / 2;
-    var innerW = colW - 28;
-    var r = Math.min(30, (innerW - 16) / (10 + 4 * 0.36), ch * 0.045);
-    r = Math.max(16, r);
-    var gap = r * 0.36;
-    innerW = 10 * r + 4 * gap + 16;
-    var innerH = 4 * r + gap + 16;
-    colW = innerW + 28;
-    var colH = innerH + 18;
+    var nB = lv.values.length;
+    var gapB = 10, side = 16;
+    var bw = Math.min(270, (cw - 2 * side - (nB - 1) * gapB) / nB);
+    var r = Math.min(26, (bw - 44) / 4.36, ch * 0.04);
+    r = Math.max(15, r);
+    var g = r * 0.36;
+    var innerH = 4 * r + g + 16;
+    var plateH = clamp(r * 1.75, 40, 56);
+    var colH = 8 + innerH + 8 + plateH + 10;
+    var totalW = nB * bw + (nB - 1) * gapB;
+    var x0 = (cw - totalW) / 2;
     var bottom = ch - 14;
-    o.r = r; o.gap = gap;
+    o.r = r;
     o.collectorTop = bottom - colH;
     o.groundY = o.collectorTop - 22;
-    var off = gateW / 2 + colW / 2 + 14;
-    o.collectors = [-1, 1].map(function (side) {
-      var cx = cw / 2 + side * off;
-      var k = { side: side, x: cx - colW / 2, y: o.collectorTop, w: colW, h: colH };
-      k.inner = { x: cx - innerW / 2, y: o.collectorTop + 8, w: innerW, h: innerH };
-      k.slots = [];
-      for (var i = 0; i < 10; i++) {
-        var row = Math.floor(i / 5), col = i % 5;
-        k.slots.push({
-          x: k.inner.x + 8 + r + col * (2 * r + gap),
-          y: k.inner.y + k.inner.h - 8 - r - row * (2 * r + gap)
-        });
-      }
+    o.collectors = lv.values.map(function (v, i) {
+      var x = x0 + i * (bw + gapB), y = o.collectorTop;
+      var k = { index: i, value: v, x: x, y: y, w: bw, h: colH };
+      k.inner = { x: x + 14, y: y + 8, w: bw - 28, h: innerH };
+      k.plate = { x: x + 10, y: y + 8 + innerH + 8, w: bw - 20, h: plateH };
+      var cx = x + bw / 2, d = r + g / 2;
+      var by = k.inner.y + innerH - 8 - r, ty = by - 2 * r - g;
+      k.slots = [{ x: cx - d, y: by }, { x: cx + d, y: by }, { x: cx - d, y: ty }, { x: cx + d, y: ty }];
       return k;
     });
-    var gh = colH * 1.08;
-    o.gate = { x: cw / 2, w: gateW * 0.92, h: gh, y: bottom - gh };
 
-    // payoff targets: two strings of five either side of the launcher (a five-and-five frame)
-    var halfGap = clamp(cw * 0.07, 52, 80);
-    var spanL = cw / 2 - halfGap - 96;
-    var s = clamp(spanL / 5 * 0.62, 20, 38);
+    // score meter: one light per point, grouped in fives, rows of ten when the level goes past 15
+    var maxPts = lv.max;
+    var perRow = maxPts <= 15 ? maxPts : 10;
+    var rows = Math.ceil(maxPts / perRow);
+    var span = cw - 200;
+    var unit = span / (perRow + (perRow / 5 - 1) * 0.6);
+    var s = Math.min(30, unit * 0.64, rows >= 3 ? 21 : rows === 2 ? 25 : 30);
+    var rowH = s * 1.55 + 6;
     o.targetSize = s;
-    o.garlands = [
-      { x0: 96, x1: cw / 2 - halfGap, y0: 20, sag: 12 },
-      { x0: cw / 2 + halfGap, x1: cw - 96, y0: 20, sag: 12 }
-    ];
     o.targets = [];
-    o.garlands.forEach(function (g) {
-      for (var i = 0; i < 5; i++) {
-        var t = (i + 0.5) / 5;
-        var mx = (g.x0 + g.x1) / 2, my = g.y0 + g.sag * 2;
-        var x = (1 - t) * (1 - t) * g.x0 + 2 * (1 - t) * t * mx + t * t * g.x1;
-        var y = (1 - t) * (1 - t) * g.y0 + 2 * (1 - t) * t * my + t * t * g.y0;
-        o.targets.push({ x: x, y: y + s * 0.95 });
+    o.meterRows = [];
+    for (var rI = 0; rI < rows; rI++) {
+      var y0 = 14 + rI * rowH;
+      var count = Math.min(perRow, maxPts - rI * perRow);
+      var width = (count - 1) * unit + (Math.ceil(count / 5) - 1) * unit * 0.6;
+      var sx0 = cw / 2 - width / 2;
+      for (var j = 0; j < count; j++) {
+        o.targets.push({ x: sx0 + j * unit + Math.floor(j / 5) * unit * 0.6, y: y0 + s * 0.95 });
       }
-    });
-    var targetsBottom = 20 + 12 + s * 1.95;
-    o.launcher = { x: cw / 2, y: Math.max(78, targetsBottom - 18), s: clamp(s * 0.95, 24, 36) };
+      o.meterRows.push({ x0: sx0 - unit * 0.5, x1: sx0 + width + unit * 0.5, y0: y0, sag: 1 });
+    }
+    var meterBottom = 14 + rows * rowH;
+    o.launcher = { x: cw / 2, y: meterBottom + 46, s: 26 };
 
     // peg field
-    o.pegTop = Math.max(o.launcher.y + 50, targetsBottom + 34);
-    o.pegBottom = o.collectorTop - 2 * r - 26;
-    var span = Math.max(60, o.pegBottom - o.pegTop);
-    var rows = clamp(Math.round(span / 72) + 1, 3, 6);
-    var pr = clamp(r * 0.42, 8, 13);
-    var sx = clamp(cw * 0.085, 58, 92);
+    o.pegTop = o.launcher.y + 40;
+    o.pegBottom = Math.max(o.pegTop + 50, o.collectorTop - 2 * r - 22);
+    var pspan = o.pegBottom - o.pegTop;
+    var prow = clamp(Math.round(pspan / 66) + 1, 2, 7);
+    var pr = clamp(r * 0.42, 8, 12);
+    var sx = clamp(cw * 0.08, 54, 84);
     o.pegR = pr;
-
-    // ramps: outer-high to inner-low, ending above each collector
-    o.ramps = o.collectors.map(function (k) {
-      var side = k.side, cx = k.x + k.w / 2;
-      var p0 = { x: cx + side * k.w * 0.44, y: o.pegBottom + 6 - Math.min(span * 0.62, k.w * 0.6) };
-      var p2 = { x: cx + side * k.w * 0.02, y: o.pegBottom + 6 };
-      var p1 = { x: lerp(p0.x, p2.x, 0.5), y: p2.y + 4 };
-      return { side: side, p0: p0, p1: p1, p2: p2, r: r };
-    });
-    function nearRamp(x, y) {
-      for (var i = 0; i < o.ramps.length; i++) {
-        var rp = o.ramps[i];
-        for (var t = 0; t <= 1; t += 0.1) {
-          var q = quad(rp.p0, rp.p1, rp.p2, t);
-          if (Math.hypot(q.x - x, q.y - y) < pr + r * 2.3) return true;
-        }
-      }
-      return false;
-    }
+    o.sx = sx;
     o.pegs = [];
     o.rows = [];
-    for (var k2 = 0; k2 < rows; k2++) {
-      var y = rows === 1 ? o.pegTop : lerp(o.pegTop, o.pegBottom, k2 / (rows - 1));
+    for (var k2 = 0; k2 < prow; k2++) {
+      var y = lerp(o.pegTop, o.pegBottom, prow === 1 ? 0 : k2 / (prow - 1));
       var rowPegs = [];
       var offx = (k2 % 2) ? sx / 2 : 0;
-      for (var j = -8; j <= 8; j++) {
-        var x2 = cw / 2 + offx + j * sx;
-        if (x2 < cw * 0.07 || x2 > cw * 0.93) continue;
-        if (k2 === 0 && Math.abs(x2 - cw / 2) < 4) continue; // keep the launcher mouth clear
-        if (nearRamp(x2, y)) continue;
+      for (var jj = -10; jj <= 10; jj++) {
+        var x2 = cw / 2 + offx + jj * sx;
+        if (x2 < cw * 0.05 || x2 > cw * 0.95) continue;
+        if (k2 === 0 && Math.abs(x2 - cw / 2) < 4) continue;
         var p = { x: x2, y: y, r: pr, row: k2, id: o.pegs.length };
         o.pegs.push(p); rowPegs.push(p);
       }
@@ -181,14 +217,9 @@
     o.inCountZone = function (x, y, pad) {
       return o.collectors.some(function (k) { return x > k.x - pad && x < k.x + k.w + pad && y > k.y - pad - 14 && y < k.y + k.h + pad; });
     };
-    o.garland = o.garlands[0];
     return o;
   }
 
-  function quad(p0, p1, p2, t) {
-    var u = 1 - t;
-    return { x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y };
-  }
   function cubic(p0, p1, p2, p3, t) {
     var u = 1 - t;
     return {
@@ -197,7 +228,7 @@
     };
   }
 
-  // ---------- routes ----------
+  // ---------- routes: Plinko-style deflections, scripted to land where the problem says ----------
   function arcSeg(a, b, h, extra) {
     var dist = Math.hypot(b.x - a.x, b.y - a.y);
     var d = (0.26 + dist * 0.0011 + h * 0.0016) * world.route.speed;
@@ -207,61 +238,47 @@
   }
 
   function buildRoute(ball) {
-    var k = L.collectors[ball.group];
+    var k = L.collectors[ball.basket];
     var slot = k.slots[ball.slot];
-    var side = k.side;
-    var r = L.r;
-    var segs = [];
-    var useRamp = Math.random() < 0.45;
-    var ramp = L.ramps[ball.group];
-    var aimX = useRamp ? ramp.p0.x : slot.x;
-    var pos = { x: L.launcher.x, y: L.launcher.y - L.launcher.s * 0.3 };
+    var r = L.r, segs = [];
+    var pos = { x: L.launcher.x, y: L.launcher.y - 6 };
     var nRows = L.rows.length;
-    var hits = 0;
     for (var row = 0; row < nRows; row++) {
       var pegs = L.rows[row];
       if (!pegs.length) continue;
-      if (row > 0 && row < nRows - 1 && hits >= 2 && Math.random() < 0.3) continue; // sometimes skip a row
-      var frac = (row + 1) / (nRows + (useRamp ? 0.6 : 1));
-      var want = lerp(L.launcher.x, aimX, frac) + rand(-0.35, 0.35) * Math.abs(aimX - L.launcher.x) / nRows;
-      if (row === 0) want = L.launcher.x + side * rand(10, 50);
+      var frac = (row + 1) / (nRows + 1);
+      var want = lerp(L.launcher.x, slot.x, frac);
+      // suspense: early rows wander left or right, later rows converge on the basket
+      if (row < nRows - 1) want += rand(-1, 1) * L.sx * 1.3 * (1 - frac);
+      var reach = Math.max(L.sx * 1.7, Math.abs(slot.x - pos.x) / Math.max(1, nRows - row) + L.sx);
       var best = null, bd = 1e9;
       for (var i = 0; i < pegs.length; i++) {
-        var dx = pegs[i].x - want;
-        // never travel back toward the middle once heading out
-        if (row > 0 && (pegs[i].x - pos.x) * side < -L.pegR * 2) continue;
-        if (Math.abs(dx) < bd) { bd = Math.abs(dx); best = pegs[i]; }
+        var dx = Math.abs(pegs[i].x - want);
+        if (Math.abs(pegs[i].x - pos.x) > reach) continue;
+        if (dx < bd) { bd = dx; best = pegs[i]; }
       }
       if (!best) continue;
-      var hit = { x: best.x - side * best.r * 0.25, y: best.y - best.r - r * 0.92 };
-      var h = row === 0 ? 46 : Math.max(26, (hit.y - pos.y) * 0.45 + rand(12, 26));
+      var next = row < nRows - 1 ? want : slot.x;
+      var dir = next >= best.x ? 1 : -1;
+      var hit = { x: best.x - dir * best.r * 0.3, y: best.y - best.r - r * 0.92 };
+      var h = row === 0 ? 44 : Math.max(24, (hit.y - pos.y) * 0.45 + rand(12, 26));
       segs.push(arcSeg(pos, hit, h, { peg: best.id }));
       pos = hit;
-      hits++;
     }
-    if (useRamp) {
-      var top = { x: ramp.p0.x, y: ramp.p0.y };
-      segs.push(arcSeg(pos, top, Math.max(30, (top.y - pos.y) * 0.4 + 20), { ramp: true }));
-      segs.push({ k: "curve", p0: ramp.p0, p1: ramp.p1, p2: ramp.p2, d: 0.5 * world.route.speed, sway: false });
-      pos = { x: ramp.p2.x, y: ramp.p2.y };
-    }
-    // into the collector: make sure the arc clears the rim
-    var rimY = k.y - r * 1.4;
-    var hh = Math.max(24, (Math.max(pos.y, slot.y) - rimY) - (Math.abs(slot.y - pos.y) / 2) + 10);
+    var rimY = k.y - r * 1.2;
+    var hh = Math.max(24, (Math.max(pos.y, slot.y) - rimY) - Math.abs(slot.y - pos.y) / 2 + 10);
     segs.push(arcSeg(pos, slot, hh, { land: true }));
-    segs.push(arcSeg(slot, slot, r * 0.55, { settle: true, d0: 0.2 }));
-    segs.push(arcSeg(slot, slot, r * 0.2, { settle: true, d0: 0.13 }));
-    segs.forEach(function (s) { if (s.d0) s.d = s.d0; });
+    var s1 = arcSeg(slot, slot, r * 0.5, { settle: true }); s1.d = 0.2; segs.push(s1);
+    var s2 = arcSeg(slot, slot, r * 0.2, { settle: true }); s2.d = 0.13; segs.push(s2);
     return segs;
   }
 
   function evalSeg(s, t, ball) {
     if (s.k === "arc") {
       var x = lerp(s.x0, s.x1, t), y = lerp(s.y0, s.y1, t) - s.h * 4 * t * (1 - t);
-      if (world.route.sway && !s.settle) x += Math.sin(t * Math.PI) * world.route.sway * (ball.group ? 1 : -1);
+      if (world.route.sway && !s.settle) x += Math.sin(t * Math.PI) * world.route.sway * (ball.idx % 2 ? 1 : -1);
       return { x: x, y: y };
     }
-    if (s.k === "curve") return quad(s.p0, s.p1, s.p2, Math.pow(t, 1.4));
     if (s.k === "fly") { var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; return cubic(s.p0, s.p1, s.p2, s.p3, e); }
     return { x: s.x1, y: s.y1 };
   }
@@ -279,11 +296,12 @@
     balls = [];
     lit = [];
     hintStep = 0;
-    gateTarget = 0;
+    shownScore = 0;
     banner.hidden = true;
     banner.classList.remove("show");
     hintBtn.hidden = true;
     msg.textContent = ASK;
+    levelUpBtn.hidden = true;
     setPhase("ready");
     launchBtn.focus({ preventScroll: true });
   }
@@ -291,18 +309,13 @@
   function launch() {
     if (phase !== "ready") return;
     S.unlock();
-    var groups = [];
-    for (var i = 0; i < problem.a; i++) groups.push(0);
-    for (i = 0; i < problem.b; i++) groups.push(1);
-    shuffle(groups);
-    var used = [0, 0];
-    balls = groups.map(function (g, idx) {
-      var b = { group: g, slot: used[g]++, marked: false, phase: "wait", alpha: 1, idx: idx };
-      return b;
-    });
+    var list = [];
+    problem.counts.forEach(function (c, bi) { for (var s = 0; s < c; s++) list.push({ basket: bi, slot: s }); });
+    shuffle(list);
+    balls = list.map(function (b, idx) { return { basket: b.basket, slot: b.slot, marked: false, phase: "wait", alpha: 1, idx: idx }; });
     var kit = S.kit(world.kit);
     if (settings.calm) {
-      balls.forEach(function (b) { var s = L.collectors[b.group].slots[b.slot]; b.x = s.x; b.y = s.y; b.phase = "settled"; b.alpha = 0; });
+      balls.forEach(function (b) { var s = L.collectors[b.basket].slots[b.slot]; b.x = s.x; b.y = s.y; b.phase = "settled"; b.alpha = 0; });
       setPhase("settling");
       kit.land();
       later(ask, 450);
@@ -310,22 +323,20 @@
     }
     setPhase("flying");
     say("Here they come!");
-    var stagger = world.route.stagger * 1000;
+    var stagger = world.route.stagger;
     balls.forEach(function (b, n) {
       b.path = buildRoute(b);
-      b.launchAt = clock + n * stagger / 1000 + 0.15;
+      b.launchAt = clock + n * stagger + 0.15;
       b.seg = 0;
       b.x = L.launcher.x; b.y = L.launcher.y;
     });
   }
 
-  function updateBalls(dt) {
+  function updateBalls() {
     if (phase !== "flying") return;
     var kit = S.kit(world.kit);
-    var allDone = true;
     balls.forEach(function (b) {
       if (b.phase === "settled") return;
-      allDone = false;
       if (b.phase === "wait") {
         if (clock < b.launchAt) return;
         b.phase = "move"; b.segStart = b.launchAt; launcherOpen = 1; kit.launch();
@@ -333,12 +344,11 @@
       while (b.seg < b.path.length && clock - b.segStart >= b.path[b.seg].d) {
         var s = b.path[b.seg];
         if (s.peg != null) { pegFlash[s.peg] = 1; kit.bounce(L.pegs[s.peg].row * 2 + (s.peg % 3)); }
-        if (s.ramp) kit.roll();
         if (s.land) kit.land();
         b.segStart += s.d; b.seg++;
       }
       if (b.seg >= b.path.length) {
-        var sl = L.collectors[b.group].slots[b.slot];
+        var sl = L.collectors[b.basket].slots[b.slot];
         b.x = sl.x; b.y = sl.y; b.phase = "settled";
         return;
       }
@@ -346,7 +356,7 @@
       var p = evalSeg(cur, (clock - b.segStart) / cur.d, b);
       b.x = p.x; b.y = p.y;
     });
-    if (allDone && balls.length && balls.every(function (b) { return b.phase === "settled"; })) {
+    if (balls.length && balls.every(function (b) { return b.phase === "settled"; })) {
       setPhase("settling");
       later(ask, 380);
     }
@@ -355,9 +365,8 @@
   function ask() {
     if (phase !== "flying" && phase !== "settling") return; // only once per launch
     setPhase("ask");
-    var c = problem.a + problem.b;
     tilesEl.innerHTML = "";
-    choicesFor(c).forEach(function (n) {
+    choicesFor(problem).forEach(function (n) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "tile";
@@ -374,8 +383,7 @@
   function choose(n, el) {
     if (phase !== "ask" || el.classList.contains("tried")) return;
     S.unlock();
-    var c = problem.a + problem.b;
-    if (n === c) {
+    if (n === problem.total) {
       el.classList.add("right");
       S.correct();
       payoff();
@@ -383,115 +391,134 @@
       el.classList.add("tried");
       el.setAttribute("aria-disabled", "true");
       S.gentleMiss();
-      msg.textContent = "Let’s count again! How many?";
+      msg.textContent = "Not yet! Each basket has its own value.";
       hintBtn.hidden = false;
-      say("Not yet. Let's count again. You can tap the balls, or ask for a hint.");
+      say("Not yet. Each basket has its own value. You can tap the balls, or ask for a hint.");
     }
   }
 
+  // Hint: one basket at a time, left to right, shows "2 × 5 = 10", and a running total
+  // builds up. The last step shows only that basket's part, so the child does the final add.
+  function usedBaskets() {
+    var out = [];
+    problem.counts.forEach(function (c, i) { if (c) out.push(i); });
+    return out;
+  }
   function showHint() {
     if (phase !== "ask") return;
     S.hint();
-    hintStep = hintStep === 1 ? 2 : 1;
-    msg.textContent = hintStep === 1 ? "Count this group first…" : "…then keep counting these!";
-    say(hintStep === 1 ? "Count the first group." : "Now keep counting the second group.");
+    var used = usedBaskets();
+    hintStep = hintStep >= used.length ? 1 : hintStep + 1;
+    var bi = used[hintStep - 1];
+    var sub = problem.counts[bi] * problem.values[bi];
+    if (hintStep < used.length) {
+      var run = 0;
+      for (var i = 0; i < hintStep; i++) run += problem.counts[used[i]] * problem.values[used[i]];
+      msg.textContent = "So far: " + run + ". Tap Hint for the next basket.";
+      say(problem.counts[bi] + " times " + problem.values[bi] + " is " + sub + ". So far, " + run + ".");
+    } else {
+      msg.textContent = "…and " + sub + " more. What’s your score?";
+      say("And " + sub + " more. What's your score?");
+    }
   }
 
   function payoff() {
     setPhase("payoff");
     hintStep = 0;
+    scoreCount.textContent = "0";
     var kit = S.kit(world.kit);
-    var order = balls.slice().sort(function (p, q) { return p.group - q.group || p.slot - q.slot; });
-    gateTarget = 1;
-    var step = settings.calm ? 0.34 : 0.3;
-    order.forEach(function (b, i) {
+    var order = balls.slice().sort(function (p, q) { return p.basket - q.basket || p.slot - q.slot; });
+    var t = clock + 0.35, running = 0;
+    order.forEach(function (b) {
       b.marked = false;
-      var start = clock + 0.35 + i * step;
-      if (settings.calm) {
-        b.pay = { start: start, calm: true, target: i };
-      } else {
-        var gx = L.gate.x, gy = L.gate.y + L.gate.h * 0.5;
-        var tg = L.targets[i];
-        b.pay = {
-          start: start, target: i,
-          a: arcSeg({ x: b.x, y: b.y }, { x: gx, y: gy }, 60),
-          f: { k: "fly", p0: { x: gx, y: gy }, p1: { x: gx, y: gy - L.H * 0.35 }, p2: { x: tg.x, y: tg.y + L.H * 0.25 }, p3: { x: tg.x, y: tg.y }, d: 0.7 }
-        };
-        b.pay.a.d = 0.42;
-      }
+      var v = problem.values[b.basket];
+      var dt = v >= 5 ? 0.07 : 0.15;
+      var tgt = L.targets[Math.min(L.targets.length - 1, running + Math.floor((v - 1) / 2))];
+      var fly = settings.calm ? 0.22 : 0.5;
+      b.pay = {
+        start: t, calm: settings.calm, first: running, value: v, dt: dt, fly: fly,
+        f: { k: "fly", p0: { x: b.x, y: b.y }, p1: { x: b.x, y: b.y - L.H * 0.3 }, p2: { x: tgt.x, y: tgt.y + L.H * 0.25 }, p3: { x: tgt.x, y: tgt.y }, d: fly },
+        lightsDone: 0
+      };
+      b.kit = kit;
+      running += v;
+      t += fly + v * dt + 0.12;
     });
-    var total = order.length;
-    var endAt = 0.35 + (total - 1) * step + (settings.calm ? 0.2 : 1.2);
-    later(function () { kitDone(); }, endAt * 1000 + 200);
-    function kitDone() { showEquation(); }
-    balls.forEach(function (b) { b.kit = kit; });
+    later(showEquation, (t - clock) * 1000 + 300);
   }
 
   function updatePayoff() {
-    if (phase !== "payoff" && phase !== "solved") return;
+    if (phase !== "payoff") return;
     balls.forEach(function (b) {
       var p = b.pay;
       if (!p || p.done) return;
       var t = clock - p.start;
       if (t < 0) return;
-      if (p.calm) {
-        b.alpha = Math.max(0, 1 - t / 0.25);
-        if (t >= 0.25) { p.done = true; lightTarget(p.target, b.kit); }
+      if (t < p.fly) {
+        if (p.calm) b.alpha = Math.max(0, 1 - t / p.fly);
+        else { var f = evalSeg(p.f, t / p.fly, b); b.x = f.x; b.y = f.y; b.flying = true; b.shrink = 1 - 0.45 * (t / p.fly); }
         return;
       }
-      if (t < p.a.d) { var q = evalSeg(p.a, t / p.a.d, b); b.x = q.x; b.y = q.y; b.flying = true; return; }
-      t -= p.a.d;
-      if (t < p.f.d) { var f = evalSeg(p.f, t / p.f.d, b); b.x = f.x; b.y = f.y; b.shrink = 1 - 0.45 * (t / p.f.d); return; }
-      p.done = true; b.alpha = 0; lightTarget(p.target, b.kit);
+      b.alpha = 0;
+      var want = Math.min(p.value, Math.floor((t - p.fly) / p.dt) + 1);
+      while (p.lightsDone < want) {
+        var i = p.first + p.lightsDone;
+        lit[i] = clock;
+        b.kit.payoff(i);
+        p.lightsDone++;
+        shownScore = Math.max(shownScore, i + 1);
+        scoreCount.textContent = String(shownScore);
+      }
+      if (p.lightsDone >= p.value) p.done = true;
     });
   }
 
-  function lightTarget(i, kit) {
-    lit[i] = clock;
-    (kit || S.kit(world.kit)).payoff(i);
+  function terms() {
+    return balls.slice().sort(function (p, q) { return p.basket - q.basket || p.slot - q.slot; })
+      .map(function (b) { return problem.values[b.basket]; });
+  }
+  function grouped() {
+    var byVal = {};
+    problem.counts.forEach(function (c, i) { if (c) byVal[problem.values[i]] = (byVal[problem.values[i]] || 0) + c; });
+    return Object.keys(byVal).map(Number).sort(function (a, b) { return a - b; })
+      .map(function (v) { return byVal[v] + "×" + v; }).join(" + ");
   }
 
   function showEquation() {
     if (phase !== "payoff") return;
-    var a = problem.a, b = problem.b, c = a + b;
-    var marks = world.groups.map(function (g) { return g.mark; });
-    banner.innerHTML =
-      '<span class="eq-part">' + icon(marks[0]) + '<b>' + a + '</b></span>' +
-      '<span class="eq-op">+</span>' +
-      '<span class="eq-part">' + icon(marks[1]) + '<b>' + b + '</b></span>' +
-      '<span class="eq-op">=</span>' +
-      '<span class="eq-part eq-total"><b>' + c + '</b></span>';
+    balls.forEach(function (b) { if (b.pay && !b.pay.done) { for (var i = b.pay.lightsDone; i < b.pay.value; i++) lit[b.pay.first + i] = clock; b.pay.done = true; b.alpha = 0; } });
+    var T = problem.total;
+    shownScore = T; scoreCount.textContent = String(T);
+    var ts = terms();
+    banner.innerHTML = ts.map(function (v) { return '<span class="eq-part"><b>' + v + '</b></span>'; }).join('<span class="eq-op">+</span>') +
+      '<span class="eq-op">=</span><span class="eq-part eq-total"><b>' + T + '</b></span>';
     banner.hidden = false;
-    // reflow so the transition runs
     void banner.offsetWidth;
     banner.classList.add("show");
-    say(a + " plus " + b + " makes " + c + "!");
-    eqSmall.textContent = a + " + " + b + " = " + c;
-    solvedAtLevel[settings.level]++;
-    levelUpBtn.hidden = !(settings.level === 1 && solvedAtLevel[1] >= 4);
+    say(ts.join(" plus ") + " makes " + T + "!");
+    eqSmall.textContent = grouped() + " = " + T;
+    var solved = progress.solved[level.id] = (progress.solved[level.id] || 0) + 1;
+    save("solved2", progress.solved);
+    var next = level.id + 1;
+    if (solved >= SOLVES_TO_UNLOCK && next <= LEVELS.length && progress.unlocked < next) {
+      progress.unlocked = next; save("unlocked2", next);
+    }
+    levelUpBtn.hidden = !(next <= progress.unlocked && next <= LEVELS.length);
+    $("level-up-label").textContent = "Level " + next;
     setPhase("solved");
-    later(function () { banner.classList.remove("show"); }, 2800);
-    later(function () { banner.hidden = true; }, 3300);
-  }
-
-  function icon(mark) {
-    if (mark === "star") return '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,8.1 0,5 -5.9,8.1 -4.7,1.5 -9.5,-3.1 -2.9,-4Z" fill="currentColor"/></svg>';
-    if (mark === "leaf") return '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-9,7 C-8,-4 0,-9 9,-9 C9,1 3,8 -9,7Z" fill="currentColor"/></svg>';
-    return '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0,0 m0,-1 a1,1 0 1,1 -1,2 a3,3 0 1,1 4,-3 a5,5 0 1,1 -7,5 a7.5,7.5 0 1,1 11,-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+    later(function () { banner.classList.remove("show"); }, 3000);
+    later(function () { banner.hidden = true; }, 3500);
   }
 
   // ---------- input on the board ----------
-  function boardPoint(e) {
-    var rc = canvas.getBoundingClientRect();
-    return { x: e.clientX - rc.left, y: e.clientY - rc.top };
-  }
   canvas.addEventListener("pointerdown", function (e) {
     if (phase !== "ask") return;
-    var p = boardPoint(e);
+    var rc = canvas.getBoundingClientRect();
+    var p = { x: e.clientX - rc.left, y: e.clientY - rc.top };
     var best = -1, bd = 1e9;
     balls.forEach(function (b, i) {
       var d = Math.hypot(b.x - p.x, b.y - p.y);
-      if (d < L.r + 12 && d < bd) { bd = d; best = i; }
+      if (d < L.r + 10 && d < bd) { bd = d; best = i; }
     });
     if (best < 0) return;
     var now = performance.now();
@@ -512,13 +539,11 @@
     dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
     canvas.style.width = cw + "px"; canvas.style.height = ch + "px";
-    L = layout(cw, ch);
-    // keep settled balls in their slots on rotate; a ball mid-flight just lands
+    L = layout(cw, ch, level);
     balls.forEach(function (b) {
-      if (b.phase !== "settled" && phase === "flying") { b.phase = "settled"; }
-      if (!b.pay || !b.pay.done) { var s = L.collectors[b.group].slots[b.slot]; b.x = s.x; b.y = s.y; }
+      if (b.phase !== "settled" && phase === "flying") b.phase = "settled";
+      if (!b.pay) { var s = L.collectors[b.basket].slots[b.slot]; b.x = s.x; b.y = s.y; }
     });
-    if (phase === "payoff") balls.forEach(function (b) { if (b.pay) { b.pay.done = true; b.alpha = 0; lit[b.pay.target] = clock - 1; } });
   }
 
   function draw() {
@@ -526,39 +551,32 @@
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     var calm = settings.calm;
     world.background(c, L, clock, calm);
-    // payoff strings
-    L.garlands.forEach(function (g) { world.garland(c, { garland: g }); });
+    L.meterRows.forEach(function (g) { world.garland(c, { garland: g }); });
     L.targets.forEach(function (t, i) {
       var on = lit[i] != null;
-      world.target(c, t.x, t.y, L.targetSize, on, on ? clock - lit[i] : 0, on && (phase === "solved" || phase === "payoff") ? String(i + 1) : "");
+      world.target(c, t.x, t.y, L.targetSize, on, on ? clock - lit[i] : 0, "");
     });
     world.launcher(c, L, launcherOpen);
-    L.ramps.forEach(function (rp) { world.ramp(c, rp); });
     L.pegs.forEach(function (p) { world.peg(c, p, pegFlash[p.id] || 0); });
-    world.gate(c, L.gate, gateOpen);
-    L.collectors.forEach(function (k, gi) {
-      world.collector(c, k, false);
-      var count = phase === "ready" ? 0 : (gi === 0 ? problem.a : problem.b);
-      for (var i = 0; i < 10; i++) world.slotDimple(c, k.slots[i].x, k.slots[i].y, L.r);
-      void count;
+    var used = problem ? usedBaskets() : [];
+    var hintOn = hintStep && phase === "ask";
+    L.collectors.forEach(function (k) {
+      world.collector(c, k, hintOn && used[hintStep - 1] === k.index);
+      for (var i = 0; i < CAP; i++) world.slotDimple(c, k.slots[i].x, k.slots[i].y, L.r);
     });
-    // hint outline: one group at a time
-    if (hintStep && phase === "ask") drawHint(c, hintStep - 1);
-    // balls: settled first, flying on top
     var order = balls.slice().sort(function (p, q) { return (p.phase === "settled" ? 0 : 1) - (q.phase === "settled" ? 0 : 1); });
     order.forEach(function (b) {
       if (b.phase === "wait" || b.alpha <= 0) return;
       c.save();
       c.globalAlpha = b.alpha;
       var rr = L.r * (b.shrink || 1);
-      var pop = b.pop != null ? Math.max(0, 1 - (clock - b.pop) / 0.25) : 0;
-      if (calm) pop = 0;
-      var dim = hintStep && phase === "ask" && b.group !== hintStep - 1;
-      if (dim) c.globalAlpha *= 0.4;
-      world.ball(c, b.x, b.y - (b.marked ? 3 : 0), rr * (1 + pop * 0.15), b.group, b.flying);
+      var pop = (!calm && b.pop != null) ? Math.max(0, 1 - (clock - b.pop) / 0.25) : 0;
+      world.ball(c, b.x, b.y - (b.marked ? 3 : 0), rr * (1 + pop * 0.15), b.flying);
       if (b.marked) drawMark(c, b.x, b.y - 3, rr);
       c.restore();
     });
+    if (hintOn) for (var h = 0; h < hintStep; h++) drawSubtotal(c, used[h], h === hintStep - 1);
+    if ((phase === "payoff" || phase === "solved") && shownScore > 0) drawScore(c);
   }
 
   function drawMark(c, x, y, r) {
@@ -566,7 +584,6 @@
     c.beginPath(); c.arc(x, y, r + 5, 0, TAU); c.stroke();
     c.lineWidth = 3.5; c.strokeStyle = "#ffffff";
     c.beginPath(); c.arc(x, y, r + 5, 0, TAU); c.stroke();
-    // check badge
     var bx = x + r * 0.78, by = y - r * 0.78, br = Math.max(9, r * 0.38);
     c.fillStyle = "#2f7d5b"; c.beginPath(); c.arc(bx, by, br, 0, TAU); c.fill();
     c.strokeStyle = "#ffffff"; c.lineWidth = 2.5; c.stroke();
@@ -574,21 +591,31 @@
     c.beginPath(); c.moveTo(bx - br * 0.45, by); c.lineTo(bx - br * 0.1, by + br * 0.38); c.lineTo(bx + br * 0.5, by - br * 0.38); c.stroke();
   }
 
-  function drawHint(c, g) {
-    var mine = balls.filter(function (b) { return b.group === g; });
-    if (!mine.length) return;
-    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    mine.forEach(function (b) { x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x); y1 = Math.max(y1, b.y); });
-    var pad = L.r + 10;
-    var pulse = settings.calm ? 0 : Math.sin(clock * 4) * 2;
-    c.save();
-    c.setLineDash([12, 8]);
-    c.lineDashOffset = settings.calm ? 0 : -clock * 30;
-    c.lineWidth = 7; c.strokeStyle = "rgba(20,20,50,0.6)";
-    W.helpers.rr(c, x0 - pad - pulse, y0 - pad - pulse, x1 - x0 + 2 * (pad + pulse), y1 - y0 + 2 * (pad + pulse), 20); c.stroke();
-    c.lineWidth = 4.5; c.strokeStyle = "#fff7b0";
-    W.helpers.rr(c, x0 - pad - pulse, y0 - pad - pulse, x1 - x0 + 2 * (pad + pulse), y1 - y0 + 2 * (pad + pulse), 20); c.stroke();
-    c.restore();
+  function bubble(c, x, y, text, strong) {
+    var fs = strong ? 24 : 20;
+    c.font = "900 " + fs + "px ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif";
+    var w = c.measureText(text).width + 24, h = fs + 18;
+    var bx = clamp(x, w / 2 + 6, L.W - w / 2 - 6);
+    c.fillStyle = strong ? "#fff7c2" : "rgba(255,250,240,0.92)";
+    W.helpers.rr(c, bx - w / 2, y - h, w, h, h / 2); c.fill();
+    c.lineWidth = strong ? 4 : 2.5; c.strokeStyle = strong ? "#c0561e" : "rgba(80,60,40,0.6)"; c.stroke();
+    c.beginPath(); c.moveTo(x - 9, y - 1); c.lineTo(x, y + 10); c.lineTo(x + 9, y - 1); c.closePath(); c.fill();
+    c.fillStyle = "#3b2a1f"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(text, bx, y - h / 2 + 1);
+  }
+  function drawSubtotal(c, bi, strong) {
+    var k = L.collectors[bi];
+    var n = problem.counts[bi], v = problem.values[bi];
+    bubble(c, k.x + k.w / 2, k.y - 20, n + " × " + v + " = " + n * v, strong);
+  }
+  function drawScore(c) {
+    var t = L.targets[0], row = L.meterRows[0];
+    var x = row.x1 + 30, y = t.y;
+    if (x > L.W - 24) return;
+    c.font = "900 30px ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif";
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.lineWidth = 5; c.strokeStyle = "rgba(30,20,50,0.7)";
+    c.strokeText(String(shownScore), x, y); c.fillStyle = "#fff4b0"; c.fillText(String(shownScore), x, y);
   }
 
   function frame(ts) {
@@ -596,10 +623,9 @@
     lastTs = ts;
     clock += dt;
     if (phase !== "menu") {
-      updateBalls(dt);
+      updateBalls();
       updatePayoff();
       launcherOpen = Math.max(0, launcherOpen - dt * 2.5);
-      gateOpen += (gateTarget - gateOpen) * Math.min(1, dt * (settings.calm ? 30 : 5));
       for (var k in pegFlash) { pegFlash[k] -= dt * 3; if (pegFlash[k] <= 0) delete pegFlash[k]; }
       balls.forEach(function (b) { if (phase !== "payoff" && phase !== "solved" && b.alpha < 1) b.alpha = Math.min(1, b.alpha + dt * 5); });
       draw();
@@ -608,8 +634,13 @@
   }
 
   // ---------- screens ----------
+  function setLevel(n) {
+    progress.level = n; save("level2", n);
+    level = LEVELS[n - 1];
+  }
   function startWorld(id) {
     world = W.byId[id] || W.byId.garden;
+    level = LEVELS[progress.level - 1];
     document.body.setAttribute("data-world", world.id);
     document.body.classList.add("in-game");
     menu.hidden = true;
@@ -623,17 +654,39 @@
   function toMenu() {
     clearTimers();
     setPhase("menu");
-    phase = "menu";
     game.hidden = true;
     menu.hidden = false;
     $("leave-app").hidden = false;
     $("to-menu").hidden = true;
     document.body.removeAttribute("data-world");
     document.body.classList.remove("in-game");
+    renderLevels();
     renderPreviews();
   }
 
+  function renderLevels() {
+    levelsEl.innerHTML = "";
+    LEVELS.forEach(function (lv) {
+      var open = lv.id <= progress.unlocked;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "level";
+      b.setAttribute("data-level", String(lv.id));
+      b.setAttribute("aria-pressed", String(lv.id === progress.level));
+      var vals = [];
+      lv.values.forEach(function (v) { if (vals.indexOf(v) < 0) vals.push(v); });
+      vals.sort(function (a, c2) { return a - c2; });
+      b.innerHTML = '<span class="lv-name">' + (open ? "Level " + lv.id : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>') + '</span>' +
+        '<span class="lv-vals">' + vals.map(function (v) { return "<i>" + v + "</i>"; }).join("") + "</span>";
+      b.setAttribute("aria-label", "Level " + lv.id + ", baskets worth " + vals.join(", ") + (open ? "" : ", locked"));
+      if (!open) { b.disabled = true; b.classList.add("locked"); }
+      b.addEventListener("click", function () { if (!open) return; setLevel(lv.id); S.tap(); renderLevels(); renderPreviews(); });
+      levelsEl.appendChild(b);
+    });
+  }
+
   function renderPreviews() {
+    var lv = LEVELS[progress.level - 1];
     W.list.forEach(function (w) {
       var cv = document.querySelector('canvas[data-preview="' + w.id + '"]');
       if (!cv) return;
@@ -644,18 +697,16 @@
       cv.width = Math.round(cssW * d); cv.height = Math.round(cssH * d);
       var c = cv.getContext("2d");
       c.setTransform(d * cssW / pw, 0, 0, d * cssW / pw, 0, 0);
-      var pl = layout(pw, ph);
+      var pl = layout(pw, ph, lv);
       w.background(c, pl, 0, true);
-      pl.garlands.forEach(function (g) { w.garland(c, { garland: g }); });
-      pl.targets.forEach(function (t, i) { w.target(c, t.x, t.y, pl.targetSize, i < 3 || (i >= 5 && i < 9), 1, ""); });
+      pl.meterRows.forEach(function (g) { w.garland(c, { garland: g }); });
+      pl.targets.forEach(function (t, i) { w.target(c, t.x, t.y, pl.targetSize, i < Math.round(pl.targets.length * 0.6), 1, ""); });
       w.launcher(c, pl, 0.5);
-      pl.ramps.forEach(function (rp) { w.ramp(c, rp); });
       pl.pegs.forEach(function (p, i) { w.peg(c, p, i % 7 === 2 ? 0.8 : 0); });
-      w.gate(c, pl.gate, 0);
       pl.collectors.forEach(function (k, gi) {
         w.collector(c, k, false);
-        for (var i = 0; i < 10; i++) w.slotDimple(c, k.slots[i].x, k.slots[i].y, pl.r);
-        for (i = 0; i < (gi ? 4 : 3); i++) w.ball(c, k.slots[i].x, k.slots[i].y, pl.r, gi, false);
+        for (var i = 0; i < CAP; i++) w.slotDimple(c, k.slots[i].x, k.slots[i].y, pl.r);
+        for (i = 0; i < [1, 2, 1, 0, 1][gi % 5]; i++) w.ball(c, k.slots[i].x, k.slots[i].y, pl.r, false);
       });
     });
   }
@@ -669,54 +720,55 @@
     cb.setAttribute("aria-label", settings.calm ? "Calm motion on" : "Calm motion off");
     cb.classList.toggle("on", settings.calm);
     document.body.classList.toggle("calm", settings.calm);
-    document.querySelectorAll("[data-level]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-level")) === settings.level));
-    });
   }
 
   // ---------- wiring ----------
   document.querySelectorAll("[data-world-pick]").forEach(function (b) {
     b.addEventListener("click", function () { S.unlock(); S.tap(); startWorld(b.getAttribute("data-world-pick")); });
   });
-  document.querySelectorAll("[data-level]").forEach(function (b) {
-    b.addEventListener("click", function () { settings.level = Number(b.getAttribute("data-level")); save("level", settings.level); S.tap(); syncToggles(); });
-  });
   $("to-menu").addEventListener("click", function () { S.tap(); toMenu(); });
   launchBtn.addEventListener("click", launch);
   againBtn.addEventListener("click", function () { S.tap(); newRound(); });
-  levelUpBtn.addEventListener("click", function () { settings.level = 2; save("level", 2); syncToggles(); S.tap(); newRound(); });
+  levelUpBtn.addEventListener("click", function () {
+    var next = Math.min(LEVELS.length, level.id + 1);
+    if (next > progress.unlocked) return;
+    setLevel(next); S.tap(); resize(); newRound();
+  });
   hintBtn.addEventListener("click", showHint);
   $("sound-btn").addEventListener("click", function () { settings.sound = !settings.sound; save("sound", settings.sound); S.setEnabled(settings.sound); S.tap(); syncToggles(); });
   $("calm-btn").addEventListener("click", function () { settings.calm = !settings.calm; save("calm", settings.calm); S.tap(); syncToggles(); });
   window.addEventListener("resize", function () { if (phase !== "menu") resize(); else renderPreviews(); });
 
   syncToggles();
+  renderLevels();
   renderPreviews();
   requestAnimationFrame(frame);
 
   // ---------- test hook (read-only state + forced problems; used by tools/test-play.mjs) ----------
   window.BD_TEST = {
-    queue: function (a, b) { queued.push({ a: a, b: b }); },
+    LEVELS: LEVELS,
+    queue: function (counts) { queued.push(counts); },
     state: function () {
-      var inK = [0, 0];
+      var inK = L ? L.collectors.map(function () { return 0; }) : [];
       balls.forEach(function (b) {
         if (b.alpha <= 0) return;
         L.collectors.forEach(function (k, gi) {
           if (b.x > k.inner.x && b.x < k.inner.x + k.inner.w && b.y > k.inner.y && b.y < k.inner.y + k.inner.h) inK[gi]++;
         });
       });
-      // overlap check inside the counting zones
       var overlap = false;
       for (var i = 0; i < balls.length; i++) for (var j = i + 1; j < balls.length; j++) {
-        if (Math.hypot(balls[i].x - balls[j].x, balls[i].y - balls[j].y) < L.r * 2) overlap = true;
+        if (balls[i].alpha > 0 && balls[j].alpha > 0 && Math.hypot(balls[i].x - balls[j].x, balls[i].y - balls[j].y) < L.r * 2) overlap = true;
       }
       return {
-        phase: phase, world: world.id, level: settings.level, calm: settings.calm,
-        problem: problem, inCollectors: inK, overlap: overlap,
+        phase: phase, world: world.id, level: level.id, unlocked: progress.unlocked, calm: settings.calm,
+        problem: problem, inBaskets: inK, overlap: overlap,
         lit: lit.filter(function (x) { return x != null; }).length,
+        meter: L ? L.targets.length : 0,
         choices: Array.prototype.map.call(tilesEl.querySelectorAll(".tile"), function (t) { return Number(t.getAttribute("data-n")); }),
+        question: msg.textContent,
         r: L && L.r,
-        balls: balls.map(function (b) { return { x: Math.round(b.x), y: Math.round(b.y), g: b.group, m: b.marked }; })
+        balls: balls.map(function (b) { return { x: Math.round(b.x), y: Math.round(b.y), k: b.basket, m: b.marked }; })
       };
     }
   };
