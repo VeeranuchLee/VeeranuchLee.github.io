@@ -72,13 +72,15 @@ button:active { transform: scale(0.95); }
 
 /* ---------- dressing room grid ---------- */
 #room {
+  --room-gap: 12px;
+  --header-start: calc(152px + env(safe-area-inset-left, 0px));
   display: grid;
   padding: var(--pad) var(--pad) var(--safe-bottom) var(--pad);
-  gap: 12px;
+  gap: var(--room-gap);
   grid-template-columns: minmax(0, 1fr) var(--ward-w);
-  grid-template-rows: 72px minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas:
-    "top   ward"
+    "top   top"
     "stage ward"
     "stage acts";
 }
@@ -100,12 +102,13 @@ button:active { transform: scale(0.95); }
 @keyframes bounce { 40% { transform: translateY(-3%); } }
 
 /* ---------- doll ribbon ---------- */
-#wardrobe-top { display: flex; align-items: center; gap: 8px; flex: none; min-width: 0; }
-#ribbon {
-  display: flex; justify-content: flex-start; flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden;
-  -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 4px 0;
+#wardrobe-top {
+  grid-area: top; display: flex; align-items: center; gap: 8px; min-width: 0;
+  padding-inline-start: var(--header-start);
 }
-#ribbon::-webkit-scrollbar { display: none; }
+#ribbon {
+  display: flex; flex-wrap: wrap; flex: 1; min-width: 0; padding: 4px;
+}
 .portrait {
   width: var(--cell); height: var(--cell); flex: none;
   border: 0; background: none; padding: 4px; cursor: pointer; position: relative;
@@ -144,14 +147,12 @@ button:active { transform: scale(0.95); }
 
 /* ---------- dress styles: drawn icon plus one word, each a full 72px target ---------- */
 #style-filters {
-  display: flex; flex: none; gap: 6px; overflow-x: auto; overflow-y: hidden;
-  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  display: flex; flex-wrap: wrap; flex: none; gap: 6px;
   padding: 4px 6px; background: var(--panel); border-radius: 22px;
   box-shadow: inset 0 0 0 2px var(--panel-edge);
 }
-#style-filters::-webkit-scrollbar { display: none; }
 .style-chip {
-  min-width: 88px; height: 72px; flex: 1 0 88px; border: 0; border-radius: 18px;
+  min-width: var(--cell); height: var(--cell); flex: 1 1 var(--cell); border: 0; border-radius: 18px;
   background: rgba(255, 255, 255, 0.55); padding: 2px 4px; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
 }
@@ -232,10 +233,21 @@ button:active { transform: scale(0.95); }
 @keyframes glint { 50% { transform: scale(1.08) rotate(6deg); } }
 
 /* ---------- layout A: doll left, wardrobe right, both orientations ---------- */
-/* Portrait: the wardrobe is six 72 px cells wide; the action row keeps clear of the
-   bottom-right corner. */
+/* In portrait the pose buttons get their own space above the stage. This leaves
+   the full header width after Back and Sound for the portrait faces. */
 @media (orientation: portrait) {
-  :root { --ward-w: 432px; }
+  #room {
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "top   top"
+      "pose  ward"
+      "stage ward"
+      "stage acts";
+  }
+  #wardrobe-top { display: contents; }
+  /* 584 px after Back and Sound on a 768 px iPad: eight full 72 px faces in one row */
+  #ribbon { grid-area: top; margin-inline-start: var(--header-start); padding: 0; }
+  #pose-switch { grid-area: pose; justify-self: center; }
   body.layout-a #actions { padding-right: 76px; }
   body.layout-a #actions { gap: 6px; }
   body.layout-a .act { width: 64px; height: 76px; }
@@ -244,7 +256,6 @@ button:active { transform: scale(0.95); }
 }
 @media (orientation: landscape) {
   :root { --ward-w: 560px; }
-  #room { grid-template-rows: 72px minmax(0, 1fr) auto; }
   .tab { width: 88px; }
   #actions { padding-right: 40px; }
   .act { width: 96px; }
@@ -255,7 +266,7 @@ button:active { transform: scale(0.95); }
 @media (orientation: landscape) and (max-height: 860px) {
   #room {
     grid-template-areas:
-      "top   ward"
+      "top   top"
       "stage ward"
       "acts  ward";
   }
@@ -264,6 +275,18 @@ button:active { transform: scale(0.95); }
   .act .ico svg { width: 38px; height: 38px; }
   .act .lbl { font-size: 12px; }
   #colours { --pat: 64px; }
+}
+/* At the shortest landscape heights, put the wardrobe tabs beside the stage
+   to leave room for a full-height tile preview above the colour wall. */
+@media (orientation: landscape) and (max-height: 740px) {
+  #room { --tab-rail: 80px; }
+  #stage-box { margin-right: calc(var(--tab-rail) + var(--room-gap)); }
+  #wardrobe { position: relative; }
+  #tabs {
+    position: absolute; top: 0; right: calc(100% + var(--room-gap));
+    width: var(--tab-rail); padding: 4px; flex-direction: column;
+  }
+  .tab { width: 100%; min-height: var(--cell); }
 }
 
 /* ---------- show time and fashion show: full screen, every control hidden ---------- */

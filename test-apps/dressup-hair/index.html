@@ -7,15 +7,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dress Up Room">
 <title>Princess Dress Up Room</title>
-<link rel="manifest" href="manifest.webmanifest?v=swatch1206">
-<link rel="icon" href="icons/icon.svg?v=swatch1206" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-180.png?v=swatch1206">
-<link rel="stylesheet" href="styles.css?v=swatch1206">
-<link rel="stylesheet" href="cg-back.css?v=swatch1206">
-<script src="tap-zoom-guard.js?v=swatch1206"></script>
-<script src="safe-storage.js?v=swatch1206"></script>
-<script src="audio-wake.js?v=swatch1206"></script>
-<script src="cg-update.js?v=swatch1206" defer></script>
+<link rel="manifest" href="manifest.webmanifest?v=dollrow1207">
+<link rel="icon" href="icons/icon.svg?v=dollrow1207" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png?v=dollrow1207">
+<link rel="stylesheet" href="styles.css?v=dollrow1207">
+<link rel="stylesheet" href="cg-back.css?v=dollrow1207">
+<script src="tap-zoom-guard.js?v=dollrow1207"></script>
+<script src="safe-storage.js?v=dollrow1207"></script>
+<script src="audio-wake.js?v=dollrow1207"></script>
+<script src="cg-update.js?v=dollrow1207" defer></script>
 </head>
 <body class="layout-a">
 <!-- The way out (INTERACTION-DIRECTION.md "The way out"): the first screen leads to the hub;
@@ -30,14 +30,16 @@
     <canvas id="doll-canvas"></canvas>
     <canvas id="fx-canvas"></canvas>
   </section>
-  <section id="wardrobe" aria-label="Wardrobe">
-    <div id="wardrobe-top">
-      <div id="ribbon" role="group" aria-label="Dolls"></div>
-      <div id="pose-switch" role="group" aria-label="Pose">
-        <button type="button" class="pose-btn" data-pose="standing" aria-label="Standing pose"></button>
-        <button type="button" class="pose-btn" data-pose="runway" aria-label="Runway pose"></button>
-      </div>
+  <!-- Every doll is on screen at once (owner, 2026-12-06: "yes fix the doll row too."): the
+       ribbon runs across the top of the whole room, never a hidden sideways scroll. -->
+  <div id="wardrobe-top">
+    <div id="ribbon" role="group" aria-label="Dolls"></div>
+    <div id="pose-switch" role="group" aria-label="Pose">
+      <button type="button" class="pose-btn" data-pose="standing" aria-label="Standing pose"></button>
+      <button type="button" class="pose-btn" data-pose="runway" aria-label="Runway pose"></button>
     </div>
+  </div>
+  <section id="wardrobe" aria-label="Wardrobe">
     <nav id="tabs" aria-label="Wardrobe"></nav>
     <div id="style-filters" role="group" aria-label="Dress styles" hidden></div>
     <div id="grid" role="group"></div>
@@ -82,7 +84,7 @@
   <canvas id="fashion-canvas"></canvas>
 </section>
 
-<script type="module" src="js/app.js?v=swatch1206"></script>
+<script type="module" src="js/app.js?v=dollrow1207"></script>
 <script>
   if ('serviceWorker' in navigator) {
     Promise.resolve() /* Test Hub staging: no service worker */.catch(function () {});
