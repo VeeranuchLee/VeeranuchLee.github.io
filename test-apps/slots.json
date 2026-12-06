@@ -1,15 +1,15 @@
 [
   {
     "path": "ball-drop",
-    "title": "Bounce & Count: spoken guide that helps count (round 4)",
+    "title": "Bounce & Count: sound fix (round 4 voice)",
     "side": "experiment",
     "status": "your-turn",
-    "ask": "Turn the sound on and miss once on purpose: does the voice help a child work out the score?",
-    "note": "From your round 3 feedback. The Magic Math narrator now guides: after the drop she asks \"What's your score?\". Tap Help me count, or pick a wrong number, and she goes basket by basket: \"This basket is worth five. Two balls: six, eleven. So far, eleven.\" Each ball shows its number as she counts. She leaves the last basket for the child; after a second miss she finishes and says the score. A right answer is read back as a sum, then a cheer.",
-    "ready_for_you": "2026-12-06",
+    "ask": "Do you hear the sounds and the voice now? (If still silent: is the iPad in Silent mode?)",
+    "note": "Fixed why it could go silent. The sound now starts on your first tap and comes back after the iPad locks, switches apps or the tab is put away, the same way the other games do it. Sound also starts ON every visit, so an old Sound-off setting cannot silence it. The Help me count button now shows dots, so it does not look like the Sound button. iPads mute this kind of sound when the side switch or Control Center is on Silent.",
+    "ready_for_you": "2026-12-07",
     "staged": true,
     "answered": "2026-12-06",
-    "answer": "Round 3: \"add voice to guide pls. need to help children calculate it.\" Built as this round."
+    "answer": "Round 4: \"why i can't hear sound now?\" Sound handling rebuilt in this round."
   },
   {
     "path": "dressup-hair",
