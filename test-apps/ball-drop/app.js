@@ -107,7 +107,10 @@
   var problem = null;
   var queued = [];
   var recent = [];
-  var hintStep = 0;
+  var guide = null;            // spoken guided count: {basket, bubbles:[{bi,text,strong}]}
+  var misses = 0;
+  var reminded = {};            // level id -> times the "look at each basket's number" reminder played
+  var saidLaunch = {};          // world id -> the "Tap Launch" line has played this visit
   var lit = [];
   var launcherOpen = 0;
   var clock = 0, lastTs = 0;
@@ -337,7 +340,9 @@
     problem = pickProblem();
     balls = [];
     lit = [];
-    hintStep = 0;
+    guide = null;
+    misses = 0;
+    BDVoice.stop();
     shownScore = 0;
     banner.hidden = true;
     banner.classList.remove("show");
@@ -348,11 +353,13 @@
     levelUpBtn.hidden = true;
     setPhase("ready");
     launchBtn.focus({ preventScroll: true });
+    if (!saidLaunch[world.id]) { saidLaunch[world.id] = true; BDVoice.say(["bd-tap-launch"], { name: "launch" }); }
   }
 
   function launch() {
     if (phase !== "ready") return;
     S.unlock();
+    BDVoice.stop();
     var list = [];
     problem.counts.forEach(function (c, bi) { for (var s = 0; s < c; s++) list.push({ basket: bi, slot: s }); });
     shuffle(list);
@@ -421,12 +428,19 @@
       tilesEl.appendChild(b);
     });
     msg.textContent = ASK;
+    hintBtn.hidden = false;
     say(ASK);
+    var script = ["bd-whats-your-score"];
+    // early levels: a short reminder of the method, the first two times per level
+    reminded[level.id] = (reminded[level.id] || 0) + 1;
+    if (level.id <= 2 && reminded[level.id] <= 2) script.push({ gap: 300 }, "bd-look-at-numbers");
+    BDVoice.say(script, { name: "ask" });
   }
 
   function choose(n, el) {
     if (phase !== "ask" || el.classList.contains("tried")) return;
     S.unlock();
+    BDVoice.stop();
     if (n === problem.total) {
       el.classList.add("right");
       S.correct();
@@ -435,40 +449,85 @@
       el.classList.add("tried");
       el.setAttribute("aria-disabled", "true");
       S.gentleMiss();
-      msg.textContent = "Not yet! Each basket has its own value.";
-      hintBtn.hidden = false;
-      say("Not yet. Each basket has its own value. You can tap the balls, or ask for a hint.");
+      misses++;
+      msg.textContent = "Not quite! Let\u2019s count together.";
+      say("Not quite. Let's count together.");
+      // first miss: count with the child but leave the last step to them; second miss: the whole way
+      guidedCount(misses >= 2, "bd-not-quite");
     }
   }
 
-  // Hint: one basket at a time, left to right, shows "2 × 5 = 10", and a running total
-  // builds up. The last step shows only that basket's part, so the child does the final add.
+  // ---------- the spoken guided count (round 4) ----------
+  // Owner 2026-12-06: "add voice to guide pls. need to help children calculate it."
+  // Basket by basket, left to right: the basket lights up, the voice says what it is worth and
+  // how many balls it holds, then counts on from the running total as each ball pulses and
+  // shows the number ("five... ten"), then "So far, ten". The LAST basket is left for the child
+  // ("Now you count on to the end!") unless `full` (second miss), which says the score.
+  var VALUE_NAMES = { 1: ["one", "ones"], 2: ["two", "twos"], 3: ["three", "threes"], 5: ["five", "fives"], 10: ["ten", "tens"] };
+  var BALL_CLIPS = { 1: "bd-one-ball", 2: "bd-two-balls", 3: "bd-three-balls", 4: "bd-four-balls" };
   function usedBaskets() {
     var out = [];
     problem.counts.forEach(function (c, i) { if (c) out.push(i); });
     return out;
   }
-  function showHint() {
+  // "2 fives = 10" rather than "2 × 5 = 10": it matches how the voice skip-counts.
+  function groupText(n, v, withTotal) {
+    var nm = VALUE_NAMES[v] || [String(v), v + "s"];
+    return n + " " + (n === 1 ? nm[0] : nm[1]) + (withTotal ? " = " + n * v : "");
+  }
+  function guidedCount(full, intro) {
     if (phase !== "ask") return;
-    S.hint();
-    var used = usedBaskets();
-    hintStep = hintStep >= used.length ? 1 : hintStep + 1;
-    var bi = used[hintStep - 1];
-    var sub = problem.counts[bi] * problem.values[bi];
-    if (hintStep < used.length) {
-      var run = 0;
-      for (var i = 0; i < hintStep; i++) run += problem.counts[used[i]] * problem.values[used[i]];
-      msg.textContent = "So far: " + run + ". Tap Hint for the next basket.";
-      say(problem.counts[bi] + " times " + problem.values[bi] + " is " + sub + ". So far, " + run + ".");
-    } else {
-      msg.textContent = "…and " + sub + " more. What’s your score?";
-      say("And " + sub + " more. What's your score?");
-    }
+    BDVoice.stop();
+    balls.forEach(function (b) { b.label = null; });
+    guide = { basket: -1, bubbles: [] };
+    var used = usedBaskets(), running = 0;
+    var script = [intro, { gap: 300 }];
+    used.forEach(function (bi, k) {
+      var last = k === used.length - 1, v = problem.values[bi], n = problem.counts[bi];
+      var mine = balls.filter(function (b) { return b.basket === bi; }).sort(function (p, q) { return p.slot - q.slot; });
+      var say_total = !last || full;
+      script.push({ cue: function () {
+        if (!guide) return;
+        guide.basket = bi;
+        guide.bubbles.forEach(function (x) { x.strong = false; });
+        guide.bubbles.push({ bi: bi, text: groupText(n, v, say_total), strong: true });
+      } });
+      script.push("bd-basket-worth", BDVoice.num(v), { gap: 250 }, BALL_CLIPS[n], { gap: 200 });
+      if (say_total) {
+        mine.forEach(function (b) {
+          running += v;
+          var r = running;
+          script.push({ cue: function () { b.label = r; b.pop = clock; } }, BDVoice.num(r), { gap: 220 });
+        });
+        var r2 = running;
+        if (!last) script.push({ cue: function () { msg.textContent = "So far: " + r2; } }, "bd-so-far", BDVoice.num(r2), { gap: 450 });
+        else script.push({ cue: function () { msg.textContent = "Your score is " + r2 + "!"; } }, "bd-score-is", BDVoice.num(r2));
+      } else {
+        var r3 = running;
+        script.push({ cue: function () {
+          msg.textContent = "So far: " + r3 + ". Now you count on!";
+          mine.forEach(function (b) { b.pop = clock; b.nudge = true; });
+        } }, "bd-you-finish");
+      }
+    });
+    BDVoice.say(script, { name: full ? "count-full" : "count" });
+  }
+  function helpCount() {
+    if (phase !== "ask") return;
+    S.unlock();
+    say("Let's count together.");
+    msg.textContent = "Let\u2019s count together!";
+    guidedCount(misses >= 2, "bd-count-together");
+  }
+  function praiseClip(text) {
+    return "bd-praise-" + text.toLowerCase().replace(/[^a-z0-9]/g, "-").replace(/^-+|-+$/g, "").replace(/--/g, "-");
   }
 
   function payoff() {
     setPhase("payoff");
-    hintStep = 0;
+    guide = null;
+    BDVoice.stop();
+    balls.forEach(function (b) { b.label = null; b.nudge = false; });
     scoreCount.textContent = "0";
     var kit = S.kit(world.kit);
     var order = balls.slice().sort(function (p, q) { return p.basket - q.basket || p.slot - q.slot; });
@@ -553,6 +612,12 @@
       opened = true;
     }
     celebrate(opened ? next : 0);
+    // the sum sentence, then the praise line, in the narrator's voice (after the fanfare starts)
+    var sentence = [{ gap: 450 }];
+    ts.forEach(function (v, i) { if (i) sentence.push("cw-plus"); sentence.push(BDVoice.num(v)); });
+    sentence.push("bd-makes", BDVoice.num(T), { gap: 350 }, praiseClip(praise));
+    if (opened) sentence.push({ gap: 300 }, "bd-level-open");
+    BDVoice.say(sentence, { name: "sentence" });
     levelUpBtn.hidden = !(next <= progress.unlocked && next <= LEVELS.length);
     $("level-up-label").textContent = "Level " + next;
     setPhase("solved");
@@ -595,6 +660,7 @@
     if (lastTapBall.i === best && now - lastTapBall.t < 320) return; // a quick double tap is one tap
     lastTapBall = { i: best, t: now };
     var b = balls[best];
+    if (BDVoice.state().playing) BDVoice.stop();
     b.marked = !b.marked;
     b.pop = clock;
     var n = balls.filter(function (q) { return q.marked; }).length;
@@ -628,10 +694,9 @@
     });
     world.launcher(c, L, launcherOpen);
     L.pegs.forEach(function (p) { world.peg(c, p, pegFlash[p.id] || 0); });
-    var used = problem ? usedBaskets() : [];
-    var hintOn = hintStep && phase === "ask";
+    var guideOn = guide && phase === "ask";
     L.collectors.forEach(function (k) {
-      world.collector(c, k, hintOn && used[hintStep - 1] === k.index);
+      world.collector(c, k, guideOn && guide.basket === k.index);
       for (var i = 0; i < CAP; i++) world.slotDimple(c, k.slots[i].x, k.slots[i].y, L.r);
     });
     var order = balls.slice().sort(function (p, q) { return (p.phase === "settled" ? 0 : 1) - (q.phase === "settled" ? 0 : 1); });
@@ -643,9 +708,14 @@
       var pop = (!calm && b.pop != null) ? Math.max(0, 1 - (clock - b.pop) / 0.25) : 0;
       world.ball(c, b.x, b.y - (b.marked ? 3 : 0), rr * (1 + pop * 0.15), b.flying);
       if (b.marked) drawMark(c, b.x, b.y - 3, rr);
+      if (b.label != null && phase === "ask") drawLabel(c, b.x, b.y - rr * 1.15, rr, b.label);
+      else if (b.nudge && phase === "ask" && !calm) {
+        c.lineWidth = 3; c.strokeStyle = "rgba(255,247,176," + (0.5 + 0.4 * Math.sin(clock * 6)).toFixed(2) + ")";
+        c.beginPath(); c.arc(b.x, b.y, rr + 7, 0, TAU); c.stroke();
+      }
       c.restore();
     });
-    if (hintOn) for (var h = 0; h < hintStep; h++) drawSubtotal(c, used[h], h === hintStep - 1);
+    if (guideOn) guide.bubbles.forEach(function (x) { var k = L.collectors[x.bi]; bubble(c, k.x + k.w / 2, k.y - 20, x.text, x.strong); });
     if ((phase === "payoff" || phase === "solved") && shownScore > 0) drawScore(c);
   }
 
@@ -673,11 +743,15 @@
     c.fillStyle = "#3b2a1f"; c.textAlign = "center"; c.textBaseline = "middle";
     c.fillText(text, bx, y - h / 2 + 1);
   }
-  function drawSubtotal(c, bi, strong) {
-    var k = L.collectors[bi];
-    var n = problem.counts[bi], v = problem.values[bi];
-    bubble(c, k.x + k.w / 2, k.y - 20, n + " × " + v + " = " + n * v, strong);
+  // the running count shown on a ball while the voice says it
+  function drawLabel(c, x, y, r, n) {
+    var br = Math.max(13, r * 0.62);
+    c.fillStyle = "#fff7c2"; c.beginPath(); c.arc(x, y, br, 0, TAU); c.fill();
+    c.lineWidth = 3; c.strokeStyle = "#c0561e"; c.stroke();
+    c.fillStyle = "#3b2a1f"; c.font = "900 " + Math.round(br * 1.15) + "px ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif";
+    c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(String(n), x, y + 1);
   }
+
   function drawScore(c) {
     var t = L.targets[0], row = L.meterRows[0];
     var x = row.x1 + 30, y = t.y;
@@ -723,6 +797,7 @@
   }
   function toMenu() {
     clearTimers();
+    BDVoice.stop();
     setPhase("menu");
     game.hidden = true;
     menu.hidden = false;
@@ -804,12 +879,13 @@
     if (next > progress.unlocked) return;
     setLevel(next); S.tap(); resize(); newRound();
   });
-  hintBtn.addEventListener("click", showHint);
+  hintBtn.addEventListener("click", helpCount);
   $("sound-btn").addEventListener("click", function () { settings.sound = !settings.sound; save("sound", settings.sound); S.setEnabled(settings.sound); S.tap(); syncToggles(); });
   $("calm-btn").addEventListener("click", function () { settings.calm = !settings.calm; save("calm", settings.calm); S.tap(); syncToggles(); });
   window.addEventListener("resize", function () { if (phase !== "menu") resize(); else renderPreviews(); });
 
   loadBackgrounds();
+  BDVoice.load();
   syncToggles();
   renderLevels();
   renderPreviews();
@@ -839,12 +915,15 @@
         choices: Array.prototype.map.call(tilesEl.querySelectorAll(".tile"), function (t) { return Number(t.getAttribute("data-n")); }),
         question: msg.textContent,
         fx: BDFx.state(),
+        voice: BDVoice.state(),
+        labels: balls.map(function (b) { return b.label == null ? null : b.label; }),
+        guideBubbles: guide ? guide.bubbles.map(function (x) { return x.text; }) : [],
         praise: (banner.querySelector(".praise") || {}).textContent || "",
         unlockShown: !unlockEl.hidden,
         bgReady: W.list.map(function (w) { return bgReady(w.id, "landscape") && bgReady(w.id, "portrait"); }),
         orient: L ? (L.W >= L.H ? "landscape" : "portrait") : null,
         r: L && L.r,
-        balls: balls.map(function (b) { return { x: Math.round(b.x), y: Math.round(b.y), k: b.basket, m: b.marked }; })
+        balls: balls.map(function (b) { return { x: Math.round(b.x), y: Math.round(b.y), k: b.basket, s: b.slot, m: b.marked, l: b.label == null ? null : b.label }; })
       };
     }
   };

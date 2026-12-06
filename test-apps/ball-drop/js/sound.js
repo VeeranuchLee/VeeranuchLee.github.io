@@ -113,6 +113,8 @@
     setEnabled: function (on) { enabled = !!on; if (enabled) ensure(); },
     isEnabled: function () { return enabled; },
     unlock: function () { ensure(); },
+    // The shared context, for the spoken guide (js/voice.js) to schedule its clips on.
+    context: function () { return ensure(); },
     kit: function (name) {
       var k = KITS[name] || KITS.garden;
       return {
