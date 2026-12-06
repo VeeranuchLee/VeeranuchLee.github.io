@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#1c2a44">
   <meta name="description" content="Drop the balls into scoring baskets and work out your score.">
   <title>Bounce &amp; Count</title>
-  <link rel="stylesheet" href="./styles.css?v=5ccb40617-20261206090921">
-  <link rel="stylesheet" href="./cg-back.css?v=5ccb40617-20261206090921">
+  <link rel="stylesheet" href="./styles.css?v=866a5ad6a-20261206192133">
+  <link rel="stylesheet" href="./cg-back.css?v=866a5ad6a-20261206192133">
 </head>
 <body>
   <!-- The way out (INTERACTION-DIRECTION.md): shared round back button. -->
@@ -42,7 +42,7 @@
         <span class="wc-name">Coral Lagoon</span>
       </button>
     </div>
-    <p class="proto-note">Prototype &middot; stand-in art</p>
+    <p class="proto-note">Prototype</p>
   </section>
 
   <!-- GAME -->
@@ -50,7 +50,12 @@
     <h2 id="world-name" class="sr">Lantern Garden</h2>
     <div id="stage" class="stage">
       <canvas id="board" aria-label="Balls bounce into a row of baskets, each worth a number of points. Tap a ball to mark it while you count."></canvas>
+      <canvas id="fx" class="fx" aria-hidden="true"></canvas>
       <div id="banner" class="banner" hidden aria-hidden="true"></div>
+      <div id="unlock" class="unlock" hidden aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span id="unlock-label">Level 2 is open!</span>
+      </div>
     </div>
     <div id="dock" class="dock" data-phase="ready">
       <div class="dock-ready">
@@ -86,9 +91,10 @@
 
   <div id="live" class="sr" aria-live="polite"></div>
 
-  <script src="./tap-zoom-guard.js?v=5ccb40617-20261206090921"></script>
-  <script src="./js/sound.js?v=5ccb40617-20261206090921"></script>
-  <script src="./js/worlds.js?v=5ccb40617-20261206090921"></script>
-  <script src="./app.js?v=5ccb40617-20261206090921"></script>
+  <script src="./tap-zoom-guard.js?v=866a5ad6a-20261206192133"></script>
+  <script src="./js/sound.js?v=866a5ad6a-20261206192133"></script>
+  <script src="./js/worlds.js?v=866a5ad6a-20261206192133"></script>
+  <script src="./js/fx.js?v=866a5ad6a-20261206192133"></script>
+  <script src="./app.js?v=866a5ad6a-20261206192133"></script>
 </body>
 </html>

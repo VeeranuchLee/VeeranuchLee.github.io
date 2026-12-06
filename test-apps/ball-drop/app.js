@@ -54,7 +54,48 @@
   var stage = $("stage"), dock = $("dock"), banner = $("banner"), live = $("live");
   var tilesEl = $("tiles"), hintBtn = $("hint"), launchBtn = $("launch"), againBtn = $("again"), levelUpBtn = $("level-up");
   var eqSmall = $("eq-small"), msg = $("question"), scoreCount = $("score-count"), levelsEl = $("levels");
-  var ASK = "What’s your score?";
+  var ASK = "What\u2019s your score?";
+  var unlockEl = $("unlock"), fxCanvas = $("fx");
+  BDFx.init(fxCanvas);
+
+  // Praise lines, themed per world like the maths apps' PRAISE lists. Taken in turn.
+  var PRAISE = {
+    garden: ["Lanterns glowing!", "Bright counting!", "You lit them all!", "Garden glow!", "Firefly fantastic!", "You worked it out!"],
+    lagoon: ["Splendid splash!", "Pearl-fect!", "Bubbly brilliant!", "Ocean star!", "Making waves!", "You worked it out!"]
+  };
+  var praiseTurn = 0;
+
+  // Painted backgrounds: one landscape and one portrait plate per world, loaded up front.
+  var bgImgs = {};
+  function loadBackgrounds() {
+    W.list.forEach(function (w) {
+      bgImgs[w.id] = {};
+      ["landscape", "portrait"].forEach(function (o) {
+        var im = new Image();
+        im.onload = function () { if (phase === "menu") renderPreviews(); };
+        im.src = w.bg[o];
+        bgImgs[w.id][o] = im;
+      });
+    });
+  }
+  function bgReady(wid, orient) { var im = bgImgs[wid] && bgImgs[wid][orient]; return !!(im && im.complete && im.naturalWidth); }
+  function drawBackground(c, w, lay, t, calm) {
+    var orient = lay.W >= lay.H ? "landscape" : "portrait";
+    var im = bgImgs[w.id] && bgImgs[w.id][orient];
+    if (im && im.complete && im.naturalWidth) {
+      var sc = Math.max(lay.W / im.naturalWidth, lay.H / im.naturalHeight);
+      var dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+      c.drawImage(im, (lay.W - dw) / 2, (lay.H - dh) / 2, dw, dh);
+    } else {
+      var g = c.createLinearGradient(0, 0, 0, lay.H);
+      g.addColorStop(0, w.bg.fallback[0]); g.addColorStop(0.6, w.bg.fallback[1]); g.addColorStop(1, w.bg.fallback[2]);
+      c.fillStyle = g; c.fillRect(0, 0, lay.W, lay.H);
+    }
+    var mb = lay.meterBox;
+    c.fillStyle = w.meterBand;
+    W.helpers.rr(c, mb.x, mb.y, mb.w, mb.h, 18); c.fill();
+    w.ambient(c, lay, t, calm);
+  }
 
   // ---------- state ----------
   var world = W.byId.garden;
@@ -154,7 +195,6 @@
     var bottom = ch - 14;
     o.r = r;
     o.collectorTop = bottom - colH;
-    o.groundY = o.collectorTop - 22;
     o.collectors = lv.values.map(function (v, i) {
       var x = x0 + i * (bw + gapB), y = o.collectorTop;
       var k = { index: i, value: v, x: x, y: y, w: bw, h: colH };
@@ -188,6 +228,8 @@
       o.meterRows.push({ x0: sx0 - unit * 0.5, x1: sx0 + width + unit * 0.5, y0: y0, sag: 1 });
     }
     var meterBottom = 14 + rows * rowH;
+    o.meterBox = { x: Math.min.apply(null, o.meterRows.map(function (m) { return m.x0; })) - 10, y: -24, w: 0, h: meterBottom + 22 };
+    o.meterBox.w = Math.max.apply(null, o.meterRows.map(function (m) { return m.x1; })) + 10 - o.meterBox.x;
     o.launcher = { x: cw / 2, y: meterBottom + 46, s: 26 };
 
     // peg field
@@ -299,6 +341,8 @@
     shownScore = 0;
     banner.hidden = true;
     banner.classList.remove("show");
+    unlockEl.hidden = true;
+    unlockEl.classList.remove("show");
     hintBtn.hidden = true;
     msg.textContent = ASK;
     levelUpBtn.hidden = true;
@@ -490,24 +534,50 @@
     var T = problem.total;
     shownScore = T; scoreCount.textContent = String(T);
     var ts = terms();
-    banner.innerHTML = ts.map(function (v) { return '<span class="eq-part"><b>' + v + '</b></span>'; }).join('<span class="eq-op">+</span>') +
-      '<span class="eq-op">=</span><span class="eq-part eq-total"><b>' + T + '</b></span>';
+    var plist = PRAISE[world.id] || PRAISE.garden;
+    var praise = plist[praiseTurn++ % plist.length];
+    banner.innerHTML = '<p class="praise">' + praise + '</p><div class="eq-row">' +
+      ts.map(function (v) { return '<span class="eq-part"><b>' + v + '</b></span>'; }).join('<span class="eq-op">+</span>') +
+      '<span class="eq-op">=</span><span class="eq-part eq-total"><b>' + T + '</b></span></div>';
     banner.hidden = false;
     void banner.offsetWidth;
     banner.classList.add("show");
-    say(ts.join(" plus ") + " makes " + T + "!");
+    say(praise + " " + ts.join(" plus ") + " makes " + T + "!");
     eqSmall.textContent = grouped() + " = " + T;
     var solved = progress.solved[level.id] = (progress.solved[level.id] || 0) + 1;
     save("solved2", progress.solved);
     var next = level.id + 1;
+    var opened = false;
     if (solved >= SOLVES_TO_UNLOCK && next <= LEVELS.length && progress.unlocked < next) {
       progress.unlocked = next; save("unlocked2", next);
+      opened = true;
     }
+    celebrate(opened ? next : 0);
     levelUpBtn.hidden = !(next <= progress.unlocked && next <= LEVELS.length);
     $("level-up-label").textContent = "Level " + next;
     setPhase("solved");
     later(function () { banner.classList.remove("show"); }, 3000);
     later(function () { banner.hidden = true; }, 3500);
+  }
+
+  // A short, non-blocking celebration on every right answer; a bigger one when a level opens.
+  function celebrate(openedLevel) {
+    var rcS = stage.getBoundingClientRect();
+    var kind = BDFx.celebrate(openedLevel ? "unlock" : null, {
+      calm: settings.calm, big: !!openedLevel, world: world.id,
+      bottom: rcS.height * 0.62,
+      ball: function (c, x, y, r) { world.ball(c, x, y, r, true); }
+    });
+    S.fanfare(kind, world.id);
+    if (openedLevel) {
+      $("unlock-label").textContent = "Level " + openedLevel + " is open!";
+      unlockEl.hidden = false;
+      void unlockEl.offsetWidth;
+      unlockEl.classList.add("show");
+      say("Level " + openedLevel + " is open!");
+      later(function () { unlockEl.classList.remove("show"); }, 2800);
+      later(function () { unlockEl.hidden = true; }, 3300);
+    }
   }
 
   // ---------- input on the board ----------
@@ -550,7 +620,7 @@
     var c = ctx;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     var calm = settings.calm;
-    world.background(c, L, clock, calm);
+    drawBackground(c, world, L, clock, calm);
     L.meterRows.forEach(function (g) { world.garland(c, { garland: g }); });
     L.targets.forEach(function (t, i) {
       var on = lit[i] != null;
@@ -698,7 +768,7 @@
       var c = cv.getContext("2d");
       c.setTransform(d * cssW / pw, 0, 0, d * cssW / pw, 0, 0);
       var pl = layout(pw, ph, lv);
-      w.background(c, pl, 0, true);
+      drawBackground(c, w, pl, 0, true);
       pl.meterRows.forEach(function (g) { w.garland(c, { garland: g }); });
       pl.targets.forEach(function (t, i) { w.target(c, t.x, t.y, pl.targetSize, i < Math.round(pl.targets.length * 0.6), 1, ""); });
       w.launcher(c, pl, 0.5);
@@ -739,6 +809,7 @@
   $("calm-btn").addEventListener("click", function () { settings.calm = !settings.calm; save("calm", settings.calm); S.tap(); syncToggles(); });
   window.addEventListener("resize", function () { if (phase !== "menu") resize(); else renderPreviews(); });
 
+  loadBackgrounds();
   syncToggles();
   renderLevels();
   renderPreviews();
@@ -767,6 +838,11 @@
         meter: L ? L.targets.length : 0,
         choices: Array.prototype.map.call(tilesEl.querySelectorAll(".tile"), function (t) { return Number(t.getAttribute("data-n")); }),
         question: msg.textContent,
+        fx: BDFx.state(),
+        praise: (banner.querySelector(".praise") || {}).textContent || "",
+        unlockShown: !unlockEl.hidden,
+        bgReady: W.list.map(function (w) { return bgReady(w.id, "landscape") && bgReady(w.id, "portrait"); }),
+        orient: L ? (L.W >= L.H ? "landscape" : "portrait") : null,
         r: L && L.r,
         balls: balls.map(function (b) { return { x: Math.round(b.x), y: Math.round(b.y), k: b.basket, m: b.marked }; })
       };

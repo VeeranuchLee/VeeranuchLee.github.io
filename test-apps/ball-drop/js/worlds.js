@@ -80,11 +80,7 @@
     c.fillStyle = g;
     c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
   }
-  // Seeded noise so painted details stay put between frames.
-  function seeded(seed) {
-    var s = seed % 2147483647; if (s <= 0) s += 2147483646;
-    return function () { s = s * 16807 % 2147483647; return (s - 1) / 2147483646; };
-  }
+
 
   // Every ball carries a star mark so it reads as a game piece against any background.
   function markStar(c, x, y, r) {
@@ -162,69 +158,23 @@
     route: { arc: 1, speed: 1, sway: 0, stagger: 0.34 },
     theme: { dock: "#21324f", dockInk: "#fff4dc", tile: "#fff6e3", tileInk: "#3b2a1f", accent: "#ffb347", page: "#1c2a44" },
 
-    background: function (c, L, t, calm) {
-      var W = L.W, H = L.H;
-      var sky = c.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, "#26315f");
-      sky.addColorStop(0.42, "#5d4f8f");
-      sky.addColorStop(0.68, "#d98f86");
-      sky.addColorStop(0.8, "#f4c38c");
-      c.fillStyle = sky; c.fillRect(0, 0, W, H);
-      var rnd = seeded(7);
-      // stars
-      for (var i = 0; i < 40; i++) {
-        var sx = rnd() * W, sy = rnd() * H * 0.4;
-        var tw = calm ? 0.6 : 0.4 + 0.4 * Math.sin(t * 1.5 + i);
-        c.fillStyle = "rgba(255,248,220," + tw.toFixed(2) + ")";
-        c.beginPath(); c.arc(sx, sy, 1 + rnd() * 1.4, 0, TAU); c.fill();
-      }
-      // moon
-      // moon sits below the score meter, at the side, clear of the pegs' middle
-      var my = (L.launcher ? L.launcher.y : H * 0.2) + 6, mx = W * 0.92;
-      glow(c, mx, my, 60, "rgba(255,240,200,A)", 0.35);
-      c.fillStyle = "#fff3d1"; c.beginPath(); c.arc(mx, my, 18, 0, TAU); c.fill();
-      // hills
-      var hy = L.groundY - H * 0.12;
-      c.fillStyle = "#56609a";
-      c.beginPath(); c.moveTo(0, hy);
-      for (var x = 0; x <= W; x += W / 6) c.quadraticCurveTo(x + W / 12, hy - 40 - rnd() * 40, x + W / 6, hy);
-      c.lineTo(W, H); c.lineTo(0, H); c.fill();
-      c.fillStyle = "#3d6b5e";
-      c.beginPath(); c.moveTo(0, hy + 40);
-      for (x = 0; x <= W; x += W / 4) c.quadraticCurveTo(x + W / 8, hy - 10 - rnd() * 30, x + W / 4, hy + 40);
-      c.lineTo(W, H); c.lineTo(0, H); c.fill();
-      // ground
-      var gr = c.createLinearGradient(0, L.groundY, 0, H);
-      gr.addColorStop(0, "#4f8a5b"); gr.addColorStop(1, "#2f5e43");
-      c.fillStyle = gr;
-      c.beginPath(); c.moveTo(0, L.groundY + 10);
-      c.quadraticCurveTo(W * 0.5, L.groundY - 18, W, L.groundY + 10);
-      c.lineTo(W, H); c.lineTo(0, H); c.fill();
-      // little flowers outside the counting zones
-      for (i = 0; i < 26; i++) {
-        var fx = rnd() * W, fy = L.groundY + 8 + rnd() * (H - L.groundY - 10);
-        if (L.inCountZone(fx, fy, 12)) continue;
-        var col = ["#ffd6e8", "#fff1a8", "#d8c8ff", "#ffffff"][i % 4];
-        for (var p = 0; p < 5; p++) {
-          c.fillStyle = col;
-          c.beginPath(); c.arc(fx + Math.cos(p * TAU / 5) * 4, fy + Math.sin(p * TAU / 5) * 4, 3.2, 0, TAU); c.fill();
-        }
-        c.fillStyle = "#f2a33a"; c.beginPath(); c.arc(fx, fy, 2.4, 0, TAU); c.fill();
-      }
-      // corner foliage (painted detail outside the counting zones)
-      leaf(c, -20, H * 0.55, W * 0.16, 36, -0.5, "#2f6b4f", "rgba(180,230,190,0.35)");
-      leaf(c, -10, H * 0.62, W * 0.13, 30, -0.1, "#3e8a5f", "rgba(180,230,190,0.35)");
-      leaf(c, W + 20, H * 0.55, W * 0.16, 36, Math.PI + 0.5, "#2f6b4f", "rgba(180,230,190,0.35)");
-      leaf(c, W + 10, H * 0.62, W * 0.13, 30, Math.PI + 0.1, "#3e8a5f", "rgba(180,230,190,0.35)");
-      // ambient fireflies in the sky only (never over the count)
-      if (!calm) {
-        for (i = 0; i < 9; i++) {
-          var ax = (i * 137 + t * 14 * (i % 2 ? 1 : -1)) % W; if (ax < 0) ax += W;
-          var ay = L.pegTop + 30 + Math.sin(t * 0.7 + i) * 26 + (i % 3) * 30;
-          if (ay > L.collectorTop - 30) continue;
-          var a = 0.25 + 0.25 * Math.sin(t * 3 + i * 2);
-          glow(c, ax, ay, 10, "rgba(255,230,120,A)", a);
-        }
+    // Painted plate (Grok image_gen, 2026-12-06; ART-PROVENANCE.md). The game picks the
+    // orientation that matches the board and cover-fits it.
+    bg: {
+      landscape: "assets/backgrounds/lantern-garden-landscape.webp",
+      portrait: "assets/backgrounds/lantern-garden-portrait.webp",
+      fallback: ["#3b3a7a", "#b98aa8", "#6f9a6a"]
+    },
+    // a soft band behind the score meter so its lanterns read apart from the painted ones
+    meterBand: "rgba(30,22,64,0.55)",
+    // ambient: a few drifting fireflies, never over the baskets
+    ambient: function (c, L, t, calm) {
+      if (calm) return;
+      for (var i = 0; i < 9; i++) {
+        var ax = (i * 137 + t * 14 * (i % 2 ? 1 : -1)) % L.W; if (ax < 0) ax += L.W;
+        var ay = L.pegTop + 30 + Math.sin(t * 0.7 + i) * 26 + (i % 3) * 30;
+        if (ay > L.collectorTop - 30) continue;
+        glow(c, ax, ay, 10, "rgba(255,230,120,A)", 0.25 + 0.25 * Math.sin(t * 3 + i * 2));
       }
     },
 
@@ -343,64 +293,20 @@
     route: { arc: 0.75, speed: 1.3, sway: 7, stagger: 0.42 },
     theme: { dock: "#11466b", dockInk: "#eafcff", tile: "#f2fdff", tileInk: "#163a52", accent: "#ff9db5", page: "#0e3a5a" },
 
-    background: function (c, L, t, calm) {
-      var W = L.W, H = L.H;
-      var sea = c.createLinearGradient(0, 0, 0, H);
-      sea.addColorStop(0, "#8be6ea"); sea.addColorStop(0.35, "#3fb5cf"); sea.addColorStop(1, "#1a5f90");
-      c.fillStyle = sea; c.fillRect(0, 0, W, H);
-      // light rays
-      for (var i = 0; i < 5; i++) {
-        var rx = W * (0.12 + i * 0.2) + (calm ? 0 : Math.sin(t * 0.3 + i) * 14);
-        var rg = c.createLinearGradient(0, 0, 0, H * 0.8);
-        rg.addColorStop(0, "rgba(255,255,255,0.22)"); rg.addColorStop(1, "rgba(255,255,255,0)");
-        c.fillStyle = rg;
-        c.beginPath(); c.moveTo(rx - 18, 0); c.lineTo(rx + 22, 0); c.lineTo(rx + 90, H * 0.8); c.lineTo(rx + 10, H * 0.8); c.fill();
-      }
-      var rnd = seeded(11);
-      // sand
-      var sy = L.groundY;
-      var sg = c.createLinearGradient(0, sy, 0, H);
-      sg.addColorStop(0, "#f6e2ae"); sg.addColorStop(1, "#d8b77a");
-      c.fillStyle = sg;
-      c.beginPath(); c.moveTo(0, sy + 14);
-      c.quadraticCurveTo(W * 0.3, sy - 10, W * 0.55, sy + 6);
-      c.quadraticCurveTo(W * 0.8, sy + 18, W, sy);
-      c.lineTo(W, H); c.lineTo(0, H); c.fill();
-      c.strokeStyle = "rgba(180,140,80,0.35)"; c.lineWidth = 2;
-      for (i = 0; i < 14; i++) {
-        var px = rnd() * W, py = sy + 20 + rnd() * (H - sy - 24);
-        if (L.inCountZone(px, py, 20)) continue;
-        c.beginPath(); c.arc(px, py, 10 + rnd() * 10, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
-      }
-      // seaweed at the edges, swaying
-      function weed(x0, h, col, ph) {
-        c.strokeStyle = col; c.lineWidth = 9; c.lineCap = "round";
-        c.beginPath(); c.moveTo(x0, H);
-        for (var k = 1; k <= 6; k++) {
-          var sw = calm ? 0 : Math.sin(t * 1.2 + ph + k * 0.6) * 6 * k / 6;
-          c.lineTo(x0 + Math.sin(k * 1.3 + ph) * 10 + sw, H - h * k / 6);
-        }
-        c.stroke();
-      }
-      weed(14, H * 0.5, "#2e8a68", 0); weed(34, H * 0.38, "#3fa77c", 1); weed(W - 16, H * 0.5, "#2e8a68", 2); weed(W - 38, H * 0.36, "#3fa77c", 3);
-      // coral clusters in the bottom corners
-      function coral(x0, y0, s, col) {
-        c.strokeStyle = col; c.lineCap = "round";
-        (function br(x, y, a, len, wdt, d) {
-          var x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len;
-          c.lineWidth = wdt; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke();
-          if (d > 0) { br(x2, y2, a - 0.45, len * 0.72, wdt * 0.72, d - 1); br(x2, y2, a + 0.4, len * 0.7, wdt * 0.72, d - 1); }
-        })(x0, y0, -Math.PI / 2, s, s * 0.32, 3);
-      }
-      coral(W * 0.035, H, 40, "#ff8fa3"); coral(W * 0.965, H, 44, "#ffb36b");
-      // ambient bubbles rising at the edges
-      if (!calm) {
-        for (i = 0; i < 10; i++) {
-          var bx = (i % 2 ? W - 60 : 60) + Math.sin(t + i) * 10 + (i % 3) * 12;
-          var by = H - ((t * 40 + i * 83) % (H * 0.9));
-          c.strokeStyle = "rgba(255,255,255,0.5)"; c.lineWidth = 1.5;
-          c.beginPath(); c.arc(bx, by, 3 + (i % 3) * 2, 0, TAU); c.stroke();
-        }
+    bg: {
+      landscape: "assets/backgrounds/coral-lagoon-landscape.webp",
+      portrait: "assets/backgrounds/coral-lagoon-portrait.webp",
+      fallback: ["#8be6ea", "#3fb5cf", "#e9dcae"]
+    },
+    meterBand: "rgba(255,255,255,0.38)",
+    // ambient: bubbles rising at the edges
+    ambient: function (c, L, t, calm) {
+      if (calm) return;
+      for (var i = 0; i < 10; i++) {
+        var bx = (i % 2 ? L.W - 60 : 60) + Math.sin(t + i) * 10 + (i % 3) * 12;
+        var by = L.H - ((t * 40 + i * 83) % (L.H * 0.9));
+        c.strokeStyle = "rgba(255,255,255,0.6)"; c.lineWidth = 1.5;
+        c.beginPath(); c.arc(bx, by, 3 + (i % 3) * 2, 0, TAU); c.stroke();
       }
     },
 

@@ -135,6 +135,38 @@
       tone({ type: "triangle", f: 392, dur: 0.22, gain: 0.09 });
       tone({ type: "triangle", f: 349, dur: 0.3, gain: 0.08, delay: 0.16 });
     },
-    hint: function () { if (enabled) tone({ f: 660, f2: 990, sweep: 0.2, dur: 0.3, gain: 0.08 }); }
+    hint: function () { if (enabled) tone({ f: 660, f2: 990, sweep: 0.2, dur: 0.3, gain: 0.08 }); },
+    // Celebration fanfares (round 3). Every one RISES and lands within about 1.5 s, like the
+    // maths apps' celebrate(): a short tune plus a scatter of band-passed sparkle noise.
+    fanfare: function (kind, world) {
+      if (!enabled) return;
+      var sparkle = function (n, start, gap) { for (var i = 0; i < n; i++) noise({ dur: 0.05, delay: start + i * gap, filter: "bandpass", freq: 3000 + Math.random() * 2600, q: 3, gain: 0.05 }); };
+      if (kind === "confetti") {
+        [0, 4, 7, 12, 16].forEach(function (st, i) { bell(st, i * 0.09, 0.12); });
+        sparkle(6, 0.1, 0.12);
+      } else if (kind === "burst" && world === "lagoon") {
+        for (var i = 0; i < 6; i++) tone({ f: 300 + i * 90, f2: 900 + i * 160, sweep: 0.08, dur: 0.12, gain: 0.12, delay: i * 0.1 });
+        bell(12, 0.65, 0.12); bell(16, 0.75, 0.1);
+      } else if (kind === "burst") {
+        [7, 9, 12, 14, 16, 19, 21].forEach(function (st, i) { bell(st, i * 0.07, 0.09); });
+        sparkle(5, 0.2, 0.1);
+      } else if (kind === "stars") {
+        [24, 21, 19, 16].forEach(function (st, i) { bell(st, i * 0.07, 0.08); });
+        [7, 12, 16, 19].forEach(function (st, i) { bell(st, 0.35 + i * 0.09, 0.12); });
+        sparkle(4, 0.3, 0.1);
+      } else if (kind === "bounce") {
+        [0, 4, 7, 12].forEach(function (st, i) {
+          var f = hz(st - 12);
+          tone({ type: "triangle", f: f * 1.6, f2: f, sweep: 0.12, dur: 0.18, gain: 0.14, delay: i * 0.16 });
+        });
+        bell(12, 0.7, 0.12);
+      } else if (kind === "unlock") {
+        [[0, 0], [4, 0.1], [7, 0.2], [12, 0.32], [7, 0.46], [12, 0.58], [16, 0.68], [12, 0.82]].forEach(function (n) { bell(n[0], n[1], 0.12); });
+        [12, 16, 19, 24].forEach(function (st, i) { bell(st, 0.9 + i * 0.08, 0.08); });
+        sparkle(8, 0.05, 0.13);
+      } else { // calm, calm-big: one soft chord
+        [0, 4, 7].forEach(function (st) { tone({ f: hz(st), dur: 1.1, gain: 0.06, attack: 0.08 }); });
+      }
+    }
   };
 })();
