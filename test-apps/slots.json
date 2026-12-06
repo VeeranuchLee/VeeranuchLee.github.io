@@ -1,13 +1,15 @@
 [
   {
     "path": "ball-drop",
-    "title": "Bounce & Count: first playable prototype",
+    "title": "Bounce & Count: scoring baskets (round 2)",
     "side": "experiment",
     "status": "your-turn",
-    "ask": "Launch a few rounds in both worlds: is the bounce short and fun, and can you count the two baskets easily?",
-    "note": "New addition game from your Ball Drop note. Tap Launch, the balls bounce into two baskets, then pick how many altogether from three numbers. Tap balls to mark them while counting; a wrong pick keeps the balls and offers a Hint. The right pick lights that many lanterns, then shows the sum. Up to 5 and Up to 10. Lantern Garden and Coral Lagoon use stand-in drawn art, not painted art yet, and there is no voice yet.",
-    "ready_for_you": "2026-12-05",
-    "staged": true
+    "ask": "Is it hard enough now? Try Level 1, then open Level 2 (three right answers) and see if the basket values make sense.",
+    "note": "Rebuilt from your feedback. Balls now bounce into a row of 3 to 5 baskets, each showing its points as a big number plus dots. Work out the score and pick it from three numbers. A wrong pick keeps the balls; Hint shows one basket at a time (2 x 5 = 10) with a running total. The right pick lights one lantern per point, then shows the sum. Four levels: baskets 1-2, 1-2-3, 1-2-5, 1-5-10; three right answers open the next. Still stand-in art and no voice.",
+    "ready_for_you": "2026-12-06",
+    "staged": true,
+    "answered": "2026-12-06",
+    "answer": "Round 1: \"it's too easy. i want it such that if it fall on different baskets, different score.\" Rebuilt as this round."
   },
   {
     "path": "dressup-hair",
