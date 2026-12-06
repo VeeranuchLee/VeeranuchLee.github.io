@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8efca">
+  <meta name="description" content="Help Kip gather sweets and bring a little quiet back to the Meadow.">
+  <title>Dewskip</title>
+  <link rel="stylesheet" href="./styles.css?v=7a8205aae-20261207052049">
+  <link rel="stylesheet" href="./cg-back.css?v=7a8205aae-20261207052049">
+</head>
+<body>
+  <a id="leave-app" class="cg-back" href="https://veeranuchlee.github.io/children-apps/" aria-label="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <button id="back" class="cg-back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+  <main>
+    <section id="title-screen" class="screen landing" aria-labelledby="title">
+      <div class="title-card">
+        <canvas id="portrait" width="252" height="192" aria-hidden="true"></canvas>
+        <h1 id="title">Dewskip</h1>
+        <p>Help Kip gather sweets and open the Meadow’s flower gates.</p>
+        <button id="play" class="primary" type="button">Play <span aria-hidden="true">›</span></button>
+      </div>
+      <button id="title-sound" type="button" class="top-setting setting" data-setting="sound" aria-pressed="true">Sound on</button>
+    </section>
+
+    <section id="select-screen" class="screen landing" aria-labelledby="select-title" hidden>
+      <div class="select-panel">
+        <header class="meadow-heading">
+          <h2 id="select-title" tabindex="-1">Meadow</h2>
+          <p id="world-flower"></p>
+        </header>
+        <div id="levels" aria-label="Meadow levels"></div>
+        <div id="worlds" aria-label="Coming soon"></div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen" aria-label="Meadow platformer" hidden>
+      <canvas id="field" tabindex="-1" aria-label="Playfield. Use arrow keys or A and D to run. Hold Space or Z to jump. Press X to zap."></canvas>
+      <div class="hud">
+        <div class="hud-main">
+          <span id="hearts" aria-label="3 hearts"></span>
+          <span id="sweets" class="hud-item"></span>
+          <span id="gate" class="hud-item"></span>
+        </div>
+        <div class="hud-extra">
+          <span id="drums" class="hud-item" hidden></span>
+          <span id="boost" class="hud-item" hidden></span>
+        </div>
+      </div>
+      <button id="pause" class="top-setting pause" type="button" aria-label="Pause">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 8v16m10-16v16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+      </button>
+      <p id="hint" class="hint" hidden></p>
+      <div id="controls" aria-label="Game controls">
+        <div id="run-controls" class="run-controls" role="group" aria-label="Run">
+          <button class="pad" data-key="left" type="button" aria-label="Run left"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m19 8-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="pad" data-key="right" type="button" aria-label="Run right"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m13 8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="action-controls" role="group" aria-label="Jump and zap">
+          <button class="pad zap" data-key="zap" type="button" aria-label="Zap"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M17 3c0 8 4 12 12 13-8 1-12 5-12 13-1-8-5-12-13-13 8-1 12-5 13-13Z" fill="currentColor"/></svg><span>Zap</span></button>
+          <button class="pad jump" data-key="jump" type="button" aria-label="Jump"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m8 17 8-8 8 8M16 9v14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jump</span></button>
+        </div>
+      </div>
+      <div class="scrim" id="turn-screen" hidden>
+        <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="turn-title">
+          <svg class="turn-icon" viewBox="0 0 96 72" aria-hidden="true"><rect x="30" y="6" width="36" height="54" rx="7" fill="none" stroke="#b9a3b8" stroke-width="4" stroke-dasharray="6 6"/><rect x="18" y="20" width="60" height="40" rx="7" fill="#fff3df" stroke="#78466a" stroke-width="4"/><path d="M74 14c8 4 12 10 12 18" fill="none" stroke="#2c694e" stroke-width="4" stroke-linecap="round"/><path d="m80 30 6 4 4-7" fill="none" stroke="#2c694e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h2 id="turn-title">Turn your iPad sideways</h2>
+          <p>Kip has more room to run.</p>
+          <button id="turn-ok" type="button" class="setting">Play this way</button>
+        </section>
+      </div>
+      <div class="scrim" id="pause-screen" hidden>
+        <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <h2 id="pause-title">Paused</h2>
+          <button id="resume" class="primary" type="button">Resume</button>
+          <button id="restart" type="button" class="setting">Restart level</button>
+          <button type="button" class="setting" data-setting="sound" aria-pressed="true">Sound on</button>
+          <button type="button" class="setting" data-setting="music" aria-pressed="true">Music on</button>
+          <button type="button" class="setting" data-setting="mirror" aria-pressed="false">Mirror controls off</button>
+          <button id="select-from-pause" type="button" class="setting">Level select</button>
+        </section>
+      </div>
+      <div class="scrim" id="finish-screen" hidden>
+        <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+          <h2 id="finish-title"></h2>
+          <p id="finish-summary"></p>
+          <button id="next" class="primary" type="button"></button>
+          <button id="replay" type="button" class="setting">Play again</button>
+          <button id="select-from-finish" type="button" class="setting">Level select</button>
+        </section>
+      </div>
+    </section>
+    <p id="live" class="sr" aria-live="polite"></p>
+  </main>
+  <script src="./tap-zoom-guard.js?v=7a8205aae-20261207052049"></script>
+  <script src="./audio-wake.js?v=7a8205aae-20261207052049"></script>
+  <script src="./js/levels.js?v=7a8205aae-20261207052049"></script>
+  <script src="./js/physics.js?v=7a8205aae-20261207052049"></script>
+  <script src="./js/art.js?v=7a8205aae-20261207052049"></script>
+  <script src="./js/sound.js?v=7a8205aae-20261207052049"></script>
+  <script src="./app.js?v=7a8205aae-20261207052049"></script>
+</body>
+</html>
