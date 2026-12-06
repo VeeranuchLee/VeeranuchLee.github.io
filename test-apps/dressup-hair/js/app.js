@@ -535,12 +535,7 @@ function buildColours() {
     }
   }
   refreshColours(true);
-  // bring the worn shade into view
-  const sel = shades.querySelector('[aria-pressed="true"]');
-  if (sel) {
-    const sr = shades.getBoundingClientRect(), br = sel.getBoundingClientRect();
-    shades.scrollLeft = Math.max(0, shades.scrollLeft + (br.left - sr.left) - sr.width / 2 + br.width / 2);
-  }
+  // every shade is on screen at once (the wall wraps), so there is nothing to scroll to
 }
 
 function refreshColours(repaintPatterns) {

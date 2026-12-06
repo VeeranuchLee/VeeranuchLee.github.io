@@ -186,25 +186,30 @@ button:active { transform: scale(0.95); }
 
 /* ---------- colour wall and patterns (inside the wardrobe, never over the doll) ---------- */
 #colours { flex: none; display: flex; flex-direction: column; gap: 8px; }
+/* Every colour is visible at once (owner, 2026-12-06: "why i only see 6 colors?"). The wall
+   wraps into rows instead of scrolling sideways behind a hidden scrollbar, where nothing told
+   a child the rest existed. Hair (21) keeps full 72 px swatches; the dress wall (24, plus its
+   pattern row) uses the 60 px floor so three rows fit the landscape wardrobe. */
 #shades {
-  display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
-  padding: 8px 10px; background: var(--panel); border-radius: 26px;
+  --sw: 72px;
+  display: grid; gap: 4px; justify-items: center; align-items: center;
+  grid-template-columns: repeat(auto-fill, minmax(var(--sw), 1fr));
+  padding: 6px; background: var(--panel); border-radius: 26px;
   box-shadow: inset 0 0 0 2px var(--panel-edge);
-  scrollbar-width: none;
 }
-#shades::-webkit-scrollbar { display: none; }
+#colours:not(.no-patterns) #shades { --sw: 60px; }
 .swatch {
-  width: var(--cell); height: var(--cell); flex: none; border-radius: 50%;
+  width: 100%; max-width: 72px; height: auto; aspect-ratio: 1; border-radius: 50%;
   border: 3px solid #fff; padding: 0; cursor: pointer;
   box-shadow: 0 3px 7px rgba(120, 60, 120, 0.22);
 }
-.swatch[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--pink), 0 0 14px 3px rgba(244, 143, 193, 0.6); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--pink), 0 0 12px 3px rgba(244, 143, 193, 0.6); }
 /* the hair wall's first swatch: her hairstyle's own colour, marked with a sparkle */
 .swatch.own { display: flex; align-items: center; justify-content: center; }
 .swatch.own svg { width: 58%; height: 58%; }
 #patterns { display: flex; justify-content: center; }
 .pattern {
-  width: var(--cell); height: var(--cell); flex: none; border: 0; background: none; padding: 4px; cursor: pointer;
+  width: var(--pat, var(--cell)); height: var(--pat, var(--cell)); flex: none; border: 0; background: none; padding: 4px; cursor: pointer;
 }
 .pattern canvas { width: 100%; height: 100%; border-radius: 18px; box-shadow: 0 3px 7px rgba(120, 60, 120, 0.2), 0 0 0 3px #fff; }
 .pattern[aria-pressed="true"] canvas { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--pink); }
@@ -243,6 +248,22 @@ button:active { transform: scale(0.95); }
   .tab { width: 88px; }
   #actions { padding-right: 40px; }
   .act { width: 96px; }
+}
+/* Short landscape (iPad 1024x768, laptops): with the whole colour wall showing, the
+   wardrobe needs its full height or the dress tiles shrink to a sliver. The five actions
+   move under the doll, centred, so they still keep clear of both bottom corners. */
+@media (orientation: landscape) and (max-height: 860px) {
+  #room {
+    grid-template-areas:
+      "top   ward"
+      "stage ward"
+      "acts  ward";
+  }
+  #actions { padding: 0 24px; gap: 8px; }
+  .act { width: 72px; height: 76px; }
+  .act .ico svg { width: 38px; height: 38px; }
+  .act .lbl { font-size: 12px; }
+  #colours { --pat: 64px; }
 }
 
 /* ---------- show time and fashion show: full screen, every control hidden ---------- */
