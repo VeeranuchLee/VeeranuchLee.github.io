@@ -320,6 +320,8 @@ window.PLAYROOM = {
       href: "../memory-echo/", tile: "./assets/memory-echo.webp", tone: ["#29a8df", "#1676a8", "#e8f8ff"] },
     { id: "number-lab", landmark: "arcade", name: "Number Lab", desc: "Match numbers and grow bigger pieces",
       href: "../number-lab/", tile: "./assets/number-lab.webp", tone: ["#2f8bd8", "#1c568f", "#edf7ff"] },
+    { id: "kingdom-chess", landmark: "arcade", name: "Kingdom Chess", desc: "Pick two kingdoms and play chess",   /* 2026-12-07: Cards only; the Puzzles room paints no chess board */
+      href: "../kingdom-chess/", tile: "./assets/kingdom-chess.webp", tone: ["#7a4a9e", "#4f2c6b", "#f4ecfa"] },
     { id: "flags", landmark: "world", name: "Flags", desc: "Explore flags and name the country",
       href: "../flags/", tile: "./assets/flags.webp", tone: ["#c0392b", "#8e2a20", "#fdecea"] },
     { id: "periodic-table", landmark: "science", name: "Periodic Table",

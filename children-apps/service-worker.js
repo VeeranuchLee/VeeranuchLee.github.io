@@ -162,8 +162,13 @@
  *                  the C-A-T letter blocks and the Homework Cards view (owner: "spelling
  *                  star -> approve to be on public. i think we can add to homework
  *                  section."). Its tile `assets/spelling-stars.webp` joins the shell.
+ *   v52 2026-12-07  Kingdom Chess (new app at /kingdom-chess/) joins the Puzzles area: the
+ *                  main Cards view and the Puzzles room's Cards view (the painted Puzzles
+ *                  room has no chess board, so it has no tap area). Owner note 2026-12-06:
+ *                  "Put the Chess app live on the public Children Games site." Its tile
+ *                  `assets/kingdom-chess.webp` is the app's own icon at 192px; it joins the shell.
  */
-const CACHE_NAME = "children-apps-v51";
+const CACHE_NAME = "children-apps-v52";
 
 /* Everything needed to render the hub with no network at all. Keep in step with
    index.html — a missing entry fails install and ships a broken offline page. */
@@ -196,6 +201,7 @@ const SHELL = [
   "./assets/october-homework.webp",
   "./assets/read-write.webp",
   "./assets/spelling-stars.webp",
+  "./assets/kingdom-chess.webp",
   "./playroom/playroom.css",
   "./playroom/playroom.js",
   "./cg-update.js",
