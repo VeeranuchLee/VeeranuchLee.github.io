@@ -55,6 +55,18 @@
         <g id="nails"></g>
         <g id="accessoryLayer" class="accessory-layer" aria-hidden="true"></g>
       </svg>
+      <div id="photoFlash" class="photo-flash" aria-hidden="true"></div>
+      <div class="photo-dock">
+        <p id="photoStatus" class="photo-status" role="status"></p>
+        <button id="takePhoto" class="action photo-camera" type="button" aria-label="Take photo">
+          <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" fill="currentColor"/><circle cx="12" cy="13.5" r="4.2" fill="#ad3576"/><circle cx="12" cy="13.5" r="2.5" fill="none" stroke="white" stroke-width="1"/></svg></span>
+          <small>Photo</small>
+        </button>
+        <button id="openAlbum" class="action photo-book" type="button" aria-haspopup="dialog">
+          <span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3" fill="currentColor"/><rect x="7" y="5" width="10" height="13" rx="2" fill="#d9cbff"/><path d="M12 15c-6-3.8-2.9-7.3 0-4.6 2.9-2.7 6 .8 0 4.6Z" fill="#ad3576"/></svg></span>
+          <small>Album</small>
+        </button>
+      </div>
       <div id="tapBurst" class="tap-burst" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c.7 6.2 3.8 9.3 10 10-6.2.7-9.3 3.8-10 10-.7-6.2-3.8-9.3-10-10 6.2-.7 9.3-3.8 10-10z" fill="currentColor"/></svg></div>
     </section>
 
@@ -67,11 +79,37 @@
       </div>
     </section>
   </main>
+  <dialog id="photoAlbum" class="photo-album" aria-labelledby="albumTitle">
+    <div class="album-layout">
+      <header class="album-header">
+        <button id="albumBack" class="cg-back" type="button" aria-label="Back to Nail Salon" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h1 id="albumTitle">My photo album</h1>
+        <span id="albumCount" class="album-count"></span>
+      </header>
+      <p id="albumStatus" class="album-status" role="status"></p>
+      <div id="albumGridPage" class="album-grid-page">
+        <p id="albumEmpty" class="album-empty" hidden>No photos yet. Tap Photo in the salon to take one!</p>
+        <div id="albumGrid" class="album-grid"></div>
+      </div>
+      <section id="albumPhotoView" class="album-photo-view" aria-label="Saved photo" hidden>
+        <img id="albumLargePhoto" alt="Your saved nail design">
+        <button id="albumDelete" class="album-control album-delete" type="button">Delete photo</button>
+        <div id="albumConfirm" class="album-confirm" hidden>
+          <p>Delete this photo?</p>
+          <button id="albumKeep" class="album-control" type="button">Keep it</button>
+          <button id="albumRemove" class="album-control album-delete" type="button">Yes, delete</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
   <audio id="clearVoice" src="./assets/audio/clear-confirmation.m4a" preload="auto" hidden></audio>
   <script src="./tap-zoom-guard.js"></script>
   <script src="./state-core.js"></script>
   <script src="./colour-wall.js"></script>
   <script src="./app.js"></script>
+  <script src="./photo-album.js"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js'));

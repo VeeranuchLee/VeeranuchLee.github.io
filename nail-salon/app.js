@@ -422,10 +422,28 @@
     }, 600);
   }
   function markFeedback(target){target.classList.remove('feedback');void target.offsetWidth;target.classList.add('feedback');}
-  function sound(){
-    try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(520,audio.currentTime);o.frequency.exponentialRampToValueAtTime(720,audio.currentTime+.07);g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.055,audio.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.11);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.12);}catch(_e){}
+  function sound(shutter = false) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume().catch(() => {});
+      const t = audio.currentTime;
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.type = shutter ? 'triangle' : 'sine';
+      oscillator.frequency.setValueAtTime(shutter ? 1200 : 520, t);
+      oscillator.frequency.exponentialRampToValueAtTime(shutter ? 190 : 720, t + .07);
+      gain.gain.setValueAtTime(.0001, t);
+      gain.gain.exponentialRampToValueAtTime(.055, t + (shutter ? .003 : .012));
+      gain.gain.exponentialRampToValueAtTime(.0001, t + (shutter ? .075 : .11));
+      oscillator.connect(gain).connect(audio.destination);
+      oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+      oscillator.start();
+      oscillator.stop(t + .12);
+    } catch (_) { /* The salon also works without audio. */ }
   }
-  document.addEventListener('click',e=>{
+  document.querySelector('#takePhoto').addEventListener('nail-shutter', () => sound(true));
+  document.addEventListener('click', e => {
+    if (e.target.closest('#takePhoto, #photoAlbum')) return;
     sound();markFeedback(e.target.closest('button')||e.target);
     const burst=document.querySelector('#tapBurst');
     burst.style.left=`${Math.min(innerWidth-50,e.clientX)}px`;

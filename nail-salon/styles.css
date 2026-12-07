@@ -264,3 +264,46 @@ html.wall-open,html.wall-open body{overflow:hidden}
 @keyframes tray-point{0%,100%{box-shadow:0 7px 22px #964b8030,0 0 0 0 #ef5bab00}40%{box-shadow:0 7px 22px #964b8030,0 0 0 7px #ef5bab99}}
 .tray-wrap.point-here .tray{animation:tray-point .8s ease-out}
 @media (prefers-reduced-motion:reduce){.tray-wrap.point-here .tray{box-shadow:0 7px 22px #964b8030,0 0 0 6px #ef5bab99}}
+
+/* Photo controls sit opposite My nails, clear of the wrist and tray. */
+.photo-dock{position:absolute;z-index:5;right:12px;bottom:12px;display:flex;gap:8px}
+/* tap-zoom-guard.js re-delivers a quick second tap with elementFromPoint(...).click(), and
+   an SVG icon has no click(): a fast second tap on the camera's drawing was lost. Let the
+   hit test land on the button itself. */
+.photo-dock button *,.photo-album button *{pointer-events:none}
+.photo-camera{background:linear-gradient(#d94c98,#ad3576)}
+.photo-book{background:linear-gradient(#937de9,#6d51bd)}
+.photo-status{position:absolute;right:0;bottom:100%;width:max-content;max-width:min(230px,62vw);margin:0 0 8px;border-radius:16px;padding:8px 12px;background:#fff8fd;box-shadow:0 3px 10px #99547838;font-size:15px;font-weight:800}
+.photo-status:empty,.album-status:empty{display:none}
+.photo-flash{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;background:#fff}
+.photo-flash.shutter{animation:photo-flash 260ms ease-out}
+@keyframes photo-flash{0%{opacity:.5}100%{opacity:0}}
+@media (max-width:700px) and (orientation:portrait){
+  .photo-dock{top:10px;right:8px;bottom:auto;flex-direction:column}
+  .photo-status{top:100%;bottom:auto;margin:8px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .photo-flash.shutter{animation:none}
+  .photo-camera:disabled{opacity:.72}
+}
+
+.photo-album{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;background:radial-gradient(ellipse at top,#fcf3ff,#ffe4ef);overflow:hidden}
+.album-layout{height:100%;display:flex;flex-direction:column;align-items:stretch;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.album-header{position:relative;display:grid;place-items:center;min-height:72px;padding:0 76px}
+.album-header .cg-back{position:absolute;top:4px;left:4px;width:64px;height:64px}
+.album-header h1{margin:0;text-align:center;color:#73428a;font-size:clamp(20px,4vw,34px)}
+.album-count{position:absolute;right:8px;font-weight:800;font-size:14px}
+.album-status,.album-empty{text-align:center;margin:10px auto;font-weight:750}
+.album-status{padding:8px 12px;border-radius:16px;background:#fff8fd}
+.album-grid-page{overflow:auto;flex:1;min-height:0}
+.album-grid{max-width:860px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(148px,40vw),1fr));gap:16px;padding:12px}
+.album-thumbnail{min-width:64px;min-height:64px;aspect-ratio:4 / 5;border:0;padding:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 5px 14px #99547838;cursor:pointer}
+.album-thumbnail img{width:100%;height:100%;display:block;object-fit:cover}
+.album-photo-view{display:flex;flex:1;min-height:0;flex-direction:column;align-items:center;gap:8px;padding:8px;overflow:auto}
+.album-photo-view img{flex:1;min-height:100px;max-width:100%;width:100%;object-fit:contain}
+.album-control{min-width:64px;min-height:64px;border:2px solid white;border-radius:18px;padding:0 16px;background:#6d51bd;color:white;font:inherit;font-weight:800;cursor:pointer}
+.album-delete{background:#ad3576}
+.album-confirm{text-align:center}
+.album-confirm p{margin:0 0 6px;font-weight:800}
+.album-control:focus-visible,.album-thumbnail:focus-visible,.photo-dock button:focus-visible{outline:3px solid #5a3079;outline-offset:3px}
+.photo-album [hidden]{display:none}
