@@ -1,5 +1,15 @@
 [
   {
+    "path": "nail-competition",
+    "title": "Nail Salon: the Nail Show competition with Luma the judge",
+    "side": "experiment",
+    "status": "your-turn",
+    "ask": "Play one show: tap Show, pick a theme, light all three pictures, tap I'm ready. Did the judge, Pip and the prize feel right?",
+    "note": "From your 2026-12-07 request. Luma the cat judge picks from ten theme cards; the card stays beside the hand and its three pictures light up as you match them. Pip the bunny shows a hand too. All three lit wins a trophy and a new polish; matching Pip means both get trophies; fewer gets a gentle hint, Try again, or a pearl. No timer, no losing. Luma speaks (Alice voice). Prizes here are kept apart from the live salon.",
+    "ready_for_you": "2026-12-07",
+    "staged": true
+  },
+  {
     "path": "dewskip",
     "title": "Dewskip: flower-land run-and-jump game (new)",
     "side": "candidate",
@@ -22,12 +32,13 @@
     "path": "nail-photos",
     "title": "Nail Salon: take photos of your nails and keep them in an album",
     "side": "experiment",
-    "status": "waiting-release",
+    "status": "retired",
     "note": "From your note \"Save nail photos\". Photo (camera, bottom right) snaps the hand with a flash and a click; Album shows a grid, tap one to see it big, Delete asks Keep it / Yes, delete. Up to 30 photos stay on this iPad only. This test copy keeps its own album, separate from the live salon.",
     "ready_for_you": "2026-12-07",
     "staged": true,
     "answered": "2026-12-07",
-    "answer": "Owner: \"photo works, put on live pls\" -- Nail Salon v15 is waiting for publish approval."
+    "answer": "Owner: \"photo works, put on live pls\" -- shipped in Nail Salon v15 (2026-12-07).",
+    "archived": true
   },
   {
     "path": "ball-drop",
@@ -606,11 +617,13 @@
     "thumb": "thumbs/kingdom-chess.webp",
     "title": "Kingdom Chess",
     "side": "candidate",
-    "status": "your-turn",
-    "ask": "Choose With a helper > Tutor: does Hoot's step-by-step coaching help, and do the new mode pictures look right?",
+    "status": "retired",
     "note": "Tutor is the new default helper: shows every legal move (captures in red rings), coaches before each move, explains its own moves slowly; Hoot's lines show as text bubbles until voice is approved. New painted With a friend / With a helper pictures. Also fixed from the 29 Oct bug hunt: a finished draw can no longer be played on through See board. 15 Nov: on an upright iPad the board used to cover Hoot's coaching card, so no coaching showed; the card now sits under the board. Sideways on a short screen the Book and Learn buttons no longer drop off the bottom, a first wrong tap now answers, and the white box behind the board frame is gone. A helper played eight coached moves at three sizes: the coach text changed and stayed visible each step.",
     "ready_for_you": "2026-10-31",
-    "staged": true
+    "staged": true,
+    "archived": true,
+    "answered": "2026-12-07",
+    "answer": "Kingdom Chess went public (PR #1670) and shipped in the 2026-12-07 release."
   },
   {
     "path": "word-book-poster-words",
