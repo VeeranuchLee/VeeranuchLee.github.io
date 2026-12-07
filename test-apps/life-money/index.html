@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6b4423">
+  <meta name="description" content="Baht Life is a Thai personal-finance life simulation for teens and adults. A teaching ledger, not advice.">
+  <title>Baht Life</title>
+  <link rel="stylesheet" href="./cg-back.css?v=78f11fd2e-20261207125318">
+  <link rel="stylesheet" href="./styles.css?v=78f11fd2e-20261207125318">
+</head>
+<body>
+  <a id="leave-app" class="cg-back" href="https://veeranuchlee.github.io/children-apps/" aria-label="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <button id="step-back" class="cg-back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+  <header class="mast">
+    <span class="cg-back-slot" aria-hidden="true"></span>
+    <h1 class="brand">Baht Life</h1>
+  </header>
+
+  <div class="top-tools">
+    <button id="books-btn" class="tool" type="button" data-act="books" aria-pressed="false" aria-label="Books mode off" title="Books mode shows the tax formulas">Books</button>
+    <button id="sound-btn" class="tool" type="button" data-act="sound" aria-pressed="false" aria-label="Sound off">Sound</button>
+  </div>
+
+  <main id="app" class="app"></main>
+
+  <nav id="tabs" class="tabs" hidden aria-label="Life sections">
+    <button type="button" data-act="tab" data-id="card">Life</button>
+    <button type="button" data-act="tab" data-id="work">Work</button>
+    <button type="button" data-act="tab" data-id="money">Money</button>
+    <button type="button" data-act="tab" data-id="invest">Invest</button>
+    <button type="button" data-act="tab" data-id="choices">Choices</button>
+    <button type="button" data-act="tab" data-id="year">Year</button>
+  </nav>
+
+  <p id="toast" class="toast" hidden role="status"></p>
+
+  <script src="./tap-zoom-guard.js?v=78f11fd2e-20261207125318"></script>
+  <script src="./audio-wake.js?v=78f11fd2e-20261207125318"></script>
+  <script type="module" src="./ui/app.js?v=78f11fd2e-20261207125318"></script>
+</body>
+</html>
