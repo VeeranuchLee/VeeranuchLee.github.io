@@ -29,6 +29,7 @@ let speed = 0;
 let tab = "today";
 let books = "accrual";
 let sheet = null;
+let pendingMonthSheet = false;
 let timer = 0;
 
 const wideQuery = window.matchMedia("(min-aspect-ratio: 3/2)");
@@ -96,9 +97,11 @@ function step(manual) {
   if (ended) {
     sheet = { type: "end" };
     setSpeed(0);
-  } else if (start % 30 === 0 && start > 0 && state.closedMonths.length && !sheet) {
+  } else if (start % 30 === 0 && start > 0 && state.closedMonths.length) {
     // The month closes before the next month opens, so the sheet shows the finished month.
-    sheet = { type: "month" };
+    // If another sheet is open, queue the statement instead of dropping it (GLM review 2026-12-07).
+    if (sheet) pendingMonthSheet = true;
+    else sheet = { type: "month" };
     setSpeed(0);
   }
   if (waitingChoice() || state.lost || ended) setSpeed(0);
@@ -110,6 +113,7 @@ function startScenario(id, tutorial) {
   const scenario = getScenario(id);
   const seed = (Date.now() >>> 0) % 1000000 || 1207;
   state = createGame({ scenario: scenario.id, tutorial: !!tutorial, seed });
+  pendingMonthSheet = false;
   speed = 0;
   setSpeed(0);
   tab = "today";
@@ -121,6 +125,7 @@ function startScenario(id, tutorial) {
 }
 
 function paint() {
+  if (!sheet && pendingMonthSheet && state && !state.lost) { sheet = { type: "month" }; pendingMonthSheet = false; }
   const menu = document.getElementById("menu");
   const play = document.getElementById("play");
   const leave = document.getElementById("leave-app");

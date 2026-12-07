@@ -1686,6 +1686,7 @@ function monthHoldings(state) {
         if (h.lifeMonths <= 0) {
           h.units = 0;
           h.wiped = true;
+          h.alive = false;
           state.pendingDebrief = SCAM_DEBRIEF;
           log(state, "The note stopped", "Payments ended.");
           state.eventLog[0].debrief = SCAM_DEBRIEF;

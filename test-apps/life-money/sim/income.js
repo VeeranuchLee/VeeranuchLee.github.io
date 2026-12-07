@@ -303,7 +303,7 @@ export function hustleMonth(state, hustle, monthIndex) {
   if (def.needs === "motorcycle" && !state.hasMotorcycle) return 0;
   const inf = inflation(state);
   const pts = hustle.points;
-  if (state.sickMonths > 0 && monthIndex === state._sickMonth) return 0;
+  if (state.sickMonths > 0) return 0; // a sick month loses the hustle too (GLM review 2026-12-07)
   let pay = 0;
   if (hustle.id === "creator") {
     pay = creatorMonthly(state, pts) / inf;
