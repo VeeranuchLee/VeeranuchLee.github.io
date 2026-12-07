@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kingdom Chess</title>
+<meta name="theme-color" content="#f9efd9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kingdom Chess">
+<link rel="icon" href="./art/runtime/icon/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./art/runtime/icon/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./css/chess.css">
+<!-- The shared way-out button (INTERACTION-DIRECTION.md "The way out"); linked last so no app rule restyles it. -->
+<link rel="stylesheet" href="./cg-back.css">
+</head>
+<body>
+<main id="app"><p class="loading">Opening the castle gates…</p></main>
+<div id="promotion" class="modal" hidden></div>
+<div id="tutorial" class="modal lesson-modal" hidden></div>
+<div id="handbook" class="modal handbook-modal" hidden></div>
+<script src="./safe-storage.js"></script>
+<script src="./js/tap-zoom-guard.js"></script>
+<script src="./js/chess-engine.js"></script>
+<script src="./js/chess-ai.js"></script>
+<script src="./js/icons.js"></script>
+<script src="./js/kingdoms.js"></script>
+<script src="./js/piece-art.js"></script>
+<script src="./js/chess-sound.js"></script>
+<script src="./js/tutorial.js"></script>
+<script src="./js/guided-game.js"></script>
+<script src="./js/handbook.js"></script>
+<script src="./js/chess-app.js"></script>
+<!-- Shared self-update script (shared/update/README.md), byte-identical copy. -->
+<script src="./cg-update.js" defer></script>
+</body>
+</html>
