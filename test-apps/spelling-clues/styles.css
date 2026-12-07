@@ -45,8 +45,8 @@
    images are runtime-cached, not precached, so the very first load paints the
    gradient and the app must look finished without them. */
 body::before{content:'';position:fixed;inset:0;z-index:-1;background:center/cover no-repeat;transition:opacity .4s}
-body.scene-reef::before{background-image:url(assets/mermaid/bg-reef.webp?v=1d5691e98-20261207002320)}
-body.scene-hall::before{background-image:url(assets/mermaid/bg-hall.webp?v=1d5691e98-20261207002320)}
+body.scene-reef::before{background-image:url(assets/mermaid/bg-reef.webp?v=20261207b)}
+body.scene-hall::before{background-image:url(assets/mermaid/bg-hall.webp?v=20261207b)}
 /* The card is the answer's ground and stays near-opaque: a painted reef behind
    letter slots is exactly the contrast the child cannot afford to lose. */
 .card{background:#fffffff2;border-color:#ffffffb0}
@@ -325,8 +325,8 @@ body.wlock #app>.top{flex:0 0 auto}
 .greset:active{color:#8a93a0}
 
 /* Princess world (2026-12-03): the castle backgrounds take the place of the hall and reef. */
-body.world-princess.scene-hall::before{background-image:url(assets/princess/bg-castle-hall.webp?v=1d5691e98-20261207002320)}
-body.world-princess.scene-reef::before{background-image:url(assets/princess/bg-castle-garden.webp?v=1d5691e98-20261207002320)}
+body.world-princess.scene-hall::before{background-image:url(assets/princess/bg-castle-hall.webp?v=20261207b)}
+body.world-princess.scene-reef::before{background-image:url(assets/princess/bg-castle-garden.webp?v=20261207b)}
 .worlds{display:flex;gap:12px;justify-content:center;margin:4px 0 10px}
 .world{display:flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;min-height:56px;border-radius:999px;border:3px solid #fff;background:#ffffffcc;font:inherit;font-weight:800;font-size:1.05rem;color:#7a3a8c;box-shadow:0 4px 10px #7a3a8c22}
 .world img{height:44px;width:44px;object-fit:contain;object-position:top}
