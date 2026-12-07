@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3eadf">
+  <meta name="description" content="Mallow General: a hospital ledger. Salaries, doctor fees, and five ways to be paid.">
+  <title>Mallow General</title>
+  <link rel="stylesheet" href="./styles.css?v=42c022bfb-20261207125700">
+  <link rel="stylesheet" href="./cg-back.css?v=42c022bfb-20261207125700">
+</head>
+<body>
+  <a id="leave-app" class="cg-back" href="https://veeranuchlee.github.io/children-apps/" aria-label="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <button id="to-menu" class="cg-back" type="button" aria-label="Back to the title" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="sound-btn" class="sound-btn" type="button" aria-pressed="true" aria-label="Sound on">Sound</button>
+  <p id="toast" class="toast" hidden></p>
+
+  <main id="menu"></main>
+
+  <div id="play" hidden>
+    <header id="top"></header>
+    <div class="play-grid">
+      <div id="floor-wrap"></div>
+      <div id="side">
+        <nav id="tabs" aria-label="Panels"></nav>
+        <div id="panel"></div>
+      </div>
+      <aside id="ledger-dock" aria-label="Ledger"></aside>
+    </div>
+    <div id="sheet" hidden></div>
+  </div>
+
+  <script src="./tap-zoom-guard.js?v=42c022bfb-20261207125700"></script>
+  <script src="./audio-wake.js?v=42c022bfb-20261207125700"></script>
+  <script type="module" src="./ui/app.js?v=42c022bfb-20261207125700"></script>
+</body>
+</html>
