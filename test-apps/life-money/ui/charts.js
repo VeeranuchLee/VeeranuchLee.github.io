@@ -1,6 +1,6 @@
 /** One sparkline. A flat line is an honest chart when the price has not moved. */
 
-export function drawSparkline(canvas, series) {
+export function drawSparkline(canvas, series, color) {
   if (!canvas || !canvas.getContext) return;
   const width = canvas.clientWidth || 180;
   const height = canvas.clientHeight || 52;
@@ -18,11 +18,12 @@ export function drawSparkline(canvas, series) {
     if (Number.isFinite(n)) data.push(n);
   }
 
+  const ink = color || "#1f6f78";
   ctx.lineWidth = 2;
   ctx.lineJoin = "round";
-  ctx.strokeStyle = "#1f6f78";
-  ctx.beginPath();
+  ctx.strokeStyle = ink;
   if (data.length < 2) {
+    ctx.beginPath();
     ctx.moveTo(2, height / 2);
     ctx.lineTo(Math.max(2, width - 2), height / 2);
     ctx.stroke();
@@ -36,11 +37,25 @@ export function drawSparkline(canvas, series) {
     if (data[i] > hi) hi = data[i];
   }
   const span = hi - lo || 1;
+  const pts = [];
   for (let i = 0; i < data.length; i += 1) {
-    const x = 2 + (i / (data.length - 1)) * (width - 4);
-    const y = (height - 3) - ((data[i] - lo) / span) * (height - 8);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
+    pts.push({
+      x: 2 + (i / (data.length - 1)) * (width - 4),
+      y: (height - 3) - ((data[i] - lo) / span) * (height - 8),
+    });
   }
+  if (color) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i += 1) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.lineTo(pts[pts.length - 1].x, height - 1);
+    ctx.lineTo(pts[0].x, height - 1);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(31, 79, 86, 0.12)";
+    ctx.fill();
+  }
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i += 1) ctx.lineTo(pts[i].x, pts[i].y);
   ctx.stroke();
 }

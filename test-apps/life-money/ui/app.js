@@ -20,8 +20,10 @@ import {
   holdingValue,
   listOpenings,
   moveProvince,
+  holdingsValue,
   netWorth,
   openYear,
+  planPreview,
   plateFor,
   portraitFor,
   quitJob,
@@ -35,6 +37,7 @@ import {
   setHelmet,
   setHousingTier,
   setSpendStyle,
+  setSweepTarget,
   setHustle,
   setPartner,
   setPolicy,
@@ -211,17 +214,6 @@ function payBand(row) {
   return "Starts " + k(prof.startMin) + "–" + k(prof.startMax) + " a month";
 }
 
-function portraitBlock() {
-  if (!life.job) {
-    return "<figure class=\"portrait empty\"><div><strong>No job yet</strong>" +
-      (life.schooling ? "<p class=\"detail\">Still studying.</p>" : "") +
-      "<button type=\"button\" class=\"choice\" data-act=\"tab\" data-id=\"work\"><strong>Find work</strong></button></div></figure>";
-  }
-  const file = portraitFor(life);
-  const name = jobName();
-  return "<figure class=\"portrait\"><img class=\"art\" alt=\"" + esc(name) + "\" src=\"assets/jobs/" + esc(file) + ".webp\"><p class=\"fallback\" hidden>" + esc(name) + "</p></figure>";
-}
-
 function pips(report) {
   let html = "<div class=\"pips\" aria-label=\"Ten time points\">";
   const used = Math.min(10, report.used);
@@ -275,16 +267,10 @@ function screenTitle() {
   if (saved) {
     const who = saved.name || "You";
     resume = "<section class=\"sheet\"><h2>Continue</h2><p>" + esc(who) + ", age " + esc(saved.age) + ", " + esc(provinceName(saved.province)) + ".</p>" +
-      goBtn("continue", "Open this life") + "</section>";
+      goBtn("continue", "Open this plan") + "</section>";
   }
-  const ages = [];
-  for (let age = 18; age <= 30; age += 1) ages.push({ id: String(age), name: String(age) });
-  const faces = ["job-youtuber", "job-street-food", "job-programmer", "job-nurse", "job-affiliate", "job-farmer", "job-civil-servant", "job-rider"];
-  let hero = "<div class=\"hero\" aria-hidden=\"true\">";
-  for (let i = 0; i < faces.length; i += 1) hero += "<img alt=\"\" src=\"assets/jobs/" + faces[i] + ".webp\">";
-  hero += "</div>";
-  return hero + resume + "<section class=\"sheet\"><h2>New life</h2>" +
-    "<p class=\"lede\">A year in Thailand, posted month by month. The Gate opens when passive income has covered essential bills for 24 months, and a reserve covers six of those months. This is a teaching ledger, not advice.</p>" +
+  return resume + "<section class=\"sheet\"><h2>New plan</h2>" +
+    "<p class=\"lede\">Plan the year before it opens. Needs, wants, and where spare baht goes. The Gate opens when passive income has covered essential bills for 24 months, and a reserve covers six of those months. This is a teaching ledger, not advice.</p>" +
     "<div class=\"grid two\">" +
     "<label class=\"field\">Name<input id=\"life-name\" type=\"text\" maxlength=\"24\" value=\"You\" autocomplete=\"nickname\"></label>" +
     "<label class=\"field\">Start age<select id=\"life-age\">" + ageOptions(22) + "</select></label>" +
@@ -301,17 +287,15 @@ function screenTitle() {
     "<p class=\"detail\">A kharatchakan is a civil servant. Por wor sor is a vocational diploma. Sin sod is a wedding gift to the bride's family. CSMBS is civil-service medical cover. Kor bor khor, the civil provident fund, is modelled here at a provisional 3% from you and 3% from the employer.</p>" +
     goBtn("start", "Begin") +
     "<label class=\"field\">Import a ledger<input id=\"import-file\" type=\"file\" accept=\"application/json,.json\"></label>" +
-    "<p class=\"detail\">Three other titles are in the readme: Year Ledger, Enough, and Ten Pips. Baht Life is the working title.</p>" +
     "</section>";
 }
 
 function phaseBanner() {
-  if (life.phase === "ended") return "<p class=\"warn\">This life has closed. The scores are on Year.</p>";
-  if (life.phase === "summary") return "<p>The year is closed. Read it, then start the next one.</p>" + goBtn("go-year", "Open the year-end");
-  if (life.phase === "planning") return goBtn("open-year", "Open the year");
-  if (life.phase === "events") return "<p>A choice is waiting. The cautious one is listed first.</p>";
+  if (life.phase === "ended") return "<p class=\"note\">This plan is closed. The scores are below, and the full book is on Year.</p>";
+  if (life.phase === "summary") return "<p class=\"note\">The year is posted. Read the review, then set the next plan.</p>";
+  if (life.phase === "events") return "<p class=\"note\">A choice is waiting. The cautious one is listed first. The plan below still applies.</p>";
   if (life.phase === "ready" || life.phase === "quarter") {
-    const label = life.pace === "quarter" ? "Post three months" : "Live this year";
+    const label = life.pace === "quarter" ? "Post three months" : "Post this year";
     return goBtn("live", label);
   }
   return "";
@@ -355,18 +339,236 @@ function feedBlock() {
   return html;
 }
 
-function screenCard() {
+function savingsHoldings() {
+  let n = 0;
+  const list = life.holdings || [];
+  for (let i = 0; i < list.length; i += 1) {
+    const id = list[i].instrumentId;
+    if (id === "savings" || id === "mmf" || id === "tbill" || id === "fixed-deposit") n += holdingValue(life, list[i]);
+  }
+  return n;
+}
+
+function debtTotal() {
+  let n = 0;
+  const debts = life.debts || [];
+  for (let i = 0; i < debts.length; i += 1) n += Number(debts[i].principal) || 0;
+  return n;
+}
+
+function identityLine() {
+  return "<p class=\"who\"><strong>" + esc(life.name) + "</strong> · age " + esc(life.age) +
+    " · " + esc(life.calendarYear) + " · " + esc(provinceName(life.province)) +
+    " · " + esc(jobName()) + "</p>";
+}
+
+function summaryStrip() {
+  const plan = planPreview(life);
+  const last = (life.monthLog && life.monthLog.length) ? life.monthLog[life.monthLog.length - 1] : null;
+  const passive = last ? last.passive : plan.passiveMonthly;
+  const essential = last ? last.essential : plan.needsMonthly;
+  const saved = savingsHoldings();
+  const invested = Math.max(0, holdingsValue(life) - saved);
+  const debt = debtTotal();
+  const cells = [
+    ["Cash", life.cash, ""],
+    ["Savings", saved, ""],
+    ["Invested", invested, ""],
+    ["Debt", debt, debt > 1 ? "debt" : ""],
+    ["Net worth", netWorth(life), ""],
+  ];
+  let html = "<section class=\"summary\" aria-label=\"Money summary\">";
+  for (let i = 0; i < cells.length; i += 1) {
+    html += "<div class=\"stat " + cells[i][2] + "\"><span class=\"stat-label\">" + esc(cells[i][0]) + "</span><strong class=\"stat-num\">" + esc(baht(cells[i][1])) + "</strong></div>";
+  }
+  const covered = essential > 0 && passive + 0.5 >= essential;
+  html += "<div class=\"stat" + (covered ? " ok" : "") + "\"><span class=\"stat-label\">Passive vs bills</span><strong class=\"stat-num\">" + esc(baht(passive)) + "</strong><span class=\"stat-unit\">of " + esc(baht(essential)) + " essential</span></div>";
+  html += "</section>";
+  return html;
+}
+
+function segButtons(act, attr, items, current) {
+  let html = "<div class=\"seg-row\" role=\"group\">";
+  for (let i = 0; i < items.length; i += 1) {
+    const item = items[i];
+    const on = item.id === current;
+    html += "<button type=\"button\" class=\"choice seg\" data-act=\"" + esc(act) + "\" data-" + esc(attr) + "=\"" + esc(item.id) + "\" aria-pressed=\"" + (on ? "true" : "false") + "\"><strong>" + esc(item.label) + "</strong></button>";
+  }
+  html += "</div>";
+  return html;
+}
+
+function budgetBar(plan) {
+  const parts = [
+    ["needs", "Needs", plan.needsYear],
+    ["wants", "Wants", plan.wantsYear],
+    ["save", "Save", plan.saveYear],
+    ["invest", "Invest", plan.investYear],
+  ];
+  let total = 0;
+  for (let i = 0; i < parts.length; i += 1) total += Math.max(0, Number(parts[i][2]) || 0);
+  let aria = "";
+  for (let i = 0; i < parts.length; i += 1) {
+    aria += (i ? ", " : "") + parts[i][1] + " " + baht(parts[i][2]);
+  }
+  let bar = "<div class=\"plan-bar\" role=\"img\" aria-label=\"" + esc(aria) + "\">";
+  if (total <= 0) bar += "<span class=\"cat empty\" style=\"width:100%\"></span>";
+  else {
+    for (let i = 0; i < parts.length; i += 1) {
+      const amount = Math.max(0, Number(parts[i][2]) || 0);
+      if (amount <= 0) continue;
+      const pct = (amount / total) * 100;
+      bar += "<span class=\"cat " + parts[i][0] + "\" style=\"width:" + pct + "%\"></span>";
+    }
+  }
+  bar += "</div><ul class=\"legend\">";
+  for (let i = 0; i < parts.length; i += 1) {
+    bar += "<li class=\"" + parts[i][0] + "\"><i></i><span>" + esc(parts[i][1]) + "</span><strong>" + esc(baht(parts[i][2])) + "</strong></li>";
+  }
+  bar += "</ul>";
+  return bar;
+}
+
+function planPanel() {
+  const plan = planPreview(life);
+  const style = life.spendStyle || "ordinary";
+  const sweep = life.sweepTarget === "invest" ? "invest" : "savings";
+  const styles = [
+    { id: "thrifty", label: SPEND_STYLES.thrifty.label },
+    { id: "ordinary", label: SPEND_STYLES.ordinary.label },
+    { id: "lavish", label: SPEND_STYLES.lavish.label },
+  ];
+  const sweeps = [
+    { id: "savings", label: "Savings reserve" },
+    { id: "invest", label: "Index fund" },
+  ];
+  let notes = "";
+  if (plan.incomeYear <= 0) {
+    notes += "<p>No pay is on the books yet. A job or side work gives this plan its numbers. Essential bills are still shown.</p>";
+  }
+  if ((life.debts || []).length && life.debtPolicy !== "minimum") {
+    notes += "<p class=\"detail\">Debt payments come out first. Extra cash above a six-month reserve goes to the highest rate, and what remains follows the spare-money choice.</p>";
+  }
+  if (plan.gpfYear > 0) {
+    notes += "<p class=\"detail\">About " + esc(baht(plan.gpfYear)) + " a year is withheld for กบข or a provident fund before this split. Kor bor khor is the civil provident fund.</p>";
+  }
+  const sweepNote = sweep === "invest"
+    ? "The same spare cash buys the Thai stock index fund. The price moves, and a year can be down."
+    : "Year-end spare cash, above six months of essentials, goes to a big-bank savings account.";
+  let lock = "<p class=\"detail\">You can still change this until the year is posted.</p>";
+  if (life.phase === "planning") lock = goBtn("open-year", "Open the year with this plan");
+  return "<section class=\"sheet plan\"><h2>Plan this year</h2>" +
+    "<p>Bills come first. The spending style is what happens to the money left after them. Spare cash above a six-month reserve is swept when the year closes.</p>" +
+    notes +
+    "<h3>Spending style</h3>" + segButtons("spend", "style", styles, style) +
+    "<p class=\"detail\">" + esc((SPEND_STYLES[style] || SPEND_STYLES.ordinary).blurb) + "</p>" +
+    "<h3>Spare money</h3>" + segButtons("sweep", "target", sweeps, sweep) +
+    "<p class=\"detail\">" + esc(sweepNote) + "</p>" +
+    "<h3>Estimated split</h3>" +
+    "<p class=\"detail\">One year, estimated from current pay and bills. Tax and Social Security, about " + esc(baht((plan.taxYear || 0) + (plan.ssoYear || 0))) + ", come off before the split.</p>" +
+    budgetBar(plan) + lock + "</section>";
+}
+
+function goalBar(label, now, target, caption, tone) {
+  const cap = Number(target) || 0;
+  const value = Number(now) || 0;
+  const pct = cap > 0 ? Math.max(0, Math.min(100, (value / cap) * 100)) : 0;
+  const shown = Math.round(pct);
+  return "<div class=\"goal\"><div class=\"goal-top\"><span>" + esc(label) + "</span><span>" + shown + "%</span></div>" +
+    "<div class=\"goal-track\" role=\"meter\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + shown + "\" aria-label=\"" + esc(label) + "\"><div class=\"goal-fill " + esc(tone || "") + "\" style=\"width:" + shown + "%\"></div></div>" +
+    "<p class=\"detail\">" + esc(caption) + "</p></div>";
+}
+
+function goalsBlock() {
+  const gate = gateView(life);
+  const plan = planPreview(life);
+  const essential = gate.essential > 0 ? gate.essential : plan.needsMonthly;
+  const reserveTarget = essential * 6;
+  const debt = debtTotal();
+  const gateNote = (gate.open ? "The Gate is open. " : "The Gate is shut. ") +
+    "Passive income covered essentials for " + gate.streak + " of 24 months." +
+    (gate.reserveOk ? " The reserve is in place." : " The reserve is still short.");
+  return "<section class=\"sheet\"><h2>Goals</h2>" +
+    goalBar("Emergency fund", gate.reserve, reserveTarget, "Reserve " + baht(gate.reserve) + ". Six months of essentials is " + baht(reserveTarget) + ".", "save") +
+    goalBar("Debt-free", debt <= 1 ? 1 : 0, 1, debt <= 1 ? "No debt on the books." : baht(debt) + " still to clear. The bar fills at zero.", debt <= 1 ? "save" : "debt") +
+    goalBar("The Gate", gate.streak, 24, gateNote, "gate") +
+    "</section>";
+}
+
+function moneyOrDash(value) {
+  if (value == null || value === "") return "—";
+  return baht(value);
+}
+
+function compareRow(label, planned, actual) {
+  return "<div class=\"compare\"><span>" + esc(label) + "</span><span class=\"num\">" + esc(moneyOrDash(planned)) + "</span><span class=\"num\">" + esc(moneyOrDash(actual)) + "</span></div>";
+}
+
+function reviewBlock(statement, withLink) {
+  if (!statement) return "";
+  const plan = statement.plan || null;
+  const actualIncome = (Number(statement.playerEarned) || 0) + (Number(statement.partner) || 0) + (Number(statement.passive) || 0);
+  const taxPlan = plan ? (Number(plan.taxYear) || 0) + (Number(plan.ssoYear) || 0) : null;
+  const taxActual = (Number(statement.tax) || 0) + (Number(statement.sso) || 0);
+  let html = "<section class=\"sheet review\"><h2>Year " + esc(statement.year) + " in review</h2>";
+  html += "<p class=\"detail\">Planned is the estimate from when the year was posted. Actual is what the ledger recorded. Saved and invested are the year-end sweep, not the balance.</p>";
+  if (!plan) html += "<p class=\"detail\">This year has no stored plan. The actuals are still here.</p>";
+  html += "<div class=\"compare head\"><span></span><span>Planned</span><span>Actual</span></div>";
+  html += compareRow("Income", plan ? plan.incomeYear : null, actualIncome);
+  html += compareRow("Essentials", plan ? plan.needsYear : null, statement.essentials);
+  html += compareRow("Comfort", plan ? plan.wantsYear : null, statement.comfort);
+  html += compareRow("Saved", plan ? plan.saveYear : null, statement.saved);
+  html += compareRow("Invested", plan ? plan.investYear : null, statement.invested);
+  html += compareRow("Tax and SSO", taxPlan, taxActual);
+  if (withLink !== false) {
+    html += choiceBtn("tab", { id: "year" }, "Open the full ledger", "Partner pay, debt service, cash flow, and the tax formulas.");
+  }
+  html += "</section>";
+  return html;
+}
+
+function netWorthSeries() {
+  const data = [];
+  const rows = life.yearLog || [];
+  for (let i = 0; i < rows.length; i += 1) data.push(Number(rows[i].netWorth) || 0);
+  if (life.yearOpen) data.push(netWorth(life));
+  return data;
+}
+
+function netWorthCard() {
+  const rows = life.yearLog || [];
+  if (!rows.length && !life.yearOpen) {
+    return "<section class=\"sheet\"><h2>Net worth</h2><p>The line starts when the first year closes.</p></section>";
+  }
+  const live = life.yearOpen ? ", and the last point is now" : "";
+  return "<section class=\"sheet\"><h2>Net worth</h2>" +
+    "<canvas class=\"spark nw\" data-spark=\"net-worth\" aria-label=\"Net worth by year\"></canvas>" +
+    "<p class=\"detail\">Each point is a closed year" + live + ".</p></section>";
+}
+
+function lifeCard() {
   const stats = life.stats || {};
-  return "<section class=\"sheet\"><div class=\"life-top\">" + portraitBlock() +
-    "<div><h2>" + esc(life.name) + "</h2>" +
-    "<p>Age " + esc(life.age) + " · " + esc(life.calendarYear) + " · " + esc(provinceName(life.province)) + "</p>" +
-    "<p>" + esc(jobName()) + "</p>" +
-    "<p>Cash " + esc(baht(life.cash)) + " · Net worth " + esc(baht(netWorth(life))) + "</p>" +
+  return "<section class=\"sheet life-card\"><h2>Life</h2>" +
+    "<p class=\"detail\">Health, happiness, bonds, and reputation still move the years. They sit beside the plan.</p>" +
     "<div class=\"meters\">" +
     meter("Health", stats.health) + meter("Happiness", stats.happiness) +
     meter("Bonds", stats.bonds) + meter("Reputation", stats.reputation) +
-    "</div></div></div>" + phaseBanner() + "</section>" +
-    eventBlock() + feedBlock();
+    "</div></section>";
+}
+
+function screenPlan() {
+  let html = identityLine() + summaryStrip() + phaseBanner() + eventBlock();
+  if (life.phase === "summary") {
+    const label = life.age >= 70 ? "Close the book" : "Plan the next year";
+    html += reviewBlock(life.lastStatement) + netWorthCard() + goBtn("ack", label);
+  }
+  if (life.phase === "ended") html += reviewBlock(life.lastStatement) + netWorthCard() + endingBlock();
+  if (life.phase !== "summary" && life.phase !== "ended") html += planPanel();
+  html += goalsBlock();
+  if (life.phase !== "summary" && life.phase !== "ended" && life.lastStatement) html += reviewBlock(life.lastStatement);
+  if (life.phase !== "summary" && life.phase !== "ended") html += netWorthCard();
+  html += lifeCard() + feedBlock();
+  return html;
 }
 
 function screenWork() {
@@ -387,8 +589,11 @@ function screenWork() {
   }
   let job = "<p>No job yet. The board below is filtered by education, licence, place, and capital.</p>";
   if (life.job) {
-    job = "<p><strong>" + esc(jobName()) + "</strong> · year " + esc(life.job.years || 0) + " in the seat.</p>" +
-      choiceBtn("quit", {}, "Leave this job", "The seat goes empty. A pension account you already have stays.");
+    const file = portraitFor(life);
+    job = "<div class=\"seat\"><img class=\"art seat-portrait\" alt=\"\" src=\"assets/jobs/" + esc(file) + ".webp\"><div>" +
+      "<p><strong>" + esc(jobName()) + "</strong> · year " + esc(life.job.years || 0) + " in the seat.</p>" +
+      choiceBtn("quit", {}, "Leave this job", "The seat goes empty. A pension account you already have stays.") +
+      "</div></div>";
   }
   const openings = listOpenings(life);
   let openHtml = "";
@@ -446,7 +651,7 @@ function gateBlock() {
 }
 
 function statementBlock(statement, title) {
-  if (!statement) return "<section class=\"sheet\"><h2>" + esc(title) + "</h2><p>No closed year yet. Open a year on the Life card, choose, then live it.</p></section>";
+  if (!statement) return "<section class=\"sheet\"><h2>" + esc(title) + "</h2><p>No closed year yet. Set a plan, then open the year.</p></section>";
   return "<section class=\"sheet\"><h2>" + esc(title) + "</h2>" +
     moneyRow("Earned", statement.playerEarned != null ? statement.playerEarned : statement.earned) +
     moneyRow("Partner (their own tax)", statement.partner || 0) +
@@ -638,7 +843,7 @@ function screenChoices() {
     choiceBtn("train", { kind: "property-course" }, "Short property course", "8,000 baht. It can open realtor work. It is not a law licence.") +
     choiceBtn("train", { kind: "exam" }, "Sit the open licence exam", "Law, accounting, guiding, or insurance, if that door is already yours.") +
     "</div></section>" +
-    "<section class=\"sheet\"><h2>Spending style</h2><p>Bills come first. This is what happens to the money left after them. Now: <b>" + esc((SPEND_STYLES[life.spendStyle] || SPEND_STYLES.ordinary).label) + "</b>.</p><div class=\"grid\">" +
+    "<section class=\"sheet\"><h2>Spending style</h2><p>Bills come first. This is what happens to the money left after them. Plan shows the same choice as a budget split. Now: <b>" + esc((SPEND_STYLES[life.spendStyle] || SPEND_STYLES.ordinary).label) + "</b>.</p><div class=\"grid\">" +
     choiceBtn("spend", { style: "thrifty" }, "Thrifty", SPEND_STYLES.thrifty.blurb) +
     choiceBtn("spend", { style: "ordinary" }, "Ordinary", SPEND_STYLES.ordinary.blurb) +
     choiceBtn("spend", { style: "lavish" }, "Lavish", SPEND_STYLES.lavish.blurb) +
@@ -730,15 +935,15 @@ function civilLine(civil) {
 }
 
 function screenYear() {
-  if (life.phase === "ended") return endingBlock() + formulasBlock();
+  if (life.phase === "ended") return reviewBlock(life.lastStatement, false) + statementBlock(life.lastStatement, "Year-end") + endingBlock() + formulasBlock();
   let next = "";
   if (life.phase === "summary") {
-    const label = life.age >= 70 ? "Close the book" : "Start the next year";
+    const label = life.age >= 70 ? "Close the book" : "Plan the next year";
     next = goBtn("ack", label);
   } else {
-    next = "<p>Live the year from the Life card. This page fills in when it closes.</p>";
+    next = "<p>Post the year from Plan. This page fills in when it closes.</p>";
   }
-  return quotePanel() + statementBlock(life.lastStatement, "Year-end") + next + formulasBlock() + gateBlock();
+  return quotePanel() + reviewBlock(life.lastStatement, false) + statementBlock(life.lastStatement, "Year-end") + next + formulasBlock() + gateBlock();
 }
 
 function applyPlate() {
@@ -784,7 +989,7 @@ function render() {
     else if (tab === "invest") html = screenInvest();
     else if (tab === "choices") html = screenChoices();
     else if (tab === "year") html = screenYear();
-    else html = screenCard();
+    else html = screenPlan();
     app.innerHTML = html;
     paintCharts();
     wireImages();
@@ -798,7 +1003,9 @@ function render() {
 function paintCharts() {
   const nodes = document.querySelectorAll("canvas[data-spark]");
   for (let i = 0; i < nodes.length; i += 1) {
-    drawSparkline(nodes[i], historyOf(nodes[i].getAttribute("data-spark")));
+    const id = nodes[i].getAttribute("data-spark");
+    if (id === "net-worth") drawSparkline(nodes[i], netWorthSeries(), "#1a3a40");
+    else drawSparkline(nodes[i], historyOf(id));
   }
 }
 
@@ -970,6 +1177,7 @@ function onAct(el) {
   if (name === "move") return after(moveProvince(life, el.getAttribute("data-id")));
   if (name === "housing") return after(setHousingTier(life, el.getAttribute("data-tier")));
   if (name === "spend") return after(setSpendStyle(life, el.getAttribute("data-style")));
+  if (name === "sweep") return after(setSweepTarget(life, el.getAttribute("data-target")));
   if (name === "partner") return after(setPartner(life, el.getAttribute("data-mode")));
   if (name === "child") return after(addChild(life, el.getAttribute("data-how")));
   if (name === "school") return after(setSchoolTier(life, el.getAttribute("data-tier")));
@@ -1064,7 +1272,7 @@ function boot() {
         persist();
         render();
       } catch (err) {
-        toast(err.message || "That file is not a Baht Life ledger.");
+        toast(err.message || "That file is not a Money Plan ledger.");
       }
     };
     reader.readAsText(input.files[0]);

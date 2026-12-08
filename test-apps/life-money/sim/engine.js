@@ -106,6 +106,10 @@ export function createLife(opts) {
     overwork: 0,
     comfortTarget: 800,
     spendStyle: SPEND_STYLES[options.spendStyle] ? options.spendStyle : "ordinary",
+    // Year-end spare cash above the reserve. "savings" is the old sweep.
+    sweepTarget: options.sweepTarget === "invest" ? "invest" : "savings",
+    yearPlan: null,
+    yearSwept: { savings: 0, invest: 0 },
     comfortLock: false,
     abroadPlan: false,
     rentCut: false,
@@ -349,6 +353,169 @@ export function setSpendStyle(state, style) {
   if (!SPEND_STYLES[style]) return { ok: false, reason: "Unknown spending style." };
   state.spendStyle = style;
   return { ok: true };
+}
+
+export function setSweepTarget(state, target) {
+  if (target !== "savings" && target !== "invest") return { ok: false, reason: "Unknown plan for spare money." };
+  state.sweepTarget = target;
+  return { ok: true };
+}
+
+/**
+ * Budget estimate for the planner. Must not draw a random number: beginYear
+ * calls it, and a draw would move every later roll in the life.
+ */
+export function planPreview(state) {
+  const costs = baseNeeds(state);
+  const debtMin = debtMinimum(state);
+  const jobPay = steadyJobMonthly(state);
+  const partner = steadyPartnerMonthly(state);
+  const passive = steadyPassiveMonthly(state);
+  const hustle = steadyHustleMonthly(state);
+  const gross = num(jobPay.salary) + num(jobPay.business) + partner + passive + hustle;
+  const prevHint = state._incomeHint;
+  const prevDebt = state._debtDue;
+  const prevBad = state._badDebt;
+  state._incomeHint = gross;
+  state._debtDue = debtMin;
+  state._badDebt = badDebtNow(state);
+  const wants = lifestyleSpend(state, costs.base);
+  state._incomeHint = prevHint;
+  state._debtDue = prevDebt;
+  state._badDebt = prevBad;
+  const needs = num(costs.base) + debtMin;
+  const benefit = jobBenefit(state);
+  const salary = jobPay.salary;
+  let ssoMonthly = 0;
+  if ((benefit === "sso" || benefit === "sso-provident") && salary > 0) ssoMonthly = ssoMonthlyContribution(salary);
+  let gpfMonthly = 0;
+  if ((benefit === "csmbs-gpf" || benefit === "sso-provident") && salary > 0) {
+    gpfMonthly = roundBaht(salary * GPF_EMPLOYEE_RATE);
+  }
+  const tax = computePit({
+    salary: salary * 12,
+    business: (num(jobPay.business) + hustle) * 12,
+    ssoPaid: ssoMonthly * 12,
+    spouseNoIncome: !!(state.partner && !state.partner.earning),
+    children: state.children || [],
+    calendarYear: state.calendarYear,
+  });
+  const spare = gross - ssoMonthly - gpfMonthly - (num(tax.tax) / 12) - needs - wants;
+  const spareMonthly = spare > 0 ? spare : 0;
+  const invest = state.sweepTarget === "invest";
+  return {
+    incomeMonthly: roundBaht(gross),
+    incomeYear: roundBaht(gross * 12),
+    needsMonthly: roundBaht(needs),
+    needsYear: roundBaht(needs * 12),
+    wantsMonthly: roundBaht(wants),
+    wantsYear: roundBaht(wants * 12),
+    saveMonthly: roundBaht(invest ? 0 : spareMonthly),
+    saveYear: roundBaht((invest ? 0 : spareMonthly) * 12),
+    investMonthly: roundBaht(invest ? spareMonthly : 0),
+    investYear: roundBaht((invest ? spareMonthly : 0) * 12),
+    taxYear: roundBaht(tax.tax),
+    ssoYear: roundBaht(ssoMonthly * 12),
+    gpfYear: roundBaht(gpfMonthly * 12),
+    passiveMonthly: roundBaht(passive),
+    spendStyle: state.spendStyle || "ordinary",
+    sweep: invest ? "invest" : "savings",
+  };
+}
+
+function debtMinimum(state) {
+  let due = 0;
+  const debts = state.debts || [];
+  for (let i = 0; i < debts.length; i += 1) due += debtBill(debts[i]).due;
+  return due;
+}
+
+function badDebtNow(state) {
+  const debts = state.debts || [];
+  for (let i = 0; i < debts.length; i += 1) {
+    const kind = debts[i].kind;
+    if ((kind === "card" || kind === "handshake" || kind === "family") && num(debts[i].principal) > 1) return true;
+  }
+  return false;
+}
+
+function steadyJobMonthly(state) {
+  const none = { salary: 0, business: 0 };
+  if (!state || !state.job) return none;
+  const prof = professionById(state.job.id);
+  if (!prof || !(num(prof.startMax) > 0)) return none;
+  const roll = clamp(state.job.bandRoll != null ? state.job.bandRoll : 0.5, 0, 1);
+  let start = num(prof.startMin) + (num(prof.startMax) - num(prof.startMin)) * roll;
+  if (state.education && state.education.master && prof.benefits === "csmbs-gpf") start = Math.max(start, 22100);
+  const years = num(state.job.years);
+  let mid = num(prof.midMin) + (num(prof.midMax) - num(prof.midMin)) * roll;
+  if (!(mid > start)) mid = start;
+  let real = years <= 10 ? start + (mid - start) * (years / 10) : mid;
+  if (state.job.boost > 1) real *= state.job.boost;
+  real *= inflation(state);
+  const pay = roundBaht(Math.max(0, real));
+  if (!(pay > 0)) return none;
+  if (prof.incomeKind === "salary") return { salary: pay, business: 0 };
+  return { salary: 0, business: pay };
+}
+
+function steadyPartnerMonthly(state) {
+  if (!state.partner || !state.partner.earning) return 0;
+  const base = num(state.partner.income) > 0 ? num(state.partner.income) : 18000;
+  return roundBaht(base * inflation(state) * 0.9);
+}
+
+function steadyPassiveMonthly(state) {
+  let n = 0;
+  const inf = inflation(state);
+  const list = state.holdings || [];
+  for (let i = 0; i < list.length; i += 1) {
+    const h = list[i];
+    if (!h || h.alive === false) continue;
+    const inst = instrumentById(h.instrumentId);
+    if (!inst || inst.hazard || h.kind === "scam") continue;
+    if (inst.group === "deposit" && inst.valueModel === "cash") {
+      n += Math.max(0, num(h.units) * num(inst.yieldAnnual) / 12);
+    } else if (inst.group === "pension") {
+      continue;
+    } else if (h.group === "property" || h.group === "land") {
+      if (num(h.rentMonthly) > 0) {
+        const vacancy = clamp(num(h.vacancy), 0, 0.85);
+        const rent = num(h.rentMonthly) * (1 - vacancy) * inf;
+        const cost = num(h.monthlyCost) * inf;
+        const agent = h.agent ? rent * 0.1 : 0;
+        n += Math.max(0, rent - cost - agent);
+      }
+    } else if (h.group === "business") {
+      if (h.manager || (h.kind === "stall" && h.cook) || (h.kind === "hire-car" && h.driver)) {
+        n += Math.max(0, num(h.monthly) * inf);
+      }
+    } else if (num(inst.yieldAnnual) > 0 && inst.valueModel === "price") {
+      n += num(h.units) * unitPrice(state, inst.id) * num(inst.yieldAnnual) / 12;
+    }
+  }
+  return roundBaht(n);
+}
+
+function steadyHustleMonthly(state) {
+  const list = state.hustles || [];
+  let pay = 0;
+  const inf = inflation(state);
+  for (let i = 0; i < list.length; i += 1) {
+    const h = list[i];
+    const pts = num(h.points);
+    if (!(pts > 0)) continue;
+    if (h.id === "rider" && !state.hasMotorcycle) continue;
+    let base = 0;
+    if (h.id === "creator") base = 1500 * pts;
+    else if (h.id === "affiliate") base = 700 * pts * Math.min(2.5, 1 + num(state.affiliateYears) * 0.15);
+    else if (h.id === "rider") base = 6400 * pts;
+    else if (h.id === "tutoring") base = 3500 * pts;
+    else if (h.id === "night-stall") base = 3750 * pts;
+    else if (h.id === "freelance") base = 5750 * pts * (state.flags && state.flags.portfolio ? 1.25 : 1);
+    pay += base * inf;
+  }
+  return roundBaht(pay);
 }
 
 export function setHousingTier(state, tier) {
@@ -1528,6 +1695,8 @@ export function resolveYear(state) {
 }
 
 function beginYear(state) {
+  state.yearPlan = planPreview(state);
+  state.yearSwept = { savings: 0, invest: 0 };
   state.markStart = holdingsValue(state);
   state.yearDist = 0;
   state.yearContribToHoldings = 0;
@@ -1944,6 +2113,11 @@ function closeYear(state) {
     debtPrincipal: roundBaht(y.debtPrincipal),
     cashLeft: state.cash,
     netWorth: netWorth(state),
+    essentials: roundBaht(essentialsPosted(state)),
+    comfort: roundBaht(comfortPosted(state)),
+    saved: roundBaht(state.yearSwept && state.yearSwept.savings),
+    invested: roundBaht(state.yearSwept && state.yearSwept.invest),
+    plan: state.yearPlan || null,
     formulas: tax.formulas,
     taxDetail: tax,
   };
@@ -2015,12 +2189,42 @@ function collapse(state) {
   });
 }
 
+function essentialsPosted(state) {
+  let n = 0;
+  const log = state.monthLog || [];
+  for (let i = 0; i < log.length; i += 1) {
+    if (log[i].year === state.calendarYear) n += num(log[i].essential);
+  }
+  return n;
+}
+
+function comfortPosted(state) {
+  let n = 0;
+  const log = state.monthLog || [];
+  for (let i = 0; i < log.length; i += 1) {
+    if (log[i].year === state.calendarYear) n += num(log[i].lifestyle);
+  }
+  return n;
+}
+
 function sweepSavings(state, floor) {
   if (state.cash > floor + 1000) {
     const move = roundBaht(state.cash - floor);
     state.cash -= move;
+    state.yearSwept = state.yearSwept || { savings: 0, invest: 0 };
+    if (state.sweepTarget === "invest") {
+      const inst = instrumentById("set-fund");
+      const ask = unitPrice(state, "set-fund") * (1 + ((inst && inst.spread) || 0));
+      const units = ask > 0 ? move / ask : 0;
+      if (inst) addUnits(state, inst, units, move);
+      state.yearSwept.invest = roundBaht(num(state.yearSwept.invest) + move);
+      // Count the buy as a contribution so it is not scored as an asset gain.
+      state.yearContribToHoldings = num(state.yearContribToHoldings) + move;
+      return;
+    }
     const inst = instrumentById("savings");
     addUnits(state, inst, move, move);
+    state.yearSwept.savings = roundBaht(num(state.yearSwept.savings) + move);
   }
 }
 

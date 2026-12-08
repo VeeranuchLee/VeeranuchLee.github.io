@@ -8,7 +8,7 @@ export function serialize(state) {
 export function deserialize(text) {
   const data = JSON.parse(text);
   if (!data || data.v !== SAVE_VERSION || !data.state) {
-    throw new Error("This save is not a Baht Life ledger.");
+    throw new Error("This save is not a Money Plan ledger.");
   }
   const state = data.state;
   if (typeof state.age !== "number" || typeof state.rngState !== "number") {
