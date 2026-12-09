@@ -101,6 +101,22 @@
     return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
   }
 
+  /* Flecks for one glitter shade. A lighter mix and a darker mix of the base, plus white
+     and gold, so a pale tip still shows dark specks and a dark tip still shows light ones.
+     Named glitter bottles keep their own fleck lists in app.js. */
+  function mixHex(hex, toward, amount) {
+    const n = parseInt(hex.slice(1), 16), m = parseInt(toward.slice(1), 16);
+    const ch = [16, 8, 0].map(shift => {
+      const a = (n >> shift) & 255, b = (m >> shift) & 255;
+      return Math.max(0, Math.min(255, Math.round(a + (b - a) * amount)));
+    });
+    return '#' + ch.map(v => v.toString(16).padStart(2, '0')).join('');
+  }
+  function glitterFlecks(value) {
+    const base = /^#[0-9a-f]{6}$/i.test(value || '') ? value.toLowerCase() : '#ef7caf';
+    return [mixHex(base, '#ffffff', 0.62), mixHex(base, '#140c18', 0.36), '#ffffff', '#ffd75f'];
+  }
+
   /* ── browser UI ── */
   const RECENT_KEY = 'ns_recent_colours_v1';
   const MAX_RECENT = 8;
@@ -126,7 +142,31 @@
     ctx.quadraticCurveTo(x + w * .5, y + h * .82, x + w * .06, y + h * .93);
     ctx.closePath();
   }
-  function drawTip(ctx, x, y, w, h, colour) {
+  /* Positions come from the shelf, row and column, so a redraw lands on the same specks. */
+  function fleckRand(row, col, shelf) {
+    let seed = ((shelf + 1) * 997 + (row + 1) * 131 + (col + 1) * 17) % 2147483646 + 1;
+    return () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  }
+  function drawGlitterFlecks(ctx, x, y, w, h, colour, row, col, shelf) {
+    const flecks = glitterFlecks(colour);
+    /* Many fine flecks, not a few big ones: a few large specks read as polka dots, which
+       the owner turned down on 2026-12-08. Mostly light and dark mixes of the shade, with
+       the odd white and gold point that catches the light. */
+    const order = [0, 1, 0, 1, 0, 1, 0, 1, 2, 0, 1, 0, 1, 3, 0, 1, 0, 1, 2, 0, 1, 0, 1, 0, 1, 3, 0, 1];
+    const rnd = fleckRand(row, col, shelf);
+    for (let i = 0; i < order.length; i++) {
+      const px = x + w * (0.08 + rnd() * 0.84);
+      const py = y + h * (0.06 + rnd() * 0.88);
+      const radius = Math.max(0.45, w * (0.018 + rnd() * rnd() * 0.05));
+      ctx.globalAlpha = (order[i] > 1 ? 0.85 : 0.55) + rnd() * 0.3;
+      ctx.beginPath();
+      ctx.fillStyle = flecks[order[i]];
+      ctx.arc(px, py, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function drawTip(ctx, x, y, w, h, colour, sparkle) {
     tipPath(ctx, x, y, w, h);
     ctx.fillStyle = colour; ctx.fill();
     ctx.save(); ctx.clip();
@@ -141,6 +181,7 @@
     ctx.beginPath();
     ctx.ellipse(x + w * .63, y + h * .17, w * .06, h * .05, 0, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fill();
+    if (sparkle) drawGlitterFlecks(ctx, x, y, w, h, colour, sparkle.row, sparkle.col, sparkle.shelf);
     ctx.restore();
     tipPath(ctx, x, y, w, h);
     ctx.lineWidth = Math.max(.6, w * .035); ctx.strokeStyle = 'rgba(90,40,80,.28)'; ctx.stroke();
@@ -151,17 +192,26 @@
 
   /* The stretch the child last chose on the wall lives in the Polish tray (owner,
      2026-10-20: "when we select range of color, maybe we get to replace 8-10 of color in
-     the bottom with the range of color"). Remembered per device so it survives a reload. */
+     the bottom with the range of color"). Remembered per device so it survives a reload.
+     Solid keeps GROUP_KEY. Glitter keeps its own key, so one wall does not replace the other. */
   const GROUP_KEY = 'ns_wall_group_v1';
-  function loadGroup() {
+  const GROUP_KEY_GLITTER = 'ns_wall_group_glitter_v1';
+  function storageKey(mode) { return mode === 'glitter' ? GROUP_KEY_GLITTER : GROUP_KEY; }
+  function loadGroup(mode) {
     try {
-      const g = JSON.parse(localStorage.getItem(GROUP_KEY) || 'null');
+      const g = JSON.parse(localStorage.getItem(storageKey(mode)) || 'null');
       if (!g || !Array.isArray(g.colours)) return null;
       const colours = g.colours.filter(x => /^#[0-9a-f]{6}$/.test(x)).slice(0, LENS);
       return colours.length ? { colours, source: g.source || null } : null;
     } catch (e) { return null; }
   }
-  function saveGroup(g) { try { if (g) localStorage.setItem(GROUP_KEY, JSON.stringify(g)); else localStorage.removeItem(GROUP_KEY); } catch (e) {} }
+  function saveGroup(g, mode) {
+    try {
+      const key = storageKey(mode);
+      if (g) localStorage.setItem(key, JSON.stringify(g));
+      else localStorage.removeItem(key);
+    } catch (e) {}
+  }
 
   function mount(ctx) {
     const palette = buildPalette();
@@ -169,6 +219,7 @@
     palette.forEach(f => f.rows.forEach((row, r) => row.forEach((s, c) => all.set(s.hex, { family: f, r, c }))));
     let lens = null; /* {family, r, c0} */
     let open = false, closing = null;
+    let wallMode = 'solid';
 
     const overlay = document.createElement('div');
     overlay.className = 'colour-wall';
@@ -215,7 +266,8 @@
     }
     function drawShelves() {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      shelves.forEach(({ family, canvas }) => {
+      const glitter = wallMode === 'glitter';
+      shelves.forEach(({ family, canvas }, shelf) => {
         const box = canvas.getBoundingClientRect();
         if (!box.width || !box.height) return;
         canvas.width = Math.round(box.width * dpr); canvas.height = Math.round(box.height * dpr);
@@ -229,7 +281,7 @@
           const railY = r * rh + rh * .5 + h * .5;
           g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(0, railY - 1, box.width, Math.max(2, rh * .07));
           g.fillStyle = 'rgba(176,112,150,.18)'; g.fillRect(0, railY - 1 + Math.max(2, rh * .07), box.width, 1.5);
-          row.forEach((s, c) => drawTip(g, c * cw + (cw - w) / 2, railY - h, w, h, s.hex));
+          row.forEach((s, c) => drawTip(g, c * cw + (cw - w) / 2, railY - h, w, h, s.hex, glitter ? { row: r, col: c, shelf } : null));
         });
       });
       placeLens();
@@ -258,7 +310,7 @@
       const c0 = setLens(family, r, c);
       lensBox.classList.remove('chosen'); void lensBox.offsetWidth; lensBox.classList.add('chosen');
       const group = { colours: family.rows[r].slice(c0, c0 + LENS).map(s => s.hex), source: { family: family.id, r, c0 } };
-      saveGroup(group);
+      saveGroup(group, wallMode);
       closing = setTimeout(() => { closing = null; hide(group); }, 420);
     }
     function renderTop() {
@@ -269,16 +321,18 @@
     recentButton.addEventListener('click', () => {
       if (closing) return;
       const group = { colours: loadRecent().slice(0, LENS), source: 'recent' };
-      saveGroup(group);
+      saveGroup(group, wallMode);
       lens = null; placeLens();
       hide(group);
     });
-    function show() {
+    function show(next) {
+      wallMode = next === 'glitter' ? 'glitter' : 'solid';
       open = true;
       overlay.hidden = false;
+      overlay.setAttribute('aria-label', wallMode === 'glitter' ? 'Glitter colour wall' : 'Colour wall');
       document.documentElement.classList.add('wall-open');
       layoutColumns(); renderTop();
-      const g = loadGroup(), src = g && g.source && g.source.family && palette.find(f => f.id === g.source.family);
+      const g = loadGroup(wallMode), src = g && g.source && g.source.family && palette.find(f => f.id === g.source.family);
       lens = src && src.rows[g.source.r] ? { family: src, r: g.source.r, c0: g.source.c0 } : null;
       requestAnimationFrame(drawShelves);
       overlay.querySelector('.wall-close').focus({ preventScroll: true });
@@ -288,14 +342,14 @@
       overlay.hidden = true;
       lensBox.classList.remove('chosen');
       document.documentElement.classList.remove('wall-open');
-      ctx.closed(group || null);
+      ctx.closed(group || null, wallMode);
     }
     overlay.querySelector('.wall-close').addEventListener('click', () => { if (!closing) hide(null); });
     overlay.addEventListener('keydown', e => { if (e.key === 'Escape' && !closing) hide(null); });
     let resizeTimer = null;
     addEventListener('resize', () => { if (!open) return; clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { layoutColumns(); drawShelves(); }, 120); });
-    return { show, hide, isOpen: () => open, palette, recent: loadRecent, remember: rememberRecent, group: loadGroup, clearGroup: () => saveGroup(null), isWallColour: v => all.has(v) };
+    return { show, hide, isOpen: () => open, palette, recent: loadRecent, remember: rememberRecent, group: mode => loadGroup(mode), clearGroup: mode => saveGroup(null, mode), isWallColour: v => all.has(v) };
   }
 
-  return { COLS, SMALL_COLS, LENS, FAMILIES, buildPalette, hexToOklab, mount, loadRecent, tipSvg, RECENT_KEY, GROUP_KEY };
+  return { COLS, SMALL_COLS, LENS, FAMILIES, buildPalette, hexToOklab, glitterFlecks, mount, loadRecent, tipSvg, RECENT_KEY, GROUP_KEY, GROUP_KEY_GLITTER, storageKey };
 }));

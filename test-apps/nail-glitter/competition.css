@@ -33,7 +33,7 @@
   min-height: 100svh;
   margin: auto;
   color: var(--show-ink);
-  background: #ffd3e7 url("./assets/competition/stage-portrait.webp?v=1209a") center / cover no-repeat;
+  background: #ffd3e7 url("./assets/competition/stage-portrait.webp?v=1209b") center / cover no-repeat;
   padding: max(12px, env(safe-area-inset-top)) clamp(12px, 3vw, 32px) max(26px, env(safe-area-inset-bottom));
 }
 .competition-header {
@@ -225,7 +225,7 @@
 
 .competition-design .salon-stage {
   grid-template-columns: clamp(154px, 21vw, 205px) minmax(0, 1fr) clamp(74px, 12vw, 140px);
-  background-image: url("./assets/competition/stage-portrait.webp?v=1209a");
+  background-image: url("./assets/competition/stage-portrait.webp?v=1209b");
 }
 .competition-design .salon-stage::before,
 .competition-design .salon-stage::after,
@@ -462,7 +462,7 @@
 
 @media (orientation: landscape) {
   .competition-stage,
-  .competition-design .salon-stage { background-image: url("./assets/competition/stage-landscape.webp?v=1209a"); }
+  .competition-design .salon-stage { background-image: url("./assets/competition/stage-landscape.webp?v=1209b"); }
   .competition-design .salon-stage { min-height: 430px; }
   .competition-design .competition-goal { margin-top: 70px; }
   .competition-entry { position: absolute; top: 0; right: 76px; }

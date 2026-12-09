@@ -47,9 +47,53 @@
     "title": "Nail Salon: Solid and Glitter polish",
     "side": "experiment",
     "status": "your-turn",
-    "ask": "Tap Polish, then Glitter: do the 14 glitter bottles look like a salon display, and do the nails sparkle enough?",
-    "note": "Your 8 Dec note. The Polish tray now opens with two picture buttons, Solid and Glitter. Solid is the tray you had (colour wall, quick colours, shimmer, chrome). Glitter shows 14 glitter polishes: pink, rose gold, gold, silver, red, coral, lilac, purple, sky blue, navy, mint, green, black with silver, and clear with rainbow confetti. The nails show fine scattered flecks in that colour, and photos and the Nail Show keep them. Grok made the change; Claude made the glitter finer and denser and checked it in WebKit.",
-    "ready_for_you": "2026-12-08",
+    "ask": "Tap Polish, then Glitter, then the fan tile: does the glitter wall look like the salon display you meant, and do the nails sparkle enough?",
+    "note": "Your 9 Dec screenshot: you meant a glitter version of the colour wall. The Glitter page now opens with its own wall: the same 540 shades in the same shelves, every tip drawn as fine glitter. Tap a row and ten of those glitter shades come back to the tray; the 14 named glitter polishes follow them. The Solid page and its wall are unchanged, and each wall remembers its own row. Grok built it; Claude tuned the glitter and tested it in Safari's engine.",
+    "ready_for_you": "2026-12-09",
+    "staged": true
+  },
+  {
+    "path": "jewel-metal-colour",
+    "title": "Jewel Studio: every part can be coloured",
+    "side": "experiment",
+    "status": "your-turn",
+    "ask": "Open Crescent and Star Earrings: can you colour every part now, including the metal bits, and does Make it real look right?",
+    "note": "Your 9 Dec report: some spaces would not colour. A third of all parts (613 of 1,890) were marked metal and refused colour; on Crescent and Star Earrings it was 46 of 52. Now every part takes your colour. Make it real shows a coloured metal part as shiny metal in your colour; metal you leave blank follows the Gold/Silver/Platinum/Rose gold picker. New designs still open blank. Grok built it; Claude tested it in Safari's engine.",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-09",
+    "staged": true
+  },
+  {
+    "path": "dict-letter-boxes",
+    "title": "Dictionary: find words with letter boxes",
+    "side": "experiment",
+    "status": "your-turn",
+    "ask": "Tap Boxes, then a box, and scroll to a letter: do [A][D] and [ ][A] find the words you expect, and is the wheel easy on the iPad?",
+    "note": "Your 9 Dec idea. Next to Find a word there is a Boxes button. It shows 10 boxes; tap one and scroll the wheel to pick a letter (or blank). Each filled box fixes that letter's place: [A] finds words starting with A, [A][D] finds words starting with AD, [ ][A] finds words whose second letter is A. Typing clears the boxes and Clear empties them. Grok built it; Claude tested it in Safari's engine.",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-09",
+    "staged": true
+  },
+  {
+    "path": "color-garden-picker",
+    "title": "Color Garden: pick any colour from a colour field",
+    "side": "experiment",
+    "status": "your-turn",
+    "ask": "On the Blank Page tap the rainbow swatch at the start of the colours; in a picture tap Gradient, then From or To: is the colour field like your screenshot?",
+    "note": "Your 9 Dec screenshot. A colour field opens: colours left to right, bright at the top down to black, plus a white-to-black row for greys. Blank Page: the first swatch (a rainbow ring) opens it. Picture colouring: the Gradient tool's From and To open it. The picture colour tray keeps its 48 colours because its layout is sized to them. Grok built it; Claude tested it in Safari's engine.",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-09",
+    "staged": true
+  },
+  {
+    "path": "sweet-shop-picker",
+    "title": "Sweet Shop: Your colour opens the colour field",
+    "side": "experiment",
+    "status": "your-turn",
+    "ask": "Open a sweet, tap Your colour: is the same colour field easy to use there?",
+    "note": "Same colour field as Color Garden, in Sweet Shop Studio's Your colour button. Grok built it; Claude tested it in Safari's engine.",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-09",
     "staged": true
   },
   {

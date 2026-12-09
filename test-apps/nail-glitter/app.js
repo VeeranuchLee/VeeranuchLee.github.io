@@ -139,11 +139,15 @@
       o: +(.55 + rnd() * .45).toFixed(2)
     }));
   })();
+  function hexGlitterSpec(value) {
+    const base = /^#[0-9a-f]{6}$/i.test(value || '') ? value.toLowerCase() : '#ef7caf';
+    return { id: 'hex-' + base.slice(1), base, flecks: window.NailColourWall.glitterFlecks(base) };
+  }
   function glitterSpec(nail) {
     const known = glitterPolishes.find(item => item.id === nail.glitter);
     if (known) return known;
-    const polish = /^#[0-9a-f]{6}$/i.test(nail.polish || '') ? nail.polish.toLowerCase() : '#ef7caf';
-    return { id: 'hex-' + polish.slice(1), base: polish, flecks: ['#ffffff', '#ffd75f'] };
+    const fromId = typeof nail.glitter === 'string' && /^hex-([0-9a-f]{6})$/.exec(nail.glitter);
+    return hexGlitterSpec(fromId ? '#' + fromId[1] : nail.polish);
   }
   function ensureGlitterPattern(svg, spec) {
     const defs = svg && svg.querySelector('defs');
@@ -395,9 +399,14 @@
   let prizePolishes = [];
   let groupJustFilled=false;
   const colourWall=window.NailColourWall.mount({
-    closed:group=>{
+    closed:(group, mode)=>{
       renderNails();
-      if(group){activeTab='polish';groupJustFilled=true;renderTabs();}
+      if(group){
+        activeTab='polish';
+        groupJustFilled=true;
+        if(mode==='glitter'){polishPage='glitter';polishPageNail=state.selected;}
+        renderTabs();
+      }
       renderTray();
       if(group){tray.scrollLeft=0;updateTrayHints();const band=tray.querySelector('.wall-group');if(band)sparkleOnSelect(band);}
     }
@@ -463,7 +472,43 @@
       });
       tray.append(pages);
       if (polishPage === 'glitter') {
+        /* The same salon wall as Solid, drawn as glitter tips. A chosen row comes back
+           as ten glitter shades, then the 14 named glitter polishes. */
+        const wallTile = document.createElement('button');
+        wallTile.type = 'button';
+        wallTile.className = 'choice wall-open-tile wall-open-tile--glitter';
+        wallTile.setAttribute('aria-label', 'Open the glitter colour wall');
+        wallTile.innerHTML = '<i class="wall-fan" aria-hidden="true">' + ['#ff8fc4','#e0479a','#b78cf2','#7d5ee0','#7fc4f5','#3d86dc','#7bdcb4'].map(c => `<b style="--c:${c}"></b>`).join('') + '</i>';
+        wallTile.addEventListener('click', () => colourWall.show('glitter'));
+        tray.append(wallTile);
+        const glitterGroup = colourWall.group('glitter');
+        if (glitterGroup) {
+          const band = document.createElement('div');
+          band.className = 'wall-group' + (groupJustFilled ? ' fresh' : '');
+          band.setAttribute('role', 'group');
+          band.setAttribute('aria-label', 'Glitter colours from the wall');
+          glitterGroup.colours.forEach(c => {
+            const spec = hexGlitterSpec(c);
+            const glitterId = 'hex-' + spec.base.slice(1);
+            choice(glitterDot(spec), () => S.update(state, { polish: spec.base, finish: 'glitter', glitter: glitterId }), nail.finish === 'glitter' && nail.glitter === glitterId, 'wall glitter colour', band);
+          });
+          const reset = document.createElement('button');
+          reset.type = 'button';
+          reset.className = 'choice wall-group-reset';
+          reset.setAttribute('aria-label', 'Clear the glitter colours from the wall');
+          reset.innerHTML = '<i class="quick-ring" aria-hidden="true">' + basics.map((c, i) => `<b style="--c:${c};--i:${i}"></b>`).join('') + '<span>' + ICON.quickReset + '</span></i>';
+          reset.addEventListener('click', () => {
+            colourWall.clearGroup('glitter');
+            renderTray();
+            tray.scrollLeft = 0;
+            updateTrayHints();
+            sparkleOnSelect(tray.querySelector('.glitter-dot')?.closest('button'));
+          });
+          band.append(reset);
+          tray.append(band);
+        }
         glitterPolishes.forEach(g => choice(glitterDot(g), () => S.update(state, { polish: g.base, finish: 'glitter', glitter: g.id }), nail.finish === 'glitter' && nail.glitter === g.id, g.name + ' glitter'));
+        groupJustFilled = false;
       } else {
       /* 2026-10-20: the colour wall opens from the first tile. A stretch chosen there comes
          back as ten tiles right after it, in a marked band ending in a "quick colours"
