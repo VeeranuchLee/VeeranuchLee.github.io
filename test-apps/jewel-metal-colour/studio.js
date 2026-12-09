@@ -766,7 +766,8 @@
       $("#message").textContent = doc.madeReal ? "Ta-da! Your colours are now a real jewel. Add extra magic, or go back to keep colouring." : "Colouring view is back. Your colours are still editable.";
     };
     $("#canvasStack").addEventListener("animationend", (event) => event.currentTarget.classList.remove("revealing"));
-    $("#customColor").oninput = (event) => { color = event.target.value; selectTool("fill"); };
+    // A custom colour is the active one now, so no palette swatch keeps its selected ring.
+    $("#customColor").oninput = (event) => { color = event.target.value; selectTool("fill"); $$(".swatch").forEach((candidate) => candidate.classList.toggle("selected", false)); };
     $$('[data-size]').forEach((button) => button.onclick = () => { size = +button.dataset.size; $$('[data-size]').forEach((candidate) => candidate.classList.toggle("selected", candidate === button)); });
     // Restoring doc.metal must also rebuild the metal-tinted shared canvases and the picker
     // ring, or the canvas and the radio disagree after undoing a metal change.
