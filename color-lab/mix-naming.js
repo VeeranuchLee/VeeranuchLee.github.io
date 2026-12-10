@@ -72,6 +72,42 @@
     return nearest ? nearest.color : null;
   }
 
+  function recipeKey(drops) {
+    var counts = ["red", "yellow", "blue", "white", "black"].map(function (paint) {
+      return drops[paint] || 0;
+    });
+    // A scaled recipe makes the same paint. Give all multiples the same name.
+    var divisor = counts.reduce(function (a, b) {
+      while (b) {
+        var remainder = a % b;
+        a = b;
+        b = remainder;
+      }
+      return a;
+    }, 0);
+    return divisor ? counts.map(function (count) { return count / divisor; }).join("-") : "";
+  }
+
+  var EXPLORE_RADIUS = 0.095;
+
+  function matchExploreMix(mix, recipeSlugs, colorsBySlug, nearestName, srgbToOklab) {
+    var lab = srgbToOklab(mix.srgb);
+    var assigned = colorsBySlug.get(recipeSlugs[recipeKey(mix.drops)]);
+    if (assigned) {
+      return {
+        color: assigned,
+        hex: distance(lab, assigned.oklabCentroid) > EXPLORE_RADIUS
+          ? assigned.colorHex || assigned.srgbCentroidHex
+          : mix.hex,
+      };
+    }
+    var nearest = nearestName(lab, Array.from(colorsBySlug.values()));
+    return {
+      color: nearest && nearest.distance <= EXPLORE_RADIUS ? nearest.color : null,
+      hex: mix.hex,
+    };
+  }
+
   function isNewDiscovery(discoveredIds, targetId) {
     return !discoveredIds.has(targetId);
   }
@@ -92,6 +128,29 @@
     } catch (error) { return []; }
   }
 
+  function migrateFoundColours(found, targetIds, targets, colorsBySlug) {
+    var migrated = found;
+    targets.forEach(function (target) {
+      if (!targetIds.has(target.id) || !colorsBySlug.has(target.slug)) return;
+      var color = colorsBySlug.get(target.slug);
+      migrated = addFoundColour(migrated, {
+        slug: color.slug,
+        displayName: color.displayName,
+        colorHex: target.provenResultHex,
+      }).colours;
+    });
+    // Legacy target finds belong after the existing newest-first shelf.
+    return migrated === found ? found : found.concat(migrated.slice(0, migrated.length - found.length));
+  }
+
+  function remainingExploreColours(colorsBySlug, foundSlugs) {
+    var remaining = colorsBySlug.size;
+    foundSlugs.forEach(function (slug) {
+      if (colorsBySlug.has(slug)) remaining -= 1;
+    });
+    return remaining;
+  }
+
   function addFoundColour(foundColours, colour) {
     if (!colour || foundColours.some(function (found) { return found.slug === colour.slug; })) {
       return { colours: foundColours, added: false };
@@ -103,11 +162,16 @@
   }
 
   return {
+    exploreRadius: EXPLORE_RADIUS,
+    recipeKey: recipeKey,
+    matchExploreMix: matchExploreMix,
     mixFamilies: mixFamilies,
     equalPartsAnchor: equalPartsAnchor,
     nameMix: nameMix,
     isNewDiscovery: isNewDiscovery,
     parseFoundColours: parseFoundColours,
     addFoundColour: addFoundColour,
+    migrateFoundColours: migrateFoundColours,
+    remainingExploreColours: remainingExploreColours,
   };
 });

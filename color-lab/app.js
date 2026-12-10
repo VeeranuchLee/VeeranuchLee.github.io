@@ -2,7 +2,10 @@
   "use strict";
 
   var drops = { red: 0, yellow: 0, blue: 0, white: 0, black: 0 };
-  var exploreColors = [];
+  var exploreBySlug = new Map();
+  var exploreRecipes = {};
+  var exploreHints = {};
+  var paints = Object.keys(ColorLabMixing.pigmentHex);
   var colorById = new Map();
   var availableAudioSlugs = new Set();
   var exploreData = null;
@@ -16,6 +19,8 @@
   var activeTargetIndex = 0;
   var discoveredTargetIds = new Set();
   var foundColours = [];
+  var foundSlugs = new Set();
+  var currentMatch = null;
   var currentMix = null;
   var EMPTY_BOWL_DECORATION = "#A56BDB";
 
@@ -144,28 +149,40 @@
         if (!response.ok) return { targets: [] };
         return response.json();
       }).catch(function () { return { targets: [] }; }),
+      fetch("./explore-recipes.json").then(function (response) {
+        if (!response.ok) throw new Error("Explore recipes did not load");
+        return response.json();
+      }),
     ]).then(function (results) {
       colorById = new Map(results[0].colors.map(function (color) { return [color.id, color]; }));
       exploreData = results[1];
-      exploreColors = exploreData.families.flatMap(function (family) {
+      var exploreColors = exploreData.families.flatMap(function (family) {
         return family.shades.map(function (shade) {
           var color = colorById.get(shade.vocabularyId);
           return Object.assign({}, color, shade, { familyId: family.id });
         });
       });
+      exploreBySlug = new Map(exploreColors.map(function (color) { return [color.slug, color]; }));
+      exploreRecipes = results[5].recipes;
+      exploreHints = results[5].hints;
       availableAudioSlugs = new Set(results[2]);
       basicMixTargets = results[3].targets || [];
       whiteBlackEnabled = readWhiteBlackPreference();
       whiteBlackTargets = results[4].targets || [];
       mixTargets = basicMixTargets.concat(whiteBlackEnabled ? whiteBlackTargets : []);
       discoveredTargetIds = readDiscoveries();
-      foundColours = readFoundColours();
+      var saved = readFoundColours();
+      foundColours = ColorLabMixNaming.migrateFoundColours(
+        saved, discoveredTargetIds, basicMixTargets.concat(whiteBlackTargets), exploreBySlug
+      );
+      foundSlugs = new Set(foundColours.map(function (color) { return color.slug; }));
+      if (foundColours !== saved) saveFoundColours();
       renderWhiteBlackStage();
       renderFamilies();
       renderTarget();
       renderFoundColours();
+      render();
     }).catch(function () {
-      exploreColors = [];
       byId("family-shelf").textContent = "Color names are still loading…";
     });
   }
@@ -174,6 +191,7 @@
     var explore = mode === "explore";
     byId("mix-panel").hidden = explore;
     byId("explore-panel").hidden = !explore;
+    if (explore) document.querySelectorAll(".shade-card").forEach(renderShadeDiscovery);
     ["mix", "explore"].forEach(function (name) {
       var active = name === mode;
       var tab = byId(name + "-tab");
@@ -205,6 +223,14 @@
   // speaker "look of different style than our normal style").
   var SPEAKER_ICON = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M11 5L6 9H3v6h3l5 4z\" fill=\"currentColor\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
 
+  function renderShadeDiscovery(card) {
+    var slug = card.dataset.slug;
+    var found = foundSlugs.has(slug);
+    card.querySelector(".shade-found").hidden = !found;
+    card.querySelector(".shade-card-main").setAttribute("aria-label", exploreBySlug.get(slug).displayName +
+      (found ? ". Found in Mix. " : ". Still to find in Mix. ") + "Tap to grow this color card.");
+  }
+
   function makeShadeCard(shade) {
     var vocabularyColor = shade.vocabularyId ? colorById.get(shade.vocabularyId) : null;
     var colorHex = shade.colorHex || vocabularyColor.srgbCentroidHex;
@@ -222,11 +248,11 @@
 
     card.className = "shade-card";
     card.dataset.vocabularyId = shade.vocabularyId;
+    card.dataset.slug = shade.slug;
     main.type = "button";
     main.className = "shade-card-main";
     main.style.setProperty("--shade", colorHex);
     main.dataset.srgb = colorHex;
-    main.setAttribute("aria-label", shade.displayName + ". Tap to grow this color card.");
     main.setAttribute("aria-pressed", "false");
     visual.className = "shade-visual";
     crayon.className = "shade-crayon";
@@ -252,20 +278,39 @@
     swatch.setAttribute("aria-hidden", "true");
     name.className = "shade-name";
     name.textContent = shade.displayName;
-    main.append(visual, swatch, name);
+    var foundMark = document.createElement("span");
+    foundMark.className = "shade-found";
+    foundMark.textContent = "✓";
+    foundMark.setAttribute("aria-hidden", "true");
+    main.append(visual, swatch, name, foundMark);
     if (shade.examples && shade.comparison) {
       var details = document.createElement("span");
       details.className = "shade-details";
       details.textContent = shade.examples.join(" • ") + ". " + shade.comparison;
       main.appendChild(details);
     }
+    var recipe = exploreHints[shade.slug];
+    if (recipe) {
+      var counts = recipe.split("-").map(Number);
+      var hint = document.createElement("span");
+      hint.id = "mix-recipe-" + shade.slug;
+      hint.className = "shade-details shade-recipe";
+      hint.textContent = (counts[3] || counts[4] ? "In Mix, turn on White & Black. " : "") +
+        "Try " + paints.map(function (paint, index) {
+          return counts[index] ? counts[index] + " " + paint : "";
+        }).filter(Boolean).join(" + ") + ".";
+      main.appendChild(hint);
+    }
     main.addEventListener("click", function () {
       document.querySelectorAll(".shade-card.is-selected").forEach(function (selected) {
         selected.classList.remove("is-selected");
-        selected.querySelector(".shade-card-main").setAttribute("aria-pressed", "false");
+        var selectedButton = selected.querySelector(".shade-card-main");
+        selectedButton.setAttribute("aria-pressed", "false");
+        selectedButton.removeAttribute("aria-describedby");
       });
       card.classList.add("is-selected");
       main.setAttribute("aria-pressed", "true");
+      if (recipe) main.setAttribute("aria-describedby", "mix-recipe-" + shade.slug);
       // The chosen card grows to show its examples; keep all of it (and its speaker) in view.
       if (card.scrollIntoView) {
         card.scrollIntoView({ block: "nearest" });
@@ -295,6 +340,7 @@
         : [shade.slug]);
     });
     card.append(main, speaker);
+    renderShadeDiscovery(card);
     return card;
   }
 
@@ -322,24 +368,27 @@
 
   var feedbackAudio = null;
   var emptyFeedbackTimer = 0;
-  function softTap() {
+  function playFeedback(discovery) {
     try {
       var AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!AudioContext) return;
       feedbackAudio = feedbackAudio && feedbackAudio.state !== "closed" ? feedbackAudio : new AudioContext();
-      if (feedbackAudio.state === "suspended") feedbackAudio.resume();
-      var oscillator = feedbackAudio.createOscillator();
-      var gain = feedbackAudio.createGain();
-      var now = feedbackAudio.currentTime;
-      oscillator.type = "sine";
-      oscillator.frequency.setValueAtTime(310, now);
-      oscillator.frequency.exponentialRampToValueAtTime(230, now + 0.09);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.035, now + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
-      oscillator.connect(gain).connect(feedbackAudio.destination);
-      oscillator.start(now);
-      oscillator.stop(now + 0.11);
+      if (feedbackAudio.state === "suspended") feedbackAudio.resume().catch(function () {});
+      var notes = discovery ? [[523, 523, 0], [784, 784, 0.085]] : [[310, 230, 0]];
+      notes.forEach(function (note) {
+        var oscillator = feedbackAudio.createOscillator();
+        var gain = feedbackAudio.createGain();
+        var now = feedbackAudio.currentTime + note[2];
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(note[0], now);
+        oscillator.frequency.exponentialRampToValueAtTime(note[1], now + 0.09);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(discovery ? 0.022 : 0.035, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+        oscillator.connect(gain).connect(feedbackAudio.destination);
+        oscillator.start(now);
+        oscillator.stop(now + 0.11);
+      });
     } catch (error) { /* visual feedback remains available without WebAudio */ }
   }
 
@@ -356,7 +405,7 @@
       bowl.classList.remove("needs-paint-feedback");
       primaryPots.forEach(function (pot) { pot.classList.remove("paint-hint"); });
     }, 850);
-    softTap();
+    playFeedback(false);
   }
 
   function activeTarget() { return mixTargets[activeTargetIndex] || null; }
@@ -439,44 +488,53 @@
     return item;
   }
 
-  function renderFoundColours(newSlug) {
+  function renderFoundColours(newDiscovery) {
     var shelf = byId("found-colours-list");
-    shelf.replaceChildren();
-    foundColours.forEach(function (colour) {
-      shelf.appendChild(makeFoundColour(colour, colour.slug === newSlug));
-    });
-    byId("found-colours-count").textContent = foundColours.length +
-      (foundColours.length === 1 ? " colour found" : " colours found");
+    if (newDiscovery) {
+      var previous = shelf.querySelector(".is-new");
+      if (previous) previous.classList.remove("is-new");
+      shelf.prepend(makeFoundColour(foundColours[0], true));
+      shelf.scrollTop = 0;
+    } else {
+      shelf.replaceChildren();
+      foundColours.forEach(function (colour) {
+        shelf.appendChild(makeFoundColour(colour, false));
+      });
+    }
+    var remaining = ColorLabMixNaming.remainingExploreColours(exploreBySlug, foundSlugs);
+    var count = byId("explore-remaining");
+    count.textContent = remaining === 0 ? "0 colors left. You found them all!" :
+      remaining + (remaining === 1 ? " color left to explore" : " colors left to explore");
     byId("found-colours-empty").hidden = foundColours.length > 0;
-    // Newest swatches sit first; bring a fresh find into view even if the shelf was scrolled.
-    if (newSlug) shelf.scrollLeft = 0;
   }
 
   function discoverCurrentMix() {
-    if (!currentMix || !exploreColors.length) return null;
-    var named = ColorLabMixNaming.nameMix(
-      currentMix.drops, currentMix.oklab, exploreColors, mixTargets, ColorLabMixing.nearestName
-    );
-    if (!named) return null;
+    if (!currentMatch || !currentMatch.color) return false;
+    var named = currentMatch.color;
     var result = ColorLabMixNaming.addFoundColour(foundColours, {
       slug: named.slug,
       displayName: named.displayName,
-      colorHex: currentMix.hex,
+      colorHex: currentMatch.hex,
     });
-    if (!result.added) return named;
+    if (!result.added) return false;
     foundColours = result.colours;
+    foundSlugs.add(named.slug);
     saveFoundColours();
-    renderFoundColours(named.slug);
+    renderFoundColours(true);
     setName("You found " + named.displayName + "!");
+    playFeedback(true);
     sayClip(named.slug);
-    return named;
+    return true;
   }
 
   function render() {
-    ["red", "yellow", "blue", "white", "black"].forEach(function (name) {
+    paints.forEach(function (name) {
       byId(name + "-count").textContent = String(drops[name]);
     });
     currentMix = ColorLabMixing.mixDrops(drops);
+    currentMatch = currentMix && ColorLabMixNaming.matchExploreMix(
+      currentMix, exploreRecipes, exploreBySlug, ColorLabMixing.nearestName, ColorLabMixing.srgbToOklab
+    );
     var bowl = byId("mix-bowl");
     if (!currentMix) {
       document.documentElement.style.setProperty("--mix", "#F4EAD0");
@@ -486,11 +544,11 @@
       setName("Add some paint!");
       return;
     }
-    document.documentElement.style.setProperty("--mix", currentMix.hex);
-    document.documentElement.style.setProperty("--bowl-decoration", currentMix.hex);
+    document.documentElement.style.setProperty("--mix", currentMatch.hex);
+    document.documentElement.style.setProperty("--bowl-decoration", currentMatch.hex);
     bowl.className = "mix-bowl has-paint";
     bowl.setAttribute("aria-label", "Mixed color. Tap to explore its name.");
-    setName("Tap the bowl!");
+    setName(!exploreBySlug.size || currentMatch.color ? "Tap the bowl!" : "Keep mixing!");
     checkTarget();
     discoverCurrentMix();
   }
@@ -529,10 +587,9 @@
       emptyBowlFeedback(true);
       return;
     }
-    var named = ColorLabMixNaming.nameMix(
-      currentMix.drops, currentMix.oklab, exploreColors, mixTargets, ColorLabMixing.nearestName
-    );
-    setName(named ? named.displayName : "Color names are still loading…");
+    var named = currentMatch && currentMatch.color;
+    setName(named ? named.displayName :
+      exploreBySlug.size ? "Try another drop!" : "Color names are still loading…");
     if (named) sayClip(named.slug);
   }
 

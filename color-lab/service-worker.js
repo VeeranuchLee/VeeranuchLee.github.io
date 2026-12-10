@@ -1,4 +1,4 @@
-const CACHE_NAME = "color-lab-v12";
+const CACHE_NAME = "color-lab-v13";
 
 const SHELL = [
   "./",
@@ -13,6 +13,7 @@ const SHELL = [
   "./tap-zoom-guard.js",
   "./manifest.webmanifest",
   "./explore-colors.json",
+  "./explore-recipes.json",
   "./mix-targets.json",
   "./mix-targets-wk.json",
   "./data/iscc-nbs-v1.json",
@@ -21,7 +22,7 @@ const SHELL = [
   "./assets/art/background-portrait.webp",
   "./assets/art/header-palette.webp",
   "./assets/art/mixing-bowl-cream.webp",
-  "./assets/art/mixing-bowl-decoration-mask.png",
+  "./assets/art/mixing-bowl-decoration-mask.webp",
   "./assets/art/pot-black.webp",
   "./assets/art/pot-blue.webp",
   "./assets/art/pot-red.webp",
