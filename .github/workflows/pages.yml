@@ -3,6 +3,8 @@
 # deploy limit, and this ~4 GB site timed out six times in a row on 2026-12-10.
 # deploy-pages caps its own timeout at 10 minutes too, so a slow sync is retried
 # (up to three attempts on the same uploaded artifact) instead of failing.
+# test-apps/ (the staging Test Hub) is NOT uploaded here: it is served by its own
+# Pages site, VeeranuchLee/test-apps, at the same URL (owner 2026-12-11: "ok do it").
 # Owner decision 2026-12-11 ("Yes, longer limit"). Managed from the private
 # children-games repository (release/registry.json -> site.public_only_allowlist).
 name: Deploy Pages
@@ -32,6 +34,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/test-apps/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
