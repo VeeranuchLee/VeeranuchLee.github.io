@@ -30,14 +30,16 @@
     <canvas id="doll-canvas"></canvas>
     <canvas id="fx-canvas"></canvas>
   </section>
-  <section id="wardrobe" aria-label="Wardrobe">
-    <div id="wardrobe-top">
-      <div id="ribbon" role="group" aria-label="Dolls"></div>
-      <div id="pose-switch" role="group" aria-label="Pose">
-        <button type="button" class="pose-btn" data-pose="standing" aria-label="Standing pose"></button>
-        <button type="button" class="pose-btn" data-pose="runway" aria-label="Runway pose"></button>
-      </div>
+  <!-- Every doll is on screen at once (owner, 2026-12-06: "yes fix the doll row too."): the
+       ribbon runs across the top of the whole room, never a hidden sideways scroll. -->
+  <div id="wardrobe-top">
+    <div id="ribbon" role="group" aria-label="Dolls"></div>
+    <div id="pose-switch" role="group" aria-label="Pose">
+      <button type="button" class="pose-btn" data-pose="standing" aria-label="Standing pose"></button>
+      <button type="button" class="pose-btn" data-pose="runway" aria-label="Runway pose"></button>
     </div>
+  </div>
+  <section id="wardrobe" aria-label="Wardrobe">
     <nav id="tabs" aria-label="Wardrobe"></nav>
     <div id="style-filters" role="group" aria-label="Dress styles" hidden></div>
     <div id="grid" role="group"></div>

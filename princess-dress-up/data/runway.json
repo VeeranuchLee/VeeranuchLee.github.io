@@ -9,10 +9,15 @@
       "x": 252, "y": 13, "w": 636, "h": 1760,
       "src": "art/runway/runway-base.webp"
     },
-    "base": []
+    "base": [],
+    "baseHairShape": "bun",
+    "hairSample": { "x": 520, "y": 110, "w": 160, "h": 60 },
+    "chinY": 430,
+    "eyes": [{ "x": 540, "y": 312, "rx": 40, "ry": 40 }, { "x": 660, "y": 312, "rx": 40, "ry": 40 }],
+    "face": { "x": 600, "y": 370, "rx": 74, "ry": 64 }
   },
   "zOrder": ["stage", "wingsBack", "backHair", "plate", "head", "frontHair", "crown", "earrings", "necklace"],
-  "slots": ["dress", "hair", "crown", "earrings", "necklace", "wings", "stage"],
+  "slots": ["dress", "hair", "hairstyle", "crown", "earrings", "necklace", "wings", "stage"],
   "palettes": {
     "dress": [
       "#FFD6E7", "#F9A8CB", "#F48FC1", "#E8679E", "#F3E5FF", "#D9B8F5",
@@ -30,6 +35,7 @@
   "patterns": ["none", "stars", "hearts", "dots", "flowers", "glitter"],
   "tabs": [
     { "id": "dresses", "label": "Dresses", "icon": "dress", "slots": ["dress"], "colour": "dress", "patterns": true, "tileAspect": 0.8 },
+    { "id": "hair", "label": "Hair", "icon": "hair", "slots": ["hairstyle"], "colour": "hair", "patterns": false, "tileAspect": 0.8 },
     { "id": "crowns", "label": "Crowns", "icon": "crown", "slots": ["crown"], "colour": null, "patterns": false, "tileAspect": 1 },
     { "id": "jewels", "label": "Jewels", "icon": "jewel", "slots": ["earrings", "necklace"], "colour": null, "patterns": false, "tileAspect": 1 },
     { "id": "wings", "label": "Wings", "icon": "wings", "slots": ["wings"], "colour": null, "patterns": false, "tileAspect": 1 },
@@ -37,7 +43,7 @@
   ],
   "dolls": [
     {
-      "id": "hana", "name": "Hana", "eye": "#8E6BD1", "hairShade": 0, "signature": "#F7B8CF",
+      "id": "hana", "hairShape": "wavy", "name": "Hana", "eye": "#8E6BD1", "hairShade": 0, "signature": "#F7B8CF",
       "portrait": { "x": 360, "y": 20, "w": 480, "h": 480 },
       "layers": [
         {
@@ -62,7 +68,7 @@
       }
     },
     {
-      "id": "yuna", "name": "Yuna", "eye": "#E8679E", "hairShade": 3, "signature": "#D9B8F5",
+      "id": "yuna", "hairShape": "twintails", "name": "Yuna", "eye": "#E8679E", "hairShade": 3, "signature": "#D9B8F5",
       "portrait": { "x": 360, "y": 20, "w": 480, "h": 480 },
       "layers": [
         {
@@ -84,7 +90,7 @@
       }
     },
     {
-      "id": "mina-black", "name": "Mina", "eye": "#C98B3A", "hairShade": 16, "signature": "#B9DDF5",
+      "id": "mina-black", "hairShape": "straight", "name": "Mina", "eye": "#C98B3A", "hairShade": 16, "signature": "#B9DDF5",
       "portrait": { "x": 360, "y": 20, "w": 480, "h": 480 },
       "layers": [
         {
@@ -107,6 +113,10 @@
     }
   ],
   "items": [
+    { "id": "rw-hairstyle-wavy", "slot": "hairstyle", "tab": "hair", "name": "Long wavy hair", "shape": "wavy", "anchor": { "x": 600, "y": 300 }, "thumb": { "x": 300, "y": 40, "w": 600, "h": 750 }, "layers": [] },
+    { "id": "rw-hairstyle-twintails", "slot": "hairstyle", "tab": "hair", "name": "Twin tails", "shape": "twintails", "anchor": { "x": 600, "y": 300 }, "thumb": { "x": 300, "y": 40, "w": 600, "h": 750 }, "layers": [] },
+    { "id": "rw-hairstyle-straight", "slot": "hairstyle", "tab": "hair", "name": "Long straight hair", "shape": "straight", "anchor": { "x": 600, "y": 300 }, "thumb": { "x": 300, "y": 40, "w": 600, "h": 750 }, "layers": [] },
+    { "id": "rw-hairstyle-bun", "slot": "hairstyle", "tab": "hair", "name": "Top bun", "shape": "bun", "anchor": { "x": 600, "y": 300 }, "thumb": { "x": 300, "y": 40, "w": 600, "h": 750 }, "layers": [] },
     {
       "id": "dress-slip", "name": "White slip", "style": "princess", "slot": "dress", "tab": "dresses",
       "anchor": { "x": 600, "y": 1000 }, "thumb": { "x": 70, "y": 330, "w": 1060, "h": 1350 },
@@ -291,6 +301,21 @@
       "id": "stage-garden", "name": "Flower garden", "slot": "stage", "tab": "stages", "bg": "#DDF3E8",
       "anchor": { "x": 600, "y": 1500 }, "thumb": { "x": 0, "y": 450, "w": 1200, "h": 1200 },
       "layers": [{ "z": "stage", "src": "art/placeholder/stage-garden.svg", "x": 0, "y": 0, "w": 1200, "h": 1800 }]
+    },
+    {
+      "id": "stage-sakura", "name": "Cherry blossom path", "slot": "stage", "tab": "stages", "bg": "#F9DDE8",
+      "anchor": { "x": 600, "y": 1500 }, "thumb": { "x": 0, "y": 450, "w": 1200, "h": 1200 },
+      "layers": [{ "z": "stage", "src": "art/runtime/stage-sakura.webp", "x": 0, "y": 0, "w": 1200, "h": 1800 }]
+    },
+    {
+      "id": "stage-festival", "name": "Summer festival night", "slot": "stage", "tab": "stages", "bg": "#D9CCF0",
+      "anchor": { "x": 600, "y": 1500 }, "thumb": { "x": 0, "y": 450, "w": 1200, "h": 1200 },
+      "layers": [{ "z": "stage", "src": "art/runtime/stage-festival.webp", "x": 0, "y": 0, "w": 1200, "h": 1800 }]
+    },
+    {
+      "id": "stage-tatami", "name": "Japanese garden room", "slot": "stage", "tab": "stages", "bg": "#EFE3F3",
+      "anchor": { "x": 600, "y": 1500 }, "thumb": { "x": 0, "y": 450, "w": 1200, "h": 1200 },
+      "layers": [{ "z": "stage", "src": "art/runtime/stage-tatami.webp", "x": 0, "y": 0, "w": 1200, "h": 1800 }]
     }
   ],
   "themes": [

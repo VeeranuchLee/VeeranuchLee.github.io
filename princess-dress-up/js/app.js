@@ -1,6 +1,6 @@
 // Princess Dress Up Room — the dressing room, Show time, the album and the fashion show.
 // PLAN.md 3 is the design; this file wires it to the page.
-import { preload, ensureLook, onImageReady, pinLook, lookReady, drawLook, drawStage, fitDoll, drawThumb, drawPattern } from './art.js';
+import { preload, ensureLook, onImageReady, pinLook, lookReady, drawLook, drawStage, fitDoll, drawThumb, drawPattern, hairStyleDoll } from './art.js';
 import { defaultLook, sanitize, applyItem, isWorn, setShade, setPattern, currentShade, surprise, sameLook } from './look.js';
 import { play, setEnabled, isEnabled, context as audioContext, rebuild as rebuildAudio } from './sound.js';
 import { icons } from './icons.js';
@@ -412,7 +412,7 @@ function buildGrid() {
 }
 
 function tileLook(it) {
-  if (isWorn(look(), it)) return look();
+  if (isWorn(look(), it, data)) return look();
   return applyItem(data, look(), it, { removable: false }).look;
 }
 
@@ -420,7 +420,7 @@ function refreshTiles(redraw) {
   const tiles = [...$('grid').children];
   for (const b of tiles) {
     const it = data.items.find((i) => i.id === b.dataset.item);
-    const worn = isWorn(look(), it);
+    const worn = isWorn(look(), it, data);
     b.classList.toggle('worn', worn);
     b.setAttribute('aria-pressed', String(worn));
   }
@@ -448,7 +448,7 @@ function wearItem(it, el) {
   play(res.change === 'remove' ? 'remove' : 'wear');
   renderDoll();
   burst(it.anchor.x, it.anchor.y, res.change === 'remove' ? 10 : 26, res.change === 'remove' ? 0.6 : 1.1);
-  afterChange(it.slot === 'dress' || it.slot === 'hair' || it.slot === 'wings');
+  afterChange(it.slot === 'dress' || it.slot === 'hair' || it.slot === 'hairstyle' || it.slot === 'wings');
 }
 
 function afterChange(coloursToo) {
@@ -485,11 +485,19 @@ function buildColours() {
   pats.innerHTML = '';
   if (!target) return;
   const pal = target === 'hair' ? data.palettes.hair : data.palettes.dress;
-  pal.forEach((hex, i) => {
+  // The hair wall starts with the hairstyle's own colour, so any tint can be undone by
+  // a child who never saw the Undo button.
+  const entries = pal.map((hex, i) => [i, hex]);
+  if (target === 'hair' && data.rig.hairSample) {
+    const sd = hairStyleDoll(data, look()) || data.dolls[0];
+    entries.unshift([null, sd.layers.some((L) => L.z === 'head') && sd.hairShade != null ? pal[sd.hairShade] : pal[0]]);
+  }
+  entries.forEach(([i, hex]) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'swatch'; b.dataset.shade = String(i);
-    b.setAttribute('aria-label', `Colour ${i + 1}`);
+    b.type = 'button'; b.className = 'swatch'; b.dataset.shade = i === null ? 'own' : String(i);
+    b.setAttribute('aria-label', i === null ? 'Her own hair colour' : `Colour ${i + 1}`);
     b.style.cssText = swatchStyle(hex);
+    if (i === null) { b.classList.add('own'); b.innerHTML = icons.sparkle || ''; }
     b.addEventListener('click', () => {
       ack(b);
       const next = setShade(look(), colourTarget(), i);
@@ -527,19 +535,14 @@ function buildColours() {
     }
   }
   refreshColours(true);
-  // bring the worn shade into view
-  const sel = shades.querySelector('[aria-pressed="true"]');
-  if (sel) {
-    const sr = shades.getBoundingClientRect(), br = sel.getBoundingClientRect();
-    shades.scrollLeft = Math.max(0, shades.scrollLeft + (br.left - sr.left) - sr.width / 2 + br.width / 2);
-  }
+  // every shade is on screen at once (the wall wraps), so there is nothing to scroll to
 }
 
 function refreshColours(repaintPatterns) {
   const target = colourTarget();
   if (!target) return;
   const cur = currentShade(look(), target);
-  for (const b of $('shades').children) b.setAttribute('aria-pressed', String(Number(b.dataset.shade) === cur));
+  for (const b of $('shades').children) b.setAttribute('aria-pressed', String(b.dataset.shade === 'own' ? cur === null : Number(b.dataset.shade) === cur));
   const L = look();
   for (const b of $('patterns').children) {
     b.setAttribute('aria-pressed', String(b.dataset.pattern === L.dress.pattern));

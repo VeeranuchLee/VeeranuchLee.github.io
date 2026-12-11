@@ -6,6 +6,7 @@
 // gems keep their colours. Source images are decoded only when a layer is first shown,
 // and every decoded/canvas bitmap cache is bounded for the 9.7-inch iPad.
 import { buildLut, patternInk, hexToRgb } from './colour.js';
+import { hairShapeOf } from './look.js';
 
 const IMAGE_CAP = 14; // ~4.7 MB each decoded: the dressed doll (pinned) plus one tile's sources
 const images = new Map();       // LRU: src -> decoded HTMLImageElement
@@ -199,6 +200,7 @@ function lut(hex) {
 // the pilot's faces differ from the base by about 9 (sum of |dRGBA|) against a cut-off
 // of 72, and one-pixel resampling edges are removed by the neighbour rule.
 const T_CHANGED = 72;
+const ACCESSORY_Z = new Set(['crown', 'earrings', 'necklace']);
 const T_PATCH = 36;
 const patchCache = new Lru(stats.patchCap);
 
@@ -530,7 +532,15 @@ export function layersFor(data, look, { stage = true } = {}) {
   const push = (L, colour, pattern) => out.push({ L, colour, pattern });
   if (stage && look.stage && byId.has(look.stage)) byId.get(look.stage).layers.forEach((L) => push(L));
   if (look.wings && byId.has(look.wings.id)) byId.get(look.wings.id).layers.forEach((L) => push(L, pal.dress[look.wings.shade] || pal.dress[0]));
-  doll.layers.forEach((L) => push(L, L.tint === 'hair' ? pal.hair[look.hairShade] || pal.hair[0] : null));
+  const hairHex = pal.hair[look.hairTint ?? look.hairShade] || pal.hair[0];
+  const styleDoll = hairStyleDoll(data, look);
+  const hairLayers = styleDoll ? styleDoll.layers : [];
+  hairLayers.forEach((L) => push(L, L.tint === 'hair' ? hairHex : null));
+  // Another doll's hairstyle brings her whole head; the doll keeps her own eyes.
+  if (styleDoll !== doll && data.rig.eyes) {
+    const own = doll.layers.find((L) => L.z === 'head');
+    if (own) push({ z: 'frontHair', derive: 'eyes', src: own.src, x: own.x, y: own.y, w: own.w, h: own.h, eyes: data.rig.eyes });
+  }
   data.rig.base.forEach((L) => push(L));
   const dress = byId.get(look.dress.id);
   if (dress) dress.layers.forEach((L) => push(L, L.tint ? pal.dress[look.dress.shade] || pal.dress[0] : null, look.dress.pattern));
@@ -542,6 +552,167 @@ export function layersFor(data, look, { stage = true } = {}) {
   return out.map((e, i) => ({ e, i })).sort((a, b) => (order.indexOf(a.e.L.z) - order.indexOf(b.e.L.z)) || (a.i - b.i)).map((x) => x.e);
 }
 
+// Which doll's art supplies the hair: her own, another doll with the chosen hair shape,
+// or null when the chosen shape is the base plate's own (the runway bun).
+export function hairStyleDoll(data, look) {
+  const doll = data.dolls.find((d) => d.id === look.doll) || data.dolls[0];
+  if (!look.hairStyle || look.hairStyle === doll.hairShape) return doll;
+  if (data.rig.baseHairShape && look.hairStyle === data.rig.baseHairShape) return null;
+  return data.dolls.find((d) => d.hairShape === look.hairStyle) || doll;
+}
+
+// The whole-figure picture the worn hair comes from, in rig coordinates.
+function hairSource(data, look) {
+  const sd = hairStyleDoll(data, look);
+  if (sd) return sd.layers.find((L) => L.z === 'head') || null;
+  return data.rig.basePlate || null;
+}
+
+// ---------- hair colour (owner 2026-12-04) ----------
+// The art has no separate hair layer, so the hair is found by colour inside the hairstyle's
+// own picture: a hair model is sampled from a band on top of the head (rig.hairSample),
+// the face (rig.face) and eyes (rig.eyes) are never touched, and skin and the slip are
+// skipped. A composed pixel is repainted only where the style picture says "hair" here
+// AND the composed pixel still looks like that same hair, so garments and crowns that
+// cover the hair keep their colours. Shading is kept relative to the hair's own median
+// brightness, so black, brown, silver and pink hair all take any shade.
+const hairMaskCache = new Lru(8);
+const inEllipse = (x, y, e) => ((x - e.x) / e.rx) ** 2 + ((y - e.y) / e.ry) ** 2 <= 1;
+function rgbInfo(r, g, b) {
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), c = mx - mn;
+  let hue = 0;
+  if (c) {
+    if (mx === r) hue = ((g - b) / c + 6) % 6; else if (mx === g) hue = (b - r) / c + 2; else hue = (r - g) / c + 4;
+    hue *= 60;
+  }
+  return { c, hue, lum: (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 };
+}
+const isSkin = (r, g, b, lum) => r > g && g > b && r - b > 30 && r - b < 110 && lum > 0.62;
+function hairModel(d, w, h, box) {
+  const hues = new Array(36).fill(0), lums = [];
+  let chromatic = 0, n = 0;
+  for (let y = Math.max(0, box.y0); y < Math.min(h, box.y1); y++) for (let x = Math.max(0, box.x0); x < Math.min(w, box.x1); x++) {
+    const i = (y * w + x) * 4;
+    if (d[i + 3] < 200) continue;
+    const { c, hue, lum } = rgbInfo(d[i], d[i + 1], d[i + 2]);
+    n++; lums.push(lum);
+    if (c > 30) { chromatic++; hues[Math.floor(hue / 10) % 36]++; }
+  }
+  lums.sort((a, b) => a - b);
+  const refL = Math.max(0.08, lums.length ? lums[lums.length >> 1] : 0.5);
+  const ok = new Array(36).fill(false);
+  if (chromatic) hues.forEach((v, k) => { if (v >= chromatic * 0.08) for (let j = -2; j <= 2; j++) ok[(k + j + 36) % 36] = true; });
+  return { chromatic: n > 0 && chromatic / n > 0.5, ok, refL, kind: chromatic / Math.max(1, n) > 0.5 ? 'colour' : refL < 0.45 ? 'dark' : 'light' };
+}
+// The style picture is a doll in the plain slip, so above the chin (face and eyes already
+// excluded) and outside the body, anything that is not skin is hair. Over the body, only
+// what the style drew over the slip, or what matches the sampled hair colour, counts.
+function hairLike(model, r, g, b, belowChin, outside, differs) {
+  const { c, hue, lum } = rgbInfo(r, g, b);
+  if (isSkin(r, g, b, lum)) return false;
+  const achromatic = model.kind === 'dark' ? lum < 0.62 && c < 55
+    : model.kind === 'light' ? c < 30 && lum > 0.45 : lum < 0.35;
+  if (!belowChin || outside) return c >= 22 || achromatic;
+  if (c <= 14 && lum > 0.6) return false; // the slip
+  if (c >= 22 && model.ok[Math.floor(hue / 10) % 36]) return true;
+  return differs; // drawn over the slip by this style and neither slip nor skin: hair
+}
+function hairMask(data, H, s) {
+  const rig = data.rig;
+  const key = `hm:${H.src}@${q(s)}|${basePlate ? basePlate.src : '-'}`;
+  let m = hairMaskCache.get(key);
+  if (m) return m;
+  if (!getImage(H.src) || (basePlate && !getImage(basePlate.src))) return null;
+  const src = pixels(regionCanvas(H.src, H, H, s));
+  const B = basePlate ? pixels(regionCanvas(basePlate.src, basePlate, H, s)).data : null;
+  const d = src.data, w = src.width, h = src.height;
+  const S = rig.hairSample;
+  const model = hairModel(d, w, h, { x0: Math.round((S.x - H.x) * s), y0: Math.round((S.y - H.y) * s), x1: Math.round((S.x + S.w - H.x) * s), y1: Math.round((S.y + S.h - H.y) * s) });
+  const R = H.region || { x: H.x, y: H.y, w: H.w, h: H.h };
+  const chin = rig.chinY ?? H.chinY ?? 420;
+  const no = [...(rig.eyes || []), ...(rig.face ? [rig.face] : [])];
+  const mask = new Uint8Array(w * h);
+  let x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (let y = 0; y < h; y++) {
+    const ry = H.y + y / s;
+    if (ry < R.y || ry >= R.y + R.h) continue;
+    for (let x = 0; x < w; x++) {
+      const rx = H.x + x / s;
+      if (rx < R.x || rx >= R.x + R.w) continue;
+      const i = (y * w + x) * 4;
+      if (d[i + 3] < 40) continue;
+      if (no.some((e) => inEllipse(rx, ry, e))) continue;
+      const differs = !!B && dist(d, B, i) > T_PATCH;
+      if (!hairLike(model, d[i], d[i + 1], d[i + 2], ry >= chin, !B || B[i + 3] < 32, differs)) continue;
+      mask[y * w + x] = 1;
+      if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y;
+    }
+  }
+  m = { mask, src: d, w, h, model, box: { x0, y0, x1, y1 } };
+  hairMaskCache.set(key, m);
+  return m;
+}
+function recolourHair(b, data, look, H, x0, y0, s, bufW, bufH) {
+  const M = hairMask(data, H, s);
+  if (!M || M.box.x1 < M.box.x0) return;
+  const ox = Math.round((H.x - x0) * s), oy = Math.round((H.y - y0) * s);
+  const bx0 = Math.max(0, ox + M.box.x0), by0 = Math.max(0, oy + M.box.y0);
+  const bx1 = Math.min(bufW - 1, ox + M.box.x1), by1 = Math.min(bufH - 1, oy + M.box.y1);
+  if (bx1 < bx0 || by1 < by0) return;
+  const img = b.getImageData(bx0, by0, bx1 - bx0 + 1, by1 - by0 + 1), p = img.data, iw = img.width;
+  const T = hexToRgb(data.palettes.hair[look.hairTint]);
+  const dark = [T[0] + (58 - T[0]) * 0.8, T[1] + (40 - T[1]) * 0.8, T[2] + (80 - T[2]) * 0.8];
+  const refL = M.model.refL;
+  const span = Math.max(0.25, 1 / refL - 1);
+  for (let y = by0; y <= by1; y++) for (let x = bx0; x <= bx1; x++) {
+    const mx = x - ox, my = y - oy;
+    if (mx < 0 || my < 0 || mx >= M.w || my >= M.h) continue;
+    const mp = my * M.w + mx;
+    if (!M.mask[mp]) continue;
+    const i = ((y - by0) * iw + (x - bx0)) * 4, j = mp * 4;
+    if (p[i + 3] < 40) continue;
+    const dd = Math.abs(p[i] - M.src[j]) + Math.abs(p[i + 1] - M.src[j + 1]) + Math.abs(p[i + 2] - M.src[j + 2]);
+    if (dd > 110) continue; // a garment or crown covers the hair here
+    const l = (0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2]) / 255;
+    const rel = l / refL;
+    let r, g, bb;
+    if (rel <= 1) {
+      const k = Math.pow(rel, 0.9);
+      r = dark[0] + (T[0] - dark[0]) * k; g = dark[1] + (T[1] - dark[1]) * k; bb = dark[2] + (T[2] - dark[2]) * k;
+    } else {
+      const k = Math.min(0.85, ((rel - 1) / span) * 0.85);
+      r = T[0] + (255 - T[0]) * k; g = T[1] + (255 - T[1]) * k; bb = T[2] + (255 - T[2]) * k;
+    }
+    p[i] = r; p[i + 1] = g; p[i + 2] = bb;
+  }
+  b.putImageData(img, bx0, by0);
+}
+
+// The doll's own eyes, feathered, over another doll's hairstyle.
+function eyesLayer(L, s) {
+  const key = `eyes:${L.src}@${q(s)}`;
+  let c = rawCache.get(key);
+  if (c) return c;
+  if (!getImage(L.src)) { requestSource(L.src); return makeCanvas(L.w * s, L.h * s); }
+  c = regionCanvas(L.src, L, L, s);
+  const m = makeCanvas(c.width, c.height), mc = m.getContext('2d');
+  for (const e of L.eyes) {
+    mc.save();
+    mc.translate((e.x - L.x) * s, (e.y - L.y) * s);
+    mc.scale(e.rx * s, e.ry * s);
+    const g = mc.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.82, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    mc.fillStyle = g; mc.beginPath(); mc.arc(0, 0, 1, 0, Math.PI * 2); mc.fill();
+    mc.restore();
+  }
+  const ctx = c.getContext('2d');
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.drawImage(m, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  rawCache.set(key, c);
+  return c;
+}
+
 // Draws the look into ctx with the rig frame mapped by (ox, oy, s): rig (x, y) lands on
 // canvas (ox + x*s, oy + y*s). With thumb: true repaints come from the tile cache.
 export function drawLook(ctx, data, look, ox, oy, s, { stage = false, thumb = false } = {}) {
@@ -550,8 +721,10 @@ export function drawLook(ctx, data, look, ox, oy, s, { stage = false, thumb = fa
   const list = layersFor(data, look, { stage });
   const bmpOf = (L, colour, pattern) => (colour && L.tint ? tinted(L, s, colour, pattern, cache)
     : L.derive === 'changed' ? changedLayer(L, s)
-      : L.derive === 'backHair' ? backHairLayer(L, s) : raw(L.src, L, s));
-  if (!list.some((e) => e.L.derive === 'patch')) {
+      : L.derive === 'eyes' ? eyesLayer(L, s)
+        : L.derive === 'backHair' ? backHairLayer(L, s) : raw(L.src, L, s));
+  const H = look.hairTint != null && data.rig.hairSample ? hairSource(data, look) : null;
+  if (!H && !list.some((e) => e.L.derive === 'patch')) {
     for (const { L, colour, pattern } of list) ctx.drawImage(bmpOf(L, colour, pattern), Math.round(ox + L.x * s), Math.round(oy + L.y * s));
     return;
   }
@@ -563,7 +736,10 @@ export function drawLook(ctx, data, look, ox, oy, s, { stage = false, thumb = fa
   const buf = makeCanvas((x1 - x0) * s + 2, (y1 - y0) * s + 2);
   const b = buf.getContext('2d');
   const at = (L) => [Math.round((L.x - x0) * s), Math.round((L.y - y0) * s)];
+  let hairDone = !H;
+  const tintHair = () => { hairDone = true; recolourHair(b, data, look, H, x0, y0, s, buf.width, buf.height); };
   for (const e of doll) {
+    if (!hairDone && ACCESSORY_Z.has(e.L.z)) tintHair();
     if (e.L.derive === 'patch') {
       const p = patchLayer(e.L, e.outfit, s);
       const [px, py] = at(e.L);
@@ -576,6 +752,7 @@ export function drawLook(ctx, data, look, ox, oy, s, { stage = false, thumb = fa
       b.drawImage(bmpOf(e.L, e.colour, e.pattern), px, py);
     }
   }
+  if (!hairDone) tintHair();
   ctx.drawImage(buf, Math.round(ox + x0 * s), Math.round(oy + y0 * s));
   buf.width = 0; buf.height = 0;
 }

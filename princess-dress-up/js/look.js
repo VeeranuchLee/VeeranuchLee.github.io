@@ -1,9 +1,13 @@
 // The look: a small JSON recipe per doll (PLAN.md 6.4), and the wardrobe rules (3.3).
 // Pure functions, no DOM, so tools/test-rules.mjs can run them in Node.
 //
-// look = { doll, dress: {id, shade, pattern}, hairShade, crown, earrings, necklace,
-//          wings: {id, shade} | null, stage, dressColours: {id: {shade, pattern}},
-//          wingColours: {id: shade} }
+// look = { doll, dress: {id, shade, pattern}, hairShade, hairStyle, hairTint, crown,
+//          earrings, necklace, wings: {id, shade} | null, stage,
+//          dressColours: {id: {shade, pattern}}, wingColours: {id: shade} }
+//
+// hairStyle names a hair shape (a doll's `hairShape`, or rig.baseHairShape) or is null for
+// the doll's own hair; hairTint is a hair-palette index or null for the style's own colour
+// (owner 2026-12-04: the child changes both hairstyle and hair colour).
 
 export function index(data) {
   const byId = new Map(data.items.map((it) => [it.id, it]));
@@ -20,6 +24,8 @@ export function defaultLook(data, dollId) {
     doll: doll.id,
     dress: { id: L.dress.id, shade: L.dress.shade, pattern: L.dress.pattern || 'none' },
     hairShade: doll.hairShade,
+    hairStyle: null,
+    hairTint: null,
     crown: L.crown || null,
     earrings: L.earrings || null,
     necklace: L.necklace || null,
@@ -52,6 +58,10 @@ export function sanitize(data, raw, dollId) {
     look.dress = { id: raw.dress.id, shade: nShade(raw.dress.shade, 'dress') ?? byId.get(raw.dress.id).defaultShade ?? 0, pattern: nPat(raw.dress.pattern) };
   }
   if (nShade(raw.hairShade, 'hair') !== null) look.hairShade = raw.hairShade;
+  if (nShade(raw.hairTint, 'hair') !== null) look.hairTint = raw.hairTint;
+  const own = data.dolls.find((d) => d.id === doll);
+  if (typeof raw.hairStyle === 'string' && raw.hairStyle !== (own && own.hairShape)
+    && data.items.some((it) => it.slot === 'hairstyle' && it.shape === raw.hairStyle)) look.hairStyle = raw.hairStyle;
   for (const slot of ['crown', 'earrings', 'necklace']) {
     if (raw[slot] === null) look[slot] = null;
     else if (ok(raw[slot], slot)) look[slot] = raw[slot];
@@ -87,8 +97,15 @@ export function applyItem(data, look, item, { removable = true } = {}) {
     return { look: next, change: 'wear' };
   }
   if (slot === 'hair') {
-    if (look.hairShade === item.shade) return { look: next, change: 'same' };
+    if (look.hairShade === item.shade && look.hairTint == null) return { look: next, change: 'same' };
     next.hairShade = item.shade;
+    next.hairTint = null;
+    return { look: next, change: 'wear' };
+  }
+  if (slot === 'hairstyle') {
+    if (hairShapeOf(data, look) === item.shape) return { look: next, change: 'same' };
+    const own = data.dolls.find((d) => d.id === look.doll);
+    next.hairStyle = own && own.hairShape === item.shape ? null : item.shape;
     return { look: next, change: 'wear' };
   }
   if (slot === 'stage') {
@@ -115,10 +132,18 @@ export function applyItem(data, look, item, { removable = true } = {}) {
   return { look: next, change: 'wear' };
 }
 
-export function isWorn(look, item) {
+// The hair shape she wears now: the chosen style, or her own.
+export function hairShapeOf(data, look) {
+  if (look.hairStyle) return look.hairStyle;
+  const own = data.dolls.find((d) => d.id === look.doll);
+  return own ? own.hairShape || null : null;
+}
+
+export function isWorn(look, item, data = null) {
   switch (item.slot) {
     case 'dress': return look.dress.id === item.id;
-    case 'hair': return look.hairShade === item.shade;
+    case 'hair': return look.hairShade === item.shade && look.hairTint == null;
+    case 'hairstyle': return !!data && hairShapeOf(data, look) === item.shape;
     case 'wings': return !!look.wings && look.wings.id === item.id;
     default: return look[item.slot] === item.id;
   }
@@ -132,8 +157,9 @@ export function setShade(look, target, shade) {
     next.dress.shade = shade;
     next.dressColours[next.dress.id] = { shade, pattern: next.dress.pattern };
   } else if (target === 'hair') {
-    if (next.hairShade === shade) return null;
-    next.hairShade = shade;
+    // null brings back the hairstyle's own colour
+    if ((next.hairTint ?? null) === shade) return null;
+    next.hairTint = shade;
   } else if (target === 'wings') {
     if (!next.wings || next.wings.shade === shade) return null;
     next.wings.shade = shade;
@@ -152,7 +178,7 @@ export function setPattern(look, pattern) {
 
 export function currentShade(look, target) {
   if (target === 'dress') return look.dress.shade;
-  if (target === 'hair') return look.hairShade;
+  if (target === 'hair') return look.hairTint ?? null;
   if (target === 'wings') return look.wings ? look.wings.shade : null;
   return null;
 }

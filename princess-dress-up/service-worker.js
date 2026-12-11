@@ -8,13 +8,15 @@
  * several apps share one origin when published, so a foreign cache is not ours to touch.
  *
  *   v1  2026-11-06  first production candidate: Standing and Runway wardrobes.
+ *   v2  2026-12-10  Hair tab (style and colour), every doll and colour shown at once, three
+ *                   Japanese-style stages (owner 2026-12-10: "Yes publish both").
  *
  * SHELL names the non-art runtime. Art is derived from the data rather than duplicated in
  * a second hand-maintained list, and the static gate proves the result equals the ship list.
  * A staged Test Hub copy carries no service worker at all (AGENTS.md).
  */
 
-const CACHE_NAME = "dress-up-v1";
+const CACHE_NAME = "dress-up-v2";
 const PRECACHE_DATA = ["data/items.json", "data/runway.json"];
 const SHELL = [
   "./",

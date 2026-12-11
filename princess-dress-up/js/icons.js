@@ -29,6 +29,8 @@ export const icons = {
   wearAgain: svg(`<path d="M24 8 C27 8 28 12 25 14 L24 15 L24 18" fill="none" ${O}/><path d="M24 18 L42 30 Q44 33 40 33 L8 33 Q4 33 6 30 Z" fill="#FFE08A" ${O}/><path d="M14 33 L12 44 L36 44 L34 33" fill="#F7A6C8" ${O}/>`),
   save: svg(`<path d="M24 6 L24 28" stroke="#7A4E7E" stroke-width="5" stroke-linecap="round"/><path d="M14 20 L24 30 L34 20" fill="none" stroke="#7A4E7E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 28 L8 40 Q8 42 10 42 L38 42 Q40 42 40 40 L40 28" fill="none" stroke="#7A4E7E" stroke-width="4" stroke-linecap="round"/>`),
   heart: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21 C4 15 1.5 10.5 4 7 C6 4.4 9.6 4.8 12 8 C14.4 4.8 18 4.4 20 7 C22.5 10.5 20 15 12 21 Z" fill="#F48FC1" stroke="#FFFFFF" stroke-width="2"/></svg>`,
+  // the hair wall's first swatch: her own colour back
+  sparkle: svg(`<path d="M24 6 Q26 20 40 24 Q26 28 24 42 Q22 28 8 24 Q22 20 24 6 Z" fill="#FFFFFF" ${O}/>`),
   frame: svg(`<rect x="8" y="5" width="32" height="38" rx="4" fill="#FFF4C9" ${O}/><rect x="13" y="10" width="22" height="28" rx="2" fill="#F7D6E8" ${O}/><path d="M24 15 L25.6 19.4 L30 19.6 L26.6 22.4 L27.8 26.8 L24 24.2 L20.2 26.8 L21.4 22.4 L18 19.6 L22.4 19.4 Z" fill="#FFD866"/>`),
 };
 

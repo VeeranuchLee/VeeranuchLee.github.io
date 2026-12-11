@@ -24,7 +24,11 @@
    "h": 1671,
    "src": "art/runtime/plate-a-base.webp"
   },
-  "base": []
+  "base": [],
+  "hairSample": {"x": 520, "y": 85, "w": 160, "h": 50},
+  "chinY": 400,
+  "eyes": [{"x": 534, "y": 272, "rx": 30, "ry": 30}, {"x": 658, "y": 272, "rx": 30, "ry": 30}],
+  "face": {"x": 597, "y": 328, "rx": 70, "ry": 60}
  },
  "zOrder": [
   "stage",
@@ -40,6 +44,7 @@
  "slots": [
   "dress",
   "hair",
+  "hairstyle",
   "crown",
   "earrings",
   "necklace",
@@ -123,6 +128,17 @@
    "tileAspect": 0.8
   },
   {
+   "id": "hair",
+   "label": "Hair",
+   "icon": "hair",
+   "slots": [
+    "hairstyle"
+   ],
+   "colour": "hair",
+   "patterns": false,
+   "tileAspect": 0.8
+  },
+  {
    "id": "crowns",
    "label": "Crowns",
    "icon": "crown",
@@ -171,6 +187,7 @@
  "dolls": [
   {
  "id": "hana",
+ "hairShape": "straight",
   "name": "Hana",
    "eye": "#8E6BD1",
    "hairShade": 0,
@@ -214,6 +231,7 @@
   },
   {
    "id": "yuna",
+   "hairShape": "twintails",
    "name": "Yuna",
    "eye": "#E8679E",
    "hairShade": 3,
@@ -257,6 +275,7 @@
   },
   {
  "id": "mina",
+ "hairShape": "wavy",
   "name": "Mina",
    "eye": "#C98B3A",
    "hairShade": 13,
@@ -300,6 +319,7 @@
   },
   {
    "id": "rina",
+   "hairShape": "ponytail",
    "name": "Rina",
    "eye": "#7A4A32",
    "hairShade": 16,
@@ -343,6 +363,7 @@
   },
   {
    "id": "sora",
+   "hairShape": "bob",
    "name": "Sora",
    "eye": "#4FBF98",
    "hairShade": 8,
@@ -386,6 +407,7 @@
   },
   {
    "id": "lily",
+   "hairShape": "braid",
    "name": "Lily",
    "eye": "#9466D6",
    "hairShade": 18,
@@ -429,6 +451,7 @@
   },
   {
  "id": "hana-twotone",
+ "hairShape": "straight",
   "name": "Hana Two-tone",
    "eye": "#8E6BD1",
    "hairShade": 0,
@@ -472,6 +495,7 @@
   },
   {
  "id": "mina-black",
+ "hairShape": "wavy",
   "name": "Mina Black",
    "eye": "#C98B3A",
    "hairShade": 16,
@@ -515,6 +539,66 @@
   }
  ],
  "items": [
+  {
+   "id": "hairstyle-straight",
+   "slot": "hairstyle",
+   "tab": "hair",
+   "name": "Long straight hair",
+   "shape": "straight",
+   "anchor": {"x": 600, "y": 300},
+   "thumb": {"x": 330, "y": 40, "w": 540, "h": 675},
+   "layers": []
+  },
+  {
+   "id": "hairstyle-twintails",
+   "slot": "hairstyle",
+   "tab": "hair",
+   "name": "Twin tails",
+   "shape": "twintails",
+   "anchor": {"x": 600, "y": 300},
+   "thumb": {"x": 330, "y": 40, "w": 540, "h": 675},
+   "layers": []
+  },
+  {
+   "id": "hairstyle-wavy",
+   "slot": "hairstyle",
+   "tab": "hair",
+   "name": "Long wavy hair",
+   "shape": "wavy",
+   "anchor": {"x": 600, "y": 300},
+   "thumb": {"x": 330, "y": 40, "w": 540, "h": 675},
+   "layers": []
+  },
+  {
+   "id": "hairstyle-ponytail",
+   "slot": "hairstyle",
+   "tab": "hair",
+   "name": "High ponytail",
+   "shape": "ponytail",
+   "anchor": {"x": 600, "y": 300},
+   "thumb": {"x": 330, "y": 40, "w": 540, "h": 675},
+   "layers": []
+  },
+  {
+   "id": "hairstyle-bob",
+   "slot": "hairstyle",
+   "tab": "hair",
+   "name": "Short bob",
+   "shape": "bob",
+   "anchor": {"x": 600, "y": 300},
+   "thumb": {"x": 330, "y": 40, "w": 540, "h": 675},
+   "layers": []
+  },
+  {
+   "id": "hairstyle-braid",
+   "slot": "hairstyle",
+   "tab": "hair",
+   "name": "Braid crown",
+   "shape": "braid",
+   "anchor": {"x": 600, "y": 300},
+   "thumb": {"x": 330, "y": 40, "w": 540, "h": 675},
+   "layers": []
+  },
   {
    "id": "dress-slip",
    "slot": "dress",
@@ -2161,6 +2245,87 @@
     {
      "z": "stage",
      "src": "art/placeholder/stage-garden.svg",
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1800
+    }
+   ]
+  },
+  {
+   "id": "stage-sakura",
+   "slot": "stage",
+   "tab": "stages",
+   "name": "Cherry blossom path",
+   "bg": "#F9DDE8",
+   "anchor": {
+    "x": 600,
+    "y": 1500
+   },
+   "thumb": {
+    "x": 0,
+    "y": 450,
+    "w": 1200,
+    "h": 1200
+   },
+   "layers": [
+    {
+     "z": "stage",
+     "src": "art/runtime/stage-sakura.webp",
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1800
+    }
+   ]
+  },
+  {
+   "id": "stage-festival",
+   "slot": "stage",
+   "tab": "stages",
+   "name": "Summer festival night",
+   "bg": "#D9CCF0",
+   "anchor": {
+    "x": 600,
+    "y": 1500
+   },
+   "thumb": {
+    "x": 0,
+    "y": 450,
+    "w": 1200,
+    "h": 1200
+   },
+   "layers": [
+    {
+     "z": "stage",
+     "src": "art/runtime/stage-festival.webp",
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1800
+    }
+   ]
+  },
+  {
+   "id": "stage-tatami",
+   "slot": "stage",
+   "tab": "stages",
+   "name": "Japanese garden room",
+   "bg": "#EFE3F3",
+   "anchor": {
+    "x": 600,
+    "y": 1500
+   },
+   "thumb": {
+    "x": 0,
+    "y": 450,
+    "w": 1200,
+    "h": 1200
+   },
+   "layers": [
+    {
+     "z": "stage",
+     "src": "art/runtime/stage-tatami.webp",
      "x": 0,
      "y": 0,
      "w": 1200,
