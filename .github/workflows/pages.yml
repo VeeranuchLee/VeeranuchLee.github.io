@@ -1,0 +1,39 @@
+# Deploys this repository to GitHub Pages as-is (no Jekyll build).
+# Why it exists: the built-in "pages build and deployment" has a fixed 10-minute
+# deploy limit, and this ~4 GB site timed out six times in a row on 2026-12-10.
+# Owner decision 2026-12-11 ("Yes, longer limit"). Managed from the private
+# children-games repository (release/registry.json -> site.public_only_allowlist).
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 3600000
