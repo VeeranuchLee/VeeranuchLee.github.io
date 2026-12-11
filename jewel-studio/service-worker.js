@@ -1,6 +1,8 @@
 // v2 2026-12-04: Heart Ring and Round Solitaire centre stones take colour; controls
 //      fit short landscape; hint kept off the swatches.
-const CACHE_NAME = "jewel-studio-v2";
+// v3 2026-12-11: every part takes colour, metal included; Custom opens the shared
+//      colour field (owner 2026-12-11: "Pls put the fixed version to live").
+const CACHE_NAME = "jewel-studio-v3";
 const CACHE_PREFIX = "jewel-studio-v";
 
 const SHELL = [
@@ -9,6 +11,7 @@ const SHELL = [
   "./favicon.svg",
   "./studio.css",
   "./studio.js",
+  "./colour-field.js",
   "./tap-zoom-guard.js",
   "./safe-storage.js",
   "./cg-back.css",

@@ -12,7 +12,7 @@
   const VERSION = 4;
   const WIDTH = 900;
   const HEIGHT = 600;
-  const ASSET_VERSION = "r7-regions-20261204";
+  const ASSET_VERSION = "r8-metal-colour-20261209";
   const ALL = "All designs";
   const CATEGORIES = ["Necklaces", "Bracelets", "Rings", "Earrings", "Hair ornaments"];
   const PALETTE = ["#d4a237", "#c5ccd6", "#2384d6", "#bf3c6e", "#2f977e", "#774db4", "#dc5837", "#f6ebda"];
@@ -116,9 +116,8 @@
   }
   function paintFlatColors(output, geometry, regionMeta, fills, width = WIDTH, height = HEIGHT) {
     for (const [id, paint] of Object.entries(fills)) {
-      // Material tags describe the Make-it-real result. They must never pre-colour
-      // a fresh flat design; metal is rendered only by rebuildFinish().
-      if (regionMeta.get(+id)?.partClass === "METAL") continue;
+      // Only ids the child filled. Metal and stone paint the same way, so a fresh
+      // design (no fills) stays transparent. The picker never pre-colours this layer.
       const solid = !String(paint).startsWith("gradient:");
       const a = parseHex(solid ? paint : paint.split(":")[1]), b = parseHex(solid ? paint : paint.split(":")[2]);
       for (const index of geometry.pixels.get(+id) || []) {
@@ -130,6 +129,15 @@
       }
     }
     return output;
+  }
+  // Make it real. A metal part the child coloured is shaded as metal from their
+  // colour; a gradient contributes its first colour. Metal left uncoloured uses
+  // the picker. Stone fills, including an empty one, pass through unchanged.
+  function metalFinishPaint(partClass, fill, pickerBase) {
+    if (partClass !== "METAL") return fill;
+    if (!fill) return pickerBase;
+    const text = String(fill);
+    return text.startsWith("gradient:") ? (text.split(":")[1] || pickerBase) : fill;
   }
   function nearestRegion(labels, x, y, radius, width = WIDTH, height = HEIGHT) {
     x = Math.max(0, Math.min(width - 1, Math.round(x)));
@@ -380,9 +388,9 @@
     const regionAt = (event) => {
       if (!labels) return 0;
       const p = point(event), rect = lineCanvas.getBoundingClientRect();
-      // A 44 CSS-pixel fingertip may land beside a tiny prong or bead. Resolve
-      // to the nearest fillable part within half a fingertip instead of
-      // requiring the child to hit one exact raster pixel.
+      // A 44 CSS-pixel fingertip may land on line art or background (label 0)
+      // beside a tiny prong or bead. Snap to the nearest fillable part within
+      // 22 CSS px instead of requiring one exact raster pixel.
       return nearestRegion(labels, p.x, p.y, 22 * WIDTH / rect.width);
     };
     const regionPixels = (id) => geometry?.pixels.get(+id) || [];
@@ -477,7 +485,7 @@
       finishContext.fillStyle = velvet; finishContext.fillRect(0, 0, WIDTH, HEIGHT);
       finishContext.save(); finishContext.shadowColor = "rgba(0,0,0,.65)"; finishContext.shadowBlur = 22; finishContext.shadowOffsetY = 14; finishContext.globalAlpha = .85; finishContext.drawImage(shared.whole, 0, 0); finishContext.restore();
       const image = finishContext.getImageData(0, 0, WIDTH, HEIGHT);
-      for (const [id, meta] of regionMeta) shadeRegion(image.data, geometry, id, meta.material || "gem", meta.partClass === "METAL" ? METALS[doc.metal].base : doc.fills[id]);
+      for (const [id, meta] of regionMeta) shadeRegion(image.data, geometry, id, meta.material || "gem", metalFinishPaint(meta.partClass, doc.fills[id], METALS[doc.metal].base));
       finishContext.putImageData(image, 0, 0);
       if (doc.strokes.length) { finishContext.save(); finishContext.globalAlpha = .9; finishContext.drawImage(drawCanvas, 0, 0); finishContext.restore(); }
       finishContext.save(); finishContext.globalAlpha = .7; finishContext.drawImage(shared.shade, .8, 1.4); finishContext.restore();
@@ -646,9 +654,7 @@
         return [id, { id, material: "gem", partClass: "STONE" }];
       }));
       if (unlisted.length) console.warn(`${template.id}: ${unlisted.length} region(s) missing from manifest.json render as colourable stones`, unlisted);
-      // v1–v3 fills on METAL parts are ignored by both views and can never be erased, so they
-      // are dropped here rather than left stranded in doc.fills forever.
-      for (const id of Object.keys(doc.fills)) if (regionMeta.get(+id)?.partClass === "METAL") delete doc.fills[id];
+      // Metal fills are kept. The child can erase them, and an older save that stored one still opens.
       buildShared();
       updateMetalPicker();
       renderAll(); updateHistory();
@@ -656,11 +662,6 @@
     }
     function applyRegion(id) {
       if (!id) { $("#message").textContent = "That is background — zoom in and tap a jewelry detail."; return; }
-      if (regionMeta.get(+id)?.partClass === "METAL" && !effect) {
-        tapFeedback(420);
-        $("#message").textContent = "Metal parts follow the metal picker. Choose Gold, Silver, Platinum or Rose gold below.";
-        return;
-      }
       snapshot();
       if (effect) doc.effects[id] = { type: effect, intensity: +$("#intensity").value, color };
       else if (tool === "eraser") { delete doc.fills[id]; delete doc.effects[id]; }
@@ -733,7 +734,7 @@
         if (!doc) return;
         snapshot(); doc.metal = key; buildShared(); renderAll(); updateMetalPicker(); tapFeedback(600);
         button.classList.remove("tap-feedback"); void button.offsetWidth; button.classList.add("tap-feedback");
-        $("#message").textContent = `${spec.label} selected. Every metal part changed; your stone colours stayed the same.`;
+        $("#message").textContent = `${spec.label} selected. Any metal you leave uncoloured turns ${spec.label.toLowerCase()} when you make it real.`;
       };
       metalButtons.push(button);
       $("#metals").append(button);
@@ -765,7 +766,8 @@
       $("#message").textContent = doc.madeReal ? "Ta-da! Your colours are now a real jewel. Add extra magic, or go back to keep colouring." : "Colouring view is back. Your colours are still editable.";
     };
     $("#canvasStack").addEventListener("animationend", (event) => event.currentTarget.classList.remove("revealing"));
-    $("#customColor").oninput = (event) => { color = event.target.value; selectTool("fill"); };
+    // A custom colour is the active one now, so no palette swatch keeps its selected ring.
+    $("#customColor").oninput = (event) => { color = event.target.value; selectTool("fill"); $$(".swatch").forEach((candidate) => candidate.classList.toggle("selected", false)); };
     $$('[data-size]').forEach((button) => button.onclick = () => { size = +button.dataset.size; $$('[data-size]').forEach((candidate) => candidate.classList.toggle("selected", candidate === button)); });
     // Restoring doc.metal must also rebuild the metal-tinted shared canvases and the picker
     // ring, or the canvas and the radio disagree after undoing a metal change.
@@ -780,5 +782,5 @@
     document.addEventListener("visibilitychange", () => { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; } else animate(); });
     gallery(); saved(); show("gallery"); legacySummary(SafeStorage.local);
   }
-  return { VERSION, SAVE_KEY, LEGACY_KEY, TEMPLATES, CATEGORIES, PALETTE, METALS, UNFILLED, blankDoc, validDoc, loadDocs, saveDoc, legacySummary, decodeRegionMap, pixelsForRegion, paintFlatColors, nearestRegion, metalFamily, buildGeometry, shadeRegion, mount };
+  return { VERSION, SAVE_KEY, LEGACY_KEY, TEMPLATES, CATEGORIES, PALETTE, METALS, UNFILLED, blankDoc, validDoc, loadDocs, saveDoc, legacySummary, decodeRegionMap, pixelsForRegion, paintFlatColors, nearestRegion, metalFamily, metalFinishPaint, buildGeometry, shadeRegion, mount };
 });

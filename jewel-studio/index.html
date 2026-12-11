@@ -11,7 +11,7 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-    <link rel="stylesheet" href="studio.css?v=ui-r4-20261027" />
+    <link rel="stylesheet" href="studio.css?v=r8-metal-colour-20261209" />
     <link rel="stylesheet" href="cg-back.css" />
     <script src="cg-update.js" defer></script>
     <script src="tap-zoom-guard.js"></script>
@@ -119,13 +119,14 @@
           <div class="dock-row dock-colours">
             <div id="palette"></div>
             <label class="custom"
-              >Custom <input id="customColor" type="color" value="#e95f9d" aria-label="Custom colour"
+              >Custom <input id="customColor" type="color" data-colour-field value="#e95f9d" aria-label="Custom colour"
             /></label>
           </div>
         </div>
       </section>
     </main>
-    <script src="studio.js?v=regions-r7-20261204"></script>
+    <script src="colour-field.js?v=r9-colour-field-20261210"></script>
+    <script src="studio.js?v=r9-colour-field-20261210"></script>
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
