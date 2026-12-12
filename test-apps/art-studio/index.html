@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Art Studio</title>
+  <link rel="stylesheet" href="./cg-back.css?v=545f100f4-20261212113140">
+  <link rel="stylesheet" href="./styles.css?v=545f100f4-20261212113140">
+</head>
+<body>
+  <a id="leave-app" class="cg-back" href="https://veeranuchlee.github.io/children-apps/" aria-label="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="app">
+    <header class="topbar">
+      <h1>Art Studio</h1>
+      <div class="modes">
+        <button type="button" data-action="setMode" data-mode="draw" aria-pressed="true" aria-label="Draw" title="Draw (1)">Draw</button>
+        <button type="button" data-action="setMode" data-mode="animate" aria-pressed="false" aria-label="Animate" title="Animate (2)">Animate</button>
+      </div>
+      <div class="file-actions">
+        <button type="button" data-action="new" aria-label="New" title="New picture">New</button>
+        <button type="button" data-action="gallery" aria-label="Gallery" title="Gallery">Gallery</button>
+        <button type="button" data-action="save" aria-label="Save" title="Save (Ctrl/Cmd+S)">Save</button>
+        <button type="button" data-action="exportPNG" aria-label="Download PNG" title="Download PNG">Download PNG</button>
+        <button type="button" data-action="openVideo" aria-label="Make video" title="Make video">Make video</button>
+      </div>
+      <button type="button" class="help-btn" data-action="help" aria-label="Help" title="Help (? or H)">Help</button>
+    </header>
+
+    <aside class="tools" aria-label="Tools">
+      <div class="tool-list">
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="brush" aria-pressed="true" aria-label="Brush" title="Brush (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-8.5 8.5H7v-4.5L14 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 20c1.2-1.6 2.6-1.8 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Brush</span><kbd>B</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="pencil" aria-pressed="false" aria-label="Pencil" title="Pencil (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l8.5-8.5 3 3L7 23H4v-3zM13 6l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Pencil</span><kbd>P</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="eraser" aria-pressed="false" aria-label="Eraser" title="Eraser (E)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l6-7 8 8-5 5H8L4 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Eraser</span><kbd>E</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="fill" aria-pressed="false" aria-label="Fill" title="Fill (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l7 7-3 3H7L4 10l4-7zM5 18h12M7 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fill</span><kbd>F</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="line" aria-pressed="false" aria-label="Line" title="Line (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Line</span><kbd>L</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="rectangle" aria-pressed="false" aria-label="Rectangle" title="Rectangle (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Rectangle</span><kbd>R</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="ellipse" aria-pressed="false" aria-label="Ellipse" title="Ellipse (O)"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="8" ry="6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Ellipse</span><kbd>O</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="text" aria-pressed="false" aria-label="Text" title="Text (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h10M5 17h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Text</span><kbd>T</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="sticker" aria-pressed="false" aria-label="Sticker" title="Sticker (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h8l5 5v11H7V4zM15 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Sticker</span><kbd>S</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="picker" aria-pressed="false" aria-label="Colour picker" title="Colour picker (I)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-2 2-6-6 2-2zM9 13l-4 7 7-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Colour picker</span><kbd>I</kbd></button>
+      </div>
+      <div class="edit-row">
+        <button type="button" id="undo" data-action="undo" aria-label="Undo" title="Undo (Ctrl/Cmd+Z)">Undo</button>
+        <button type="button" id="redo" data-action="redo" aria-label="Redo" title="Redo (Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y)">Redo</button>
+        <button type="button" id="clear-layer" data-action="clearLayer" aria-label="Clear layer" title="Clear layer">Clear layer</button>
+      </div>
+    </aside>
+
+    <main class="stage-wrap">
+      <div id="stage" class="stage">
+        <canvas id="view" width="960" height="540" aria-label="Drawing canvas"></canvas>
+        <canvas id="overlay" width="960" height="540" aria-hidden="true"></canvas>
+        <input id="text-input" class="text-input" aria-label="Type your text" maxlength="80" autocomplete="off" hidden>
+      </div>
+    </main>
+
+    <aside class="side">
+      <div class="side-scroll">
+      <section class="panel">
+        <h2>Colours</h2>
+        <div class="wells">
+          <div class="well" role="group" aria-label="Primary colour"><span id="primary-chip" class="chip"></span><span>Left click</span></div>
+          <button type="button" data-action="swapColors" aria-label="Swap colours" title="Swap colours (X)">Swap</button>
+          <div class="well" role="group" aria-label="Secondary colour"><span id="secondary-chip" class="chip"></span><span>Right click</span></div>
+        </div>
+        <div id="swatches" class="swatches"></div>
+        <label class="more">More colours
+          <input id="more-colours" type="color" value="#e84a5f" aria-label="More colours">
+        </label>
+      </section>
+      <section class="panel options">
+        <label class="slider">Size
+          <input id="size" type="range" min="1" max="80" value="12" aria-label="Size">
+          <span id="size-value">12</span>
+        </label>
+        <label class="slider">Opacity
+          <input id="opacity" type="range" min="10" max="100" value="100" aria-label="Opacity">
+          <span id="opacity-value">100%</span>
+        </label>
+        <div class="option-row">
+          <label class="check"><input id="filled" type="checkbox" aria-label="Filled shape"> Filled shape</label>
+          <label class="font-label">Font
+            <select id="font" aria-label="Font">
+              <option value="sans">Sans</option>
+              <option value="serif">Serif</option>
+              <option value="rounded">Rounded</option>
+              <option value="mono">Mono</option>
+            </select>
+          </label>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Layers</h2>
+        <div id="layer-list" class="layer-list"></div>
+        <div class="layer-actions">
+          <button type="button" id="add-layer" data-action="addLayer" aria-label="Add layer" title="Add layer">Add</button>
+          <button type="button" id="delete-layer" data-action="deleteLayer" aria-label="Delete layer" title="Delete layer">Delete</button>
+          <button type="button" id="layer-up" data-action="moveLayerUp" aria-label="Move layer up" title="Move layer up">Up</button>
+          <button type="button" id="layer-down" data-action="moveLayerDown" aria-label="Move layer down" title="Move layer down">Down</button>
+        </div>
+      </section>
+      </div>
+      <section class="panel sticker-tray" id="sticker-tray">
+        <p id="sticker-note" class="tray-note">Choose the Sticker tool to use stickers.</p>
+        <div id="sticker-browser" hidden>
+          <div class="groups">
+            <button type="button" data-action="stickerGroup" data-group="animals" aria-pressed="true" aria-label="Animals" title="Animals">Animals</button>
+            <button type="button" data-action="stickerGroup" data-group="dinosaurs" aria-pressed="false" aria-label="Dinosaurs" title="Dinosaurs">Dinosaurs</button>
+            <button type="button" data-action="stickerGroup" data-group="space" aria-pressed="false" aria-label="Space" title="Space">Space</button>
+            <button type="button" data-action="stickerGroup" data-group="ocean" aria-pressed="false" aria-label="Ocean" title="Ocean">Ocean</button>
+            <button type="button" data-action="stickerGroup" data-group="effects" aria-pressed="false" aria-label="Effects" title="Effects">Effects</button>
+            <button type="button" data-action="stickerGroup" data-group="vehicles" aria-pressed="false" aria-label="Vehicles" title="Vehicles">Vehicles</button>
+          </div>
+          <div id="sticker-grid" class="sticker-grid"></div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="timeline" aria-label="Frames">
+      <p id="timeline-draw" class="timeline-draw">Frame 1 of 1 — switch to Animate to make frames</p>
+      <div id="timeline-anim" class="timeline-anim" hidden>
+        <div id="frame-strip" class="frame-strip"></div>
+        <div class="frame-actions">
+          <button type="button" id="add-frame" data-action="addFrame" aria-label="Add frame" title="Add frame (N)">Add frame</button>
+          <button type="button" id="copy-frame" data-action="copyFrame" aria-label="Copy frame" title="Copy frame (Shift+N)">Copy frame</button>
+          <button type="button" id="delete-frame" data-action="deleteFrame" aria-label="Delete frame" title="Delete frame">Delete frame</button>
+          <button type="button" id="prev-frame" data-action="prevFrame" aria-label="Previous" title="Previous frame (,)">Previous</button>
+          <button type="button" id="next-frame" data-action="nextFrame" aria-label="Next" title="Next frame (.)">Next</button>
+          <button type="button" id="play" data-action="togglePlay" aria-pressed="false" aria-label="Play" title="Play (Space)">Play</button>
+          <label class="speed">Speed
+            <select id="fps" aria-label="Speed">
+              <option value="4">4 fps</option>
+              <option value="6" selected>6 fps</option>
+              <option value="8">8 fps</option>
+              <option value="12">12 fps</option>
+            </select>
+          </label>
+          <button type="button" id="onion" data-action="toggleOnion" aria-pressed="true" aria-label="Onion skin" title="Onion skin (K)">Onion skin</button>
+          <button type="button" id="loop" data-action="toggleLoop" aria-pressed="true" aria-label="Loop" title="Loop">Loop</button>
+        </div>
+      </div>
+    </section>
+    <footer id="status-bar" class="statusbar" role="status">Tool: Brush | Colour: #E84A5F | Size: 12 | Opacity: 100% | Layer: Layer 2 (2 of 2) | Frame: 1 of 1 | Mode: Draw | Saved: not yet</footer>
+  </div>
+
+  <canvas id="record-canvas" width="960" height="540" aria-hidden="true"></canvas>
+
+  <dialog id="help-dialog">
+    <h2>Shortcuts</h2>
+    <div id="help-body"></div>
+    <button type="button" data-action="closeHelp" aria-label="Close" title="Close">Close</button>
+  </dialog>
+
+  <dialog id="save-dialog">
+    <h2>Save</h2>
+    <label class="save-label">Title
+      <input id="save-title" aria-label="Title" maxlength="80" value="My art">
+    </label>
+    <div class="dialog-actions">
+      <button type="button" data-action="confirmSave" aria-label="Save" title="Save">Save</button>
+      <button type="button" data-action="cancelSave" aria-label="Cancel" title="Cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="gallery-dialog">
+    <h2>Gallery</h2>
+    <div id="gallery-list" class="cards"></div>
+    <button type="button" data-action="closeGallery" aria-label="Close" title="Close">Close</button>
+  </dialog>
+
+  <dialog id="confirm-dialog">
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button type="button" id="confirm-yes" data-action="confirmYes" aria-label="Confirm" title="Confirm">Confirm</button>
+      <button type="button" data-action="confirmNo" aria-label="Cancel" title="Cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="video-dialog">
+    <h2>Make video</h2>
+    <div id="video-setup">
+      <fieldset>
+        <legend>Animation video</legend>
+        <label>Repeat
+          <select id="video-repeat" aria-label="Repeat">
+            <option value="1" selected>1 time</option>
+            <option value="2">2 times</option>
+            <option value="3">3 times</option>
+            <option value="5">5 times</option>
+          </select>
+        </label>
+        <p id="video-length">Length: 3.0 seconds</p>
+        <button type="button" data-action="exportVideo" data-kind="animation" aria-label="Animation video" title="Animation video">Animation video</button>
+      </fieldset>
+      <fieldset>
+        <legend>Drawing replay (timelapse)</legend>
+        <label>Length
+          <select id="video-seconds" aria-label="Length">
+            <option value="10" selected>10 seconds</option>
+            <option value="20">20 seconds</option>
+            <option value="30">30 seconds</option>
+          </select>
+        </label>
+        <p id="video-shots">Snapshots: 0. Plays across 10 seconds, then holds the last picture for 1.5 seconds.</p>
+        <button type="button" data-action="exportVideo" data-kind="timelapse" aria-label="Drawing replay (timelapse)" title="Drawing replay (timelapse)">Drawing replay (timelapse)</button>
+      </fieldset>
+    </div>
+    <div id="video-progress" hidden>
+      <p id="video-progress-text">Recording 0.0 of 0.0 seconds</p>
+      <p class="video-hint">Keep this tab in front until it finishes.</p>
+      <button type="button" data-action="cancelVideo" aria-label="Cancel" title="Cancel">Cancel</button>
+    </div>
+    <div id="video-result" hidden>
+      <video id="video-preview" controls></video>
+      <p id="video-format"></p>
+      <button type="button" data-action="downloadVideo" aria-label="Download video" title="Download video">Download video</button>
+    </div>
+    <p id="video-error" hidden></p>
+    <button type="button" data-action="closeVideo" aria-label="Close" title="Close">Close</button>
+  </dialog>
+
+  <noscript><p>Art Studio needs JavaScript.</p></noscript>
+  <script src="./tap-zoom-guard.js?v=545f100f4-20261212113140" defer></script>
+  <script type="module" src="./js/app.js?v=545f100f4-20261212113140"></script>
+</body>
+</html>
