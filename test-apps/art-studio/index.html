@@ -4,45 +4,58 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Art Studio</title>
-  <link rel="stylesheet" href="./cg-back.css?v=545f100f4-20261212113140">
-  <link rel="stylesheet" href="./styles.css?v=545f100f4-20261212113140">
+  <link rel="stylesheet" href="./cg-back.css?v=c7701ba68-20261212130240">
+  <link rel="stylesheet" href="./styles.css?v=c7701ba68-20261212130240">
 </head>
 <body>
   <a id="leave-app" class="cg-back" href="https://veeranuchlee.github.io/children-apps/" aria-label="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <div class="app">
     <header class="topbar">
-      <h1>Art Studio</h1>
+      <h1 class="logo">
+        <svg class="logo-mark" viewBox="0 0 48 40" aria-hidden="true"><ellipse cx="11" cy="30" rx="8" ry="5" fill="#ff6f61"/><ellipse cx="8" cy="28" rx="3" ry="2" fill="#ffd0c8"/><path d="M18 30c2 4 8 4 10 0l9-15 5 3-10 16c-3 5-11 6-15 1z" fill="#e0a15a" stroke="#3a2614" stroke-width="1.6" stroke-linejoin="round"/><path d="M36 14l7 3-3 7-7-3z" fill="#e23b3b" stroke="#6d1818" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span class="logo-letters"><span>A</span><span>r</span><span>t</span><span class="logo-space"> </span><span>S</span><span>t</span><span>u</span><span>d</span><span>i</span><span>o</span></span>
+      </h1>
       <div class="modes">
-        <button type="button" data-action="setMode" data-mode="draw" aria-pressed="true" aria-label="Draw" title="Draw (1)">Draw</button>
-        <button type="button" data-action="setMode" data-mode="animate" aria-pressed="false" aria-label="Animate" title="Animate (2)">Animate</button>
+        <button type="button" data-action="setMode" data-mode="draw" aria-pressed="true" aria-label="Draw" title="Draw (1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l9-12 4 3-9 12z" fill="#ffe14a" stroke="#2a241c" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 19l3 2 1-2-2-2z" fill="#ff9ec4" stroke="#2a241c" stroke-width="1.3" stroke-linejoin="round"/></svg>Draw</button>
+        <button type="button" data-action="setMode" data-mode="animate" aria-pressed="false" aria-label="Animate" title="Animate (2)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="#3d4258" stroke="#2a241c" stroke-width="1.5"/><path d="M6 6v12M18 6v12" stroke="#ffd23a" stroke-width="1.6"/><circle cx="6" cy="9" r="1" fill="#fff"/><circle cx="6" cy="15" r="1" fill="#fff"/><circle cx="18" cy="9" r="1" fill="#fff"/><circle cx="18" cy="15" r="1" fill="#fff"/></svg>Animate</button>
       </div>
       <div class="file-actions">
-        <button type="button" data-action="new" aria-label="New" title="New picture">New</button>
-        <button type="button" data-action="gallery" aria-label="Gallery" title="Gallery">Gallery</button>
-        <button type="button" data-action="save" aria-label="Save" title="Save (Ctrl/Cmd+S)">Save</button>
-        <button type="button" data-action="exportPNG" aria-label="Download PNG" title="Download PNG">Download PNG</button>
-        <button type="button" data-action="openVideo" aria-label="Make video" title="Make video">Make video</button>
+        <button type="button" class="btn-new" data-action="new" aria-label="New" title="New picture"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="12" height="14" rx="2" fill="#fff" stroke="#2a241c" stroke-width="1.6"/><path d="M16 7l1.2 2.2 2.3.3-1.8 1.5.6 2.2-2-1.2-2 1.2.6-2.2-1.8-1.5 2.3-.3z" fill="#ffd23a" stroke="#2a241c" stroke-width="1" stroke-linejoin="round"/></svg>New</button>
+        <button type="button" class="btn-gallery" data-action="gallery" aria-label="Gallery" title="Gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2" fill="#c9a27a" stroke="#2a241c" stroke-width="1.6"/><rect x="6" y="6" width="12" height="8" fill="#b9e6ff" stroke="#2a241c" stroke-width="1.2"/><path d="M6 14l3-3 2 2 3-3 4 4" fill="none" stroke="#2f6b3a" stroke-width="1.3" stroke-linejoin="round"/></svg>Gallery</button>
+        <button type="button" class="btn-save" data-action="save" aria-label="Save" title="Save (Ctrl/Cmd+S)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#ff6f61" stroke="#2a241c" stroke-width="1.6"/><path d="M12 16.2s-3.6-2.2-3.6-4.4a2 2 0 0 1 3.6-.9 2 2 0 0 1 3.6.9c0 2.2-3.6 4.4-3.6 4.4z" fill="#fff"/></svg>Save</button>
+        <button type="button" class="btn-download" data-action="exportPNG" aria-label="Download PNG" title="Download PNG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8" stroke="#2a241c" stroke-width="1.8" stroke-linecap="round"/><path d="M8 8l4 4 4-4" fill="none" stroke="#6d4ee8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15h16v5H4z" fill="#7ec8f0" stroke="#2a241c" stroke-width="1.6" stroke-linejoin="round"/></svg>Download PNG</button>
+        <button type="button" class="btn-video" data-action="openVideo" aria-label="Make video" title="Make video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2" fill="#3d4258" stroke="#2a241c" stroke-width="1.5"/><path d="M4 9l2-5h15l-2 5" fill="#ffd23a" stroke="#2a241c" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 4l2 5M14 4l2 5" stroke="#2a241c" stroke-width="1.3"/></svg>Make video</button>
       </div>
-      <button type="button" class="help-btn" data-action="help" aria-label="Help" title="Help (? or H)">Help</button>
+      <div class="top-tail">
+        <button type="button" id="sound-toggle" data-action="toggleSound" aria-pressed="true" aria-label="Sound on" title="Sound (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#ffe08a" stroke="#2a241c" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 9c1.2 1 1.8 2 1.8 3s-.6 2-1.8 3" fill="none" stroke="#6d4ee8" stroke-width="1.6" stroke-linecap="round"/><path d="M18.2 7c1.8 1.6 2.6 3.2 2.6 5s-.8 3.4-2.6 5" fill="none" stroke="#ff6f61" stroke-width="1.6" stroke-linecap="round"/></svg><span>Sound on</span></button>
+        <button type="button" class="help-btn" data-action="help" aria-label="Help" title="Help (? or H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H10l-4 4v-4H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="#fff" stroke="#2a241c" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="14" r="1.1" fill="#6d4ee8"/><path d="M9.2 8.6a2.8 2.8 0 0 1 5.2 1.1c0 1.7-2.4 2-2.6 3.2" fill="none" stroke="#6d4ee8" stroke-width="1.6" stroke-linecap="round"/></svg>Help</button>
+      </div>
     </header>
 
     <aside class="tools" aria-label="Tools">
       <div class="tool-list">
-        <button type="button" class="tool-btn" data-action="setTool" data-tool="brush" aria-pressed="true" aria-label="Brush" title="Brush (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-8.5 8.5H7v-4.5L14 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 20c1.2-1.6 2.6-1.8 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Brush</span><kbd>B</kbd></button>
-        <button type="button" class="tool-btn" data-action="setTool" data-tool="pencil" aria-pressed="false" aria-label="Pencil" title="Pencil (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l8.5-8.5 3 3L7 23H4v-3zM13 6l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Pencil</span><kbd>P</kbd></button>
-        <button type="button" class="tool-btn" data-action="setTool" data-tool="eraser" aria-pressed="false" aria-label="Eraser" title="Eraser (E)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l6-7 8 8-5 5H8L4 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Eraser</span><kbd>E</kbd></button>
-        <button type="button" class="tool-btn" data-action="setTool" data-tool="fill" aria-pressed="false" aria-label="Fill" title="Fill (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l7 7-3 3H7L4 10l4-7zM5 18h12M7 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fill</span><kbd>F</kbd></button>
-        <button type="button" class="tool-btn" data-action="setTool" data-tool="line" aria-pressed="false" aria-label="Line" title="Line (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Line</span><kbd>L</kbd></button>
-        <button type="button" class="tool-btn" data-action="setTool" data-tool="rectangle" aria-pressed="false" aria-label="Rectangle" title="Rectangle (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Rectangle</span><kbd>R</kbd></button>
-        <button type="button" class="tool-btn" data-action="setTool" data-tool="ellipse" aria-pressed="false" aria-label="Ellipse" title="Ellipse (O)"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="8" ry="6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Ellipse</span><kbd>O</kbd></button>
-        <button type="button" class="tool-btn" data-action="setTool" data-tool="text" aria-pressed="false" aria-label="Text" title="Text (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h10M5 17h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Text</span><kbd>T</kbd></button>
-        <button type="button" class="tool-btn" data-action="setTool" data-tool="sticker" aria-pressed="false" aria-label="Sticker" title="Sticker (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h8l5 5v11H7V4zM15 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Sticker</span><kbd>S</kbd></button>
-        <button type="button" class="tool-btn" data-action="setTool" data-tool="picker" aria-pressed="false" aria-label="Colour picker" title="Colour picker (I)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-2 2-6-6 2-2zM9 13l-4 7 7-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Colour picker</span><kbd>I</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="brush" aria-pressed="true" aria-label="Brush" title="Brush (B)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27c2.2 2 6 1.2 8-1L25 11l-4-4L8 21c-2 2-2.4 4-2 6z" fill="#e0a15a" stroke="#2a241c" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 7l4 4 2-1c1-2-1-4-3-5l-3 2z" fill="#e23d3d" stroke="#2a241c" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 24c2 1 4 .4 5-1" fill="none" stroke="#f3d2a4" stroke-width="1.4" stroke-linecap="round"/></svg><span>Brush</span><kbd>B</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="pencil" aria-pressed="false" aria-label="Pencil" title="Pencil (P)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 23l13-15 5 4L12 27z" fill="#ffe14a" stroke="#2a241c" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 23l5 4 2-3-4-4z" fill="#ff9ec4" stroke="#2a241c" stroke-width="1.6" stroke-linejoin="round"/><path d="M23.2 6.4l3.2 2.4-1.3 1.5-3.2-2.4z" fill="#6b4a2a" stroke="#2a241c" stroke-width="1" stroke-linejoin="round"/></svg><span>Pencil</span><kbd>P</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="eraser" aria-pressed="false" aria-label="Eraser" title="Eraser (E)"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="10" width="24" height="12" rx="3" fill="#ff8fb8" stroke="#2a241c" stroke-width="1.6"/><rect x="15" y="10" width="13" height="12" rx="3" fill="#8fd4ff" stroke="#2a241c" stroke-width="1.6"/></svg><span>Eraser</span><kbd>E</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="fill" aria-pressed="false" aria-label="Fill" title="Fill (F)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h14l2 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6l1-3z" fill="#4aa3e8" stroke="#2a241c" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 16l4.5-6L17 16" fill="#8fd4ff" stroke="#2a241c" stroke-width="1.6" stroke-linejoin="round"/><path d="M23 15c2 2.4 2.2 5 .2 6.4-1.6 1.1-2.4 0-2.4-1.8 0 2-1.2 3.2-2.6 2.2" fill="#3b82f6" stroke="#2a241c" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Fill</span><kbd>F</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="line" aria-pressed="false" aria-label="Line" title="Line (L)"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="26" height="9" rx="2" fill="#ffe08a" stroke="#2a241c" stroke-width="1.6"/><path d="M7 12v4M11 12v6M16 12v4M20 12v6M25 12v4" stroke="#2a241c" stroke-width="1.3" stroke-linecap="round"/></svg><span>Line</span><kbd>L</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="rectangle" aria-pressed="false" aria-label="Rectangle" title="Rectangle (R)"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="18" rx="3" fill="#7d8cff" stroke="#2a241c" stroke-width="1.8"/></svg><span>Rectangle</span><kbd>R</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="ellipse" aria-pressed="false" aria-label="Ellipse" title="Ellipse (O)"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="12" ry="9" fill="#ff8a65" stroke="#2a241c" stroke-width="1.8"/></svg><span>Ellipse</span><kbd>O</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="text" aria-pressed="false" aria-label="Text" title="Text (T)"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4" fill="#fff6d8" stroke="#2a241c" stroke-width="1.6"/><text x="16" y="22" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="14" font-weight="700" fill="#6d4ee8">Aa</text></svg><span>Text</span><kbd>T</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="sticker" aria-pressed="false" aria-label="Sticker" title="Sticker (S)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l3.2 7.2 7.6.6-5.8 4.8 1.8 7.4L16 20.2 9.2 24l1.8-7.4L5.2 11.8l7.6-.6z" fill="#ffd23a" stroke="#2a241c" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 18.5l4.2 5.2-6.2-.8z" fill="#fff4b0" stroke="#2a241c" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Sticker</span><kbd>S</kbd></button>
+        <button type="button" class="tool-btn" data-action="setTool" data-tool="picker" aria-pressed="false" aria-label="Colour picker" title="Colour picker (I)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 5l7 7-2 2-7-7z" fill="#e6eaf2" stroke="#2a241c" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 9l6 6-8 8-6-6z" fill="#8fd0f2" stroke="#2a241c" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 19l-4 8 8-4" fill="#3b82f6" stroke="#2a241c" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.5" cy="26.5" r="2" fill="#3b82f6" stroke="#2a241c" stroke-width="1.2"/></svg><span>Colour picker</span><kbd>I</kbd></button>
       </div>
       <div class="edit-row">
-        <button type="button" id="undo" data-action="undo" aria-label="Undo" title="Undo (Ctrl/Cmd+Z)">Undo</button>
-        <button type="button" id="redo" data-action="redo" aria-label="Redo" title="Redo (Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y)">Redo</button>
-        <button type="button" id="clear-layer" data-action="clearLayer" aria-label="Clear layer" title="Clear layer">Clear layer</button>
+        <button type="button" id="undo" data-action="undo" aria-label="Undo" title="Undo (Ctrl/Cmd+Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7H4.5V10" fill="none" stroke="#2a241c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10a7 7 0 1 1-1.2 4.5" fill="none" stroke="#6d4ee8" stroke-width="1.8" stroke-linecap="round"/></svg>Undo</button>
+        <button type="button" id="redo" data-action="redo" aria-label="Redo" title="Redo (Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7h3.5V10" fill="none" stroke="#2a241c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 10a7 7 0 1 0 1.2 4.5" fill="none" stroke="#6d4ee8" stroke-width="1.8" stroke-linecap="round"/></svg>Redo</button>
+        <button type="button" id="clear-layer" data-action="clearLayer" aria-label="Clear layer" title="Clear layer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l6 6" stroke="#c9843a" stroke-width="2.2" stroke-linecap="round"/><path d="M13 8L6 15l3 2 7-7z" fill="#ffe14a" stroke="#2a241c" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 15l-2 6h9l-2-6z" fill="#ff8a65" stroke="#2a241c" stroke-width="1.4" stroke-linejoin="round"/></svg>Clear layer</button>
+      </div>
+      <div class="helper-dock">
+        <div id="helper-panel" class="helper-panel">
+          <img id="helper-img" data-pose="calm" src="./assets/helper/gpu.webp?v=c7701ba68-20261212130240" alt="" draggable="false">
+          <p id="helper-tip" class="helper-tip" aria-live="polite">Brush: hold the left button and draw. Right button paints with your second colour.</p>
+        </div>
+        <button type="button" id="helper-toggle" data-action="toggleHelper" aria-label="Hide helper" title="Hide helper"><span>Hide helper</span></button>
       </div>
     </aside>
 
@@ -50,19 +63,24 @@
       <div id="stage" class="stage">
         <canvas id="view" width="960" height="540" aria-label="Drawing canvas"></canvas>
         <canvas id="overlay" width="960" height="540" aria-hidden="true"></canvas>
+        <div id="empty-hint" class="empty-hint">
+          <svg viewBox="0 0 120 36" aria-hidden="true"><path d="M4 24c8-12 14-12 20 0s12 12 20 0 12-12 20 0 12 12 20 0 12-12 20 0" fill="none" stroke="#e7b3c8" stroke-width="4" stroke-linecap="round"/><circle cx="108" cy="10" r="4" fill="#f6d56a" stroke="#2a241c" stroke-width="1.2"/></svg>
+          <p>Your canvas is ready. Pick a tool and start drawing!</p>
+        </div>
         <input id="text-input" class="text-input" aria-label="Type your text" maxlength="80" autocomplete="off" hidden>
       </div>
     </main>
 
     <aside class="side">
       <div class="side-scroll">
-      <section class="panel">
+      <section class="panel colours">
         <h2>Colours</h2>
         <div class="wells">
           <div class="well" role="group" aria-label="Primary colour"><span id="primary-chip" class="chip"></span><span>Left click</span></div>
           <button type="button" data-action="swapColors" aria-label="Swap colours" title="Swap colours (X)">Swap</button>
           <div class="well" role="group" aria-label="Secondary colour"><span id="secondary-chip" class="chip"></span><span>Right click</span></div>
         </div>
+        <p class="sticker-colour-note">Stickers keep their own colours.</p>
         <div id="swatches" class="swatches"></div>
         <label class="more">More colours
           <input id="more-colours" type="color" value="#e84a5f" aria-label="More colours">
@@ -72,6 +90,7 @@
         <label class="slider">Size
           <input id="size" type="range" min="1" max="80" value="12" aria-label="Size">
           <span id="size-value">12</span>
+          <span class="size-preview" aria-hidden="true"><span id="size-dot"></span></span>
         </label>
         <label class="slider">Opacity
           <input id="opacity" type="range" min="10" max="100" value="100" aria-label="Opacity">
@@ -89,7 +108,7 @@
           </label>
         </div>
       </section>
-      <section class="panel">
+      <section class="panel layers">
         <h2>Layers</h2>
         <div id="layer-list" class="layer-list"></div>
         <div class="layer-actions">
@@ -121,12 +140,12 @@
       <div id="timeline-anim" class="timeline-anim" hidden>
         <div id="frame-strip" class="frame-strip"></div>
         <div class="frame-actions">
-          <button type="button" id="add-frame" data-action="addFrame" aria-label="Add frame" title="Add frame (N)">Add frame</button>
-          <button type="button" id="copy-frame" data-action="copyFrame" aria-label="Copy frame" title="Copy frame (Shift+N)">Copy frame</button>
-          <button type="button" id="delete-frame" data-action="deleteFrame" aria-label="Delete frame" title="Delete frame">Delete frame</button>
-          <button type="button" id="prev-frame" data-action="prevFrame" aria-label="Previous" title="Previous frame (,)">Previous</button>
-          <button type="button" id="next-frame" data-action="nextFrame" aria-label="Next" title="Next frame (.)">Next</button>
-          <button type="button" id="play" data-action="togglePlay" aria-pressed="false" aria-label="Play" title="Play (Space)">Play</button>
+          <button type="button" id="add-frame" data-action="addFrame" aria-label="Add frame" title="Add frame (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="13" height="15" rx="2" fill="#fff" stroke="#2a241c" stroke-width="1.5"/><path d="M11.5 8v7M8 11.5h7" stroke="#6d4ee8" stroke-width="1.7" stroke-linecap="round"/></svg>Add frame</button>
+          <button type="button" id="copy-frame" data-action="copyFrame" aria-label="Copy frame" title="Copy frame (Shift+N)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="7" width="12" height="13" rx="2" fill="#d7f1ff" stroke="#2a241c" stroke-width="1.5"/><rect x="4" y="3" width="12" height="13" rx="2" fill="#fff" stroke="#2a241c" stroke-width="1.5"/></svg>Copy frame</button>
+          <button type="button" id="delete-frame" data-action="deleteFrame" aria-label="Delete frame" title="Delete frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h8l-.8 11H8.8z" fill="#ffb4a8" stroke="#2a241c" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 8h12M10 5h4" stroke="#2a241c" stroke-width="1.5" stroke-linecap="round"/></svg>Delete frame</button>
+          <button type="button" id="prev-frame" data-action="prevFrame" aria-label="Previous" title="Previous frame (,)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" fill="none" stroke="#2a241c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Previous</button>
+          <button type="button" id="next-frame" data-action="nextFrame" aria-label="Next" title="Next frame (.)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6" fill="none" stroke="#2a241c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Next</button>
+          <button type="button" id="play" data-action="togglePlay" aria-pressed="false" aria-label="Play" title="Play (Space)"><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#5cbe96" stroke="#2a241c" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="icon-stop" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="6" width="12" height="12" rx="2" fill="#ff6f61" stroke="#2a241c" stroke-width="1.5"/></svg><span>Play</span></button>
           <label class="speed">Speed
             <select id="fps" aria-label="Speed">
               <option value="4">4 fps</option>
@@ -135,12 +154,12 @@
               <option value="12">12 fps</option>
             </select>
           </label>
-          <button type="button" id="onion" data-action="toggleOnion" aria-pressed="true" aria-label="Onion skin" title="Onion skin (K)">Onion skin</button>
-          <button type="button" id="loop" data-action="toggleLoop" aria-pressed="true" aria-label="Loop" title="Loop">Loop</button>
+          <button type="button" id="onion" data-action="toggleOnion" aria-pressed="true" aria-label="Onion skin" title="Onion skin (K)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20v-7a4 4 0 0 1 8 0v7l-2-1.4L13 20l-2-1.4z" fill="#efe4ff" stroke="#2a241c" stroke-width="1.3"/><path d="M6 20V11a5 5 0 0 1 10 0v9l-2.2-1.6L11 20l-2.4-1.6z" fill="#fff" stroke="#6d4ee8" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9.2" cy="12" r="1" fill="#2a241c"/><circle cx="13" cy="12" r="1" fill="#2a241c"/></svg>Onion skin</button>
+          <button type="button" id="loop" data-action="toggleLoop" aria-pressed="true" aria-label="Loop" title="Loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a6 6 0 0 1 10-1l1 1" fill="none" stroke="#2a241c" stroke-width="1.8" stroke-linecap="round"/><path d="M16 5v4h-4" fill="none" stroke="#2a241c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 16a6 6 0 0 1-10 1l-1-1" fill="none" stroke="#ff6f61" stroke-width="1.8" stroke-linecap="round"/><path d="M8 19v-4h4" fill="none" stroke="#ff6f61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Loop</button>
         </div>
       </div>
     </section>
-    <footer id="status-bar" class="statusbar" role="status">Tool: Brush | Colour: #E84A5F | Size: 12 | Opacity: 100% | Layer: Layer 2 (2 of 2) | Frame: 1 of 1 | Mode: Draw | Saved: not yet</footer>
+    <footer id="status-bar" class="statusbar" role="status">Tool: Brush | Colour: #E84A5F | Size: 12 | Opacity: 100% | Layer: Layer 2 (2 of 2) | Frame: 1 of 1 | Mode: Draw | Saved: not yet | Sound: on</footer>
   </div>
 
   <canvas id="record-canvas" width="960" height="540" aria-hidden="true"></canvas>
@@ -148,7 +167,7 @@
   <dialog id="help-dialog">
     <h2>Shortcuts</h2>
     <div id="help-body"></div>
-    <button type="button" data-action="closeHelp" aria-label="Close" title="Close">Close</button>
+    <button type="button" data-action="closeHelp" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="14" height="14" rx="2" fill="#efe4ff" stroke="#2a241c" stroke-width="1.5"/><path d="M10 12h8m0 0l-3-3m3 3l-3 3" fill="none" stroke="#6d4ee8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Close</button>
   </dialog>
 
   <dialog id="save-dialog">
@@ -157,22 +176,22 @@
       <input id="save-title" aria-label="Title" maxlength="80" value="My art">
     </label>
     <div class="dialog-actions">
-      <button type="button" data-action="confirmSave" aria-label="Save" title="Save">Save</button>
-      <button type="button" data-action="cancelSave" aria-label="Cancel" title="Cancel">Cancel</button>
+      <button type="button" data-action="confirmSave" aria-label="Save" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#ff6f61" stroke="#2a241c" stroke-width="1.4"/><path d="M12 16s-3.4-2-3.4-4.2a1.9 1.9 0 0 1 3.4-.8 1.9 1.9 0 0 1 3.4.8C15.4 14 12 16 12 16z" fill="#fff"/></svg>Save</button>
+      <button type="button" data-action="cancelSave" aria-label="Cancel" title="Cancel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H5v4" fill="none" stroke="#2a241c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10a7 7 0 1 1-1 4" fill="none" stroke="#6d4ee8" stroke-width="1.8" stroke-linecap="round"/></svg>Cancel</button>
     </div>
   </dialog>
 
   <dialog id="gallery-dialog">
     <h2>Gallery</h2>
     <div id="gallery-list" class="cards"></div>
-    <button type="button" data-action="closeGallery" aria-label="Close" title="Close">Close</button>
+    <button type="button" data-action="closeGallery" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="14" height="14" rx="2" fill="#d7f1ff" stroke="#2a241c" stroke-width="1.5"/><path d="M10 12h8m0 0l-3-3m3 3l-3 3" fill="none" stroke="#6d4ee8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Close</button>
   </dialog>
 
   <dialog id="confirm-dialog">
     <p id="confirm-text"></p>
     <div class="dialog-actions">
-      <button type="button" id="confirm-yes" data-action="confirmYes" aria-label="Confirm" title="Confirm">Confirm</button>
-      <button type="button" data-action="confirmNo" aria-label="Cancel" title="Cancel">Cancel</button>
+      <button type="button" id="confirm-yes" data-action="confirmYes" aria-label="Confirm" title="Confirm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Confirm</span></button>
+      <button type="button" data-action="confirmNo" aria-label="Cancel" title="Cancel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H5v4" fill="none" stroke="#2a241c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10a7 7 0 1 1-1 4" fill="none" stroke="#6d4ee8" stroke-width="1.8" stroke-linecap="round"/></svg>Cancel</button>
     </div>
   </dialog>
 
@@ -190,7 +209,7 @@
           </select>
         </label>
         <p id="video-length">Length: 3.0 seconds</p>
-        <button type="button" data-action="exportVideo" data-kind="animation" aria-label="Animation video" title="Animation video">Animation video</button>
+        <button type="button" data-action="exportVideo" data-kind="animation" aria-label="Animation video" title="Animation video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="#3d4258" stroke="#2a241c" stroke-width="1.4"/><path d="M10 9l6 3-6 3z" fill="#ffd23a"/></svg>Animation video</button>
       </fieldset>
       <fieldset>
         <legend>Drawing replay (timelapse)</legend>
@@ -202,25 +221,25 @@
           </select>
         </label>
         <p id="video-shots">Snapshots: 0. Plays across 10 seconds, then holds the last picture for 1.5 seconds.</p>
-        <button type="button" data-action="exportVideo" data-kind="timelapse" aria-label="Drawing replay (timelapse)" title="Drawing replay (timelapse)">Drawing replay (timelapse)</button>
+        <button type="button" data-action="exportVideo" data-kind="timelapse" aria-label="Drawing replay (timelapse)" title="Drawing replay (timelapse)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#fff" stroke="#2a241c" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="#6d4ee8" stroke-width="1.7" stroke-linecap="round"/></svg>Drawing replay (timelapse)</button>
       </fieldset>
     </div>
     <div id="video-progress" hidden>
       <p id="video-progress-text">Recording 0.0 of 0.0 seconds</p>
       <p class="video-hint">Keep this tab in front until it finishes.</p>
-      <button type="button" data-action="cancelVideo" aria-label="Cancel" title="Cancel">Cancel</button>
+      <button type="button" data-action="cancelVideo" aria-label="Cancel" title="Cancel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H5v4" fill="none" stroke="#2a241c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10a7 7 0 1 1-1 4" fill="none" stroke="#6d4ee8" stroke-width="1.8" stroke-linecap="round"/></svg>Cancel</button>
     </div>
     <div id="video-result" hidden>
       <video id="video-preview" controls></video>
       <p id="video-format"></p>
-      <button type="button" data-action="downloadVideo" aria-label="Download video" title="Download video">Download video</button>
+      <button type="button" data-action="downloadVideo" aria-label="Download video" title="Download video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M8 8l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15h16v5H4z" fill="none" stroke="#fff" stroke-width="1.6"/></svg>Download video</button>
     </div>
     <p id="video-error" hidden></p>
-    <button type="button" data-action="closeVideo" aria-label="Close" title="Close">Close</button>
+    <button type="button" data-action="closeVideo" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="14" height="14" rx="2" fill="#dff8ea" stroke="#2a241c" stroke-width="1.5"/><path d="M10 12h8m0 0l-3-3m3 3l-3 3" fill="none" stroke="#6d4ee8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Close</button>
   </dialog>
 
   <noscript><p>Art Studio needs JavaScript.</p></noscript>
-  <script src="./tap-zoom-guard.js?v=545f100f4-20261212113140" defer></script>
-  <script type="module" src="./js/app.js?v=545f100f4-20261212113140"></script>
+  <script src="./tap-zoom-guard.js?v=c7701ba68-20261212130240" defer></script>
+  <script type="module" src="./js/app.js?v=c7701ba68-20261212130240"></script>
 </body>
 </html>

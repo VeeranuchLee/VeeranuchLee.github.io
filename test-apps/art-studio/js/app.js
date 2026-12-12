@@ -19,7 +19,7 @@ import {
   pickVideoMime,
   animationLoops,
   stickerSize,
-} from './core.js?v=545f100f4-20261212113140';
+} from './core.js?v=c7701ba68-20261212130240';
 import {
   FONTS,
   blendOver,
@@ -36,9 +36,22 @@ import {
   hexToRgba,
   normalizeHex,
   pencilWidth,
-} from './draw.js?v=545f100f4-20261212113140';
-import { STICKERS } from './stickers.js?v=545f100f4-20261212113140';
-import { openLibrary } from './store.js?v=545f100f4-20261212113140';
+} from './draw.js?v=c7701ba68-20261212130240';
+import { STICKERS } from './stickers.js?v=c7701ba68-20261212130240';
+import { openLibrary } from './store.js?v=c7701ba68-20261212130240';
+import { createHelper } from './helper.js?v=c7701ba68-20261212130240';
+import {
+  isSoundOn,
+  setSoundOn,
+  unlockSound,
+  playTool,
+  playColour,
+  playSticker,
+  playFill,
+  playUndo,
+  playChime,
+  playFrame,
+} from './sound.js?v=c7701ba68-20261212130240';
 
 const W = 960;
 const H = 540;
@@ -162,6 +175,13 @@ const gesture = {
 };
 
 const stickerCache = new Map();
+const helper = createHelper({
+  img: $('helper-img'),
+  tip: $('helper-tip'),
+  panel: $('helper-panel'),
+  button: $('helper-toggle'),
+});
+let canvasPristine = true;
 
 function makeId() {
   if (globalThis.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
@@ -188,12 +208,72 @@ function resetArtwork() {
   state.savedLabel = 'not yet';
   state.mode = 'draw';
   state.playing = false;
+  canvasPristine = true;
 }
 
 function markDirty() {
   state.dirty = true;
   state.needsDraft = true;
   if (/^\d{2}:\d{2}$/.test(state.savedLabel)) state.savedLabel = 'unsaved';
+  noteAction();
+}
+
+function noteAction() {
+  if (!canvasPristine) return;
+  canvasPristine = false;
+  syncEmptyHint();
+}
+
+function syncEmptyHint() {
+  const hint = $('empty-hint');
+  if (hint) hint.hidden = !canvasPristine || !!textSession || !!gesture.kind;
+}
+
+function canvasHasInk(canvas) {
+  const data = ctx2d(canvas).getImageData(0, 0, W, H).data;
+  for (let i = 3; i < data.length; i += 4) {
+    if (data[i] !== 0) return true;
+  }
+  return false;
+}
+
+function pictureHasInk() {
+  for (let f = 0; f < buffers.length; f += 1) {
+    const row = buffers[f];
+    for (let i = 0; i < row.length; i += 1) {
+      if (canvasHasInk(row[i])) return true;
+    }
+  }
+  return false;
+}
+
+function syncSoundButton() {
+  const btn = $('sound-toggle');
+  if (!btn) return;
+  const on = isSoundOn();
+  const label = on ? 'Sound on' : 'Sound off';
+  const span = btn.querySelector('span');
+  if (span) span.textContent = label;
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  btn.title = 'Sound (M)';
+}
+
+function syncSizeDot() {
+  const dot = $('size-dot');
+  if (!dot) return;
+  const px = Math.max(1, Math.min(40, state.size));
+  dot.style.width = px + 'px';
+  dot.style.height = px + 'px';
+  dot.style.background = state.primary;
+  dot.style.opacity = String(state.opacity / 100);
+}
+
+function setButtonLabel(btn, label) {
+  const span = btn.querySelector('span');
+  if (span) span.textContent = label;
+  else btn.textContent = label;
+  btn.setAttribute('aria-label', label);
 }
 
 function paintLayers(ctx, frameIndex) {
@@ -253,6 +333,7 @@ function statusText() {
     'Frame: ' + (project.activeFrame + 1) + ' of ' + project.frames.length,
     'Mode: ' + mode,
     'Saved: ' + state.savedLabel,
+    'Sound: ' + (isSoundOn() ? 'on' : 'off'),
   ].join(' | ');
 }
 
@@ -287,9 +368,13 @@ function syncControls() {
   setPressed($('onion'), project.onion);
   setPressed($('loop'), project.loop);
   const play = $('play');
-  play.textContent = state.playing ? 'Stop' : 'Play';
-  play.setAttribute('aria-label', state.playing ? 'Stop' : 'Play');
+  const playWord = state.playing ? 'Stop' : 'Play';
+  setButtonLabel(play, playWord);
   play.title = state.playing ? 'Stop (Space)' : 'Play (Space)';
+  const iconPlay = play.querySelector('.icon-play');
+  const iconStop = play.querySelector('.icon-stop');
+  if (iconPlay) iconPlay.hidden = state.playing;
+  if (iconStop) iconStop.hidden = !state.playing;
   setPressed(play, state.playing);
   $('undo').disabled = !history.canUndo;
   $('redo').disabled = !history.canRedo;
@@ -306,6 +391,10 @@ function syncControls() {
   $('size-value').textContent = String(state.size);
   $('opacity').value = String(state.opacity);
   $('opacity-value').textContent = state.opacity + '%';
+  syncSizeDot();
+  syncSoundButton();
+  helper.setTool(state.tool);
+  syncEmptyHint();
   $('primary-chip').style.background = state.primary;
   $('secondary-chip').style.background = state.secondary;
   const colour = state.primary.toLowerCase();
@@ -443,6 +532,7 @@ function getState() {
     onion: project.onion,
     playing: state.playing,
     saved: state.savedLabel,
+    sound: isSoundOn(),
   };
 }
 
@@ -469,15 +559,24 @@ function setTool(name) {
   if (textSession) commitText();
   state.tool = tool;
   syncControls();
+  playTool();
   if (hoverPoint && !gesture.kind) paintOverlay(hoverPoint);
 }
 
-function setColor(hex, which) {
+function applyColor(hex, which) {
   const normal = normalizeHex(hex);
-  if (!normal) return;
+  if (!normal) return null;
   if (which === 'secondary') state.secondary = normal;
   else state.primary = normal;
   syncControls();
+  return normal;
+}
+
+function setColor(hex, which) {
+  const normal = applyColor(hex, which);
+  if (!normal) return;
+  const idx = SWATCHES.findIndex((item) => item.toUpperCase() === normal);
+  playColour(idx);
 }
 
 function setSize(n) {
@@ -673,6 +772,7 @@ function doFill(x, y, color) {
   }
   token.ctx.putImageData(layerData, 0, 0);
   commitPixels(token, 'fill');
+  playFill();
 }
 
 function doPick(x, y, which) {
@@ -736,6 +836,7 @@ function beginText(x, y, color) {
   textInput.value = '';
   placeTextInput();
   scheduleTextFocus();
+  syncEmptyHint();
 }
 
 function closeTextField() {
@@ -750,11 +851,13 @@ function commitText() {
   const value = textInput.value;
   closeTextField();
   paintText(value, session.x, session.y, session.color);
+  syncEmptyHint();
 }
 
 function cancelText() {
   closeTextField();
   textInput.blur();
+  syncEmptyHint();
 }
 
 function stickerUrl(item) {
@@ -809,6 +912,7 @@ async function stampNow(nameOrIndex, x, y) {
   token.ctx.drawImage(img, x - dw / 2, y - dh / 2, dw, dh);
   token.ctx.restore();
   commitPixels(token, 'sticker');
+  playSticker();
 }
 
 function sticker(nameOrIndex, x, y) {
@@ -961,6 +1065,7 @@ function undo() {
   applyEntry(entry, -1);
   markDirty();
   renderAll();
+  playUndo();
   return true;
 }
 
@@ -1037,6 +1142,8 @@ function addFrame() {
   history.push({ type: 'add-frame', index: result.index, frame: result.frame, canvases });
   markDirty();
   renderAll();
+  playFrame();
+  helper.cheer('New frame. Draw the next move!');
   return true;
 }
 
@@ -1214,6 +1321,8 @@ function onPointerDown(e) {
   gesture.lastMid = null;
   gesture.shift = e.shiftKey;
   gesture.token = beginPixels();
+  helper.setBusy(true);
+  syncEmptyHint();
 }
 
 function onPointerMove(e) {
@@ -1259,6 +1368,8 @@ function endGesture(e) {
   gesture.kind = null;
   gesture.pointerId = null;
   gesture.token = null;
+  helper.setBusy(false);
+  syncEmptyHint();
   overlayCtx.clearRect(0, 0, W, H);
 }
 
@@ -1277,7 +1388,10 @@ function exportPNG() {
   paintFrameOn(exportCtx, project.activeFrame);
   return new Promise((resolve) => {
     exportCanvas.toBlob((blob) => {
-      if (blob) downloadBlob(blob, artFileName('png', new Date()));
+      if (blob) {
+        downloadBlob(blob, artFileName('png', new Date()));
+        helper.cheer('Picture downloaded!');
+      }
       resolve(blob);
     }, 'image/png');
   });
@@ -1422,6 +1536,8 @@ async function writePiece() {
     payload.titleChosen = true;
     await library.saveDraft(payload);
     syncControls();
+    playChime();
+    helper.cheer('Saved to your gallery!');
     return record.id;
   } catch (err) {
     state.savedLabel = 'failed';
@@ -1470,8 +1586,8 @@ function cancelSave() {
 
 function openConfirm(message, yesLabel, action) {
   $('confirm-text').textContent = message;
-  $('confirm-yes').textContent = yesLabel;
-  $('confirm-yes').setAttribute('aria-label', yesLabel);
+  setButtonLabel($('confirm-yes'), yesLabel);
+  $('confirm-yes').title = yesLabel;
   pendingConfirm = action;
   $('confirm-dialog').showModal();
 }
@@ -1575,6 +1691,7 @@ async function open(id) {
   state.dirty = false;
   state.needsDraft = false;
   state.savedLabel = clockLabel(new Date(record.updated));
+  canvasPristine = false;
   renderAll();
   try { await library.saveDraft(snapshotPayload()); } catch (err) { /* the opened picture is still on screen */ }
   if ($('gallery-dialog').open) $('gallery-dialog').close();
@@ -1607,7 +1724,10 @@ async function downloadSaved(id) {
   }
   await new Promise((resolve) => {
     canvas.toBlob((blob) => {
-      if (blob) downloadBlob(blob, artFileName('png', new Date()));
+      if (blob) {
+        downloadBlob(blob, artFileName('png', new Date()));
+        helper.cheer('Picture downloaded!');
+      }
       resolve();
     }, 'image/png');
   });
@@ -1661,6 +1781,7 @@ function showVideoSetup() {
 }
 
 function showVideoError(message) {
+  helper.setBusy(false);
   $('video-setup').hidden = true;
   $('video-progress').hidden = true;
   $('video-result').hidden = true;
@@ -1773,6 +1894,7 @@ async function exportVideo(opts) {
       if (session.raf) cancelAnimationFrame(session.raf);
       activeRecord = null;
       if (session.cancelled) {
+        helper.setBusy(false);
         if ($('video-dialog').open) showVideoSetup();
         reject(new Error('cancelled'));
         return;
@@ -1783,6 +1905,7 @@ async function exportVideo(opts) {
     };
     rec.onerror = () => {
       activeRecord = null;
+      helper.setBusy(false);
       showVideoError(VIDEO_ERROR);
       reject(new Error(VIDEO_ERROR));
     };
@@ -1794,6 +1917,7 @@ async function exportVideo(opts) {
   plan.draw(0);
   $('video-progress-text').textContent = 'Recording 0.0 of ' + plan.total.toFixed(1) + ' seconds';
   rec.start();
+  helper.setBusy(true, 'Recording. Keep this tab in front.');
   const started = performance.now();
   const step = () => {
     if (session.cancelled) return;
@@ -1846,6 +1970,7 @@ function revealPreviewDuration(video, url) {
 }
 
 function showVideoResult(blob, mime) {
+  helper.setBusy(false);
   $('video-setup').hidden = true;
   $('video-progress').hidden = true;
   $('video-error').hidden = true;
@@ -1857,6 +1982,8 @@ function showVideoResult(blob, mime) {
   const label = ext === 'mp4' ? 'MP4' : 'WebM';
   $('video-format').textContent = 'Format used: ' + label + ' (' + mime + ').';
   pendingVideo = { blob, ext };
+  playChime();
+  helper.cheer('Video ready!');
 }
 
 function cancelVideo() {
@@ -1909,7 +2036,7 @@ function buildSwatches() {
     btn.type = 'button';
     btn.dataset.action = 'setColor';
     btn.dataset.swatch = hex;
-    btn.style.background = hex;
+    btn.style.setProperty('--pot', hex);
     btn.title = 'Colour ' + hex + '. Left click sets primary. Right click sets secondary.';
     btn.setAttribute('aria-label', 'Colour ' + hex);
     root.append(btn);
@@ -1944,7 +2071,7 @@ function shortcutId(e) {
   const simple = {
     b: 'brush', p: 'pencil', e: 'eraser', f: 'fill', l: 'line', r: 'rectangle',
     o: 'ellipse', t: 'text', s: 'sticker', i: 'picker', x: 'swap', k: 'onion',
-    1: 'mode-draw', 2: 'mode-animate',
+    m: 'sound', 1: 'mode-draw', 2: 'mode-animate',
   };
   return simple[key] || null;
 }
@@ -1963,6 +2090,7 @@ function runShortcut(id) {
   else if (id === 'play') togglePlay();
   else if (id === 'onion') toggleOnion();
   else if (id === 'help') openHelp();
+  else if (id === 'sound') toggleSound();
   else if (id === 'mode-draw') setMode('draw');
   else if (id === 'mode-animate') setMode('animate');
   else if (TOOL_LABELS[id]) setTool(id);
@@ -1983,6 +2111,7 @@ function onKeyDown(e) {
   if (!id) return;
   if (id === 'play' && state.mode !== 'animate') return;
   e.preventDefault();
+  if (e.repeat && TOOL_LABELS[id]) return;
   runShortcut(id);
 }
 
@@ -1996,6 +2125,8 @@ function runAction(action, btn) {
   else if (action === 'exportPNG') exportPNG();
   else if (action === 'openVideo') openVideo();
   else if (action === 'help') openHelp();
+  else if (action === 'toggleSound') toggleSound();
+  else if (action === 'toggleHelper') helper.toggle();
   else if (action === 'closeHelp') $('help-dialog').close();
   else if (action === 'undo') undo();
   else if (action === 'redo') redo();
@@ -2048,7 +2179,20 @@ function runAction(action, btn) {
   else if (action === 'cancelSave') cancelSave();
 }
 
+function setSound(on) {
+  setSoundOn(!!on);
+  if (on) unlockSound();
+  syncSoundButton();
+  renderStatus();
+}
+
+function toggleSound() {
+  setSound(!isSoundOn());
+}
+
 function bindEvents() {
+  document.addEventListener('pointerdown', () => unlockSound(), true);
+  document.addEventListener('keydown', () => unlockSound(), true);
   document.body.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-action]');
     if (!btn || btn.disabled) return;
@@ -2108,7 +2252,8 @@ function bindEvents() {
   });
   $('size').addEventListener('input', () => setSize(Number($('size').value)));
   $('opacity').addEventListener('input', () => setOpacity(Number($('opacity').value)));
-  $('more-colours').addEventListener('input', () => setColor($('more-colours').value, 'primary'));
+  $('more-colours').addEventListener('input', () => applyColor($('more-colours').value, 'primary'));
+  $('more-colours').addEventListener('change', () => setColor($('more-colours').value, 'primary'));
   $('filled').addEventListener('change', () => { state.filled = $('filled').checked; });
   $('font').addEventListener('change', () => { state.font = $('font').value; });
   $('fps').addEventListener('change', () => setFps(Number($('fps').value)));
@@ -2172,6 +2317,7 @@ const api = {
   save,
   listGallery,
   open,
+  setSound,
 };
 
 async function init() {
@@ -2180,11 +2326,13 @@ async function init() {
   bindEvents();
   resetArtwork();
   try {
-    const draft = await library.loadDraft();
+    // Never let a blocked or slow IndexedDB keep the studio from starting (reviewer, 2026-12-12).
+    const draft = await Promise.race([library.loadDraft(), new Promise((resolve) => setTimeout(() => resolve(null), 2000))]);
     if (draft && draft.payload && draft.payload.frames && draft.payload.frames.length) {
       await applyPayload(draft.payload);
     }
   } catch (err) { /* a blank picture is still usable */ }
+  canvasPristine = state.savedLabel === 'not yet' && !state.dirty && !pictureHasInk();
   renderAll();
   window.artStudio = api;
   ready = true;

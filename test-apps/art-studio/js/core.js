@@ -40,6 +40,7 @@ export const SHORTCUTS = [
   { id: 'next-frame', combo: '.', keys: '.', label: 'Next frame' },
   { id: 'play', combo: 'space', keys: 'Space', label: 'Play or stop' },
   { id: 'onion', combo: 'k', keys: 'K', label: 'Onion skin' },
+  { id: 'sound', combo: 'm', keys: 'M', label: 'Sound on or off' },
   { id: 'mode-draw', combo: '1', keys: '1', label: 'Draw mode' },
   { id: 'mode-animate', combo: '2', keys: '2', label: 'Animate mode' },
   { id: 'help', combo: '?', keys: '?', label: 'Help' },

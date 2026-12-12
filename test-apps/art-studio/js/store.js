@@ -1,6 +1,6 @@
 /* IndexedDB gallery and autosave draft. No network. */
 
-import { databaseName } from './core.js?v=545f100f4-20261212113140';
+import { databaseName } from './core.js?v=c7701ba68-20261212130240';
 
 function requestToPromise(req) {
   return new Promise((resolve, reject) => {
@@ -29,7 +29,13 @@ export function openLibrary(pathname) {
             db.createObjectStore('meta', { keyPath: 'key' });
           }
         };
-        req.onsuccess = () => resolve(req.result);
+        req.onsuccess = () => {
+          const db = req.result;
+          // Let another tab upgrade or delete the database instead of blocking it.
+          db.onversionchange = () => { db.close(); opening = null; };
+          resolve(db);
+        };
+        req.onblocked = () => reject(new Error('IndexedDB open blocked'));
         req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
       });
     }
