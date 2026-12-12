@@ -28,7 +28,8 @@
   "hairSample": {"x": 520, "y": 85, "w": 160, "h": 50},
   "chinY": 400,
   "eyes": [{"x": 534, "y": 272, "rx": 30, "ry": 30}, {"x": 658, "y": 272, "rx": 30, "ry": 30}],
-  "face": {"x": 597, "y": 328, "rx": 70, "ry": 60}
+  "face": {"x": 597, "y": 328, "rx": 70, "ry": 60},
+  "wandHold": {"x": 305, "y": 946, "deg": -15}
  },
  "zOrder": [
   "stage",
@@ -39,7 +40,8 @@
   "frontHair",
   "crown",
   "earrings",
-  "necklace"
+  "necklace",
+  "wand"
  ],
  "slots": [
   "dress",
@@ -49,13 +51,15 @@
   "earrings",
   "necklace",
   "wings",
+  "wand",
   "stage"
  ],
  "removable": [
   "crown",
   "earrings",
   "necklace",
-  "wings"
+  "wings",
+  "wand"
  ],
  "patterns": [
   "none",
@@ -171,6 +175,18 @@
    "colour": null,
    "patterns": false,
    "tileAspect": 1
+  },
+  {
+   "id": "wands",
+   "label": "Wands",
+   "icon": "wands",
+   "slots": [
+    "wand"
+   ],
+   "colour": null,
+   "patterns": false,
+   "tileAspect": 0.52,
+   "thumbFit": "height"
   },
   {
    "id": "stages",
@@ -3322,6 +3338,69 @@
      }
     }
    ]
+  },
+  {
+   "id": "wand-star",
+   "name": "Star wand",
+   "slot": "wand",
+   "tab": "wands",
+   "anchor": {"x": 400, "y": 920},
+   "thumb": {"x": 235, "y": 478, "w": 243, "h": 473},
+   "layers": [{"z": "wand", "src": "art/runtime/wand-star.webp", "x": 353, "y": 500, "w": 95, "h": 420, "rotate": -12}]
+  },
+  {
+   "id": "wand-heart",
+   "name": "Heart wand",
+   "slot": "wand",
+   "tab": "wands",
+   "anchor": {"x": 400, "y": 920},
+   "thumb": {"x": 235, "y": 478, "w": 243, "h": 473},
+   "layers": [{"z": "wand", "src": "art/runtime/wand-heart.webp", "x": 353, "y": 500, "w": 95, "h": 420, "rotate": -12}]
+  },
+  {
+   "id": "wand-moon",
+   "name": "Moon wand",
+   "slot": "wand",
+   "tab": "wands",
+   "anchor": {"x": 400, "y": 920},
+   "thumb": {"x": 235, "y": 478, "w": 243, "h": 473},
+   "layers": [{"z": "wand", "src": "art/runtime/wand-moon.webp", "x": 355, "y": 500, "w": 91, "h": 420, "rotate": -12}]
+  },
+  {
+   "id": "wand-crystal",
+   "name": "Crystal wand",
+   "slot": "wand",
+   "tab": "wands",
+   "anchor": {"x": 400, "y": 920},
+   "thumb": {"x": 235, "y": 478, "w": 243, "h": 473},
+   "layers": [{"z": "wand", "src": "art/runtime/wand-crystal.webp", "x": 374, "y": 500, "w": 52, "h": 420, "rotate": -12}]
+  },
+  {
+   "id": "wand-rose",
+   "name": "Rose wand",
+   "slot": "wand",
+   "tab": "wands",
+   "anchor": {"x": 400, "y": 920},
+   "thumb": {"x": 235, "y": 478, "w": 243, "h": 473},
+   "layers": [{"z": "wand", "src": "art/runtime/wand-rose.webp", "x": 349, "y": 500, "w": 102, "h": 420, "rotate": -12}]
+  },
+  {
+   "id": "wand-butterfly",
+   "name": "Butterfly wand",
+   "slot": "wand",
+   "tab": "wands",
+   "anchor": {"x": 400, "y": 920},
+   "thumb": {"x": 235, "y": 478, "w": 243, "h": 473},
+   "layers": [{"z": "wand", "src": "art/runtime/wand-butterfly.webp", "x": 340, "y": 500, "w": 121, "h": 420, "rotate": -12}]
+  },
+  {
+   "id": "wand-snowflake",
+   "name": "Snowflake wand",
+   "slot": "wand",
+   "tab": "wands",
+   "anchor": {"x": 400, "y": 920},
+   "thumb": {"x": 235, "y": 478, "w": 243, "h": 473},
+   "layers": [{"z": "wand", "src": "art/runtime/wand-snowflake.webp", "x": 353, "y": 500, "w": 94, "h": 420, "rotate": -12}]
   }
  ],
  "themes": [

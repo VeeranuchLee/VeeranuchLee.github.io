@@ -2,7 +2,7 @@
 // Pure functions, no DOM, so tools/test-rules.mjs can run them in Node.
 //
 // look = { doll, dress: {id, shade, pattern}, hairShade, hairStyle, hairTint, crown,
-//          earrings, necklace, wings: {id, shade} | null, stage,
+//          earrings, necklace, wings: {id, shade} | null, wand: id | null, stage,
 //          dressColours: {id: {shade, pattern}}, wingColours: {id: shade} }
 //
 // hairStyle names a hair shape (a doll's `hairShape`, or rig.baseHairShape) or is null for
@@ -30,6 +30,7 @@ export function defaultLook(data, dollId) {
     earrings: L.earrings || null,
     necklace: L.necklace || null,
     wings: null,
+    wand: null,
     stage: L.stage,
     dressColours: {},
     wingColours: {},
@@ -68,6 +69,9 @@ export function sanitize(data, raw, dollId) {
   }
   if (raw.wings === null) look.wings = null;
   else if (raw.wings && ok(raw.wings.id, 'wings')) look.wings = { id: raw.wings.id, shade: nShade(raw.wings.shade, 'dress') ?? 0 };
+  // Old saves omit wand. An unknown id drops off and the rest of the look still loads.
+  if (raw.wand === null) look.wand = null;
+  else if (ok(raw.wand, 'wand')) look.wand = raw.wand;
   if (ok(raw.stage, 'stage')) look.stage = raw.stage;
   look.dressColours = {};
   if (raw.dressColours && typeof raw.dressColours === 'object') {

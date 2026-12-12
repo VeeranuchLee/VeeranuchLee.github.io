@@ -16,7 +16,7 @@
  * A staged Test Hub copy carries no service worker at all (AGENTS.md).
  */
 
-const CACHE_NAME = "dress-up-v2";
+const CACHE_NAME = "dress-up-v3";
 const PRECACHE_DATA = ["data/items.json", "data/runway.json"];
 const SHELL = [
   "./",

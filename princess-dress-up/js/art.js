@@ -1,7 +1,8 @@
 // The doll compositor (PLAN.md 5.2 and 6.2).
 //
 // Every picture is a layer {z, src, x, y, w, h} in the 1200 x 1800 rig frame. Layers are
-// drawn back to front in data.zOrder. A layer with `tint` is repainted by a gradient map;
+// drawn back to front in data.zOrder. A wand layer may also carry `rotate` (degrees):
+// the prop pivots on its handle. A layer with `tint` is repainted by a gradient map;
 // with `mask`, only the masked (fabric) pixels are repainted and patterned, so trims and
 // gems keep their colours. Source images are decoded only when a layer is first shown,
 // and every decoded/canvas bitmap cache is bounded for the 9.7-inch iPad.
@@ -544,7 +545,7 @@ export function layersFor(data, look, { stage = true } = {}) {
   data.rig.base.forEach((L) => push(L));
   const dress = byId.get(look.dress.id);
   if (dress) dress.layers.forEach((L) => push(L, L.tint ? pal.dress[look.dress.shade] || pal.dress[0] : null, look.dress.pattern));
-  for (const slot of ['crown', 'earrings', 'necklace']) if (look[slot] && byId.has(look[slot])) byId.get(look[slot]).layers.forEach((L) => push(L));
+  for (const slot of ['crown', 'earrings', 'necklace', 'wand']) if (look[slot] && byId.has(look[slot])) byId.get(look[slot]).layers.forEach((L) => push(L));
   const outfit = dress ? dress.layers.find((L) => L.z === 'plate') || null : null;
   for (const e of out) if (e.L.derive === 'patch') e.outfit = outfit;
   const order = data.zOrder;
@@ -713,8 +714,35 @@ function eyesLayer(L, s) {
   return c;
 }
 
+// A wand is a prop picture, not a registered plate. The handle is the bottom centre.
+// rig.wandHold is that hand (the doll's right hand, on the viewer's left). Canvas
+// rotation is clockwise, so a negative angle tips the top outward, away from her body.
+function wandPlace(data, L) {
+  const hold = L.z === 'wand' && data.rig ? data.rig.wandHold : null;
+  const rot = hold && hold.deg != null ? hold.deg : (L.rotate || 0);
+  if (hold && typeof hold.x === 'number' && typeof hold.y === 'number') {
+    return { x: hold.x - L.w / 2, y: hold.y - L.h, rot };
+  }
+  return { x: L.x, y: L.y, rot: L.rotate || 0 };
+}
+
+function drawPlaced(ctx, bmp, place, s, ox, oy) {
+  const dx = ox + place.x * s, dy = oy + place.y * s;
+  if (!place.rot) {
+    ctx.drawImage(bmp, Math.round(dx), Math.round(dy));
+    return;
+  }
+  ctx.save();
+  ctx.translate(dx + bmp.width / 2, dy + bmp.height);
+  ctx.rotate(place.rot * Math.PI / 180);
+  ctx.drawImage(bmp, -bmp.width / 2, -bmp.height);
+  ctx.restore();
+}
+
 // Draws the look into ctx with the rig frame mapped by (ox, oy, s): rig (x, y) lands on
 // canvas (ox + x*s, oy + y*s). With thumb: true repaints come from the tile cache.
+// Wands paint last, in front of the doll and her dress, so a rotated handle is not
+// clipped by the doll's composite.
 export function drawLook(ctx, data, look, ox, oy, s, { stage = false, thumb = false } = {}) {
   selectData(data);
   const cache = thumb ? thumbTint : tintCache;
@@ -723,14 +751,20 @@ export function drawLook(ctx, data, look, ox, oy, s, { stage = false, thumb = fa
     : L.derive === 'changed' ? changedLayer(L, s)
       : L.derive === 'eyes' ? eyesLayer(L, s)
         : L.derive === 'backHair' ? backHairLayer(L, s) : raw(L.src, L, s));
+  const wands = list.filter((e) => e.L.z === 'wand');
+  const rest = list.filter((e) => e.L.z !== 'wand');
+  const paintWands = () => {
+    for (const e of wands) drawPlaced(ctx, bmpOf(e.L, e.colour, e.pattern), wandPlace(data, e.L), s, ox, oy);
+  };
   const H = look.hairTint != null && data.rig.hairSample ? hairSource(data, look) : null;
-  if (!H && !list.some((e) => e.L.derive === 'patch')) {
-    for (const { L, colour, pattern } of list) ctx.drawImage(bmpOf(L, colour, pattern), Math.round(ox + L.x * s), Math.round(oy + L.y * s));
+  if (!H && !rest.some((e) => e.L.derive === 'patch')) {
+    for (const { L, colour, pattern } of rest) ctx.drawImage(bmpOf(L, colour, pattern), Math.round(ox + L.x * s), Math.round(oy + L.y * s));
+    paintWands();
     return;
   }
   // A patch erases as well as paints, so the doll is composed apart from the stage.
-  const doll = list.filter((e) => e.L.z !== 'stage');
-  for (const e of list) if (e.L.z === 'stage') ctx.drawImage(bmpOf(e.L), Math.round(ox + e.L.x * s), Math.round(oy + e.L.y * s));
+  const doll = rest.filter((e) => e.L.z !== 'stage');
+  for (const e of rest) if (e.L.z === 'stage') ctx.drawImage(bmpOf(e.L), Math.round(ox + e.L.x * s), Math.round(oy + e.L.y * s));
   const x0 = Math.min(...doll.map((e) => e.L.x)), y0 = Math.min(...doll.map((e) => e.L.y));
   const x1 = Math.max(...doll.map((e) => e.L.x + e.L.w)), y1 = Math.max(...doll.map((e) => e.L.y + e.L.h));
   const buf = makeCanvas((x1 - x0) * s + 2, (y1 - y0) * s + 2);
@@ -755,6 +789,7 @@ export function drawLook(ctx, data, look, ox, oy, s, { stage = false, thumb = fa
   if (!hairDone) tintHair();
   ctx.drawImage(buf, Math.round(ox + x0 * s), Math.round(oy + y0 * s));
   buf.width = 0; buf.height = 0;
+  paintWands();
 }
 
 // Stage art covers the whole canvas and keeps its floor under the doll's feet.
@@ -781,8 +816,9 @@ export function fitDoll(data, w, h, pad = 0) {
 }
 
 // A tile picture: the look (with the item on) cropped to the item's thumb box.
-export function drawThumb(ctx, data, look, crop, w, h, { stage = false } = {}) {
-  const s = Math.max(w / crop.w, h / crop.h);
+// fit "height" scales a tall narrow crop to the tile's height so the whole wand shows.
+export function drawThumb(ctx, data, look, crop, w, h, { stage = false, fit = 'cover' } = {}) {
+  const s = fit === 'height' ? h / crop.h : Math.max(w / crop.w, h / crop.h);
   const ox = (w - crop.w * s) / 2 - crop.x * s, oy = (h - crop.h * s) / 2 - crop.y * s;
   drawLook(ctx, data, look, ox, oy, s, { stage, thumb: true });
 }

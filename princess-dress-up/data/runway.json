@@ -14,10 +14,11 @@
     "hairSample": { "x": 520, "y": 110, "w": 160, "h": 60 },
     "chinY": 430,
     "eyes": [{ "x": 540, "y": 312, "rx": 40, "ry": 40 }, { "x": 660, "y": 312, "rx": 40, "ry": 40 }],
-    "face": { "x": 600, "y": 370, "rx": 74, "ry": 64 }
+    "face": { "x": 600, "y": 370, "rx": 74, "ry": 64 },
+    "wandHold": { "x": 340, "y": 900, "deg": -12 }
   },
-  "zOrder": ["stage", "wingsBack", "backHair", "plate", "head", "frontHair", "crown", "earrings", "necklace"],
-  "slots": ["dress", "hair", "hairstyle", "crown", "earrings", "necklace", "wings", "stage"],
+  "zOrder": ["stage", "wingsBack", "backHair", "plate", "head", "frontHair", "crown", "earrings", "necklace", "wand"],
+  "slots": ["dress", "hair", "hairstyle", "crown", "earrings", "necklace", "wings", "wand", "stage"],
   "palettes": {
     "dress": [
       "#FFD6E7", "#F9A8CB", "#F48FC1", "#E8679E", "#F3E5FF", "#D9B8F5",
@@ -39,6 +40,7 @@
     { "id": "crowns", "label": "Crowns", "icon": "crown", "slots": ["crown"], "colour": null, "patterns": false, "tileAspect": 1 },
     { "id": "jewels", "label": "Jewels", "icon": "jewel", "slots": ["earrings", "necklace"], "colour": null, "patterns": false, "tileAspect": 1 },
     { "id": "wings", "label": "Wings", "icon": "wings", "slots": ["wings"], "colour": null, "patterns": false, "tileAspect": 1 },
+    { "id": "wands", "label": "Wands", "icon": "wands", "slots": ["wand"], "colour": null, "patterns": false, "tileAspect": 0.52, "thumbFit": "height" },
     { "id": "stages", "label": "Stages", "icon": "stage", "slots": ["stage"], "colour": null, "patterns": false, "tileAspect": 1 }
   ],
   "dolls": [
@@ -287,6 +289,13 @@
     {"id": "wings-fairy-rainbow", "name": "Rainbow fairy wings", "slot": "wings", "tab": "wings", "anchor": {"x": 600, "y": 700}, "thumb": {"x": 0, "y": 100, "w": 1200, "h": 1400}, "layers": [{"z": "wingsBack", "src": "art/runway/wings-fairy-rainbow.webp", "x": 108, "y": 8, "w": 1002, "h": 1772, "derive": "changed", "region": {"x": 40, "y": 100, "w": 1120, "h": 1250}}]},
     {"id": "cape-royal-velvet", "name": "Royal velvet cape", "slot": "wings", "tab": "wings", "anchor": {"x": 600, "y": 700}, "thumb": {"x": 0, "y": 100, "w": 1200, "h": 1400}, "layers": [{"z": "wingsBack", "src": "art/runway/cape-royal-velvet.webp", "x": 148, "y": 7, "w": 889, "h": 1773, "derive": "changed", "region": {"x": 40, "y": 100, "w": 1120, "h": 1680}}, {"z": "necklace", "src": "art/runway/cape-royal-velvet.webp", "x": 148, "y": 7, "w": 889, "h": 1773, "derive": "changed", "region": {"x": 330, "y": 330, "w": 540, "h": 190}}]},
     {"id": "cape-rainbow", "name": "Rainbow cape", "slot": "wings", "tab": "wings", "anchor": {"x": 600, "y": 700}, "thumb": {"x": 0, "y": 100, "w": 1200, "h": 1400}, "layers": [{"z": "wingsBack", "src": "art/runway/cape-rainbow.webp", "x": 98, "y": 7, "w": 1003, "h": 1772, "derive": "changed", "region": {"x": 40, "y": 100, "w": 1120, "h": 1680}}, {"z": "necklace", "src": "art/runway/cape-rainbow.webp", "x": 98, "y": 7, "w": 1003, "h": 1772, "derive": "changed", "region": {"x": 330, "y": 330, "w": 540, "h": 190}}]},
+    {"id": "wand-star", "name": "Star wand", "slot": "wand", "tab": "wands", "anchor": {"x": 340, "y": 900}, "thumb": {"x": 177, "y": 460, "w": 239, "h": 469}, "layers": [{"z": "wand", "src": "art/runtime/wand-star.webp", "x": 353, "y": 500, "w": 95, "h": 420, "rotate": -12}]},
+    {"id": "wand-heart", "name": "Heart wand", "slot": "wand", "tab": "wands", "anchor": {"x": 340, "y": 900}, "thumb": {"x": 177, "y": 460, "w": 239, "h": 469}, "layers": [{"z": "wand", "src": "art/runtime/wand-heart.webp", "x": 353, "y": 500, "w": 95, "h": 420, "rotate": -12}]},
+    {"id": "wand-moon", "name": "Moon wand", "slot": "wand", "tab": "wands", "anchor": {"x": 340, "y": 900}, "thumb": {"x": 177, "y": 460, "w": 239, "h": 469}, "layers": [{"z": "wand", "src": "art/runtime/wand-moon.webp", "x": 355, "y": 500, "w": 91, "h": 420, "rotate": -12}]},
+    {"id": "wand-crystal", "name": "Crystal wand", "slot": "wand", "tab": "wands", "anchor": {"x": 340, "y": 900}, "thumb": {"x": 177, "y": 460, "w": 239, "h": 469}, "layers": [{"z": "wand", "src": "art/runtime/wand-crystal.webp", "x": 374, "y": 500, "w": 52, "h": 420, "rotate": -12}]},
+    {"id": "wand-rose", "name": "Rose wand", "slot": "wand", "tab": "wands", "anchor": {"x": 340, "y": 900}, "thumb": {"x": 177, "y": 460, "w": 239, "h": 469}, "layers": [{"z": "wand", "src": "art/runtime/wand-rose.webp", "x": 349, "y": 500, "w": 102, "h": 420, "rotate": -12}]},
+    {"id": "wand-butterfly", "name": "Butterfly wand", "slot": "wand", "tab": "wands", "anchor": {"x": 340, "y": 900}, "thumb": {"x": 177, "y": 460, "w": 239, "h": 469}, "layers": [{"z": "wand", "src": "art/runtime/wand-butterfly.webp", "x": 340, "y": 500, "w": 121, "h": 420, "rotate": -12}]},
+    {"id": "wand-snowflake", "name": "Snowflake wand", "slot": "wand", "tab": "wands", "anchor": {"x": 340, "y": 900}, "thumb": {"x": 177, "y": 460, "w": 239, "h": 469}, "layers": [{"z": "wand", "src": "art/runtime/wand-snowflake.webp", "x": 353, "y": 500, "w": 94, "h": 420, "rotate": -12}]},
     {
       "id": "stage-ballroom", "name": "Castle ballroom", "slot": "stage", "tab": "stages", "bg": "#F6D5E6",
       "anchor": { "x": 600, "y": 1500 }, "thumb": { "x": 0, "y": 450, "w": 1200, "h": 1200 },

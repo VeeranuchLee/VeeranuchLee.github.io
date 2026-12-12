@@ -130,13 +130,17 @@ button:active { transform: scale(0.95); }
 .pose-btn[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 3px var(--pink), 0 3px 9px rgba(120, 60, 120, 0.22); }
 
 /* ---------- tabs ---------- */
+/* Seven tabs do not fit the 432 px portrait wardrobe at 72 px (that row was built
+   for six). Portrait tabs are 66 px, still above the 64 px floor, so the seventh
+   peeks and the row scrolls. Landscape's 560 px wardrobe holds all seven at 76 px. */
 #tabs {
-  display: flex; justify-content: center; flex: none;
+  display: flex; justify-content: flex-start; flex: none;
+  overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
   background: var(--panel); border-radius: 26px; padding: 4px 0;
   box-shadow: inset 0 0 0 2px var(--panel-edge);
 }
 .tab {
-  width: var(--cell); min-height: 80px; flex: none;
+  width: 66px; min-width: 64px; min-height: 80px; flex: none;
   border: 0; background: none; border-radius: 20px; padding: 4px 0 2px;
   display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
 }
@@ -256,7 +260,7 @@ button:active { transform: scale(0.95); }
 }
 @media (orientation: landscape) {
   :root { --ward-w: 560px; }
-  .tab { width: 88px; }
+  .tab { width: 76px; }
   #actions { padding-right: 40px; }
   .act { width: 96px; }
 }
@@ -284,9 +288,10 @@ button:active { transform: scale(0.95); }
   #wardrobe { position: relative; }
   #tabs {
     position: absolute; top: 0; right: calc(100% + var(--room-gap));
-    width: var(--tab-rail); padding: 4px; flex-direction: column;
+    width: var(--tab-rail); max-height: 100%; padding: 4px; flex-direction: column;
+    overflow-x: hidden; overflow-y: auto; justify-content: flex-start;
   }
-  .tab { width: 100%; min-height: var(--cell); }
+  .tab { width: 100%; min-width: 0; min-height: var(--cell); }
 }
 
 /* ---------- show time and fashion show: full screen, every control hidden ---------- */

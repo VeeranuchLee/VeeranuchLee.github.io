@@ -161,7 +161,7 @@ function portraitLook(doll) {
   return {
     ...poseState().looks[doll.id],
     dress: { id: slip.id, shade: slip.defaultShade || 0, pattern: 'none' },
-    crown: null, earrings: null, necklace: null, wings: null,
+    crown: null, earrings: null, necklace: null, wings: null, wand: null,
   };
 }
 
@@ -376,7 +376,8 @@ async function pumpTiles() {
       c.width = Math.round(r.width * DPR()); c.height = Math.round(r.height * DPR());
       const ctx = c.getContext('2d');
       ctx.clearRect(0, 0, c.width, c.height);
-      drawThumb(ctx, data, tileLook(it), it.thumb, c.width, c.height, { stage });
+      const fit = (data.tabs.find((t) => t.id === it.tab) || {}).thumbFit;
+      drawThumb(ctx, data, tileLook(it), it.thumb, c.width, c.height, { stage, fit });
       b.dataset.sig = tileSig(b, it);
       await new Promise((res) => setTimeout(res, 16)); // one per frame or so, doll first
     }
@@ -452,7 +453,7 @@ function wearItem(it, el) {
 }
 
 function afterChange(coloursToo) {
-  refreshTiles(tab === 'hair' || tab === 'dresses' || tab === 'wings' || tab === 'stages' || tab === 'crowns' || tab === 'jewels');
+  refreshTiles(tab === 'hair' || tab === 'dresses' || tab === 'wings' || tab === 'wands' || tab === 'stages' || tab === 'crowns' || tab === 'jewels');
   if (coloursToo) buildColours(); else refreshColours();
   refreshRibbon(true);
 }
