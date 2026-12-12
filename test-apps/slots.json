@@ -1,5 +1,29 @@
 [
   {
+    "path": "mosaic-groups",
+    "title": "Mosaic: more pictures, in groups",
+    "side": "candidate",
+    "status": "your-turn",
+    "note": "13 new Mosaic pictures, in 6 groups with picture tabs: Princess & Fairies, Under the Sea, Animals & Garden, Space, Sweet Treats, Patterns. Grok drew them; Codex checked every one until all passed.",
+    "ask": "Open Mosaic, tap each group tab, and say which new pictures you like or want changed.",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-12",
+    "staged": true
+  },
+  {
+    "path": "mosaic-two-mermaids",
+    "title": "Mosaic: both mermaids",
+    "side": "experiment",
+    "status": "retired",
+    "note": "Your note (12 Dec): \"I want same mermaid TOO.\" Your old mermaid is back with only her eyes fixed: round pupils with a shine. Every other line is the same. The new mermaid stays too, as the next card. Sparkle is still here. Grok drew the eyes; Claude checked them.",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-12",
+    "staged": true,
+    "archived": true,
+    "answered": "2026-12-12",
+    "answer": "\"mermaid -> approve.\" Shipped in Little Color Garden v46."
+  },
+  {
     "path": "color-lab-mixing",
     "title": "Color Lab: find every colour by mixing",
     "side": "candidate",
@@ -14,14 +38,15 @@
   },
   {
     "path": "art-studio",
-    "title": "Art Studio: draw, animate and make short videos on PC (new)",
+    "title": "Art Studio: draw, animate and make short videos on PC (kid look)",
     "side": "candidate",
-    "status": "your-turn",
-    "ask": "On a PC with a mouse: draw a picture, make 4 or 5 animation frames, then Make video and download it. Tell me what to change.",
-    "note": "Your 12 Dec idea: a mouse-first art studio for ages 8-12. Brush, pencil, eraser, fill, line, rectangle, ellipse, text, 72 stickers from Color Garden, colour picker, layers, undo, a gallery and PNG download. Animate mode adds frames with onion skin. Make video saves the animation or a replay of the drawing as MP4, or WebM where MP4 is not available. Nothing is uploaded. Every button has a word label and a shortcut, and window.artStudio lets an AI agent drive it (see AUTOMATION.md). Grok built it; Claude tested it with a mouse and drove it from screenshots only.",
+    "status": "waiting-release",
+    "note": "Your 12 Dec feedback: \"the UI -> make it more 'for kids' please.\" New look: warm dotted page, chunky rounded panels in different colours, a rainbow title, illustrated tool buttons, round paint-pot colours, film-strip frames, a paint-palette helper with tips in the corner (Hide helper button), a friendly empty-canvas message, and quiet click sounds with a Sound on/off button. Every button still has a word label and shortcut, so an AI agent can still drive it. Nothing is uploaded. Grok built it; Claude tested it with a mouse and from screenshots only.",
     "entry": "index.html",
     "ready_for_you": "2026-12-12",
-    "staged": true
+    "staged": true,
+    "answered": "2026-12-12",
+    "answer": "Approved for production (\"art studio ->approve.\"); first publication at /art-studio/ in progress."
   },
   {
     "path": "flower-book-gems",
@@ -80,23 +105,27 @@
     "path": "mosaic-mermaid-sparkle",
     "title": "Mosaic: new mermaid and Sparkle fill",
     "side": "experiment",
-    "status": "your-turn",
-    "ask": "Open Mosaic, pick the mermaid, turn on Sparkle and fill a few shapes: is the mermaid pretty now, and do you like the glitter?",
+    "status": "retired",
     "note": "Your feedback (11 Dec): \"Mosaic art : the mermaid pic is not pretty\", \"Fix eyes\" and \"Also add sparkle feature to mosaic art\". The mermaid is redrawn: real eyes with pupils and a shine, rosy cheeks, waving, scalloped tail. A new Sparkle button next to the colours adds little stars and dots inside each shape you fill; tap it again for plain colour. Grok drew and coded it; Claude checked it in Safari's engine.",
     "entry": "index.html",
     "ready_for_you": "2026-12-11",
-    "staged": true
+    "staged": true,
+    "answered": "2026-12-12",
+    "answer": "\"mosaic mermaid -> this is a new pic, not the same mermaid fixed. I want same mermaid TOO.\" Now both: see Mosaic: both mermaids (mosaic-two-mermaids). Sparkle approved with \"mermaid -> approve.\"; shipped in Little Color Garden v46.",
+    "archived": true
   },
   {
     "path": "dressup-wands",
     "title": "Dress Up: Magic wands (7 styles)",
     "side": "experiment",
-    "status": "your-turn",
-    "ask": "Open the Wands tab next to Wings and try a few wands: does each look held in her hand and pretty enough?",
+    "status": "retired",
     "note": "Your request: \"add magic wand next to wing with many magic wand style\". A new Wands tab sits right after Wings with seven wands: star, heart, moon, crystal, rose, butterfly and snowflake. Tap one and she holds it in her hand; tap it again to take it away. It saves with the look and shows on Show and the runway. Grok painted and wired them; Claude checked them in Safari's engine. A rainbow wand came out cut off, so it was left out.",
     "entry": "index.html",
     "ready_for_you": "2026-12-11",
-    "staged": true
+    "staged": true,
+    "answered": "2026-12-12",
+    "answer": "Live in Dress Up v3 (12 Dec), after “dress up wand -> approve , put on live.”",
+    "archived": true
   },
   {
     "path": "kids-hospital",
@@ -137,12 +166,14 @@
     "path": "color-garden-picker",
     "title": "Color Garden: pick any colour from a colour field",
     "side": "experiment",
-    "status": "your-turn",
-    "ask": "On the Blank Page tap the rainbow swatch at the start of the colours; in a picture tap Gradient, then From or To: is the colour field like your screenshot?",
+    "status": "retired",
     "note": "Your 9 Dec screenshot. A colour field opens: colours left to right, bright at the top down to black, plus a white-to-black row for greys. Blank Page: the first swatch (a rainbow ring) opens it. Picture colouring: the Gradient tool's From and To open it. The picture colour tray keeps its 48 colours because its layout is sized to them. Grok built it; Claude tested it in Safari's engine.",
     "entry": "index.html",
     "ready_for_you": "2026-12-09",
-    "staged": true
+    "staged": true,
+    "archived": true,
+    "answered": "2026-12-12",
+    "answer": "\"yes ship both\" (with the mermaids). Shipped in Little Color Garden v46."
   },
   {
     "path": "sweet-shop-picker",
@@ -213,22 +244,24 @@
     "path": "dressup-hair",
     "title": "Princess Dress Up: Hair tab for style and colour",
     "side": "experiment",
-    "status": "waiting-release",
+    "status": "retired",
     "note": "Princess Dress Up has a Hair tab right after Dresses, in both poses. The pictures choose a hairstyle (six in Standing, four in Runway, including the top bun), and the round colours choose any of 20 hair colours; the first colour, with a sparkle, brings back the hairstyle's own colour. Every hair and dress colour shows at once in rows. New in this build: all eight princess faces now sit in one row across the top of the screen, and every dress style button (All, Princess, Idol, Everyday, Magical) shows, nothing hidden sideways. On an upright iPad the Standing/Runway buttons sit above the princess. On a short landscape screen the wardrobe tabs stand in a column beside her, so the dress pictures have more room.",
     "ready_for_you": "2026-12-07",
     "answered": "2026-12-10",
-    "answer": "Approved to go live together with the other in Dress Up v2 (\"Yes publish both\")."
+    "answer": "Live in Dress Up v2 (“Yes publish both”).",
+    "archived": true
   },
   {
     "path": "dressup-japan",
     "title": "Princess Dress Up: three Japanese stages",
     "side": "experiment",
-    "status": "waiting-release",
+    "status": "retired",
     "note": "Your 8 Dec note. Three new painted stages join the Stages tab in both poses: Cherry blossom path (pink trees, a stone path, a little red bridge far away), Summer festival night (paper lanterns, fireworks, a wooden boardwalk) and Japanese garden room (tatami floor, open paper screens onto a pond garden). The princess stands in the clear middle of each. The first three stages are unchanged. Grok painted them; Claude fitted them to the stage and checked them in WebKit.",
     "ready_for_you": "2026-12-08",
     "staged": true,
     "answered": "2026-12-10",
-    "answer": "Approved to go live together with the other in Dress Up v2 (\"Yes publish both\")."
+    "answer": "Live in Dress Up v2 (“Yes publish both”).",
+    "archived": true
   },
   {
     "path": "ptable-place",
