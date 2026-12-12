@@ -10,16 +10,20 @@ import {
   addFrame as modelAddFrame,
   addLayer as modelAddLayer,
   artFileName,
+  colorForPress,
   copyFrame as modelCopyFrame,
   createProject,
   deleteFrame as modelDeleteFrame,
   deleteLayer as modelDeleteLayer,
   floodFill,
+  longPressReached,
   moveLayer as modelMoveLayer,
+  penPressureFactor,
   pickVideoMime,
   animationLoops,
+  shouldCancelPinchStroke,
   stickerSize,
-} from './core.js?v=c7701ba68-20261212130240';
+} from './core.js?v=c614cb817-20261212153501';
 import {
   FONTS,
   blendOver,
@@ -36,10 +40,10 @@ import {
   hexToRgba,
   normalizeHex,
   pencilWidth,
-} from './draw.js?v=c7701ba68-20261212130240';
-import { STICKERS } from './stickers.js?v=c7701ba68-20261212130240';
-import { openLibrary } from './store.js?v=c7701ba68-20261212130240';
-import { createHelper } from './helper.js?v=c7701ba68-20261212130240';
+} from './draw.js?v=c614cb817-20261212153501';
+import { STICKERS } from './stickers.js?v=c614cb817-20261212153501';
+import { openLibrary } from './store.js?v=c614cb817-20261212153501';
+import { createHelper } from './helper.js?v=c614cb817-20261212153501';
 import {
   isSoundOn,
   setSoundOn,
@@ -51,11 +55,11 @@ import {
   playUndo,
   playChime,
   playFrame,
-} from './sound.js?v=c7701ba68-20261212130240';
+} from './sound.js?v=c614cb817-20261212153501';
 
 const W = 960;
 const H = 540;
-const VIDEO_ERROR = 'This browser cannot make videos. Try Chrome or Edge.';
+const VIDEO_ERROR = 'This browser can\'t make videos. Try Safari 14.5 or newer, or Chrome.';
 const TOOL_LABELS = {
   brush: 'Brush',
   pencil: 'Pencil',
@@ -127,6 +131,7 @@ const state = {
   tool: 'brush',
   primary: '#E84A5F',
   secondary: '#2B2B2B',
+  paintWith: 'primary',
   size: 12,
   opacity: 100,
   filled: false,
@@ -164,6 +169,9 @@ let stampChain = Promise.resolve();
 const gesture = {
   kind: null,
   pointerId: null,
+  pointerType: '',
+  startedAt: 0,
+  pressure: null,
   tool: 'brush',
   color: '#E84A5F',
   points: [],
@@ -173,6 +181,17 @@ const gesture = {
   token: null,
   shift: false,
 };
+let pinchBlockedId = null;
+const swatchHold = {
+  timer: 0,
+  pointerId: null,
+  x: 0,
+  y: 0,
+  pointerType: '',
+  hex: '',
+  moved: 0,
+};
+let swallowSwatchClick = false;
 
 const stickerCache = new Map();
 const helper = createHelper({
@@ -393,6 +412,7 @@ function syncControls() {
   $('opacity-value').textContent = state.opacity + '%';
   syncSizeDot();
   syncSoundButton();
+  syncPaintWith();
   helper.setTool(state.tool);
   syncEmptyHint();
   $('primary-chip').style.background = state.primary;
@@ -524,6 +544,7 @@ function getState() {
     tool: state.tool,
     primary: state.primary,
     secondary: state.secondary,
+    paintWith: state.paintWith,
     size: state.size,
     opacity: state.opacity,
     layer: { index: project.activeLayer, name: layer.name, count: project.layers.length },
@@ -577,6 +598,26 @@ function setColor(hex, which) {
   if (!normal) return;
   const idx = SWATCHES.findIndex((item) => item.toUpperCase() === normal);
   playColour(idx);
+}
+
+function syncPaintWith() {
+  const btn = $('paint-with');
+  if (!btn) return;
+  const label = state.paintWith === 'secondary' ? 'Paint with: Right colour' : 'Paint with: Left colour';
+  btn.textContent = label;
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('aria-pressed', state.paintWith === 'secondary' ? 'true' : 'false');
+  btn.title = label;
+}
+
+function setPaintWith(which) {
+  if (which !== 'primary' && which !== 'secondary') return;
+  state.paintWith = which;
+  syncPaintWith();
+}
+
+function togglePaintWith() {
+  setPaintWith(state.paintWith === 'secondary' ? 'primary' : 'secondary');
 }
 
 function setSize(n) {
@@ -740,12 +781,14 @@ function dataUrlToBlob(url) {
   return new Blob([arr], { type: mime });
 }
 
-function inkOpts(color, tool) {
+function inkOpts(color, tool, factor) {
   const use = tool || state.tool;
   const hard = use === 'pencil';
+  let width = hard ? pencilWidth(state.size) : Math.max(1, state.size);
+  if (typeof factor === 'number') width = Math.max(1, width * factor);
   return {
     color,
-    width: hard ? pencilWidth(state.size) : Math.max(1, state.size),
+    width,
     opacity: state.opacity,
     erase: use === 'eraser',
     hard,
@@ -1227,7 +1270,7 @@ function paintOverlay(cursor) {
   overlayCtx.clearRect(0, 0, W, H);
   if (gesture.kind === 'shape' && gesture.start && gesture.current) {
     const box = shapeBox();
-    const style = inkOpts(gesture.color, gesture.tool);
+    const style = inkOpts(gesture.color, gesture.tool, gesture.pressure);
     if (gesture.tool === 'line') drawLineShape(overlayCtx, box.x1, box.y1, box.x2, box.y2, style);
     else if (gesture.tool === 'rectangle') drawRectShape(overlayCtx, box.x1, box.y1, box.x2, box.y2, style);
     else if (gesture.tool === 'ellipse') drawEllipseShape(overlayCtx, box.x1, box.y1, box.x2, box.y2, style);
@@ -1265,12 +1308,13 @@ function gestureRadius() {
   return 0;
 }
 
-function addStrokePoint(p) {
+function addStrokePoint(p, factor) {
   const pts = gesture.points;
   const prev = pts[pts.length - 1];
   if (Math.hypot(p.x - prev[0], p.y - prev[1]) < 0.4) return;
   pts.push([p.x, p.y]);
-  const style = inkOpts(gesture.color, gesture.tool);
+  const scale = factor != null ? factor : gesture.pressure;
+  const style = inkOpts(gesture.color, gesture.tool, scale);
   if (style.hard) drawSegment(gesture.token.ctx, prev, [p.x, p.y], style);
   else {
     const mid = [(prev[0] + p.x) / 2, (prev[1] + p.y) / 2];
@@ -1282,6 +1326,10 @@ function addStrokePoint(p) {
 }
 
 function onPointerDown(e) {
+  if (pinchBlockedId != null && e.pointerId === pinchBlockedId) {
+    pinchBlockedId = null;
+    return;
+  }
   if (!ready || e.target === textInput) return;
   if (!e.target.closest('#stage')) return;
   if (textSession) {
@@ -1292,13 +1340,14 @@ function onPointerDown(e) {
   if (gesture.pointerId != null) return;
   if (state.playing) stop();
   const p = pointFromEvent(e);
-  const color = e.button === 2 ? state.secondary : state.primary;
+  const which = colorForPress(e.button, state.paintWith);
+  const color = which === 'secondary' ? state.secondary : state.primary;
   if (state.tool === 'fill') {
     doFill(p.x, p.y, color);
     return;
   }
   if (state.tool === 'picker') {
-    doPick(p.x, p.y, e.button === 2 ? 'secondary' : 'primary');
+    doPick(p.x, p.y, which);
     return;
   }
   if (state.tool === 'text') {
@@ -1313,6 +1362,9 @@ function onPointerDown(e) {
   try { stage.setPointerCapture(e.pointerId); } catch (err) { /* the stroke still tracks the pointer */ }
   gesture.kind = (state.tool === 'line' || state.tool === 'rectangle' || state.tool === 'ellipse') ? 'shape' : 'stroke';
   gesture.pointerId = e.pointerId;
+  gesture.pointerType = e.pointerType || '';
+  gesture.startedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  gesture.pressure = penPressureFactor(e.pointerType, e.pressure);
   gesture.tool = state.tool;
   gesture.color = color;
   gesture.points = [[p.x, p.y]];
@@ -1322,7 +1374,51 @@ function onPointerDown(e) {
   gesture.shift = e.shiftKey;
   gesture.token = beginPixels();
   helper.setBusy(true);
+}
+
+function notePressure(e) {
+  const factor = penPressureFactor(e.pointerType, e.pressure);
+  if (factor != null) gesture.pressure = factor;
+}
+
+function cancelLiveStroke() {
+  const token = gesture.token;
+  if (token && token.before && token.ctx) token.ctx.putImageData(token.before, 0, 0);
+  const id = gesture.pointerId;
+  gesture.kind = null;
+  gesture.pointerId = null;
+  gesture.pointerType = '';
+  gesture.startedAt = 0;
+  gesture.pressure = null;
+  gesture.token = null;
+  gesture.points = [];
+  gesture.start = null;
+  gesture.current = null;
+  gesture.lastMid = null;
+  if (id != null) {
+    try { stage.releasePointerCapture(id); } catch (err) { /* the finger already left */ }
+  }
+  helper.setBusy(false);
   syncEmptyHint();
+  redraw();
+  overlayCtx.setTransform(1, 0, 0, 1, 0, 0);
+  overlayCtx.clearRect(0, 0, W, H);
+}
+
+function onPossiblePinch(e) {
+  if (!gesture.kind || gesture.pointerId == null || e.pointerId === gesture.pointerId) return;
+  const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  if (!shouldCancelPinchStroke({
+    secondPointerType: e.pointerType,
+    firstPointerType: gesture.pointerType,
+    kind: gesture.kind,
+    tool: gesture.tool,
+    secondPointerId: e.pointerId,
+    firstPointerId: gesture.pointerId,
+    elapsedMs: now - gesture.startedAt,
+  })) return;
+  pinchBlockedId = e.pointerId;
+  cancelLiveStroke();
 }
 
 function onPointerMove(e) {
@@ -1335,11 +1431,16 @@ function onPointerMove(e) {
   }
   if (gesture.kind === 'stroke') {
     const list = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : null;
-    const pts = list && list.length ? list.map(pointFromEvent) : [p];
-    for (let i = 0; i < pts.length; i += 1) addStrokePoint(pts[i]);
+    const events = list && list.length ? list : [e];
+    for (let i = 0; i < events.length; i += 1) {
+      const ev = events[i];
+      addStrokePoint(pointFromEvent(ev), penPressureFactor(ev.pointerType, ev.pressure));
+    }
+    notePressure(e);
   } else {
     gesture.current = p;
     gesture.shift = e.shiftKey;
+    notePressure(e);
   }
   paintOverlay(p);
 }
@@ -1348,7 +1449,7 @@ function endGesture(e) {
   if (!gesture.kind || (e && e.pointerId !== gesture.pointerId)) return;
   if (e) gesture.shift = !!e.shiftKey;
   if (gesture.kind === 'stroke') {
-    const style = inkOpts(gesture.color, gesture.tool);
+    const style = inkOpts(gesture.color, gesture.tool, gesture.pressure);
     if (gesture.points.length === 1) {
       drawDot(gesture.token.ctx, gesture.points[0][0], gesture.points[0][1], style);
     } else if (!style.hard && gesture.lastMid) {
@@ -1358,7 +1459,7 @@ function endGesture(e) {
     commitPixels(gesture.token, 'stroke');
   } else if (gesture.start && gesture.current) {
     const box = shapeBox();
-    const style = inkOpts(gesture.color, gesture.tool);
+    const style = inkOpts(gesture.color, gesture.tool, gesture.pressure);
     let drew = false;
     if (gesture.tool === 'line') drew = drawLineShape(gesture.token.ctx, box.x1, box.y1, box.x2, box.y2, style);
     else if (gesture.tool === 'rectangle') drew = drawRectShape(gesture.token.ctx, box.x1, box.y1, box.x2, box.y2, style);
@@ -1384,15 +1485,66 @@ function downloadBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 8000);
 }
 
+function isCoarsePointer() {
+  try {
+    return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  } catch (err) {
+    return false;
+  }
+}
+
+function coarseShareFile(blob, name) {
+  if (!blob || !isCoarsePointer()) return null;
+  if (typeof navigator.canShare !== 'function' || typeof navigator.share !== 'function' || typeof File !== 'function') return null;
+  let file;
+  try {
+    file = new File([blob], name, { type: blob.type || 'application/octet-stream' });
+  } catch (err) {
+    return null;
+  }
+  try {
+    if (!navigator.canShare({ files: [file] })) return null;
+  } catch (err) {
+    return null;
+  }
+  return file;
+}
+
+function shareOrDownload(blob, name, title) {
+  const file = coarseShareFile(blob, name);
+  if (!file) {
+    downloadBlob(blob, name);
+    return Promise.resolve('downloaded');
+  }
+  return navigator.share({ files: [file], title: title || name }).then(
+    () => 'shared',
+    (err) => {
+      if (err && err.name === 'AbortError') return 'aborted';
+      downloadBlob(blob, name);
+      return 'fallback';
+    },
+  );
+}
+
+function finishDeliver(how) {
+  if (how === 'aborted') return;
+  if (how === 'shared') helper.cheer('Picture shared!');
+  else if (how === 'fallback') helper.cheer('Download started.');
+  else helper.cheer('Picture downloaded!');
+}
+
 function exportPNG() {
   paintFrameOn(exportCtx, project.activeFrame);
   return new Promise((resolve) => {
     exportCanvas.toBlob((blob) => {
-      if (blob) {
-        downloadBlob(blob, artFileName('png', new Date()));
-        helper.cheer('Picture downloaded!');
+      if (!blob) {
+        resolve(blob);
+        return;
       }
-      resolve(blob);
+      shareOrDownload(blob, artFileName('png', new Date()), 'Art Studio picture').then((how) => {
+        finishDeliver(how);
+        resolve(blob);
+      });
     }, 'image/png');
   });
 }
@@ -1724,11 +1876,14 @@ async function downloadSaved(id) {
   }
   await new Promise((resolve) => {
     canvas.toBlob((blob) => {
-      if (blob) {
-        downloadBlob(blob, artFileName('png', new Date()));
-        helper.cheer('Picture downloaded!');
+      if (!blob) {
+        resolve();
+        return;
       }
-      resolve();
+      shareOrDownload(blob, artFileName('png', new Date()), 'Art Studio picture').then((how) => {
+        finishDeliver(how);
+        resolve();
+      });
     }, 'image/png');
   });
 }
@@ -2005,7 +2160,10 @@ function closeVideo() {
 
 function downloadVideo() {
   if (!pendingVideo) return;
-  downloadBlob(pendingVideo.blob, artFileName(pendingVideo.ext, new Date()));
+  const blob = pendingVideo.blob;
+  shareOrDownload(blob, artFileName(pendingVideo.ext, new Date()), 'Art Studio video').then((how) => {
+    if (how === 'fallback') helper.cheer('Download started.');
+  });
 }
 
 function openHelp() {
@@ -2037,7 +2195,7 @@ function buildSwatches() {
     btn.dataset.action = 'setColor';
     btn.dataset.swatch = hex;
     btn.style.setProperty('--pot', hex);
-    btn.title = 'Colour ' + hex + '. Left click sets primary. Right click sets secondary.';
+    btn.title = 'Colour ' + hex + '. Tap or left click sets primary. Right click or a long press sets secondary.';
     btn.setAttribute('aria-label', 'Colour ' + hex);
     root.append(btn);
   }
@@ -2127,6 +2285,7 @@ function runAction(action, btn) {
   else if (action === 'help') openHelp();
   else if (action === 'toggleSound') toggleSound();
   else if (action === 'toggleHelper') helper.toggle();
+  else if (action === 'togglePaintWith') togglePaintWith();
   else if (action === 'closeHelp') $('help-dialog').close();
   else if (action === 'undo') undo();
   else if (action === 'redo') redo();
@@ -2190,12 +2349,63 @@ function toggleSound() {
   setSound(!isSoundOn());
 }
 
+function clearSwatchHold() {
+  if (swatchHold.timer) clearTimeout(swatchHold.timer);
+  swatchHold.timer = 0;
+  swatchHold.pointerId = null;
+}
+
+function armSwatchHold(e) {
+  if (!e.target || !e.target.closest) return;
+  const swatch = e.target.closest('[data-swatch]');
+  if (!swatch) return;
+  if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+  if (e.button !== 0) return;
+  clearSwatchHold();
+  swatchHold.pointerId = e.pointerId;
+  swatchHold.x = e.clientX;
+  swatchHold.y = e.clientY;
+  swatchHold.pointerType = e.pointerType;
+  swatchHold.hex = swatch.dataset.swatch;
+  swatchHold.moved = 0;
+  swatchHold.timer = setTimeout(() => {
+    swatchHold.timer = 0;
+    if (!longPressReached(swatchHold.pointerType, 500, swatchHold.moved)) return;
+    swallowSwatchClick = true;
+    setColor(swatchHold.hex, 'secondary');
+    setTimeout(() => { swallowSwatchClick = false; }, 1000);
+  }, 500);
+}
+
 function bindEvents() {
   document.addEventListener('pointerdown', () => unlockSound(), true);
+  document.addEventListener('pointerdown', onPossiblePinch, true);
+  document.addEventListener('pointerdown', armSwatchHold, true);
+  document.addEventListener('pointerdown', (e) => {
+    if (pinchBlockedId != null && e.pointerId === pinchBlockedId) pinchBlockedId = null;
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!swatchHold.timer || e.pointerId !== swatchHold.pointerId) return;
+    const dist = Math.hypot(e.clientX - swatchHold.x, e.clientY - swatchHold.y);
+    if (dist > swatchHold.moved) swatchHold.moved = dist;
+    if (dist > 10) clearSwatchHold();
+  });
+  document.addEventListener('pointerup', (e) => {
+    if (e.pointerId !== swatchHold.pointerId) return;
+    clearSwatchHold();
+  });
+  document.addEventListener('pointercancel', (e) => {
+    if (e.pointerId !== swatchHold.pointerId) return;
+    clearSwatchHold();
+  });
   document.addEventListener('keydown', () => unlockSound(), true);
   document.body.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-action]');
     if (!btn || btn.disabled) return;
+    if (btn.dataset.action === 'setColor' && swallowSwatchClick) {
+      swallowSwatchClick = false;
+      return;
+    }
     runAction(btn.dataset.action, btn);
   });
   document.addEventListener('contextmenu', (e) => {
@@ -2290,6 +2500,7 @@ const api = {
   setMode,
   setTool,
   setColor,
+  setPaintWith,
   setSize,
   setOpacity,
   stroke,

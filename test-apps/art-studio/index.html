@@ -4,8 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Art Studio</title>
-  <link rel="stylesheet" href="./cg-back.css?v=c7701ba68-20261212130240">
-  <link rel="stylesheet" href="./styles.css?v=c7701ba68-20261212130240">
+  <meta name="theme-color" content="#fff1e0">
+  <meta name="description" content="Art Studio. Draw, animate and make short videos.">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png?v=c614cb817-20261212153501">
+  <link rel="icon" href="./assets/icons/icon-192.png?v=c614cb817-20261212153501" type="image/png">
+  <link rel="stylesheet" href="./cg-back.css?v=c614cb817-20261212153501">
+  <link rel="stylesheet" href="./styles.css?v=c614cb817-20261212153501">
 </head>
 <body>
   <a id="leave-app" class="cg-back" href="https://veeranuchlee.github.io/children-apps/" aria-label="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -52,7 +56,7 @@
       </div>
       <div class="helper-dock">
         <div id="helper-panel" class="helper-panel">
-          <img id="helper-img" data-pose="calm" src="./assets/helper/gpu.webp?v=c7701ba68-20261212130240" alt="" draggable="false">
+          <img id="helper-img" data-pose="calm" src="./assets/helper/gpu.webp?v=c614cb817-20261212153501" alt="" draggable="false">
           <p id="helper-tip" class="helper-tip" aria-live="polite">Brush: hold the left button and draw. Right button paints with your second colour.</p>
         </div>
         <button type="button" id="helper-toggle" data-action="toggleHelper" aria-label="Hide helper" title="Hide helper"><span>Hide helper</span></button>
@@ -76,10 +80,11 @@
       <section class="panel colours">
         <h2>Colours</h2>
         <div class="wells">
-          <div class="well" role="group" aria-label="Primary colour"><span id="primary-chip" class="chip"></span><span>Left click</span></div>
+          <div class="well" role="group" aria-label="Primary colour"><span id="primary-chip" class="chip"></span><span class="well-fine">Left click</span><span class="well-coarse">Colour 1</span></div>
           <button type="button" data-action="swapColors" aria-label="Swap colours" title="Swap colours (X)">Swap</button>
-          <div class="well" role="group" aria-label="Secondary colour"><span id="secondary-chip" class="chip"></span><span>Right click</span></div>
+          <div class="well" role="group" aria-label="Secondary colour"><span id="secondary-chip" class="chip"></span><span class="well-fine">Right click</span><span class="well-coarse">Colour 2</span></div>
         </div>
+        <button type="button" id="paint-with" data-action="togglePaintWith" aria-pressed="false" aria-label="Paint with: Left colour">Paint with: Left colour</button>
         <p class="sticker-colour-note">Stickers keep their own colours.</p>
         <div id="swatches" class="swatches"></div>
         <label class="more">More colours
@@ -239,7 +244,7 @@
   </dialog>
 
   <noscript><p>Art Studio needs JavaScript.</p></noscript>
-  <script src="./tap-zoom-guard.js?v=c7701ba68-20261212130240" defer></script>
-  <script type="module" src="./js/app.js?v=c7701ba68-20261212130240"></script>
+  <script src="./tap-zoom-guard.js?v=c614cb817-20261212153501" defer></script>
+  <script type="module" src="./js/app.js?v=c614cb817-20261212153501"></script>
 </body>
 </html>

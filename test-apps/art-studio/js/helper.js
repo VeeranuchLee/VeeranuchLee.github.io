@@ -22,7 +22,29 @@ const TIPS = {
   picker: 'Colour picker: click a colour on the canvas to catch it.',
 };
 
+const TOUCH_TIPS = {
+  brush: 'Brush: drag your finger or pencil to paint. Use \'Paint with\' to switch to your second colour.',
+  pencil: 'Pencil: drag your finger or pencil for a thin line. Use \'Paint with\' to switch to your second colour.',
+  eraser: 'Eraser: rub with your finger or pencil. It only clears this layer.',
+  fill: 'Fill: tap inside a shape to pour colour. Use \'Paint with\' to pour your second colour.',
+  line: 'Line: drag between two points.',
+  rectangle: 'Rectangle: drag across the page. Turn on Filled shape for a solid block.',
+  ellipse: 'Ellipse: drag to draw a round shape. Turn on Filled shape for a solid block.',
+  text: 'Text: tap the canvas, type, then press Enter.',
+  sticker: 'Sticker: choose one below, then tap the canvas to stamp it.',
+  picker: 'Colour picker: tap a colour on the canvas to catch it. Use \'Paint with\' to catch it as your second colour.',
+};
+
 const BUSY_DRAW = 'Drawing. Lift the button when the mark is done.';
+const BUSY_DRAW_TOUCH = 'Drawing. Lift your finger or pencil when the mark is done.';
+
+function coarsePointer() {
+  try {
+    return !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  } catch (err) {
+    return false;
+  }
+}
 
 function readHidden() {
   try { return localStorage.getItem(STORAGE_KEY) === 'hidden'; }
@@ -54,7 +76,8 @@ export function createHelper(els) {
       els.img.dataset.pose = pose;
       els.img.src = POSES[pose];
     }
-    let line = TIPS[tool] || TIPS.brush;
+    const tips = coarsePointer() ? TOUCH_TIPS : TIPS;
+    let line = tips[tool] || tips.brush;
     if (busy && busyLine) line = busyLine;
     else if (happyLine) line = happyLine;
     if (els.tip.textContent !== line) els.tip.textContent = line;
@@ -67,7 +90,7 @@ export function createHelper(els) {
 
   function setBusy(on, line) {
     busy = !!on;
-    busyLine = busy ? (line || BUSY_DRAW) : '';
+    busyLine = busy ? (line || (coarsePointer() ? BUSY_DRAW_TOUCH : BUSY_DRAW)) : '';
     paint();
   }
 
@@ -91,5 +114,11 @@ export function createHelper(els) {
   }
 
   paint();
+  try {
+    const query = window.matchMedia('(pointer: coarse)');
+    const onChange = () => paint();
+    if (typeof query.addEventListener === 'function') query.addEventListener('change', onChange);
+    else if (typeof query.addListener === 'function') query.addListener(onChange);
+  } catch (err) { /* the tip already matches this load */ }
   return { setTool, setBusy, cheer, toggle };
 }

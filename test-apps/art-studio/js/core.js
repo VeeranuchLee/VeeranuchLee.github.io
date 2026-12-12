@@ -72,6 +72,47 @@ export function databaseName(pathname) {
   return 'art-studio@' + folder;
 }
 
+/** 'primary' or 'secondary'. A right button is always the second colour. */
+export function colorForPress(button, paintWith) {
+  if (Number(button) === 2) return 'secondary';
+  if (paintWith === 'secondary') return 'secondary';
+  return 'primary';
+}
+
+/** Touch or pen held still. Mouse holds do not count. */
+export function longPressReached(pointerType, elapsedMs, movedPx) {
+  if (pointerType !== 'touch' && pointerType !== 'pen') return false;
+  const elapsed = Number(elapsedMs);
+  const moved = Number(movedPx);
+  if (!Number.isFinite(elapsed) || !Number.isFinite(moved)) return false;
+  return elapsed >= 500 && moved <= 10;
+}
+
+/**
+ * Width factor for a pen, from 0.4 to 1. Null leaves the size alone.
+ * Mouse and touch never scale, and pressure 0 does not either.
+ */
+export function penPressureFactor(pointerType, pressure) {
+  if (pointerType !== 'pen') return null;
+  const amount = Number(pressure);
+  if (!(amount > 0)) return null;
+  const t = amount > 1 ? 1 : amount;
+  return 0.4 + 0.6 * t;
+}
+
+/** A second touch within 150ms of a touch brush, pencil, or eraser stroke. */
+export function shouldCancelPinchStroke(info) {
+  const src = info || {};
+  if (src.secondPointerType !== 'touch' || src.firstPointerType !== 'touch') return false;
+  if (src.kind !== 'stroke') return false;
+  if (src.tool !== 'brush' && src.tool !== 'pencil' && src.tool !== 'eraser') return false;
+  if (src.secondPointerId == null || src.firstPointerId == null) return false;
+  if (src.secondPointerId === src.firstPointerId) return false;
+  const elapsed = Number(src.elapsedMs);
+  if (!Number.isFinite(elapsed)) return false;
+  return elapsed >= 0 && elapsed <= 150;
+}
+
 export function pickVideoMime(isTypeSupported) {
   if (typeof isTypeSupported !== 'function') return null;
   for (let i = 0; i < VIDEO_MIME_CANDIDATES.length; i += 1) {

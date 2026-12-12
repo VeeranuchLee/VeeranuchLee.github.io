@@ -314,6 +314,10 @@ h2 { font-size: 14px; margin: 0 0 4px; }
   max-height: 100cqh;
   cursor: none;
   overflow: hidden;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .stage canvas {
   position: absolute;
@@ -438,6 +442,22 @@ h2 { font-size: 14px; margin: 0 0 4px; }
   background: #fff;
   border-color: var(--sun-edge);
 }
+.well-coarse { display: none; }
+#paint-with {
+  display: flex;
+  width: 100%;
+  margin: 0 0 6px;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  background: #fff;
+  border-color: var(--sun-edge);
+}
+#paint-with[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: #4326b8;
+}
 .swatches {
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
@@ -452,6 +472,9 @@ h2 { font-size: 14px; margin: 0 0 4px; }
   min-height: 0;
   padding: 0;
   border-radius: 50%;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
   border: 2px solid rgba(0, 0, 0, 0.28);
   background:
     radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 3px, rgba(255, 255, 255, 0) 8px),
@@ -857,3 +880,288 @@ legend { padding: 0 6px; font-weight: 700; }
 /* Stickers use only Size; opacity, filled shape and font fold away to give the tray room. */
 .side.is-sticker .panel.options .slider:nth-of-type(2),
 .side.is-sticker .panel.options .option-row { display: none; }
+
+/* Coarse pointers (a finger or a pencil): larger targets and a layout that fits a
+   9.7" iPad. Fine pointers keep every rule above. */
+@media (pointer: coarse) {
+  button,
+  select,
+  input[type="color"] {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  input[type="checkbox"] {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    accent-color: var(--accent);
+  }
+  input[type="range"] {
+    height: 48px;
+    min-height: 48px;
+    min-width: 0;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    width: 32px;
+    height: 32px;
+    margin-top: -12px;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 32px;
+    height: 32px;
+  }
+  input,
+  select,
+  textarea { font-size: 16px; }
+
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    max-width: 100%;
+    height: auto;
+  }
+  .modes,
+  .file-actions,
+  .top-tail {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 0 1 auto;
+    max-width: 100%;
+    min-width: 0;
+    gap: 4px;
+  }
+  .top-tail { margin-left: 0; }
+  .modes button,
+  .file-actions button,
+  .help-btn,
+  #sound-toggle,
+  #helper-toggle,
+  .edit-row button,
+  .groups button,
+  .frame-actions button,
+  .layer-actions button,
+  dialog button {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  .wells button { min-width: 48px; min-height: 48px; }
+  .tool-btn kbd { display: none; }
+  .well-fine { display: none; }
+  .well-coarse { display: block; }
+
+  .swatches {
+    grid-template-columns: repeat(auto-fill, 44px);
+    gap: 6px;
+    justify-content: start;
+  }
+  .swatches button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    aspect-ratio: auto;
+  }
+
+  .layer-actions { grid-template-columns: 1fr 1fr; }
+  .layer-row button {
+    min-height: 48px;
+    height: auto;
+  }
+  .layer-row button[data-action="selectLayer"] { min-width: 0; }
+  .layer-row button[data-action="toggleLayer"] { min-width: 48px; width: auto; }
+
+  .frame-btn { min-height: 64px; min-width: 84px; }
+  .sticker-grid { grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); }
+  .sticker-grid button {
+    min-width: 0;
+    width: 100%;
+    min-height: 48px;
+    height: 64px;
+  }
+  .tool-list,
+  .side,
+  .side-scroll,
+  .frame-strip,
+  .sticker-grid { overscroll-behavior: contain; }
+  #video-error { font-size: 16px; line-height: 1.35; }
+}
+
+@media (pointer: coarse) and (max-width: 1100px) {
+  .logo { position: relative; }
+  .logo-letters {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+  .app { grid-template-columns: 160px minmax(0, 1fr) 220px; }
+  .tool-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 4px;
+  }
+  .tool-btn {
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 4px 2px;
+    text-align: center;
+    font-size: 11px;
+    gap: 1px;
+  }
+  .tool-btn span {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+  .tool-btn svg { width: 26px; height: 26px; }
+  .edit-row { min-width: 0; }
+  .edit-row button { min-width: 0; padding: 0 4px; }
+  .helper-panel img { height: 72px; }
+  .side { overflow-y: auto; }
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+    overflow: hidden;
+    max-width: 100%;
+  }
+  .topbar { grid-column: 1; grid-row: 1; }
+  .stage-wrap {
+    grid-column: 1;
+    grid-row: 2;
+    container-type: normal;
+    width: 100%;
+    max-width: 100%;
+  }
+  .stage {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    height: auto;
+  }
+  .tools {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .side {
+    grid-column: 1;
+    grid-row: 4;
+    min-height: 0;
+    max-width: 100%;
+    overflow: auto;
+  }
+  .timeline { grid-column: 1; grid-row: 5; max-width: 100%; }
+  .statusbar { grid-column: 1; grid-row: 6; }
+
+  .tool-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex: none;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .tool-btn {
+    flex: 0 0 auto;
+    flex-direction: row;
+    width: auto;
+    min-width: 48px;
+    min-height: 48px;
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 13px;
+  }
+  .tool-btn span { white-space: nowrap; text-align: left; font-size: 13px; }
+  .edit-row {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    min-width: 0;
+  }
+  .edit-row button { width: auto; flex: 0 0 auto; min-width: 48px; }
+  #clear-layer { grid-column: auto; width: auto; }
+  .helper-dock {
+    flex-direction: row;
+    align-items: center;
+    min-width: 0;
+  }
+  .helper-panel { min-width: 0; flex: 1 1 auto; }
+  .helper-panel img { height: 48px; max-width: 48px; }
+  .helper-tip { max-height: 4.6em; overflow: auto; }
+  #helper-toggle { align-self: center; }
+
+  .side-scroll {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    align-content: start;
+    overflow: visible;
+    flex: none;
+  }
+  .panel.layers { grid-column: 1 / -1; }
+  .side.is-sticker .side-scroll { flex: none; }
+  .side .sticker-tray { max-height: 220px; overflow: auto; }
+}
+
+/* Reviewer, 2026-12-12 (iPad pass): the top bar flows as one row of buttons so it wraps
+   to two rows, not three; the paint pots scroll inside their own box so Size and Layers
+   stay in view; the remaining small controls reach 48 px. */
+@media (pointer: coarse) {
+  .topbar .modes,
+  .topbar .file-actions,
+  .topbar .top-tail { display: contents; }
+  .topbar button { padding: 0 10px; }
+  .font-label select,
+  .speed select,
+  dialog select {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 30px 0 10px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a241c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center / 12px 8px;
+  }
+  .more input[type="color"] { width: 48px; height: 48px; min-height: 48px; }
+  .swatches {
+    max-height: 196px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2px;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+    .tool-btn { padding: 4px 1px; }
+  .tool-btn span { overflow-wrap: normal; word-break: keep-all; font-size: 10.5px; letter-spacing: -0.01em; }
+  .swatches { grid-template-columns: repeat(4, 44px); max-height: 148px; }
+}
+@media (pointer: coarse) {
+  #paint-with { align-items: center; height: auto; padding: 6px 10px; line-height: 1.15; }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  /* The right column is narrow on a 9.7" iPad: the slider takes its own full-width row. */
+  .panel.options .slider { flex-wrap: wrap; row-gap: 0; }
+  .panel.options .slider input[type="range"] { order: 3; flex: 1 1 100%; }
+  .panel.options .slider > span:first-of-type { margin-left: auto; }
+}
+.side.is-sticker #paint-with { display: none; }
