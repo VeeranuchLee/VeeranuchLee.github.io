@@ -38,26 +38,37 @@
   },
   {
     "path": "art-studio",
-    "title": "Art Studio: draw, animate and make short videos on PC (kid look)",
+    "title": "Art Studio: draw, animate and make short videos (PC and iPad)",
     "side": "candidate",
-    "status": "waiting-release",
-    "note": "Your 12 Dec feedback: \"the UI -> make it more 'for kids' please.\" New look: warm dotted page, chunky rounded panels in different colours, a rainbow title, illustrated tool buttons, round paint-pot colours, film-strip frames, a paint-palette helper with tips in the corner (Hide helper button), a friendly empty-canvas message, and quiet click sounds with a Sound on/off button. Every button still has a word label and shortcut, so an AI agent can still drive it. Nothing is uploaded. Grok built it; Claude tested it with a mouse and from screenshots only.",
+    "status": "your-turn",
+    "note": "Your 12 Dec answer: \"A, but since it's in the same universe, help me check again if it work well on ipad too.\" The iPad check found tiny buttons, buttons off the screen and a small canvas. Now every button is finger-sized, the top bar wraps, and the canvas is bigger (much bigger when the iPad is upright). On a touch screen, 'Paint with' switches to your second colour (no right button on a finger), and a long press on a paint pot sets the second colour. Pinching to zoom no longer leaves a dot. Download PNG and Download video open the iPad share sheet, where Save Image or Save Video puts them in Photos. The Art room door (the paint cart beside the easel) is ready but waits for the release. Claude tested in an iPad-sized Safari engine with touch, not on a real iPad.",
     "entry": "index.html",
     "ready_for_you": "2026-12-12",
     "staged": true,
-    "answered": "2026-12-12",
-    "answer": "Approved for production (\"art studio ->approve.\"); first publication at /art-studio/ in progress."
+    "ask": "On your iPad, does drawing with a finger and the Pencil feel right, and can you save a picture and a video to Photos?"
+  },
+  {
+    "path": "flower-book-family",
+    "thumb": "thumbs/flower-book-family.webp",
+    "title": "Flower book: pictures redrawn to match the space and weather books",
+    "side": "candidate",
+    "status": "your-turn",
+    "ask": "Does the flower book now feel like the same family as the space and weather books?",
+    "note": "Your 12 Dec feedback: the gem-style pictures still felt totally different from the space and weather books, and you asked for a QA check first. A separate session compared every page with those books. All 15 pages were painted fresh in their style: plain daylight, no sparkle, calm painted backgrounds, and smaller children in the pink flowered dress. QA passed every page after three rounds. Grok painted them. Still hidden from the live bookshelf. Open question from QA: should the children look at the flowers, as in the other books, instead of at you?",
+    "ready_for_you": "2026-12-12",
+    "staged": true
   },
   {
     "path": "flower-book-gems",
     "thumb": "thumbs/flower-book-gems.webp",
     "title": "Flower book: pictures restyled like the gem book",
     "side": "candidate",
-    "status": "your-turn",
-    "ask": "Does the flower book now look like the same style as the gem book?",
+    "status": "answered",
     "note": "Your 12 Dec feedback: \"flower book -> art has drifted in style. please check gem book for ref.\" All 15 pages repainted in the gem book's look: richer colour, warm glowing sunlight with sparkle, painted backgrounds instead of plain cream. Same pages, flowers and poses as before. Grok painted; Codex checked every page against the gem book. Still hidden from the live bookshelf.",
     "ready_for_you": "2026-12-12",
-    "staged": true
+    "staged": true,
+    "answered": "2026-12-12",
+    "answer": "The feel is still totally different from the space and weather books; have another session check the art before it comes to you. Redrawn in flower-book-family."
   },
   {
     "path": "flower-book",
