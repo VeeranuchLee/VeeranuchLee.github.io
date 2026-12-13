@@ -1,7 +1,7 @@
-/* Paint Shelf. A blank shelf, then Check.
+/* Paint Shelf. A blank shelf. When every spot has a pot, the shelf checks itself.
    Tap a pot then a spot, or drag. Correct pots lock. Wrong ones leave a blob. */
 
-import { colourName } from "./stages.js?v=27719fc1f-20261213191438";
+import { colourName } from "./stages.js?v=2b529dbea-20261213211549";
 import {
   SAVE_KEY,
   STAGE_COUNT,
@@ -12,7 +12,7 @@ import {
   playAgain as logicAgain,
   publicState,
   resetProgress,
-} from "./game.js?v=27719fc1f-20261213191438";
+} from "./game.js?v=2b529dbea-20261213211549";
 import {
   attachWake,
   isSoundOn,
@@ -25,7 +25,7 @@ import {
   playWrong,
   setSoundOn,
   unlock,
-} from "./sound.js?v=27719fc1f-20261213191438";
+} from "./sound.js?v=2b529dbea-20261213211549";
 
 const TAP_PX = 8;
 const HIT_SCALE = 1.3;
@@ -54,7 +54,7 @@ let waitTimer = 0;
 let waitToken = 0;
 let finaleGen = 0;
 let finaleTimers = [];
-let checkWasShown = false;
+let autoCheckTimer = 0;
 /* While a finished painting is still on the easel, the path keeps the new
    gift wrapped. The card opens when the picture lands on its box. */
 let pathLimit = null;
@@ -335,8 +335,8 @@ function layoutRewardPath() {
   paintCurve(svg, points, w, h);
 }
 
-/* Worst case reserved here: 6 pots, two faded history rows, the blob wall,
-   the check button. A later pass only shrinks. */
+/* Worst case reserved here: 6 pots, two faded history rows, the blob wall.
+   A later pass only shrinks. */
 function fitStage() {
   const root = document.documentElement;
   const vw = window.innerWidth;
@@ -536,12 +536,6 @@ function render(flags) {
   });
   if (any) shelves.appendChild(shelf);
 
-  const showCheck = shelfFull() && !resolving && !celebrating;
-  const btn = $("check-btn");
-  btn.hidden = !showCheck;
-  if (showCheck && !checkWasShown) say("Ready to check");
-  checkWasShown = showCheck;
-
   const root = document.querySelector(".app");
   if (root) root.classList.toggle("is-holding", heldIndex !== null);
   if (heldIndex !== null) {
@@ -705,6 +699,7 @@ function cancelWait() {
 }
 
 function cancelFinale() {
+  clearAutoCheck();
   finaleGen += 1;
   finaleTimers.forEach(clearTimeout);
   finaleTimers = [];
@@ -860,7 +855,25 @@ function openPicture(result, rects) {
   arm(reduceMotion() ? 480 : 1200, () => afterReveal(result));
 }
 
+function clearAutoCheck() {
+  if (!autoCheckTimer) return;
+  clearTimeout(autoCheckTimer);
+  autoCheckTimer = 0;
+}
+
+/* A full shelf checks itself after a short beat, so the last jar lands first.
+   The beat does not block input: moving a jar cancels it, and filling again restarts it. */
+function scheduleAutoCheck() {
+  clearAutoCheck();
+  if (!shelfFull() || resolving || celebrating || heldIndex !== null) return;
+  autoCheckTimer = setTimeout(() => {
+    autoCheckTimer = 0;
+    if (shelfFull() && !resolving && !celebrating) onCheck();
+  }, reduceMotion() ? 250 : 550);
+}
+
 function onCheck() {
+  clearAutoCheck();
   if (celebrating || resolving) return;
   const boxesBefore = progress.openedBoxes;
   const result = checkShelf(progress, session);
@@ -872,8 +885,6 @@ function onCheck() {
   releaseHold(false);
   pointer = null;
   resolving = true;
-  $("check-btn").hidden = true;
-  checkWasShown = false;
   showFeedback(result);
   if (result.allCorrect) {
     const rects = grabPotRects();
@@ -914,6 +925,7 @@ function releaseHold(keepTransform) {
 }
 
 function beginHold(index) {
+  clearAutoCheck();
   const already = heldIndex === index;
   if (!already) releaseHold(false);
   heldIndex = index;
@@ -973,6 +985,7 @@ function applyPlace(potIndex, spotIndex, dragEl) {
       settleBack(dragEl);
     } else releaseHold(false);
     pokeIdle();
+    scheduleAutoCheck();
     return result;
   }
   const pot = session.pots[potIndex];
@@ -981,6 +994,7 @@ function applyPlace(potIndex, spotIndex, dragEl) {
   heldIndex = null;
   render({ fresh: potIndex });
   pokeIdle();
+  scheduleAutoCheck();
   return result;
 }
 
@@ -1022,11 +1036,12 @@ function onPointerDown(event) {
   if (pointer) return;
   if (event.pointerType === "mouse" && event.button !== 0) return;
   pokeIdle();
-  if (event.target.closest("#gear, #sound-btn, #leave-app, #path, #art-show, #lightbox, #play-again, #check-btn, #next-btn, #picture")) return;
+  if (event.target.closest("#gear, #sound-btn, #leave-app, #path, #art-show, #lightbox, #play-again, #next-btn, #picture")) return;
   if (celebrating || resolving) return;
   const jarEl = event.target.closest(".jar");
   if (jarEl) {
     if (jarEl.classList.contains("is-locked")) return;
+    clearAutoCheck();
     pointer = {
       id: event.pointerId,
       potIndex: Number(jarEl.dataset.index),
@@ -1112,6 +1127,7 @@ function onPointerUp(event) {
         releaseHold(true);
         settleBack(info.el);
         say("Put down");
+        scheduleAutoCheck();
       }
     } else beginHold(info.potIndex);
     pokeIdle();
@@ -1132,6 +1148,7 @@ function onPointerUp(event) {
   releaseHold(true);
   settleBack(info.el);
   pokeIdle();
+  scheduleAutoCheck();
 }
 
 function onPointerCancel(event) {
@@ -1142,6 +1159,7 @@ function onPointerCancel(event) {
     releaseHold(true);
     settleBack(info.el);
   }
+  scheduleAutoCheck();
 }
 
 function onKeyDown(event) {
@@ -1167,6 +1185,7 @@ function onKeyDown(event) {
         releaseHold(true);
         settleBack(jar);
         say("Put down");
+        scheduleAutoCheck();
       }
     } else beginHold(index);
     pokeIdle();
@@ -1214,6 +1233,7 @@ function toggleSound() {
 }
 
 function resetGame() {
+  clearAutoCheck();
   cancelFinale();
   progress = resetProgress();
   session = createSession(progress);
@@ -1230,6 +1250,7 @@ function resetGame() {
 function goToStage(n) {
   const stage = Math.round(Number(n));
   if (!Number.isInteger(stage) || stage < 1 || stage > STAGE_COUNT) return state();
+  clearAutoCheck();
   cancelFinale();
   progress.stage = stage;
   progress.finished = false;
@@ -1254,6 +1275,7 @@ function placeFromApi(potIndex, spotIndex) {
 }
 
 function checkFromApi() {
+  clearAutoCheck();
   if (celebrating) cancelFinale();
   cancelWait();
   const boxesBefore = progress.openedBoxes;
@@ -1371,7 +1393,6 @@ function init() {
   document.addEventListener("keydown", onKeyDown);
   $("play").addEventListener("contextmenu", (event) => event.preventDefault());
   $("sound-btn").addEventListener("click", toggleSound);
-  $("check-btn").addEventListener("click", onCheck);
   $("next-btn").addEventListener("click", continuePlay);
   bindGear($("gear"));
   $("path").addEventListener("click", (event) => {
@@ -1390,6 +1411,7 @@ function init() {
     if (frame) openLightbox(Number(frame.dataset.painting));
   });
   $("play-again").addEventListener("click", () => {
+    clearAutoCheck();
     cancelFinale();
     logicAgain(progress);
     session = createSession(progress);

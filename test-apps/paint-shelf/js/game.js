@@ -3,7 +3,7 @@
    Wrong pots go back down and leave a blob of their own colour.
    A check with an empty spot changes nothing. */
 
-import { STAGES } from "./stages.js?v=27719fc1f-20261213191438";
+import { STAGES } from "./stages.js?v=2b529dbea-20261213211549";
 
 export const STAGE_COUNT = STAGES.length;
 export const BOX_EVERY = 3;

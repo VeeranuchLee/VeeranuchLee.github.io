@@ -384,8 +384,8 @@ button, .jar, .spot, .path-box {
 
 body.has-splat .blob-mark {
   border-radius: 0;
-  -webkit-mask-image: url("assets/art/splat-mask.webp?v=27719fc1f-20261213191438");
-  mask-image: url("assets/art/splat-mask.webp?v=27719fc1f-20261213191438");
+  -webkit-mask-image: url("assets/art/splat-mask.webp?v=2b529dbea-20261213211549");
+  mask-image: url("assets/art/splat-mask.webp?v=2b529dbea-20261213211549");
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -501,7 +501,7 @@ body.has-splat .blob-mark {
 }
 
 body.has-shelf .shelf::after {
-  background: url("assets/art/shelf.webp?v=27719fc1f-20261213191438") center / 100% 100% no-repeat;
+  background: url("assets/art/shelf.webp?v=2b529dbea-20261213211549") center / 100% 100% no-repeat;
 }
 
 .jar {
@@ -545,7 +545,7 @@ body.has-shelf .shelf::after {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: url(assets/art/splat-mask.webp?v=27719fc1f-20261213191438) center / 140% 140% no-repeat;
+  background: url(assets/art/splat-mask.webp?v=2b529dbea-20261213211549) center / 140% 140% no-repeat;
   opacity: 0.12;
   mix-blend-mode: soft-light;
 }
@@ -611,7 +611,6 @@ body.has-jar .jar-glass { opacity: 1; }
   filter: drop-shadow(0 14px 10px rgba(70, 40, 20, 0.32));
 }
 
-.check-btn,
 .next-btn {
   position: relative;
   z-index: 2;
@@ -628,17 +627,6 @@ body.has-jar .jar-glass { opacity: 1; }
   user-select: none;
 }
 
-.check-btn {
-  min-width: 96px;
-  min-height: 72px;
-  padding: 0 18px;
-  background: #3aa85d;
-  color: #fffaf2;
-  box-shadow: 0 4px 0 #2c8a4a;
-  animation: check-pulse 1.6s ease-in-out infinite;
-}
-
-.check-btn svg,
 .next-btn svg { width: 32px; height: 32px; display: block; flex: 0 0 auto; }
 
 .next-btn {
@@ -901,7 +889,7 @@ body.has-jar .jar-glass { opacity: 1; }
   .spots { gap: 6px 8px; }
   .shelves { gap: 4px; }
   .shelf { padding: 0 10px; gap: 8px; }
-  .check-btn, .next-btn { font-size: 22px; }
+  .next-btn { font-size: 22px; }
   .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -940,11 +928,6 @@ body.has-jar .jar-glass { opacity: 1; }
 @keyframes history-up {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 0.46; transform: none; }
-}
-
-@keyframes check-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
 }
 
 @keyframes box-bounce {
@@ -994,7 +977,6 @@ body.has-jar .jar-glass { opacity: 1; }
   .history-cell.is-newest,
   .path-box.is-opening,
   .path-box.is-next,
-  .check-btn,
   .spark,
   .paint-drop,
   .gear.is-charging .gear-ring {
