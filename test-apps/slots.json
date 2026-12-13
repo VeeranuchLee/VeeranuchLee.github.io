@@ -3,12 +3,14 @@
     "path": "mosaic-groups",
     "title": "Mosaic: more pictures, in groups",
     "side": "candidate",
-    "status": "your-turn",
+    "status": "retired",
     "note": "13 new Mosaic pictures, in 6 groups with picture tabs: Princess & Fairies, Under the Sea, Animals & Garden, Space, Sweet Treats, Patterns. Grok drew them; Codex checked every one until all passed.",
-    "ask": "Open Mosaic, tap each group tab, and say which new pictures you like or want changed.",
     "entry": "index.html",
     "ready_for_you": "2026-12-12",
-    "staged": true
+    "staged": true,
+    "archived": true,
+    "answered": "2026-12-12",
+    "answer": "Shipped and verified live in Little Color Garden v46 (2026-12-12)."
   },
   {
     "path": "mosaic-two-mermaids",
@@ -37,15 +39,29 @@
     "archived": true
   },
   {
+    "path": "story-quiz",
+    "title": "Magic Math Story Quiz: real-life story problems that get harder or easier (new)",
+    "side": "candidate",
+    "status": "your-turn",
+    "ask": "Play a round or two on the iPad with your son. Is the level right, are the stories clear, and is the score fun? Tell me what to change.",
+    "note": "Your 12 Dec idea. 10 story problems a round: add, take away, times, sharing, money (coins), time, measuring and comparing, each at 5 levels. 2 right in a row goes up a level. A miss gets a hint with the numbers and a second try; a second miss shows the answer kindly and goes down. Score: 10 x level first try, half on the second try, 1 point when shown; best score saved on this iPad; no timers. Picture answers at levels 1-2, a number pad at 3-5. 8 painted scenes, every question read by the Magic Math narrator. Grok built it; Claude checked all 3,600+ questions, GLM solved 150 on its own, tested at iPad sizes.",
+    "entry": "story-quiz.html?world=space",
+    "thumb": "thumbs/story-quiz.webp",
+    "ready_for_you": "2026-12-12",
+    "staged": true
+  },
+  {
     "path": "art-studio",
     "title": "Art Studio: draw, animate and make short videos (PC and iPad)",
     "side": "candidate",
-    "status": "your-turn",
+    "status": "retired",
     "note": "Your 12 Dec answer: \"A, but since it's in the same universe, help me check again if it work well on ipad too.\" The iPad check found tiny buttons, buttons off the screen and a small canvas. Now every button is finger-sized, the top bar wraps, and the canvas is bigger (much bigger when the iPad is upright). On a touch screen, 'Paint with' switches to your second colour (no right button on a finger), and a long press on a paint pot sets the second colour. Pinching to zoom no longer leaves a dot. Download PNG and Download video open the iPad share sheet, where Save Image or Save Video puts them in Photos. The Art room door (the paint cart beside the easel) is ready but waits for the release. Claude tested in an iPad-sized Safari engine with touch, not on a real iPad.",
     "entry": "index.html",
     "ready_for_you": "2026-12-12",
     "staged": true,
-    "ask": "On your iPad, does drawing with a finger and the Pencil feel right, and can you save a picture and a video to Photos?"
+    "archived": true,
+    "answered": "2026-12-13",
+    "answer": "Owner approved \"approve ae300b5fd\" on 2026-12-13; live as art-studio-v1."
   },
   {
     "path": "flower-book-family",
@@ -96,21 +112,25 @@
     "path": "nail-competition",
     "title": "Nail Salon: the Nail Show competition with Luma the judge",
     "side": "experiment",
-    "status": "your-turn",
-    "ask": "Play one show: tap Show, pick a theme, light all three pictures, tap I'm ready. Did the judge, Pip and the prize feel right?",
+    "status": "retired",
     "note": "From your 2026-12-07 request. Luma the cat judge picks from ten theme cards; the card stays beside the hand and its three pictures light up as you match them. Pip the bunny shows a hand too. All three lit wins a trophy and a new polish; matching Pip means both get trophies; fewer gets a gentle hint, Try again, or a pearl. No timer, no losing. Luma speaks (Alice voice). Prizes here are kept apart from the live salon.",
     "ready_for_you": "2026-12-07",
-    "staged": true
+    "staged": true,
+    "answered": "2026-12-13",
+    "answer": "Owner approved \"approve ae300b5fd\" on 2026-12-13; live in nail-salon-v16.",
+    "archived": true
   },
   {
     "path": "nail-glitter",
     "title": "Nail Salon: Solid and Glitter polish",
     "side": "experiment",
-    "status": "your-turn",
-    "ask": "Tap Polish, then Glitter, then the fan tile: does the glitter wall look like the salon display you meant, and do the nails sparkle enough?",
+    "status": "retired",
     "note": "Your 9 Dec screenshot: you meant a glitter version of the colour wall. The Glitter page now opens with its own wall: the same 540 shades in the same shelves, every tip drawn as fine glitter. Tap a row and ten of those glitter shades come back to the tray; the 14 named glitter polishes follow them. The Solid page and its wall are unchanged, and each wall remembers its own row. Grok built it; Claude tuned the glitter and tested it in Safari's engine.",
     "ready_for_you": "2026-12-09",
-    "staged": true
+    "staged": true,
+    "answered": "2026-12-13",
+    "answer": "Owner approved \"approve ae300b5fd\" on 2026-12-13; live in nail-salon-v16.",
+    "archived": true
   },
   {
     "path": "mosaic-mermaid-sparkle",

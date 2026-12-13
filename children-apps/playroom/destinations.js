@@ -147,8 +147,10 @@ window.PLAYROOM = {
       image: "./art-room/scene.webp",
       width: 1448, height: 1086, fit: true,
       objects: [
-        { app: "little-color-garden", badgeAt: [22.0, 34.0],
-          points: [[0.0,8.0],[31.5,8.0],[41.0,21.0],[45.5,42.5],[41.0,49.0],[31.0,50.0],[15.0,49.0],[0.0,46.0]] },
+        { app: "little-color-garden", badgeAt: [22.0, 34.0],   /* 2026-12-12: right edge pulled back to the easel so the paint cart can be Art Studio */
+          points: [[0.0,8.0],[31.5,8.0],[32.0,14.0],[31.0,31.0],[33.5,34.0],[34.0,45.0],[31.0,50.0],[15.0,49.0],[0.0,46.0]] },
+        { app: "art-studio", badgeAt: [38.5, 17.0],   /* 2026-12-12: the paint cart with the palette beside the easel */
+          points: [[32.5,14.0],[42.5,14.0],[43.5,24.0],[43.5,39.0],[34.5,39.0],[34.5,33.5],[31.8,30.5]] },
         { app: "color-lab", badgeAt: [78.0, 35.0],
           points: [[60.0,22.0],[89.0,22.0],[100.0,27.0],[100.0,50.5],[94.0,52.5],[72.0,51.5],[58.0,45.0]] },
         { app: "nail-salon", badgeAt: [55.0, 70.0],
@@ -297,6 +299,8 @@ window.PLAYROOM = {
       href: "../jewel-studio/", tile: "./assets/jewel-studio.svg", tone: ["#a65d79", "#763e58", "#f9e7ef"] },
     { id: "princess-dress-up", landmark: "art", name: "Princess Dress Up", desc: "Choose a doll and make a beautiful look",
       href: "../princess-dress-up/", tile: "./assets/princess-dress-up.webp", tone: ["#e8679e", "#a94372", "#fde6f1"] },
+    { id: "art-studio", landmark: "art", name: "Art Studio", desc: "Paint, animate and make your own videos",
+      href: "../art-studio/", tile: "./assets/art-studio.webp", tone: ["#6d4ee8", "#4a32a8", "#f1ecff"] },
     { id: "space", landmark: "space", name: "Space", desc: "A story about the planets, and a game about where they go",
       href: "../space/", tile: "./assets/space.webp", tone: ["#26306e", "#151c46", "#e6eaff"] },
     { id: "animal-book", landmark: "nature", name: "Our Animal Book", desc: "Tap an animal to hear its name",

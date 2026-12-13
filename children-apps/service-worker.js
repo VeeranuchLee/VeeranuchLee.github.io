@@ -167,8 +167,13 @@
  *                  room has no chess board, so it has no tap area). Owner note 2026-12-06:
  *                  "Put the Chess app live on the public Children Games site." Its tile
  *                  `assets/kingdom-chess.webp` is the app's own icon at 192px; it joins the shell.
+ *   v53 2026-12-12  Art Studio (new app at /art-studio/) joins the Art room: the paint cart
+ *                  with the palette beside the easel opens it, and both Cards views list it.
+ *                  Owner, 2026-12-12: "A" (Art room, next to Color Garden, Jewel Studio and
+ *                  Dress Up). Little Color Garden's polygon now stops at the easel. Tile
+ *                  `assets/art-studio.webp` is the app's own icon at 192px; it joins the shell.
  */
-const CACHE_NAME = "children-apps-v52";
+const CACHE_NAME = "children-apps-v53";
 
 /* Everything needed to render the hub with no network at all. Keep in step with
    index.html — a missing entry fails install and ships a broken offline page. */
@@ -196,6 +201,7 @@ const SHELL = [
   "./assets/jewel-studio.svg",
   "./assets/lemonade-stand.webp",
   "./assets/princess-dress-up.webp",
+  "./assets/art-studio.webp",
   "./assets/memory-echo.webp",
   "./assets/number-lab.webp",
   "./assets/october-homework.webp",
