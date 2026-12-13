@@ -1,14 +1,14 @@
 [
   {
     "path": "paint-shelf",
-    "title": "Paint Shelf: easy colour matching with Vanilla (new)",
+    "title": "Paint Shelf: guess the colour order with Vanilla (reworked)",
     "side": "candidate",
     "status": "your-turn",
-    "ask": "Let the kids play a few stages on the iPad and tell me: is it as easy and fun as the one they like?",
-    "note": "Your idea from 13 Dec: an easy colour-matching game in our style. Tap a paint jar, then tap the spot under the matching splat, or drag it there. Wrong spots just slide back. There are no timers and no losing. 24 stages: more colours, then light and dark shades, then simple mixes like red + yellow. Every 3 stages a gift opens into a painting. Vanilla's art show is the grand prize. Grok made the art and code; a separate reviewer checked every picture.",
+    "note": "Reworked from your notes. The shelf starts blank. Put the jars on, then tap Check. Spots that are right turn green and lock. A wrong jar leaves a soft splash of its own colour on the wall, which means \"not this colour here\". Only the wrong jars need trying again. When all are right, the paint colours Vanilla's grey picture, a third per stage. No timer, no losing.",
     "entry": "index.html",
     "ready_for_you": "2026-12-13",
-    "staged": true
+    "staged": true,
+    "ask": "Play a few stages: does the splash read as \"not here\" to you, and does it feel right now?"
   },
   {
     "path": "mosaic-groups",

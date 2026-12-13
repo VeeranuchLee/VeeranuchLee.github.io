@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6e2c4">
   <title>Paint Shelf</title>
-  <link rel="stylesheet" href="./cg-back.css?v=f66d50612-20261213164028">
-  <link rel="stylesheet" href="./styles.css?v=f66d50612-20261213164028">
+  <link rel="stylesheet" href="./cg-back.css?v=27719fc1f-20261213191438">
+  <link rel="stylesheet" href="./styles.css?v=27719fc1f-20261213191438">
 </head>
 <body>
   <a id="leave-app" class="cg-back" href="https://veeranuchlee.github.io/children-apps/" aria-label="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <img class="studio-bg" src="assets/art/studio-bg.webp?v=f66d50612-20261213164028" alt="">
+  <img class="studio-bg" src="assets/art/studio-bg.webp?v=27719fc1f-20261213191438" alt="">
 
   <button id="sound-btn" class="icon-btn sound-btn" type="button" aria-pressed="true" aria-label="Sound on">
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -33,7 +33,7 @@
     <aside class="reward">
       <div class="who">
         <div class="vanilla-wrap">
-          <img id="vanilla" class="vanilla-img" src="assets/art/vanilla-sit.webp?v=f66d50612-20261213164028" alt="Vanilla the painter's helper" draggable="false">
+          <img id="vanilla" class="vanilla-img" src="assets/art/vanilla-sit.webp?v=27719fc1f-20261213191438" alt="Vanilla the painter's helper" draggable="false">
         </div>
         <h1 id="stage-label" class="stage-label">Stage 1 of 24</h1>
       </div>
@@ -43,9 +43,28 @@
     </aside>
     <main class="play" id="play">
       <div class="board" id="board">
-        <div id="columns" class="columns"></div>
+        <div id="wall" class="wall">
+          <div id="spots" class="spots"></div>
+        </div>
       </div>
       <div id="shelves" class="shelves"></div>
+      <button id="check-btn" class="check-btn" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Check</span>
+      </button>
+      <div id="picture" class="picture" hidden>
+        <div class="easel">
+          <div id="canvas-frame" class="canvas-frame" role="img" aria-label="Painting">
+            <img id="picture-grey" class="picture-grey" alt="" draggable="false">
+            <img id="picture-colour" class="picture-colour" alt="" draggable="false">
+          </div>
+          <div class="easel-leg" aria-hidden="true"></div>
+        </div>
+        <button id="next-btn" class="next-btn" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Next</span>
+        </button>
+      </div>
     </main>
   </div>
 
@@ -59,7 +78,7 @@
   <div id="art-show" class="art-show" hidden>
     <h2>Vanilla's art show</h2>
     <div class="vanilla-wrap show-vanilla">
-      <img id="show-vanilla" class="vanilla-img" src="assets/art/vanilla-cheer.webp?v=f66d50612-20261213164028" alt="Vanilla cheering" draggable="false">
+      <img id="show-vanilla" class="vanilla-img" src="assets/art/vanilla-cheer.webp?v=27719fc1f-20261213191438" alt="Vanilla cheering" draggable="false">
     </div>
     <div id="frames" class="frames"></div>
     <button id="play-again" class="play-again" type="button">
@@ -68,8 +87,8 @@
     </button>
   </div>
 
-  <script src="./tap-zoom-guard.js?v=f66d50612-20261213164028"></script>
-  <script src="./audio-wake.js?v=f66d50612-20261213164028"></script>
-  <script type="module" src="./js/app.js?v=f66d50612-20261213164028"></script>
+  <script src="./tap-zoom-guard.js?v=27719fc1f-20261213191438"></script>
+  <script src="./audio-wake.js?v=27719fc1f-20261213191438"></script>
+  <script type="module" src="./js/app.js?v=27719fc1f-20261213191438"></script>
 </body>
 </html>

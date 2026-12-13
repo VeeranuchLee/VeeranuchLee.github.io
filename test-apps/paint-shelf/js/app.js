@@ -1,43 +1,40 @@
-/* Paint Shelf. Tap a jar then a spot, or drag the jar. A miss only slides home. */
+/* Paint Shelf. A blank shelf, then Check.
+   Tap a pot then a spot, or drag. Correct pots lock. Wrong ones leave a blob. */
 
-import { colourName, isHex } from "./stages.js?v=f66d50612-20261213164028";
+import { colourName } from "./stages.js?v=27719fc1f-20261213191438";
 import {
   SAVE_KEY,
   STAGE_COUNT,
+  checkShelf,
   createProgress,
   createSession,
-  placeJar as logicPlace,
+  placePot,
   playAgain as logicAgain,
+  publicState,
   resetProgress,
-} from "./game.js?v=f66d50612-20261213164028";
+} from "./game.js?v=27719fc1f-20261213191438";
 import {
   attachWake,
   isSoundOn,
+  playBoop,
   playBox,
+  playChime,
   playGrand,
   playPick,
   playPlace,
-  playStage,
   playWrong,
   setSoundOn,
   unlock,
-} from "./sound.js?v=f66d50612-20261213164028";
+} from "./sound.js?v=27719fc1f-20261213191438";
 
 const TAP_PX = 8;
 const HIT_SCALE = 1.3;
-
-/* The eight reward cards are watercolour paintings by Grok Imagine (see
-   assets/art/PROVENANCE.md), shown as pictures so they match the painted studio.
-   An earlier version drew them in code; the independent art review found those
-   looked like flat digital doodles beside the painted art. */
-const PAINTINGS = ["Rainbow", "Sun", "Flower", "Fish", "House", "Tree", "Star", "Heart"].map((name) => ({
-  name,
-  svg: '<img class="painting-img" src="assets/art/painting-' + name.toLowerCase() + '.webp" alt="" draggable="false">',
+const PAINTINGS = ["rainbow", "sun", "flower", "fish", "house", "tree", "star", "heart"].map((id) => ({
+  id,
+  name: id.charAt(0).toUpperCase() + id.slice(1),
+  src: "assets/art/painting-" + id + ".webp",
 }));
-
-function paintingCopy(html) {
-  return html;
-}
+const SPARK_COLOURS = ["#fffdf8", "#ffe56b", "#ffffff", "#e7ffe8", "#fff4c4"];
 
 let progress = createProgress(null);
 let session = createSession(progress);
@@ -49,8 +46,19 @@ let cheerOk = true;
 let idleTimer = 0;
 let gearTimer = 0;
 let gearPointer = null;
-let freshIndex = -1;
 let soundTimers = [];
+let celebrating = false;
+let resolving = false;
+let coverLabel = 0;
+let waitTimer = 0;
+let waitToken = 0;
+let finaleGen = 0;
+let finaleTimers = [];
+let checkWasShown = false;
+/* While a finished painting is still on the easel, the path keeps the new
+   gift wrapped. The card opens when the picture lands on its box. */
+let pathLimit = null;
+let holdGrand = false;
 
 function $(id) {
   return document.getElementById(id);
@@ -83,6 +91,7 @@ function save() {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       stage: progress.stage,
       openedBoxes: progress.openedBoxes,
+      paintedThirds: progress.paintedThirds,
       grandOpen: progress.grandOpen,
       finished: progress.finished,
       soundOn: isSoundOn(),
@@ -128,30 +137,12 @@ function stopCheer() {
   clearTimeout(cheerTimer);
   clearPendingSounds();
   setVanilla(false);
-  const layer = $("confetti");
-  if (layer) layer.textContent = "";
 }
 
-function paintColour(el, colour) {
-  if (isHex(colour)) el.style.backgroundColor = colour;
+function paintingHTML(item) {
+  return '<img class="painting-img" src="' + item.src + '" alt="" draggable="false">';
 }
 
-function plusMark() {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 16 16");
-  svg.setAttribute("class", "plus");
-  svg.setAttribute("aria-hidden", "true");
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", "M6.1 1.1h3.8V6h4.9v3.8H9.9v4.9H6.1V9.8H1.2V6h4.9z");
-  path.setAttribute("fill", "#fffaf2");
-  path.setAttribute("stroke", "#5a3b2e");
-  path.setAttribute("stroke-width", "1.15");
-  path.setAttribute("stroke-linejoin", "round");
-  svg.appendChild(path);
-  return svg;
-}
-
-/* Faint jar outline so an empty spot reads as "a jar goes here". */
 function jarSilhouette() {
   const wrap = document.createElement("div");
   wrap.className = "spot-ghost";
@@ -159,33 +150,14 @@ function jarSilhouette() {
   return wrap;
 }
 
-function makeSplat(spot) {
+function makePot(index, colour, locked) {
   const el = document.createElement("div");
-  el.className = "splat" + (spot.mix ? " mix" : "");
-  el.setAttribute("role", "img");
-  if (spot.mix) {
-    el.setAttribute("aria-label", colourName(spot.mix[0]) + " and " + colourName(spot.mix[1]));
-    const left = document.createElement("span");
-    const right = document.createElement("span");
-    left.className = "blob";
-    right.className = "blob";
-    paintColour(left, spot.mix[0]);
-    paintColour(right, spot.mix[1]);
-    el.append(left, plusMark(), right);
-  } else {
-    paintColour(el, spot.colour);
-    el.setAttribute("aria-label", colourName(spot.colour) + " paint");
-  }
-  return el;
-}
-
-function makeJar(index, colour, locked) {
-  const el = document.createElement("div");
-  el.className = "jar" + (locked ? " is-locked" : "") + (index === freshIndex ? " is-fresh" : "");
+  el.className = "jar" + (locked ? " is-locked" : "");
   el.dataset.index = String(index);
+  el.dataset.colour = colour;
   if (locked) {
     el.setAttribute("role", "img");
-    el.setAttribute("aria-label", colourName(colour) + " paint, home");
+    el.setAttribute("aria-label", colourName(colour) + " paint, stays");
   } else {
     el.setAttribute("role", "button");
     el.tabIndex = 0;
@@ -193,13 +165,25 @@ function makeJar(index, colour, locked) {
   }
   const paint = document.createElement("div");
   paint.className = "jar-paint";
-  paintColour(paint, colour);
+  paint.style.backgroundColor = colour;
   const glass = document.createElement("img");
   glass.className = "jar-glass";
   glass.alt = "";
   glass.draggable = false;
   glass.src = "assets/art/jar.webp";
   el.append(paint, glass);
+  return el;
+}
+
+function makeBlob(colour, index, turn) {
+  const el = document.createElement("span");
+  el.className = "blob-mark";
+  el.style.backgroundColor = colour;
+  el.style.zIndex = String(index + 1);
+  el.style.left = (12 + (index % 3) * 9) + "%";
+  el.style.bottom = ((index % 4) * 7) + "%";
+  const rot = Number.isFinite(turn) ? turn : ((index * 29) % 31) - 15;
+  el.style.transform = "rotate(" + rot + "deg)";
   return el;
 }
 
@@ -216,19 +200,21 @@ function renderPath(openedFrom) {
   svg.setAttribute("class", "path-line");
   svg.setAttribute("aria-hidden", "true");
   list.appendChild(svg);
-  const next = progress.openedBoxes;
+  const shownBoxes = pathLimit == null ? progress.openedBoxes : pathLimit;
+  const grandShown = !!(progress.grandOpen && !holdGrand);
+  const next = shownBoxes;
   for (let i = 0; i < PAINTINGS.length; i += 1) {
-    const open = i < progress.openedBoxes;
+    const open = i < shownBoxes;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "path-box" + (open ? " is-open" : " is-closed");
     if (!open && i === next) btn.classList.add("is-next");
     btn.dataset.box = String(i);
-    const justOpened = open && openedFrom != null && i >= openedFrom && i < progress.openedBoxes;
+    const justOpened = open && openedFrom != null && i >= openedFrom && i < shownBoxes;
     if (justOpened) btn.classList.add("is-opening");
     if (open) {
       btn.setAttribute("aria-label", PAINTINGS[i].name);
-      btn.innerHTML = paintingCopy(PAINTINGS[i].svg);
+      btn.innerHTML = paintingHTML(PAINTINGS[i]);
     } else {
       btn.setAttribute("aria-label", "Closed reward");
       btn.innerHTML = '<img src="assets/art/gift-small.webp" alt="" draggable="false">';
@@ -238,10 +224,10 @@ function renderPath(openedFrom) {
   }
   const grand = document.createElement("button");
   grand.type = "button";
-  grand.className = "path-box grand" + (progress.grandOpen ? " is-open" : " is-closed");
-  if (!progress.grandOpen && next >= PAINTINGS.length) grand.classList.add("is-next");
+  grand.className = "path-box grand" + (grandShown ? " is-open" : " is-closed");
+  if (!grandShown && next >= PAINTINGS.length) grand.classList.add("is-next");
   grand.dataset.box = "grand";
-  grand.setAttribute("aria-label", progress.grandOpen ? "Vanilla's art show" : "Grand prize");
+  grand.setAttribute("aria-label", grandShown ? "Vanilla's art show" : "Grand prize");
   grand.innerHTML = '<img src="assets/art/gift-grand.webp" alt="" draggable="false">';
   list.appendChild(grand);
   layoutRewardPath();
@@ -349,8 +335,8 @@ function layoutRewardPath() {
   paintCurve(svg, points, w, h);
 }
 
-/* Piece size for the worst case on this screen: 6 columns and two shelf rows.
-   Portrait phones wrap to two rows of three. A later pass only shrinks. */
+/* Worst case reserved here: 6 pots, two faded history rows, the blob wall,
+   the check button. A later pass only shrinks. */
 function fitStage() {
   const root = document.documentElement;
   const vw = window.innerWidth;
@@ -370,31 +356,19 @@ function fitStage() {
   const rewardH = landscape ? 0 : (88 + vanilla + (phone ? 64 : 96));
   const playW = Math.max(160, vw - panel - playPadX);
   const playH = Math.max(160, vh - rewardH - playPadY);
-  const comfort = phone ? 12 : (vh >= 980 ? 80 : (landscape ? 52 : 40));
+  const comfort = phone ? 16 : (vh >= 980 ? 64 : (landscape ? 28 : 24));
   const budget = playH - comfort;
-  const colRows = phone ? 2 : 1;
-  const cols = phone ? 3 : 6;
-  const shelfRows = 2;
-  const colGap = phone ? 4 : 8;
-  const rowGap = phone ? 6 : 0;
-  const sectionGap = phone ? 6 : 12;
-  const shelfGap = phone ? 4 : 8;
+  const cols = 6;
   const gapX = phone ? 8 : 10;
-  const stand = Math.max(8, plank - 5);
-  const fixed = chrome
-    + colRows * colGap
-    + Math.max(0, colRows - 1) * rowGap
-    + sectionGap
-    + shelfRows * stand
-    + Math.max(0, shelfRows - 1) * shelfGap;
-  const jarFactor = 1.12;
-  const coeff = colRows * (1 + jarFactor) + shelfRows * jarFactor;
+  const fixed = chrome + 76 + (phone ? 18 : 28) + plank;
+  const coeff = 0.68 + 0.46 + 1.12 + 1.12;
   let piece = Math.floor((budget - fixed) / coeff);
-  const widthLimit = Math.floor((playW - chrome - gapX * (cols - 1) - 12) / cols);
-  piece = Math.min(piece, widthLimit);
-  if (phone) piece = Math.max(44, Math.min(piece, 62));
-  else piece = Math.max(72, Math.min(piece, 210));
-  if (!phone && widthLimit < piece) piece = widthLimit;
+  const widthLimit = Math.floor((playW - chrome - gapX * (cols - 1) - 8) / cols);
+  if (Number.isFinite(widthLimit)) piece = Math.min(piece, widthLimit);
+  if (phone) piece = Math.max(44, Math.min(piece, 64));
+  else piece = Math.max(72, Math.min(piece, 168));
+  if (!phone && vh <= 820) piece = Math.min(piece, 132);
+  if (widthLimit < piece) piece = Math.max(40, widthLimit);
   root.style.setProperty("--panel", (panel || 260) + "px");
   root.style.setProperty("--vanilla", vanilla + "px");
   root.style.setProperty("--plank", plank + "px");
@@ -404,19 +378,9 @@ function fitStage() {
 }
 
 function applyPiece(piece) {
-  const phone = window.innerWidth <= 680;
-  const jar = Math.round(piece);
-  const jarH = Math.round(piece * 1.12);
-  const splat = jar;
-  let mix = Math.round((splat + Math.min(20, splat * 0.18)) / 2);
-  if (phone) mix = Math.max(30, mix);
-  else if (splat >= 88) mix = Math.max(56, mix);
-  if (mix > splat - 8) mix = Math.max(28, splat - 8);
   const root = document.documentElement;
-  root.style.setProperty("--jar", jar + "px");
-  root.style.setProperty("--jar-h", jarH + "px");
-  root.style.setProperty("--splat", splat + "px");
-  root.style.setProperty("--mix", mix + "px");
+  root.style.setProperty("--jar", Math.round(piece) + "px");
+  root.style.setProperty("--jar-h", Math.round(piece * 1.12) + "px");
 }
 
 function playOverflows() {
@@ -425,10 +389,18 @@ function playOverflows() {
   const style = getComputedStyle(play);
   const pad = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
   let total = pad;
+  let counted = 0;
   const kids = play.children;
+  for (let i = 0; i < kids.length; i += 1) {
+    const kid = kids[i];
+    if (kid.hidden || kid.classList.contains("picture")) continue;
+    const pos = getComputedStyle(kid).position;
+    if (pos === "absolute" || pos === "fixed") continue;
+    total += kid.offsetHeight;
+    counted += 1;
+  }
   const gap = parseFloat(style.rowGap || style.gap) || 0;
-  for (let i = 0; i < kids.length; i += 1) total += kids[i].offsetHeight;
-  if (kids.length > 1) total += gap * (kids.length - 1);
+  if (counted > 1) total += gap * (counted - 1);
   return total > play.clientHeight + 1;
 }
 
@@ -437,8 +409,8 @@ function settleFit() {
   if (!play) return;
   let piece = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--jar")) || 80;
   let guard = 0;
-  while (playOverflows() && piece > 42 && guard < 6) {
-    piece = Math.floor(piece * 0.94);
+  while (playOverflows() && piece > 40 && guard < 8) {
+    piece = Math.floor(piece * 0.92);
     applyPiece(piece);
     guard += 1;
   }
@@ -456,135 +428,311 @@ function addSparks(btn) {
   }
 }
 
+function addSparkles(spot) {
+  if (reduceMotion()) return;
+  for (let i = 0; i < 5; i += 1) {
+    const spark = document.createElement("span");
+    spark.className = "spark";
+    spark.style.background = SPARK_COLOURS[i];
+    spark.style.left = (18 + ((i * 17) % 64)) + "%";
+    spark.style.top = (10 + ((i * 23) % 36)) + "%";
+    spot.appendChild(spark);
+  }
+}
+
+function shelfFull() {
+  const n = session.secret.length;
+  for (let i = 0; i < n; i += 1) {
+    if (!session.pots.some((pot) => pot.at === i)) return false;
+  }
+  return n > 0;
+}
+
+function makeColumn(index, fresh) {
+  const column = document.createElement("div");
+  column.className = "column";
+
+  const history = document.createElement("div");
+  history.className = "history-stack";
+  history.setAttribute("aria-hidden", "true");
+  session.history.forEach((row, rowIndex) => {
+    const entry = row[index];
+    const cell = document.createElement("div");
+    cell.className = "history-cell" + (entry && entry.correct ? " is-correct" : "");
+    if (rowIndex === session.history.length - 1) cell.classList.add("is-newest");
+    if (entry) {
+      const pot = document.createElement("span");
+      pot.className = "history-pot";
+      pot.style.backgroundColor = entry.colour;
+      const plank = document.createElement("span");
+      plank.className = "history-plank";
+      pot.appendChild(plank);
+      cell.appendChild(pot);
+    }
+    history.appendChild(cell);
+  });
+
+  const band = document.createElement("div");
+  band.className = "blob-band";
+  band.setAttribute("aria-hidden", "true");
+  const colours = session.blobs[index] || [];
+  const turns = session.blobTurns[index] || [];
+  colours.forEach((colour, blobIndex) => {
+    band.appendChild(makeBlob(colour, blobIndex, turns[blobIndex]));
+  });
+
+  const potIndex = session.pots.findIndex((pot) => pot.at === index);
+  const spot = document.createElement("div");
+  spot.className = "spot";
+  spot.dataset.index = String(index);
+  const plank = document.createElement("div");
+  plank.className = "plank";
+  spot.appendChild(plank);
+  if (potIndex >= 0) {
+    const pot = session.pots[potIndex];
+    spot.classList.add("is-filled");
+    if (pot.locked) spot.classList.add("is-correct");
+    const jar = makePot(potIndex, pot.colour, pot.locked);
+    if (potIndex === fresh) jar.classList.add("is-fresh");
+    spot.appendChild(jar);
+  } else {
+    spot.setAttribute("role", "button");
+    spot.tabIndex = 0;
+    spot.setAttribute("aria-label", "Empty shelf spot");
+    if (session.hint && session.hint.spotIndex === index) spot.classList.add("is-hint");
+    spot.appendChild(jarSilhouette());
+  }
+  column.append(history, band, spot);
+  return column;
+}
+
 function render(flags) {
-  freshIndex = flags && flags.fresh != null ? flags.fresh : -1;
   const openedFrom = flags && flags.openedFrom != null ? flags.openedFrom : null;
+  const enter = !!(flags && flags.enter);
+  const fresh = flags && flags.fresh != null ? flags.fresh : -1;
   fitStage();
-  $("stage-label").textContent = "Stage " + progress.stage + " of " + STAGE_COUNT;
+  const labelStage = coverLabel || progress.stage;
+  $("stage-label").textContent = "Stage " + labelStage + " of " + STAGE_COUNT;
   setVanilla(cheering);
   renderPath(openedFrom);
 
-  const columns = $("columns");
-  columns.textContent = "";
-  session.spots.forEach((spot, index) => {
-    const column = document.createElement("div");
-    column.className = "column";
-    const home = document.createElement("div");
-    home.className = "spot";
-    home.dataset.index = String(index);
-    const jarIndex = session.jars.findIndex((jar) => jar.placedAt === index);
-    if (jarIndex >= 0) {
-      home.classList.add("is-filled");
-      home.appendChild(makeJar(jarIndex, session.jars[jarIndex].colour, true));
-    } else {
-      home.setAttribute("role", "button");
-      home.tabIndex = 0;
-      home.setAttribute("aria-label", "Empty shelf spot");
-      home.appendChild(jarSilhouette());
-    }
-    column.append(makeSplat(spot), home);
-    columns.appendChild(column);
-  });
+  const spots = $("spots");
+  spots.textContent = "";
+  spots.classList.toggle("is-entering", enter && !reduceMotion());
+  for (let i = 0; i < session.secret.length; i += 1) spots.appendChild(makeColumn(i, fresh));
 
   const shelves = $("shelves");
   shelves.textContent = "";
-  const loose = [];
-  session.jars.forEach((jar, index) => {
-    if (jar.placedAt === null) loose.push(index);
+  const shelf = document.createElement("div");
+  shelf.className = "shelf";
+  let any = false;
+  session.pots.forEach((pot, index) => {
+    if (pot.at !== null) return;
+    any = true;
+    const jar = makePot(index, pot.colour, false);
+    if (session.hint && session.hint.potIndex === index) jar.classList.add("is-hint");
+    if (index === fresh) jar.classList.add("is-fresh");
+    shelf.appendChild(jar);
   });
-  const mid = loose.length > 4 ? Math.ceil(loose.length / 2) : loose.length;
-  [loose.slice(0, mid), loose.slice(mid)].forEach((row) => {
-    if (!row.length) return;
-    const shelf = document.createElement("div");
-    shelf.className = "shelf";
-    row.forEach((index) => shelf.appendChild(makeJar(index, session.jars[index].colour, false)));
-    shelves.appendChild(shelf);
-  });
+  if (any) shelves.appendChild(shelf);
+
+  const showCheck = shelfFull() && !resolving && !celebrating;
+  const btn = $("check-btn");
+  btn.hidden = !showCheck;
+  if (showCheck && !checkWasShown) say("Ready to check");
+  checkWasShown = showCheck;
 
   const root = document.querySelector(".app");
   if (root) root.classList.toggle("is-holding", heldIndex !== null);
   if (heldIndex !== null) {
     const held = document.querySelector('.jar[data-index="' + heldIndex + '"]');
-    if (held) held.classList.add("is-held");
+    if (held && !held.classList.contains("is-locked")) held.classList.add("is-held");
   }
-  freshIndex = -1;
   settleFit();
   layoutRewardPath();
 }
 
-function confetti(colours) {
-  if (reduceMotion()) return;
+function showFeedback(result) {
+  let correctCount = 0;
+  result.judged.forEach((entry) => {
+    const spot = document.querySelector('#spots .spot[data-index="' + entry.spotIndex + '"]');
+    if (!spot) return;
+    if (entry.correct) {
+      spot.classList.add("is-correct");
+      const pot = spot.querySelector(".jar");
+      if (pot) pot.classList.add("is-locked");
+      addSparkles(spot);
+      const step = correctCount;
+      correctCount += 1;
+      laterSound(() => playPlace(step), step * 90);
+    } else {
+      const band = spot.parentElement ? spot.parentElement.querySelector(".blob-band") : null;
+      const turns = session.blobTurns[entry.spotIndex] || [];
+      if (band) {
+        while (band.children.length >= 5) band.removeChild(band.firstChild);
+        band.appendChild(makeBlob(entry.colour, band.children.length, turns[turns.length - 1]));
+      }
+      laterSound(() => playBoop(), entry.spotIndex * 70);
+    }
+  });
+}
+
+function wavePath(level) {
+  if (level <= 0.001) return "M0,0 L1,0 L1,1 L0,1 Z";
+  if (level >= 0.999) return "M0,1 L1,1 L1,1 L0,1 Z";
+  const amp = Math.min(0.045, level, 1 - level);
+  const y = level;
+  // Two whole cubic segments (three coordinate pairs each). A stray fourth pair
+  // made the path invalid, and WebKit drew only the wavy band, not the area below.
+  return "M0," + (y + amp * 0.35)
+    + " C0.16," + (y - amp)
+    + " 0.30," + (y + amp)
+    + " 0.48," + (y - amp * 0.15)
+    + " C0.64," + (y + amp * 0.7)
+    + " 0.82," + (y - amp)
+    + " 1," + (y + amp * 0.2)
+    + " L1,1 L0,1 Z";
+}
+
+/* WebKit does not apply an SVG <mask> referenced by url(#id) to an HTML <img>
+   (only a thin strip showed), so the wave is drawn as a data-URL SVG mask image,
+   which Safari and Chrome both honour. */
+function setReveal(colour, level) {
+  const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'>"
+    + "<path fill='white' d='" + wavePath(level) + "'/></svg>";
+  const url = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  colour.style.webkitMaskImage = url;
+  colour.style.maskImage = url;
+}
+
+function startReveal(third) {
+  const colour = $("picture-colour");
+  if (!colour) return;
+  const startLevel = 1 - (third - 1) / 3;
+  const endLevel = 1 - third / 3;
+  const gen = finaleGen;
+  setReveal(colour, reduceMotion() ? endLevel : startLevel);
+  if (reduceMotion()) {
+    colour.style.transition = "none";
+    colour.style.opacity = "0";
+    requestAnimationFrame(() => {
+      if (gen !== finaleGen) return;
+      colour.style.transition = "opacity 420ms linear";
+      colour.style.opacity = "1";
+    });
+    return;
+  }
+  colour.style.transition = "";
+  colour.style.opacity = "1";
+  const t0 = performance.now();
+  function frame(now) {
+    if (gen !== finaleGen) return;
+    const p = Math.min(1, (now - t0) / 1200);
+    const eased = 1 - Math.pow(1 - p, 3);
+    setReveal(colour, startLevel + (endLevel - startLevel) * eased);
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function sizeFrame() {
+  const play = $("play");
+  const frame = $("canvas-frame");
+  if (!play || !frame) return;
+  const room = Math.max(120, play.clientHeight - 96);
+  const side = Math.round(Math.min(play.clientHeight * 0.6, room, play.clientWidth * 0.86));
+  frame.style.width = side + "px";
+  frame.style.height = side + "px";
+}
+
+function grabPotRects() {
+  const rects = [];
+  document.querySelectorAll("#spots .jar").forEach((jar) => {
+    const rect = jar.getBoundingClientRect();
+    if (rect.width < 1) return;
+    rects.push({
+      colour: jar.dataset.colour || "#d83a3a",
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    });
+  });
+  return rects;
+}
+
+function flyDrops(rects) {
+  if (reduceMotion() || !rects || !rects.length) return;
+  const frame = $("canvas-frame");
   const layer = $("confetti");
-  layer.querySelectorAll(".confetti-dot").forEach((node) => node.remove());
-  const palette = (colours && colours.length ? colours : ["#d83a3a", "#ffe14a", "#2f6fe0"]).slice();
-  for (let i = 0; i < 16; i += 1) {
-    const dot = document.createElement("span");
-    dot.className = "confetti-dot";
-    dot.style.background = palette[i % palette.length];
-    dot.style.left = (12 + ((i * 37) % 76)) + "%";
-    dot.style.top = (28 + ((i * 13) % 40)) + "%";
-    dot.style.animationDelay = (i * 18) + "ms";
-    layer.appendChild(dot);
+  if (!frame || !layer) return;
+  const target = frame.getBoundingClientRect();
+  const tx = target.left + target.width / 2;
+  const ty = target.top + target.height / 2;
+  rects.forEach((item, i) => {
+    const drop = document.createElement("span");
+    drop.className = "paint-drop";
+    drop.style.background = item.colour;
+    drop.style.left = (item.x - 9) + "px";
+    drop.style.top = (item.y - 8) + "px";
+    const dx = tx - item.x;
+    const dy = ty - item.y;
+    drop.style.setProperty("--dx", dx + "px");
+    drop.style.setProperty("--dy", dy + "px");
+    drop.style.setProperty("--mx", (dx * 0.45) + "px");
+    drop.style.setProperty("--my", (dy * 0.35 - 70 - (i % 3) * 16) + "px");
+    const dur = Math.min(600, 320 + i * 40);
+    drop.style.animationDuration = dur + "ms";
+    drop.style.animationDelay = (i * 70) + "ms";
+    layer.appendChild(drop);
+    setTimeout(() => drop.remove(), i * 70 + dur + 80);
+  });
+}
+
+function arm(ms, fn) {
+  const gen = finaleGen;
+  const id = setTimeout(() => {
+    if (gen !== finaleGen) return;
+    fn();
+  }, ms);
+  finaleTimers.push(id);
+  return id;
+}
+
+function cancelWait() {
+  waitToken += 1;
+  if (waitTimer) clearTimeout(waitTimer);
+  waitTimer = 0;
+  resolving = false;
+}
+
+function cancelFinale() {
+  finaleGen += 1;
+  finaleTimers.forEach(clearTimeout);
+  finaleTimers = [];
+  cancelWait();
+  celebrating = false;
+  coverLabel = 0;
+  pathLimit = null;
+  holdGrand = false;
+  const pic = $("picture");
+  if (pic) pic.hidden = true;
+  const next = $("next-btn");
+  if (next) next.hidden = true;
+  const frame = $("canvas-frame");
+  if (frame) {
+    frame.style.visibility = "";
+    frame.style.transform = "";
+    if (typeof frame.getAnimations === "function") {
+      frame.getAnimations().forEach((anim) => anim.cancel());
+    }
+    frame.classList.remove("is-gold");
   }
-  setTimeout(() => {
-    layer.querySelectorAll(".confetti-dot").forEach((node) => node.remove());
-  }, 900);
-}
-
-function splatPoint(spotIndex) {
-  const spot = document.querySelector('#columns .spot[data-index="' + spotIndex + '"]');
-  const splat = spot && spot.parentElement ? spot.parentElement.querySelector(".splat") : null;
-  if (!splat) return null;
-  const rect = splat.getBoundingClientRect();
-  if (rect.width < 1) return null;
-  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-}
-
-function makeSpark(colour) {
-  const spark = document.createElement("span");
-  spark.className = "spark";
-  spark.style.background = colour;
-  return spark;
-}
-
-const SPARK_COLOURS = ["#fffdf8", "#ffe56b", "#ffffff", "#ffd0e0", "#c6ecff", "#ffe9a8"];
-
-function burst(point) {
-  if (!point || reduceMotion()) return;
+  const colour = $("picture-colour");
+  if (colour) {
+    colour.style.opacity = "";
+    colour.style.transition = "";
+  }
   const layer = $("confetti");
-  const nodes = [];
-  for (let i = 0; i < 6; i += 1) {
-    const spark = makeSpark(SPARK_COLOURS[i % SPARK_COLOURS.length]);
-    const angle = (Math.PI * 2 * i) / 6;
-    const radius = 16 + (i % 2) * 12;
-    spark.style.left = (point.x + Math.cos(angle) * radius - 4) + "px";
-    spark.style.top = (point.y + Math.sin(angle) * radius - 4) + "px";
-    layer.appendChild(spark);
-    nodes.push(spark);
-  }
-  setTimeout(() => nodes.forEach((node) => node.remove()), 560);
-}
-
-function burstOn(spotIndex) {
-  if (reduceMotion()) return false;
-  const spot = document.querySelector('#columns .spot[data-index="' + spotIndex + '"]');
-  const column = spot && spot.parentElement;
-  const splat = column && column.querySelector(".splat");
-  if (!column || !splat) return false;
-  const nodes = [];
-  const cx = splat.offsetLeft + splat.offsetWidth / 2;
-  const cy = splat.offsetTop + splat.offsetHeight / 2;
-  for (let i = 0; i < 6; i += 1) {
-    const spark = makeSpark(SPARK_COLOURS[i % SPARK_COLOURS.length]);
-    const angle = (Math.PI * 2 * i) / 6;
-    const radius = 16 + (i % 2) * 12;
-    spark.style.left = (cx + Math.cos(angle) * radius - 4) + "px";
-    spark.style.top = (cy + Math.sin(angle) * radius - 4) + "px";
-    column.appendChild(spark);
-    nodes.push(spark);
-  }
-  setTimeout(() => nodes.forEach((node) => node.remove()), 560);
-  return true;
+  if (layer) layer.textContent = "";
 }
 
 function showArtShow() {
@@ -596,7 +744,7 @@ function showArtShow() {
     btn.className = "frame";
     btn.dataset.painting = String(index);
     btn.setAttribute("aria-label", item.name);
-    btn.innerHTML = paintingCopy(item.svg);
+    btn.innerHTML = paintingHTML(item);
     host.appendChild(btn);
   });
   const img = $("show-vanilla");
@@ -612,8 +760,144 @@ function hideArtShow() {
 function openLightbox(index) {
   const item = PAINTINGS[index];
   if (!item) return;
-  $("lightbox-card").innerHTML = paintingCopy(item.svg);
+  $("lightbox-card").innerHTML = paintingHTML(item);
   $("lightbox").hidden = false;
+}
+
+function continuePlay() {
+  if (!celebrating) return;
+  const finished = progress.finished;
+  cancelFinale();
+  if (finished) showArtShow();
+  render();
+  save();
+  pokeIdle();
+  if (!finished) say("Stage " + progress.stage + " of " + STAGE_COUNT);
+}
+
+function landPainting(result) {
+  if (result.landed || !celebrating) return;
+  result.landed = true;
+  pathLimit = null;
+  holdGrand = false;
+  const frame = $("canvas-frame");
+  if (frame) frame.style.visibility = "hidden";
+  render({ openedFrom: result.boxOpened ? result.boxesBefore : null });
+  if (result.boxOpened) playBox();
+  if (result.grandOpened) {
+    playGrand();
+    cancelFinale();
+    showArtShow();
+    save();
+    say("Vanilla's art show");
+    return;
+  }
+  showNext();
+}
+
+function flyFrame(result) {
+  const frame = $("canvas-frame");
+  const box = document.querySelector('.path-box[data-box="' + result.paintingIndex + '"]');
+  if (reduceMotion() || !frame || !box) {
+    landPainting(result);
+    return;
+  }
+  const from = frame.getBoundingClientRect();
+  const to = box.getBoundingClientRect();
+  const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+  const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+  const anim = frame.animate([
+    { transform: "translate(0px, 0px) scale(1)" },
+    { transform: "translate(" + dx + "px, " + dy + "px) scale(0.18)" },
+  ], { duration: 700, easing: "ease-in", fill: "forwards" });
+  anim.onfinish = () => landPainting(result);
+  arm(780, () => landPainting(result));
+}
+
+function showNext() {
+  if (!celebrating) return;
+  const next = $("next-btn");
+  next.hidden = false;
+  arm(2500, continuePlay);
+}
+
+function afterReveal(result) {
+  if (!celebrating) return;
+  if (result.paintedThirds < 3) {
+    showNext();
+    return;
+  }
+  const frame = $("canvas-frame");
+  if (frame) frame.classList.add("is-gold");
+  arm(reduceMotion() ? 200 : 560, () => flyFrame(result));
+}
+
+function openPicture(result, rects) {
+  if (!celebrating) return;
+  const item = PAINTINGS[result.paintingIndex];
+  if (!item) {
+    continuePlay();
+    return;
+  }
+  const grey = $("picture-grey");
+  const colour = $("picture-colour");
+  const frame = $("canvas-frame");
+  grey.src = item.src;
+  colour.src = item.src;
+  colour.alt = item.name;
+  frame.setAttribute("aria-label", item.name);
+  frame.style.visibility = "";
+  frame.style.transform = "";
+  frame.classList.remove("is-gold");
+  $("next-btn").hidden = true;
+  $("picture").hidden = false;
+  sizeFrame();
+  startReveal(result.paintedThirds);
+  render();
+  flyDrops(rects);
+  playChime();
+  say(item.name);
+  arm(reduceMotion() ? 480 : 1200, () => afterReveal(result));
+}
+
+function onCheck() {
+  if (celebrating || resolving) return;
+  const boxesBefore = progress.openedBoxes;
+  const result = checkShelf(progress, session);
+  if (!result.ok) {
+    say("Fill every spot");
+    return;
+  }
+  result.boxesBefore = boxesBefore;
+  releaseHold(false);
+  pointer = null;
+  resolving = true;
+  $("check-btn").hidden = true;
+  checkWasShown = false;
+  showFeedback(result);
+  if (result.allCorrect) {
+    const rects = grabPotRects();
+    celebrating = true;
+    pathLimit = result.boxOpened ? boxesBefore : null;
+    holdGrand = !!result.grandOpened;
+    coverLabel = result.finishedStage;
+    if (!result.grandOpened) session = createSession(progress);
+    save();
+    startCheer();
+    say("The paint is ready");
+    arm(reduceMotion() ? 280 : 650, () => openPicture(result, rects));
+    return;
+  }
+  const token = waitToken;
+  waitTimer = setTimeout(() => {
+    if (token !== waitToken) return;
+    waitTimer = 0;
+    resolving = false;
+    render({ enter: true });
+    save();
+    say("A new shelf");
+    pokeIdle();
+  }, 900);
 }
 
 function releaseHold(keepTransform) {
@@ -633,7 +917,7 @@ function beginHold(index) {
   const already = heldIndex === index;
   if (!already) releaseHold(false);
   heldIndex = index;
-  const el = document.querySelector('.jar[data-index="' + index + '"]');
+  const el = document.querySelector('.jar[data-index="' + index + '"]:not(.is-locked)');
   const root = document.querySelector(".app");
   if (root) root.classList.add("is-holding");
   if (el) {
@@ -642,38 +926,21 @@ function beginHold(index) {
       el.style.transform = "";
     }
     el.classList.add("is-held");
-    el.classList.remove("is-bob");
+    el.classList.remove("is-bob", "is-hint");
   }
   if (!already) {
     playPick();
-    const jar = session.jars[index];
-    say(jar ? "Picked up " + colourName(jar.colour) : "Picked up");
+    const pot = session.pots[index];
+    say(pot ? "Picked up " + colourName(pot.colour) : "Picked up");
   }
   return el;
 }
 
-function shake(el) {
-  if (!el) return;
-  el.classList.remove("is-shake");
-  void el.offsetWidth;
-  el.classList.add("is-shake");
-  const clear = () => el.classList.remove("is-shake");
-  el.addEventListener("animationend", clear, { once: true });
-  setTimeout(clear, 420);
-}
-
-function park(el) {
-  if (!el || reduceMotion() || el.style.transform) return;
-  el.style.transition = "none";
-  el.style.transform = "translateY(-14px) scale(1.12)";
-}
-
-function settleBack(el, doShake) {
+function settleBack(el) {
   if (!el) return;
   if (reduceMotion()) {
     el.style.transition = "";
     el.style.transform = "";
-    if (doShake) shake(el);
     return;
   }
   el.style.transition = "none";
@@ -685,7 +952,6 @@ function settleBack(el, doShake) {
     if (pointer && pointer.el === el) return;
     el.style.transition = "";
     el.style.transform = "";
-    if (doShake) shake(el);
   };
   el.style.transition = "transform 280ms ease";
   el.style.transform = "translate(0px, 0px) scale(1)";
@@ -695,71 +961,25 @@ function settleBack(el, doShake) {
   setTimeout(finish, 380);
 }
 
-function pulseSpot(index) {
-  const spot = document.querySelector('.spot[data-index="' + index + '"]');
-  if (!spot) return;
-  spot.classList.remove("is-pulse");
-  void spot.offsetWidth;
-  spot.classList.add("is-pulse");
-  const clear = () => spot.classList.remove("is-pulse");
-  spot.addEventListener("animationend", clear, { once: true });
-  setTimeout(clear, 900);
-}
-
-function applyPlacement(jarIndex, spotIndex, dragEl) {
-  const boxesBefore = progress.openedBoxes;
-  const sparkAt = splatPoint(spotIndex);
-  const result = logicPlace(progress, session, jarIndex, spotIndex);
-  const el = dragEl || document.querySelector('.jar[data-index="' + jarIndex + '"]');
-  if (!result.ok) {
-    if (result.reason === "wrong") {
-      playWrong();
-      say("Not this spot");
-      const node = dragEl || el;
-      park(node);
+function applyPlace(potIndex, spotIndex, dragEl) {
+  const result = placePot(session, potIndex, spotIndex);
+  if (result.reason === "tried") {
+    playWrong();
+    say("That colour was already tried there");
+  }
+  if (!result.ok || result.reason === "same") {
+    if (dragEl) {
       releaseHold(true);
-      settleBack(node, true);
-      if (result.hintSpot != null) pulseSpot(result.hintSpot);
-    } else if (dragEl) {
-      releaseHold(true);
-      settleBack(dragEl, false);
-    }
+      settleBack(dragEl);
+    } else releaseHold(false);
     pokeIdle();
     return result;
   }
-
-  const placedCount = session.jars.filter((jar) => jar.placedAt !== null).length - 1;
-  playPlace(placedCount);
-  const colour = session.jars[jarIndex] ? session.jars[jarIndex].colour : "";
+  const pot = session.pots[potIndex];
+  playPick();
+  say(spotIndex === null ? "Back on the shelf" : colourName(pot ? pot.colour : "") + " is on the shelf");
   heldIndex = null;
-  if (result.completed) {
-    const dots = session.jars.map((jar) => jar.colour);
-    playStage();
-    if (result.boxOpened) laterSound(() => { playBox(); }, 420);
-    if (progress.finished) {
-      laterSound(() => { playGrand(); }, 700);
-      say("Vanilla's art show");
-      cheering = true;
-      render({ openedFrom: result.boxOpened ? boxesBefore : null });
-      startCheer();
-      showArtShow();
-    } else {
-      session = createSession(progress);
-      cheering = true;
-      render({ openedFrom: result.boxOpened ? boxesBefore : null });
-      startCheer();
-      say(result.boxOpened
-        ? "Stage " + progress.stage + " of " + STAGE_COUNT + ". A reward opened"
-        : "Stage " + progress.stage + " of " + STAGE_COUNT);
-    }
-    confetti(dots);
-    burst(sparkAt);
-  } else {
-    say(colourName(colour) + " is home");
-    render({ fresh: jarIndex });
-    if (!burstOn(spotIndex)) burst(splatPoint(spotIndex) || sparkAt);
-  }
-  save();
+  render({ fresh: potIndex });
   pokeIdle();
   return result;
 }
@@ -767,10 +987,8 @@ function applyPlacement(jarIndex, spotIndex, dragEl) {
 function spotAt(x, y) {
   let best = null;
   let bestD = Infinity;
-  document.querySelectorAll("#columns .spot").forEach((spot) => {
-    // A filled spot is never a target: a drop there slides home quietly, as a tap does,
-    // instead of counting as a wrong try (found by the GLM review).
-    if (spot.classList.contains("is-filled")) return;
+  document.querySelectorAll("#spots .spot").forEach((spot) => {
+    if (spot.classList.contains("is-correct")) return;
     const rect = spot.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
@@ -787,29 +1005,31 @@ function spotAt(x, y) {
   return best;
 }
 
+function overShelves(x, y) {
+  const shelves = $("shelves");
+  const board = $("board");
+  if (shelves) {
+    const rect = shelves.getBoundingClientRect();
+    if (rect.height > 8 && y >= rect.top - 28 && y <= rect.bottom + 36 && x >= rect.left - 24 && x <= rect.right + 24) {
+      return true;
+    }
+  }
+  if (!board) return false;
+  return y > board.getBoundingClientRect().bottom + 8;
+}
+
 function onPointerDown(event) {
   if (pointer) return;
   if (event.pointerType === "mouse" && event.button !== 0) return;
   pokeIdle();
-  if (event.target.closest("#gear, #sound-btn, #leave-app, #path, #art-show, #lightbox, #play-again")) return;
+  if (event.target.closest("#gear, #sound-btn, #leave-app, #path, #art-show, #lightbox, #play-again, #check-btn, #next-btn, #picture")) return;
+  if (celebrating || resolving) return;
   const jarEl = event.target.closest(".jar");
   if (jarEl) {
-    if (jarEl.classList.contains("is-locked")) {
-      const spotEl = jarEl.closest(".spot");
-      if (spotEl && heldIndex !== null) {
-        pointer = {
-          id: event.pointerId,
-          fromSpot: true,
-          spotIndex: Number(spotEl.dataset.index),
-          startX: event.clientX,
-          startY: event.clientY,
-        };
-      }
-      return;
-    }
+    if (jarEl.classList.contains("is-locked")) return;
     pointer = {
       id: event.pointerId,
-      jarIndex: Number(jarEl.dataset.index),
+      potIndex: Number(jarEl.dataset.index),
       startX: event.clientX,
       startY: event.clientY,
       dragging: false,
@@ -818,8 +1038,8 @@ function onPointerDown(event) {
     try { jarEl.setPointerCapture(event.pointerId); } catch (err) { /* the document listener still hears the gesture */ }
     return;
   }
-  const spotEl = event.target.closest(".spot");
-  if (spotEl && !spotEl.classList.contains("is-filled") && heldIndex !== null) {
+  const spotEl = event.target.closest("#spots .spot");
+  if (spotEl && heldIndex !== null && !spotEl.classList.contains("is-correct")) {
     pointer = {
       id: event.pointerId,
       fromSpot: true,
@@ -827,15 +1047,24 @@ function onPointerDown(event) {
       startX: event.clientX,
       startY: event.clientY,
     };
+    return;
+  }
+  if (event.target.closest("#shelves") && heldIndex !== null) {
+    pointer = {
+      id: event.pointerId,
+      fromShelf: true,
+      startX: event.clientX,
+      startY: event.clientY,
+    };
   }
 }
 
 function onPointerMove(event) {
-  if (!pointer || pointer.fromSpot || event.pointerId !== pointer.id) return;
+  if (!pointer || pointer.fromSpot || pointer.fromShelf || event.pointerId !== pointer.id) return;
   const dist = Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY);
   if (!pointer.dragging && dist >= TAP_PX) {
     pointer.dragging = true;
-    beginHold(pointer.jarIndex);
+    beginHold(pointer.potIndex);
     if (pointer.el) pointer.el.classList.add("is-dragging");
   }
   if (!pointer.dragging || !pointer.el) return;
@@ -854,32 +1083,55 @@ function onPointerUp(event) {
   if (info.el) {
     try { info.el.releasePointerCapture(event.pointerId); } catch (err) { /* already released */ }
   }
+  if (celebrating || resolving) {
+    if (info.el) {
+      releaseHold(true);
+      settleBack(info.el);
+    }
+    return;
+  }
   if (info.fromSpot) {
     const dist = Math.hypot(event.clientX - info.startX, event.clientY - info.startY);
-    if (dist < TAP_PX && heldIndex !== null) applyPlacement(heldIndex, info.spotIndex, null);
+    if (dist < TAP_PX && heldIndex !== null) applyPlace(heldIndex, info.spotIndex, null);
+    return;
+  }
+  if (info.fromShelf) {
+    const dist = Math.hypot(event.clientX - info.startX, event.clientY - info.startY);
+    if (dist < TAP_PX && heldIndex !== null) applyPlace(heldIndex, null, null);
     return;
   }
   if (!info.dragging) {
-    if (heldIndex === info.jarIndex) {
-      park(info.el);
-      releaseHold(true);
-      settleBack(info.el, false);
-      say("Put down");
-    } else {
-      beginHold(info.jarIndex);
+    const pot = session.pots[info.potIndex];
+    if (heldIndex !== null && heldIndex !== info.potIndex && pot && pot.at !== null && !pot.locked) {
+      applyPlace(heldIndex, pot.at, null);
+      return;
     }
+    if (heldIndex === info.potIndex) {
+      if (pot && pot.at !== null) applyPlace(info.potIndex, null, info.el);
+      else {
+        releaseHold(true);
+        settleBack(info.el);
+        say("Put down");
+      }
+    } else beginHold(info.potIndex);
     pokeIdle();
     return;
   }
   const rect = info.el.getBoundingClientRect();
-  const spot = spotAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
-  if (!spot) {
-    releaseHold(true);
-    settleBack(info.el, false);
-    pokeIdle();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const spot = spotAt(cx, cy);
+  if (spot) {
+    applyPlace(info.potIndex, Number(spot.dataset.index), info.el);
     return;
   }
-  applyPlacement(info.jarIndex, Number(spot.dataset.index), info.el);
+  if (overShelves(cx, cy)) {
+    applyPlace(info.potIndex, null, info.el);
+    return;
+  }
+  releaseHold(true);
+  settleBack(info.el);
+  pokeIdle();
 }
 
 function onPointerCancel(event) {
@@ -888,7 +1140,7 @@ function onPointerCancel(event) {
   pointer = null;
   if (info.el && info.dragging) {
     releaseHold(true);
-    settleBack(info.el, false);
+    settleBack(info.el);
   }
 }
 
@@ -897,24 +1149,32 @@ function onKeyDown(event) {
     $("lightbox").hidden = true;
     return;
   }
+  if (celebrating || resolving) return;
   if (event.key !== "Enter" && event.key !== " ") return;
   const jar = event.target.closest && event.target.closest(".jar");
-  const spot = event.target.closest && event.target.closest(".spot");
+  const spot = event.target.closest && event.target.closest("#spots .spot");
   if (jar && !jar.classList.contains("is-locked")) {
     event.preventDefault();
     const index = Number(jar.dataset.index);
+    const pot = session.pots[index];
+    if (heldIndex !== null && heldIndex !== index && pot && pot.at !== null) {
+      applyPlace(heldIndex, pot.at, null);
+      return;
+    }
     if (heldIndex === index) {
-      park(jar);
-      releaseHold(true);
-      settleBack(jar, false);
-      say("Put down");
+      if (pot && pot.at !== null) applyPlace(index, null, jar);
+      else {
+        releaseHold(true);
+        settleBack(jar);
+        say("Put down");
+      }
     } else beginHold(index);
     pokeIdle();
     return;
   }
-  if (spot && !spot.classList.contains("is-filled") && heldIndex !== null) {
+  if (spot && !spot.classList.contains("is-correct") && heldIndex !== null) {
     event.preventDefault();
-    applyPlacement(heldIndex, Number(spot.dataset.index), null);
+    applyPlace(heldIndex, Number(spot.dataset.index), null);
   }
 }
 
@@ -924,9 +1184,9 @@ function pokeIdle() {
 }
 
 function bobHint() {
-  const showOpen = !$("art-show").hidden;
+  const blocked = !$("art-show").hidden || !$("picture").hidden || celebrating || resolving;
   const loose = document.querySelector("#shelves .jar");
-  if (!showOpen && heldIndex === null && loose && !reduceMotion()) {
+  if (!blocked && heldIndex === null && loose && !reduceMotion() && !loose.classList.contains("is-hint")) {
     loose.classList.remove("is-bob");
     void loose.offsetWidth;
     loose.classList.add("is-bob");
@@ -954,6 +1214,7 @@ function toggleSound() {
 }
 
 function resetGame() {
+  cancelFinale();
   progress = resetProgress();
   session = createSession(progress);
   heldIndex = null;
@@ -969,6 +1230,7 @@ function resetGame() {
 function goToStage(n) {
   const stage = Math.round(Number(n));
   if (!Number.isInteger(stage) || stage < 1 || stage > STAGE_COUNT) return state();
+  cancelFinale();
   progress.stage = stage;
   progress.finished = false;
   session = createSession(progress);
@@ -983,26 +1245,44 @@ function goToStage(n) {
   return state();
 }
 
-function placeFromApi(jarIndex, spotIndex) {
-  return applyPlacement(Number(jarIndex), Number(spotIndex), null);
+function placeFromApi(potIndex, spotIndex) {
+  if (celebrating) cancelFinale();
+  cancelWait();
+  const spot = spotIndex === null ? null : Number(spotIndex);
+  applyPlace(Number(potIndex), spot, null);
+  return state();
+}
+
+function checkFromApi() {
+  if (celebrating) cancelFinale();
+  cancelWait();
+  const boxesBefore = progress.openedBoxes;
+  const result = checkShelf(progress, session);
+  if (!result.ok) return state();
+  if (result.allCorrect) {
+    if (!result.grandOpened) session = createSession(progress);
+    save();
+    render({ openedFrom: result.boxOpened ? boxesBefore : null });
+    if (result.grandOpened) {
+      showArtShow();
+      playGrand();
+    } else {
+      playChime();
+      if (result.boxOpened) playBox();
+    }
+    pokeIdle();
+    return state();
+  }
+  render();
+  save();
+  pokeIdle();
+  return state();
 }
 
 function state() {
-  return {
-    stage: progress.stage,
-    stageCount: STAGE_COUNT,
-    openedBoxes: progress.openedBoxes,
-    grandOpen: progress.grandOpen,
-    finished: progress.finished,
-    soundOn: isSoundOn(),
-    held: heldIndex,
-    spots: session.spots.map((spot) => spot.colour),
-    jars: session.jars.map((jar) => ({
-      colour: jar.colour,
-      placedAt: jar.placedAt,
-      wrongs: jar.wrongs,
-    })),
-  };
+  const view = publicState(progress, session);
+  view.soundOn = isSoundOn();
+  return view;
 }
 
 function bindGear(gear) {
@@ -1082,6 +1362,7 @@ function init() {
     fitStage();
     settleFit();
     layoutRewardPath();
+    if (!$("picture").hidden) sizeFrame();
   });
   document.addEventListener("pointerdown", onPointerDown);
   document.addEventListener("pointermove", onPointerMove);
@@ -1090,8 +1371,11 @@ function init() {
   document.addEventListener("keydown", onKeyDown);
   $("play").addEventListener("contextmenu", (event) => event.preventDefault());
   $("sound-btn").addEventListener("click", toggleSound);
+  $("check-btn").addEventListener("click", onCheck);
+  $("next-btn").addEventListener("click", continuePlay);
   bindGear($("gear"));
   $("path").addEventListener("click", (event) => {
+    if (celebrating) return;
     const btn = event.target.closest("button");
     if (!btn) return;
     if (btn.dataset.box === "grand") {
@@ -1106,6 +1390,7 @@ function init() {
     if (frame) openLightbox(Number(frame.dataset.painting));
   });
   $("play-again").addEventListener("click", () => {
+    cancelFinale();
     logicAgain(progress);
     session = createSession(progress);
     heldIndex = null;
@@ -1125,7 +1410,8 @@ function init() {
   window.paintShelf = {
     state,
     goToStage,
-    placeJar: placeFromApi,
+    placePot: placeFromApi,
+    check: checkFromApi,
     reset: () => {
       resetGame();
       return state();

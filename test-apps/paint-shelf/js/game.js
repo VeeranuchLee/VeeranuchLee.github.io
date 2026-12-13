@@ -1,24 +1,21 @@
-/* Paint Shelf rules. No DOM. A wrong spot never changes progress. */
+/* Paint Shelf rules. No DOM.
+   The child fills a blank shelf, then checks. Correct pots lock.
+   Wrong pots go back down and leave a blob of their own colour.
+   A check with an empty spot changes nothing. */
 
-import { STAGES, colourOf } from "./stages.js?v=f66d50612-20261213164028";
+import { STAGES } from "./stages.js?v=27719fc1f-20261213191438";
 
 export const STAGE_COUNT = STAGES.length;
 export const BOX_EVERY = 3;
 export const BOX_COUNT = 8;
-export const SAVE_KEY = "paintShelf.v1";
-
-export function normaliseTarget(entry) {
-  if (typeof entry === "string") return { colour: entry, mix: null };
-  return {
-    colour: entry.colour,
-    mix: Array.isArray(entry.mix) ? entry.mix.slice() : null,
-  };
-}
+export const BLOB_CAP = 5;
+/* v1 was the splat-matching game. Those saves do not fit this shelf. */
+export const SAVE_KEY = "paintShelf.v2";
 
 function shuffleInPlace(list, random) {
   for (let i = list.length - 1; i > 0; i -= 1) {
-    let j = Math.floor(random() * (i + 1));
-    if (j < 0) j = 0;
+    let j = Math.floor(Number(random()) * (i + 1));
+    if (!Number.isFinite(j) || j < 0) j = 0;
     if (j > i) j = i;
     const tmp = list[i];
     list[i] = list[j];
@@ -27,69 +24,29 @@ function shuffleInPlace(list, random) {
   return list;
 }
 
-export function aligned(jars, spots) {
-  if (!jars || !spots || jars.length !== spots.length || jars.length === 0) return false;
-  for (let i = 0; i < jars.length; i += 1) {
-    if (String(jars[i].colour).toLowerCase() !== String(spots[i].colour).toLowerCase()) return false;
+export function sameOrder(left, right) {
+  if (!left || !right || left.length !== right.length || left.length === 0) return false;
+  for (let i = 0; i < left.length; i += 1) {
+    if (String(left[i]).toLowerCase() !== String(right[i]).toLowerCase()) return false;
   }
   return true;
 }
 
-function shuffleJars(spots, random) {
-  const jars = spots.map((spot) => ({ colour: spot.colour, mix: null }));
+/** A secret order. Never the same order the pots start in. */
+export function dealSecret(colours, random = Math.random) {
+  const secret = colours.slice();
   let guard = 0;
-  shuffleInPlace(jars, random);
-  while (aligned(jars, spots) && guard < 32) {
-    shuffleInPlace(jars, random);
+  shuffleInPlace(secret, random);
+  while (sameOrder(secret, colours) && guard < 24) {
+    shuffleInPlace(secret, random);
     guard += 1;
   }
-  if (aligned(jars, spots) && jars.length > 1) {
-    const first = jars[0];
-    jars[0] = jars[1];
-    jars[1] = first;
+  if (sameOrder(secret, colours) && secret.length > 1) {
+    const first = secret[0];
+    secret[0] = secret[1];
+    secret[1] = first;
   }
-  return jars;
-}
-
-/** Shuffle columns and jars. Jars are never left each under their own spot. */
-export function dealTargets(targets, random = Math.random) {
-  const spots = targets.map(normaliseTarget);
-  shuffleInPlace(spots, random);
-  return { spots, jars: shuffleJars(spots, random) };
-}
-
-/* Light and dark of one hue stay neighbours. Only the pair order is shuffled. */
-function dealShadeTargets(targets, pairs, random) {
-  const used = Object.create(null);
-  const blocks = [];
-  pairs.forEach((pair) => {
-    const block = [];
-    pair.forEach((colour) => {
-      const key = String(colour).toLowerCase();
-      used[key] = true;
-      let found = null;
-      for (let i = 0; i < targets.length; i += 1) {
-        if (colourOf(targets[i]).toLowerCase() === key) {
-          found = targets[i];
-          break;
-        }
-      }
-      block.push(normaliseTarget(found || colour));
-    });
-    blocks.push(block);
-  });
-  const rest = [];
-  targets.forEach((entry) => {
-    if (!used[colourOf(entry).toLowerCase()]) rest.push(normaliseTarget(entry));
-  });
-  if (rest.length) blocks.push(rest);
-  shuffleInPlace(blocks, random);
-  for (let i = 0; i < blocks.length; i += 1) shuffleInPlace(blocks[i], random);
-  const spots = [];
-  for (let i = 0; i < blocks.length; i += 1) {
-    for (let j = 0; j < blocks[i].length; j += 1) spots.push(blocks[i][j]);
-  }
-  return { spots, jars: shuffleJars(spots, random) };
+  return secret;
 }
 
 export function createProgress(saved) {
@@ -97,10 +54,13 @@ export function createProgress(saved) {
   const stage = Number.isInteger(stageNum) && stageNum >= 1 && stageNum <= STAGE_COUNT ? stageNum : 1;
   const openedNum = Number(saved && saved.openedBoxes);
   const openedBoxes = Number.isInteger(openedNum) && openedNum >= 0 && openedNum <= BOX_COUNT ? openedNum : 0;
+  const thirdsNum = Number(saved && saved.paintedThirds);
+  const paintedThirds = Number.isInteger(thirdsNum) && thirdsNum >= 0 && thirdsNum <= 3 ? thirdsNum : 0;
   const grandOpen = !!(saved && saved.grandOpen);
   return {
     stage,
     openedBoxes,
+    paintedThirds,
     grandOpen,
     finished: !!(saved && saved.finished) && grandOpen,
   };
@@ -108,18 +68,18 @@ export function createProgress(saved) {
 
 export function createSession(progress, random = Math.random) {
   const stage = progress && progress.stage >= 1 && progress.stage <= STAGE_COUNT ? progress.stage : 1;
-  const def = STAGES[stage - 1];
-  const deal = def.shadePairs
-    ? dealShadeTargets(def.targets, def.shadePairs, random)
-    : dealTargets(def.targets, random);
+  const colours = STAGES[stage - 1].colours.slice();
+  const secret = dealSecret(colours, random);
   return {
     stage,
-    spots: deal.spots,
-    jars: deal.jars.map((jar) => ({
-      colour: jar.colour,
-      placedAt: null,
-      wrongs: 0,
-    })),
+    secret,
+    pots: colours.map((colour) => ({ colour, at: null, locked: false })),
+    blobs: colours.map(() => []),
+    blobTurns: colours.map(() => []),
+    history: [],
+    row: 1,
+    checks: 0,
+    hint: null,
   };
 }
 
@@ -127,92 +87,229 @@ function snapshot(progress) {
   return {
     stage: progress.stage,
     openedBoxes: progress.openedBoxes,
+    paintedThirds: progress.paintedThirds,
     grandOpen: progress.grandOpen,
     finished: progress.finished,
   };
 }
 
-function ignored(progress) {
+function refused(reason) {
   return {
     ok: false,
-    reason: "ignored",
-    hintSpot: null,
+    reason,
+    hint: null,
     completed: false,
+    allCorrect: false,
+    boxOpened: false,
+    grandOpened: false,
+  };
+}
+
+function potAt(session, spotIndex) {
+  return session.pots.findIndex((pot) => pot.at === spotIndex);
+}
+
+/**
+ * Move pots[potIndex]. spotIndex null puts it back on the pot shelf.
+ * An occupied spot swaps the two pots. Locked pots never move.
+ */
+export function placePot(session, potIndex, spotIndex) {
+  if (!session || !session.pots) return refused("ignored");
+  const pot = session.pots[potIndex];
+  if (!pot || pot.locked) return refused(pot && pot.locked ? "locked" : "ignored");
+
+  if (spotIndex === null) {
+    if (pot.at === null) return { ok: true, reason: "same" };
+    pot.at = null;
+    session.hint = null;
+    return { ok: true, reason: "shelf" };
+  }
+
+  const spot = Number(spotIndex);
+  const n = session.secret.length;
+  if (!Number.isInteger(spot) || spot < 0 || spot >= n) return refused("ignored");
+  if (pot.at === spot) return { ok: true, reason: "same" };
+
+  // A colour already splashed behind a spot is known not to go there: it bounces
+  // back instead of being placed again (art review round 3: a child could read the
+  // splash as "put this colour here", so the game itself must not let that stick).
+  if (session.blobs[spot] && session.blobs[spot].includes(pot.colour)) return refused("tried");
+
+  const otherIndex = potAt(session, spot);
+  if (otherIndex >= 0) {
+    const other = session.pots[otherIndex];
+    if (other.locked) return refused("locked");
+    if (pot.at !== null && session.blobs[pot.at] && session.blobs[pot.at].includes(other.colour)) return refused("tried");
+    other.at = pot.at;
+    pot.at = spot;
+    session.hint = null;
+    return { ok: true, reason: "swapped" };
+  }
+
+  pot.at = spot;
+  session.hint = null;
+  return { ok: true, reason: "placed" };
+}
+
+function blobTurn(colour, spotIndex, index) {
+  let n = spotIndex * 17 + index * 29;
+  const text = String(colour);
+  for (let i = 0; i < text.length; i += 1) n += text.charCodeAt(i) * (i + 3);
+  return (n % 31) - 15;
+}
+
+function makeHint(session) {
+  const n = session.secret.length;
+  for (let i = 0; i < n; i += 1) {
+    if (potAt(session, i) >= 0) continue;
+    const want = session.secret[i].toLowerCase();
+    const potIndex = session.pots.findIndex((pot) => pot.colour.toLowerCase() === want && !pot.locked);
+    if (potIndex < 0) continue;
+    return { potIndex, spotIndex: i };
+  }
+  return null;
+}
+
+/**
+ * Judge the active shelf. Empty spots refuse the check.
+ * Correct pots lock. Wrong pots return to the shelf and paint a blob.
+ * The third failed check (and each one after) hints one pot and its spot.
+ */
+export function checkShelf(progress, session) {
+  if (!progress || !session || !session.secret) return refused("ignored");
+  const n = session.secret.length;
+  const filled = [];
+  for (let i = 0; i < n; i += 1) {
+    const index = potAt(session, i);
+    if (index < 0) return refused("empty");
+    filled.push(index);
+  }
+
+  session.checks += 1;
+  const judged = [];
+  let allCorrect = true;
+  for (let i = 0; i < n; i += 1) {
+    const pot = session.pots[filled[i]];
+    const correct = pot.colour.toLowerCase() === session.secret[i].toLowerCase();
+    judged.push({
+      spotIndex: i,
+      potIndex: filled[i],
+      colour: pot.colour,
+      correct,
+    });
+    if (correct) {
+      pot.locked = true;
+    } else {
+      allCorrect = false;
+      session.blobs[i].push(pot.colour);
+      session.blobTurns[i].push(blobTurn(pot.colour, i, session.blobs[i].length));
+      if (session.blobs[i].length > BLOB_CAP) {
+        session.blobs[i].shift();
+        session.blobTurns[i].shift();
+      }
+    }
+  }
+
+  if (allCorrect) {
+    const finishedStage = progress.stage;
+    const third = ((finishedStage - 1) % BOX_EVERY) + 1;
+    progress.paintedThirds = third;
+    let boxOpened = false;
+    if (third === BOX_EVERY) {
+      const boxes = Math.min(BOX_COUNT, finishedStage / BOX_EVERY);
+      if (boxes > progress.openedBoxes) {
+        progress.openedBoxes = boxes;
+        boxOpened = true;
+      }
+    }
+    let grandOpened = false;
+    if (finishedStage >= STAGE_COUNT) {
+      progress.grandOpen = true;
+      progress.finished = true;
+      grandOpened = true;
+    } else {
+      progress.stage = finishedStage + 1;
+    }
+    session.hint = null;
+    return {
+      ok: true,
+      reason: "checked",
+      allCorrect: true,
+      completed: true,
+      judged,
+      hint: null,
+      finishedStage,
+      paintingIndex: Math.floor((finishedStage - 1) / BOX_EVERY),
+      paintedThirds: third,
+      boxOpened,
+      grandOpened,
+      progress: snapshot(progress),
+    };
+  }
+
+  session.history.push(judged.map((entry) => ({ colour: entry.colour, correct: entry.correct })));
+  if (session.history.length > 2) session.history.shift();
+  session.pots.forEach((pot) => {
+    if (!pot.locked) pot.at = null;
+  });
+  session.row += 1;
+  const hint = session.checks >= 3 ? makeHint(session) : null;
+  session.hint = hint;
+  return {
+    ok: true,
+    reason: "checked",
+    allCorrect: false,
+    completed: false,
+    judged,
+    hint,
+    finishedStage: progress.stage,
+    paintingIndex: Math.floor((progress.stage - 1) / BOX_EVERY),
+    paintedThirds: progress.paintedThirds,
     boxOpened: false,
     grandOpened: false,
     progress: snapshot(progress),
   };
 }
 
-export function correctSpotIndex(session, jarIndex) {
-  const jar = session.jars[jarIndex];
-  if (!jar) return -1;
-  const want = jar.colour.toLowerCase();
-  return session.spots.findIndex((spot) => spot.colour.toLowerCase() === want);
-}
-
-/**
- * Place jars[jarIndex] onto spots[spotIndex].
- * A match sticks. Anything else leaves progress and placement unchanged.
- * The second wrong try on that jar sets hintSpot to the matching spot.
- */
-export function placeJar(progress, session, jarIndex, spotIndex) {
-  const jar = session && session.jars ? session.jars[jarIndex] : null;
-  const spot = session && session.spots ? session.spots[spotIndex] : null;
-  if (!progress || !jar || !spot || jar.placedAt !== null) return ignored(progress || {});
-
-  if (jar.colour.toLowerCase() !== spot.colour.toLowerCase()) {
-    jar.wrongs += 1;
-    const hintSpot = jar.wrongs === 2 ? correctSpotIndex(session, jarIndex) : null;
-    return {
-      ok: false,
-      reason: "wrong",
-      hintSpot: hintSpot >= 0 ? hintSpot : null,
-      completed: false,
-      boxOpened: false,
-      grandOpened: false,
-      progress: snapshot(progress),
-    };
-  }
-
-  const occupied = session.jars.some((other) => other.placedAt === spotIndex);
-  if (occupied) return ignored(progress);
-
-  jar.placedAt = spotIndex;
-  const completed = session.jars.every((item) => item.placedAt !== null);
-  let boxOpened = false;
-  let grandOpened = false;
-  if (completed) {
-    const finishedStage = progress.stage;
-    const boxes = Math.min(BOX_COUNT, Math.floor(finishedStage / BOX_EVERY));
-    if (boxes > progress.openedBoxes) {
-      progress.openedBoxes = boxes;
-      boxOpened = true;
-    }
-    if (finishedStage >= STAGE_COUNT) {
-      grandOpened = true;
-      progress.grandOpen = true;
-      progress.finished = true;
+export function publicState(progress, session) {
+  const n = session.secret.length;
+  const spots = [];
+  const locked = [];
+  for (let i = 0; i < n; i += 1) {
+    const index = potAt(session, i);
+    if (index < 0) {
+      spots.push(null);
+      locked.push(false);
     } else {
-      progress.stage = finishedStage + 1;
+      spots.push(session.pots[index].colour);
+      locked.push(!!session.pots[index].locked);
     }
   }
   return {
-    ok: true,
-    reason: "placed",
-    hintSpot: null,
-    completed,
-    boxOpened,
-    grandOpened,
-    progress: snapshot(progress),
+    stage: progress.stage,
+    stageCount: STAGE_COUNT,
+    row: session.row,
+    spots,
+    locked,
+    secret: session.secret.slice(),
+    pots: session.pots.map((pot) => ({
+      colour: pot.colour,
+      at: pot.at,
+      locked: !!pot.locked,
+    })),
+    blobs: session.blobs.map((list) => list.slice()),
+    openedBoxes: progress.openedBoxes,
+    paintedThirds: progress.paintedThirds,
+    grandOpen: !!progress.grandOpen,
+    finished: !!progress.finished,
   };
 }
 
 export function playAgain(progress) {
-  // A new round wraps the gifts again, so replaying has rewards to open too.
   progress.stage = 1;
   progress.finished = false;
   progress.openedBoxes = 0;
+  progress.paintedThirds = 0;
   progress.grandOpen = false;
   return progress;
 }
@@ -220,5 +317,3 @@ export function playAgain(progress) {
 export function resetProgress() {
   return createProgress(null);
 }
-
-export { colourOf };

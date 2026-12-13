@@ -1,5 +1,6 @@
-/* Paint Shelf stages. Colours are exact hex; jars and splats are tinted in code.
-   Ramp: plain colours, then light/dark pairs, then a few mix splats. */
+/* Paint Shelf stages. Colours are exact hex. The shelf starts blank:
+   nothing here is a target the child can see. Ramp slowly, 3 pots up to 6.
+   Stages 21–24 add one or two light/dark pairs (lightness gap at least 30%). */
 
 export const RED = "#d83a3a";
 export const YELLOW = "#ffe14a";
@@ -58,52 +59,49 @@ const NAMED = [
   [DARK_PINK, "dark pink"],
 ];
 
-function mix(result, a, b) {
-  return { colour: result, mix: [a, b] };
-}
-
+/* `colours` is the order the pots sit on the pot shelf at the start.
+   The secret order is a shuffle of these, dealt in game.js. */
 export const STAGES = [
-  { targets: [RED, YELLOW] },
-  { targets: [BLUE, YELLOW] },
-  { targets: [RED, YELLOW, BLUE] },
+  { colours: [RED, YELLOW, BLUE] },
+  { colours: [RED, YELLOW, GREEN] },
+  { colours: [YELLOW, BLUE, ORANGE] },
+  { colours: [RED, BLUE, GREEN] },
 
-  { targets: [RED, YELLOW, GREEN] },
-  { targets: [BLUE, YELLOW, ORANGE] },
-  { targets: [RED, YELLOW, BLUE, GREEN] },
-  { targets: [RED, BLUE, GREEN, ORANGE] },
+  { colours: [RED, YELLOW, BLUE, GREEN] },
+  { colours: [RED, YELLOW, BLUE, ORANGE] },
+  { colours: [RED, YELLOW, GREEN, ORANGE] },
+  { colours: [BLUE, GREEN, YELLOW, ORANGE] },
+  { colours: [RED, BLUE, GREEN, ORANGE] },
 
-  { targets: [RED, YELLOW, BLUE, GREEN, PURPLE] },
-  { targets: [RED, YELLOW, BLUE, ORANGE, PINK] },
-  { targets: [YELLOW, GREEN, ORANGE, PURPLE, PINK] },
-  { targets: [RED, BLUE, GREEN, PURPLE, PINK] },
+  { colours: [RED, YELLOW, BLUE, GREEN, PURPLE] },
+  { colours: [RED, YELLOW, BLUE, ORANGE, PINK] },
+  { colours: [RED, YELLOW, GREEN, PURPLE, PINK] },
+  { colours: [BLUE, GREEN, ORANGE, PURPLE, PINK] },
+  { colours: [RED, BLUE, GREEN, ORANGE, PURPLE] },
+  { colours: [YELLOW, BLUE, GREEN, PINK, PURPLE] },
 
-  { targets: [RED, YELLOW, BLUE, GREEN, ORANGE, PURPLE] },
-  { targets: [RED, YELLOW, GREEN, PINK, BROWN, PURPLE] },
-  { targets: [BLUE, GREEN, ORANGE, PINK, BROWN, BLACK] },
+  { colours: [RED, YELLOW, BLUE, GREEN, ORANGE, PURPLE] },
+  { colours: [RED, YELLOW, BLUE, GREEN, PINK, BROWN] },
+  { colours: [RED, YELLOW, BLUE, ORANGE, PINK, SKY] },
+  { colours: [YELLOW, BLUE, GREEN, PURPLE, BROWN, SKY] },
+  { colours: [RED, GREEN, ORANGE, PINK, BROWN, SKY] },
 
   {
-    targets: [LIGHT_BLUE, DARK_BLUE, LIGHT_GREEN, DARK_GREEN],
-    shadePairs: [[LIGHT_BLUE, DARK_BLUE], [LIGHT_GREEN, DARK_GREEN]],
+    colours: [LIGHT_BLUE, DARK_BLUE, RED, YELLOW, GREEN],
+    shadePairs: [[LIGHT_BLUE, DARK_BLUE]],
   },
   {
-    targets: [LIGHT_RED, DARK_RED, LIGHT_YELLOW, DARK_YELLOW],
-    shadePairs: [[LIGHT_RED, DARK_RED], [LIGHT_YELLOW, DARK_YELLOW]],
+    colours: [LIGHT_GREEN, DARK_GREEN, LIGHT_ORANGE, DARK_ORANGE, BLUE],
+    shadePairs: [[LIGHT_GREEN, DARK_GREEN], [LIGHT_ORANGE, DARK_ORANGE]],
   },
   {
-    targets: [LIGHT_BLUE, DARK_BLUE, LIGHT_ORANGE, DARK_ORANGE, LIGHT_PURPLE, DARK_PURPLE],
-    shadePairs: [[LIGHT_BLUE, DARK_BLUE], [LIGHT_ORANGE, DARK_ORANGE], [LIGHT_PURPLE, DARK_PURPLE]],
+    colours: [RED, YELLOW, LIGHT_PURPLE, DARK_PURPLE, GREEN, ORANGE],
+    shadePairs: [[LIGHT_PURPLE, DARK_PURPLE]],
   },
   {
-    targets: [LIGHT_GREEN, DARK_GREEN, LIGHT_PINK, DARK_PINK, LIGHT_YELLOW, DARK_YELLOW],
-    shadePairs: [[LIGHT_GREEN, DARK_GREEN], [LIGHT_PINK, DARK_PINK], [LIGHT_YELLOW, DARK_YELLOW]],
+    colours: [LIGHT_PINK, DARK_PINK, LIGHT_BLUE, DARK_BLUE, YELLOW, GREEN],
+    shadePairs: [[LIGHT_PINK, DARK_PINK], [LIGHT_BLUE, DARK_BLUE]],
   },
-
-  { targets: [mix(ORANGE, RED, YELLOW), BLUE, PURPLE] },
-  { targets: [mix(ORANGE, RED, YELLOW), mix(GREEN, BLUE, YELLOW), PINK, BROWN] },
-  { targets: [mix(PURPLE, RED, BLUE), mix(PINK, RED, WHITE), YELLOW, SKY] },
-  { targets: [mix(ORANGE, RED, YELLOW), mix(GREEN, BLUE, YELLOW), mix(PURPLE, RED, BLUE), PINK] },
-  { targets: [mix(LIGHT_BLUE, BLUE, WHITE), mix(GREY, BLACK, WHITE), RED, YELLOW, GREEN] },
-  { targets: [mix(ORANGE, RED, YELLOW), mix(PINK, RED, WHITE), mix(GREY, BLACK, WHITE), BLUE, GREEN, BROWN] },
 ];
 
 export function isHex(value) {

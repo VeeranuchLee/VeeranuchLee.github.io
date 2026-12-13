@@ -104,6 +104,19 @@ export function playWrong() {
   tone(196, ctx.currentTime, 0.16, "sine", 0.09);
 }
 
+/** Soft "not this spot" tone. Quiet on purpose — a miss is not a failure. */
+export function playBoop() {
+  if (!ready()) return;
+  tone(246.94, ctx.currentTime, 0.11, "sine", 0.05);
+}
+
+export function playChime() {
+  if (!ready()) return;
+  const t = ctx.currentTime;
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  for (let i = 0; i < notes.length; i += 1) tone(notes[i], t + i * 0.08, 0.2, "triangle", 0.1);
+}
+
 export function playStage() {
   if (!ready()) return;
   const t = ctx.currentTime;

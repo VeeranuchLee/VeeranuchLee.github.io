@@ -1,5 +1,5 @@
 /* Paint Shelf. Drag surfaces use pinch-zoom so a pinch can always zoom back out.
-   Piece sizes (--jar, --splat, --mix, --vanilla, --plank) are set from js/app.js
+   Piece sizes (--jar, --jar-h, --vanilla, --plank) come from js/app.js
    so each tested screen fits without scrolling. */
 
 :root {
@@ -9,8 +9,6 @@
   --vanilla: 96px;
   --jar: 92px;
   --jar-h: 104px;
-  --splat: 92px;
-  --mix: 58px;
   --plank: 32px;
   --frame: 11px;
   --board-pad: 12px;
@@ -63,6 +61,12 @@ button, .jar, .spot, .path-box {
   object-fit: cover;
   z-index: -1;
   pointer-events: none;
+}
+
+.mask-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
 
 .icon-btn {
@@ -251,6 +255,7 @@ button, .jar, .spot, .path-box {
 }
 
 .play {
+  position: relative;
   min-width: 0;
   min-height: 0;
   height: 100%;
@@ -278,78 +283,109 @@ button, .jar, .spot, .path-box {
   padding: var(--board-pad);
 }
 
-.columns {
+.wall {
+  touch-action: pinch-zoom;
+}
+
+.spots {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: center;
-  align-items: flex-start;
   gap: 8px 10px;
   width: max-content;
   max-width: 100%;
   touch-action: pinch-zoom;
 }
 
+.spots::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--plank);
+  border-radius: 5px;
+  background: linear-gradient(#f3ddb8, #e0bc84 40%, #c4924e);
+  z-index: 0;
+  pointer-events: none;
+}
+
 .column {
   position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   align-items: center;
-  gap: 8px;
+  width: var(--jar);
   flex: 0 0 auto;
-  min-width: 0;
   touch-action: pinch-zoom;
 }
 
-.splat {
+/* Hidden (Claude review): the faded rows of past tries sat on top of the wall
+   blobs and read as clutter; the blobs already show every colour tried per spot,
+   and the owner asked for "a new shelf", not a stack of old ones. */
+.history-stack {
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  pointer-events: none;
+}
+
+.history-cell {
+  height: calc(var(--jar) * 0.34);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0.46;
+}
+
+.history-pot {
   position: relative;
-  width: var(--splat);
-  height: var(--splat);
-  border-radius: 50%;
-  flex: 0 0 auto;
-  touch-action: pinch-zoom;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
+  width: 62%;
+  height: 78%;
+  border-radius: 7px 7px 10px 10px;
+  box-shadow: inset 0 0 0 1px rgba(90, 59, 46, 0.12);
 }
 
-.splat.mix {
-  display: block;
-  background: transparent !important;
-  border-radius: 0;
-}
-
-.blob {
+.history-plank {
   position: absolute;
-  top: 50%;
-  width: var(--mix);
-  height: var(--mix);
-  display: block;
-  margin: 0;
-  border-radius: 48% 52% 46% 54%;
-  transform: translateY(-50%);
+  left: -20%;
+  right: -20%;
+  bottom: -2px;
+  height: 4px;
+  border-radius: 2px;
+  background: #e0bc84;
+}
+
+.history-cell.is-correct .history-plank { background: #6fce78; }
+
+/* The owner's words: "if not, see blob of color on the bg behind shelf". The
+   splashes sit on the wall ABOVE the spot, small and dripping (the splat mask has
+   drips), so they read as spilt paint, not as a target inside the spot; and a
+   colour splashed at a spot can no longer be placed there (game.js "tried"). */
+.blob-band {
+  position: relative;
+  width: 100%;
+  height: calc(var(--jar) * 0.5);
   pointer-events: none;
 }
 
-.splat.mix .blob:first-of-type { left: 0; }
-.splat.mix .blob:last-of-type { right: 0; left: auto; }
-
-.plus {
+.blob-mark {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 2;
-  width: calc(var(--mix) * 0.34);
-  height: calc(var(--mix) * 0.34);
-  transform: translate(-50%, -50%);
-  display: block;
+  width: 52%;
+  height: 92%;
+  opacity: 0.5;
+  border-radius: 46% 54% 48% 52%;
   pointer-events: none;
 }
 
-body.has-splat .splat:not(.mix),
-body.has-splat .blob {
+body.has-splat .blob-mark {
   border-radius: 0;
-  -webkit-mask-image: url("assets/art/splat-mask.webp?v=f66d50612-20261213164028");
-  mask-image: url("assets/art/splat-mask.webp?v=f66d50612-20261213164028");
+  -webkit-mask-image: url("assets/art/splat-mask.webp?v=27719fc1f-20261213191438");
+  mask-image: url("assets/art/splat-mask.webp?v=27719fc1f-20261213191438");
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -360,42 +396,68 @@ body.has-splat .blob {
 
 .spot {
   position: relative;
+  z-index: 1;
   width: var(--jar);
   height: var(--jar-h);
   border: 0;
   border-radius: 16px;
   outline: 2px dashed rgba(176, 122, 90, 0.7);
-  outline-offset: -2px;
-  background: rgba(255, 247, 238, 0.2);
-  display: grid;
-  place-items: center;
+  outline-offset: -3px;
+  background: transparent;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   padding: 0;
   touch-action: pinch-zoom;
-  transition: background-color 220ms ease, box-shadow 220ms ease;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
 }
 
+.spot.is-filled,
+.spot.is-correct { outline-color: transparent; }
+
+.spot .plank {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: 0;
+  height: var(--plank);
+  border-radius: 4px;
+  background: transparent;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.spot.is-correct .plank {
+  /* painted green, not flat: a soft wash over the wood grain */
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.35), transparent 60%),
+    linear-gradient(90deg, rgba(40, 90, 40, 0.12), transparent 30%, transparent 70%, rgba(40, 90, 40, 0.14)),
+    linear-gradient(#d7f5d4, #7fd286 48%, #4aaf60);
+  box-shadow: 0 0 10px rgba(90, 180, 100, 0.45);
+}
+
 .spot-ghost {
   width: 68%;
-  height: 80%;
+  height: 72%;
+  margin-bottom: calc(var(--plank) - 2px);
   display: grid;
   place-items: center;
   opacity: 0.34;
   pointer-events: none;
+  z-index: 2;
 }
 
 .spot-ghost svg { width: 100%; height: 100%; display: block; }
 
-.spot.is-filled {
-  outline-color: transparent;
-  background: transparent;
-}
-
 .app.is-holding .spot:not(.is-filled) {
   background: rgba(255, 214, 140, 0.4);
   box-shadow: 0 0 0 4px rgba(242, 183, 5, 0.35);
+}
+
+.app.is-holding .spot.is-filled:not(.is-correct) {
+  box-shadow: 0 0 0 3px rgba(242, 183, 5, 0.28);
 }
 
 .spot.is-pulse { background: rgba(255, 210, 120, 0.62); }
@@ -439,12 +501,12 @@ body.has-splat .blob {
 }
 
 body.has-shelf .shelf::after {
-  background: url("assets/art/shelf.webp?v=f66d50612-20261213164028") center / 100% 100% no-repeat;
+  background: url("assets/art/shelf.webp?v=27719fc1f-20261213191438") center / 100% 100% no-repeat;
 }
 
 .jar {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: var(--jar);
   height: var(--jar-h);
   flex: 0 0 auto;
@@ -471,8 +533,6 @@ body.has-shelf .shelf::after {
   border-radius: 4px 4px calc(var(--jar) * 0.16) calc(var(--jar) * 0.16);
   z-index: 0;
   pointer-events: none;
-  /* Painted, not flat: a soft light streak, rounded shading and a mottled wash
-     (the splat mask reused as a texture) over the colour set in app.js. */
   background-image:
     linear-gradient(90deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 22%, transparent 45%, transparent 70%, rgba(40, 20, 10, 0.16) 100%),
     linear-gradient(180deg, transparent 55%, rgba(40, 20, 10, 0.12) 100%),
@@ -485,7 +545,7 @@ body.has-shelf .shelf::after {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: url(assets/art/splat-mask.webp?v=f66d50612-20261213164028) center / 140% 140% no-repeat;
+  background: url(assets/art/splat-mask.webp?v=27719fc1f-20261213191438) center / 140% 140% no-repeat;
   opacity: 0.12;
   mix-blend-mode: soft-light;
 }
@@ -520,9 +580,22 @@ body.has-shelf .shelf::after {
 body.has-jar .jar-glass { opacity: 1; }
 
 .spot .jar {
-  width: 100%;
-  height: 100%;
-  margin: 0;
+  width: 92%;
+  height: 84%;
+  margin: 0 0 calc(var(--plank) - 4px);
+}
+
+.jar.is-locked::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 16%;
+  bottom: 6%;
+  border-radius: 42%;
+  box-shadow: 0 0 0 3px rgba(86, 176, 104, 0.72);
+  z-index: 2;
+  pointer-events: none;
 }
 
 .jar.is-held:not(.is-dragging) {
@@ -536,6 +609,125 @@ body.has-jar .jar-glass { opacity: 1; }
   z-index: 9;
   animation: none;
   filter: drop-shadow(0 14px 10px rgba(70, 40, 20, 0.32));
+}
+
+.check-btn,
+.next-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 18px;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.check-btn {
+  min-width: 96px;
+  min-height: 72px;
+  padding: 0 18px;
+  background: #3aa85d;
+  color: #fffaf2;
+  box-shadow: 0 4px 0 #2c8a4a;
+  animation: check-pulse 1.6s ease-in-out infinite;
+}
+
+.check-btn svg,
+.next-btn svg { width: 32px; height: 32px; display: block; flex: 0 0 auto; }
+
+.next-btn {
+  min-width: 88px;
+  min-height: 72px;
+  padding: 0 16px;
+  background: #ffe56b;
+  color: var(--ink);
+  box-shadow: 0 4px 0 rgba(90, 59, 46, 0.12);
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px;
+  /* fades in from the left so it does not end in a hard edge beside the reward panel */
+  background: linear-gradient(90deg, rgba(255, 247, 238, 0) 0, rgba(255, 247, 238, 0.94) 90px);
+  touch-action: manipulation;
+}
+
+.easel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.canvas-frame {
+  position: relative;
+  background: #fff6ea;
+  border: 12px solid #c4894a;
+  border-image: linear-gradient(135deg, #d9a465, #b37838 40%, #cf9758 70%, #a86e34) 1;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 3px #f6e7d2, 0 10px 18px rgba(90, 59, 46, 0.18);
+  flex: 0 0 auto;
+}
+
+.canvas-frame.is-gold {
+  box-shadow: inset 0 0 0 3px #f6e7d2, 0 0 0 3px #f0d48a, 0 0 28px rgba(240, 193, 74, 0.95);
+}
+
+.easel-leg {
+  width: 46%;
+  height: 12px;
+  margin-top: -2px;
+  background: linear-gradient(#e0bc84, #a8743e);
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+}
+
+.picture-grey,
+.picture-colour {
+  position: absolute;
+  inset: 7%;
+  width: 86%;
+  height: 86%;
+  object-fit: cover;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.picture-grey {
+  /* warm, like an unpainted plaster statue, not a cold broken-image grey */
+  filter: grayscale(1) sepia(0.35) contrast(0.88) brightness(1.1);
+}
+
+.picture-colour {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.paint-drop {
+  position: fixed;
+  width: 18px;
+  height: 16px;
+  border-radius: 50% 45% 55% 50%;
+  z-index: 2;
+  pointer-events: none;
+  animation-name: drop-arc;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
 }
 
 .live {
@@ -557,21 +749,13 @@ body.has-jar .jar-glass { opacity: 1; }
   z-index: 55;
 }
 
-.confetti-dot {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  pointer-events: none;
-  animation: float-dot 700ms ease-out forwards;
-}
-
 .spark {
   position: absolute;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   pointer-events: none;
+  z-index: 3;
   animation: spark 520ms ease-out forwards;
 }
 
@@ -634,6 +818,7 @@ body.has-jar .jar-glass { opacity: 1; }
   min-width: 64px;
   min-height: 64px;
   padding: 0;
+  touch-action: manipulation;
 }
 
 .frame svg, .frame img { width: 100%; height: 100%; display: block; object-fit: cover; pointer-events: none; }
@@ -713,10 +898,10 @@ body.has-jar .jar-glass { opacity: 1; }
   .path-box.grand { flex-grow: 1.28; max-width: 56px; }
   .play { gap: 6px; padding: 4px 6px 6px; }
   .board { border-radius: 18px; }
-  .columns { gap: 6px 8px; }
-  .column { gap: 4px; }
+  .spots { gap: 6px 8px; }
   .shelves { gap: 4px; }
   .shelf { padding: 0 10px; gap: 8px; }
+  .check-btn, .next-btn { font-size: 22px; }
   .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -732,13 +917,12 @@ body.has-jar .jar-glass { opacity: 1; }
   100% { transform: none; }
 }
 
-@keyframes headshake {
-  0%, 100% { transform: translateX(0); }
-  30% { transform: translateX(-7px); }
-  70% { transform: translateX(7px); }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
-@keyframes bob {
+@keyframes hint-bob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
 }
@@ -746,6 +930,21 @@ body.has-jar .jar-glass { opacity: 1; }
 @keyframes spotpulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(242, 183, 5, 0); }
   50% { box-shadow: 0 0 0 8px rgba(242, 183, 5, 0.45); }
+}
+
+@keyframes shelf-in {
+  from { transform: translateY(26px); opacity: 0.3; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes history-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 0.46; transform: none; }
+}
+
+@keyframes check-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
 }
 
 @keyframes box-bounce {
@@ -759,22 +958,25 @@ body.has-jar .jar-glass { opacity: 1; }
   50% { filter: drop-shadow(0 0 10px rgba(255, 206, 90, 0.95)) drop-shadow(0 3px 3px rgba(90, 55, 36, 0.25)); }
 }
 
-@keyframes float-dot {
-  from { transform: translateY(0) scale(1); opacity: 1; }
-  to { transform: translateY(-90px) scale(0.45); opacity: 0; }
-}
-
 @keyframes spark {
   from { transform: scale(0.4); opacity: 1; }
   to { transform: scale(1.4); opacity: 0; }
 }
 
+@keyframes drop-arc {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  45% { transform: translate(var(--mx), var(--my)) scale(0.85); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.35); opacity: 0; }
+}
+
 @keyframes charge { to { stroke-dashoffset: 0; } }
 
 .jar.is-fresh { animation: settle 320ms ease; }
-.jar.is-shake { animation: headshake 280ms ease; }
 .jar.is-bob { animation: bob 700ms ease; }
-.spot.is-pulse { animation: spotpulse 800ms ease; }
+.jar.is-hint { animation: hint-bob 1.1s ease infinite; }
+.spot.is-hint { animation: spotpulse 1.1s ease infinite; }
+.spots.is-entering { animation: shelf-in 420ms ease; }
+.history-cell.is-newest { animation: history-up 420ms ease; }
 .path-box.is-opening { animation: box-bounce 400ms ease; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -785,25 +987,27 @@ body.has-jar .jar-glass { opacity: 1; }
     outline: 3px solid #e0a24a;
   }
   .jar.is-fresh,
-  .jar.is-shake,
   .jar.is-bob,
-  .spot.is-pulse,
+  .jar.is-hint,
+  .spot.is-hint,
+  .spots.is-entering,
+  .history-cell.is-newest,
   .path-box.is-opening,
   .path-box.is-next,
-  .confetti-dot,
+  .check-btn,
   .spark,
+  .paint-drop,
   .gear.is-charging .gear-ring {
     animation: none !important;
   }
   .path-box.is-next {
     filter: drop-shadow(0 0 6px rgba(240, 176, 64, 0.85)) drop-shadow(0 2px 2px rgba(90, 55, 36, 0.25));
   }
-  .jar.is-shake { opacity: 0.62; }
+  .jar.is-hint,
+  .spot.is-hint { outline: 3px solid #e0a24a; }
   .gear.is-charging .gear-ring { stroke-dashoffset: 0; }
 }
 
-/* An opened card's painting fills its paper border. Inside the grid button a
-   percentage size collapsed to ~12 px in WebKit, so pin it absolutely instead. */
 .path-box.is-open:not(.grand) svg,
 .path-box.is-open:not(.grand) img.painting-img {
   position: absolute;
