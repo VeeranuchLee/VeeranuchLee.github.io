@@ -42,6 +42,24 @@
   /* While ten shades from the wall lead the tray, these eight basics stay after them, so
      white, black and the main hues are always one tap away. */
   const basics = ['#f15b9c','#e9685e','#ffd267','#45b46a','#65bceb','#a989e9','#f3efe9','#372d3b'];
+  /* Glitter display: each bottle is a base colour plus the flecks suspended in it.
+     ids stay inside the saved-design token (a-z, 0-9, hyphen, 24 chars). */
+  const glitterPolishes = [
+    { id: 'pink', name: 'pink', base: '#f15b9c', flecks: ['#ffffff', '#ffd6ea', '#ff9ec8'] },
+    { id: 'rose-gold', name: 'rose gold', base: '#d4897a', flecks: ['#ffffff', '#ffe1b5', '#f7c4b0'] },
+    { id: 'gold', name: 'gold', base: '#e0a82a', flecks: ['#ffffff', '#ffe9a0', '#fff4c4'] },
+    { id: 'silver', name: 'silver', base: '#c5ccd6', flecks: ['#ffffff', '#f5f7ff', '#9aa3b5'] },
+    { id: 'red', name: 'red', base: '#d0122c', flecks: ['#ffffff', '#ffd0d4', '#ff8a92'] },
+    { id: 'coral', name: 'coral', base: '#ff7d62', flecks: ['#ffffff', '#ffe0c8', '#ffb4a4'] },
+    { id: 'lilac', name: 'lilac', base: '#c9b0f0', flecks: ['#ffffff', '#f4e8ff', '#dcc8ff'] },
+    { id: 'purple', name: 'purple', base: '#7a3ec4', flecks: ['#ffffff', '#e6ccff', '#c49aff'] },
+    { id: 'sky', name: 'sky blue', base: '#5eb8ea', flecks: ['#ffffff', '#e5f6ff', '#b9e6ff'] },
+    { id: 'navy', name: 'navy', base: '#24357a', flecks: ['#ffffff', '#d8def2', '#c5ccd8'] },
+    { id: 'mint', name: 'mint', base: '#6ed4c4', flecks: ['#ffffff', '#e7fff8', '#b8fff0'] },
+    { id: 'green', name: 'green', base: '#2f9a48', flecks: ['#ffffff', '#d8ffc8', '#9ef0a0'] },
+    { id: 'black', name: 'black', base: '#2a2430', flecks: ['#ffffff', '#e8e8f2', '#c8c8d6'] },
+    { id: 'clear', name: 'clear', base: '#f8eef4', flecks: ['#ff5a9a', '#ffd24a', '#5ad7a0', '#5aa8f0', '#c07cff'] }
+  ];
   const stickerPacks = {
     favourites:{icon:'<img src="./assets/stickers/star.webp" alt="">',items:['daisy','bow','strawberry','star','heart','rainbow','kitten','cherries'],legacy:true},
     sweets:{icon:'<img src="./assets/stickers/v2/cupcake.webp" alt="">',items:['cupcake','ice-cream','lollipop','donut','macaron','candy']},
@@ -53,6 +71,16 @@
   const singlePatterns = new Set(['stripes','dots','hearts','stars','checks','flowers','waves','glitter-tip','moon-stars']);
   const gems = [{id:'ruby',art:'gem-heart'},{id:'aqua',art:'gem-blue'},{id:'violet',art:'gem-flower'},{id:'pearl',art:'gem-pearl'},{id:'gold',art:'gem-star'},{id:'mint',art:null}];
   let activeTab = 'polish';
+  /* Which polish display is open. Not stored: a new visit starts from the nail. */
+  let polishPage = 'solid';
+  let polishPageNail = -1;
+  function syncPolishPage() {
+    const next = state.nails[state.selected].finish === 'glitter' ? 'glitter' : 'solid';
+    const pageChanged = polishPage !== next;
+    polishPageNail = state.selected;
+    polishPage = next;
+    return pageChanged;
+  }
   let activePack = 'favourites';
   let audio;
   let handAnchors;
@@ -99,14 +127,75 @@
     const d=nailPath(m,shape);
     return d.slice(0,d.lastIndexOf(' Q'))+` Q${m.cx} ${m.baseY+2} ${m.x+1.5} ${m.baseY-4}`;
   }
-  function fillFor(nail){ if(nail.finish==='glitter')return 'url(#glitter)'; if(nail.finish==='shimmer')return 'url(#shimmer)'; if(nail.finish==='chrome')return 'url(#chrome)'; return nail.polish; }
-  function renderNails(){
-    nailsRoot.replaceChildren();
-    state.nails.forEach((nail,index)=>{
+  /* Scattered flecks in a 24px tile: mixed sizes and brightness from a fixed seed, so a
+     nail reads as glitter polish, not polka dots or a dot grid (owner review 2026-12-08). */
+  const GLITTER_TILE = 24;
+  const GLITTER_SPOTS = (() => {
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    return Array.from({ length: 70 }, (_, i) => ({
+      x: +(rnd() * GLITTER_TILE).toFixed(2), y: +(rnd() * GLITTER_TILE).toFixed(2),
+      r: +(.35 + rnd() * rnd() * 1.05).toFixed(2), kind: i % 4 === 0 ? 'diamond' : 'circle',
+      o: +(.55 + rnd() * .45).toFixed(2)
+    }));
+  })();
+  function hexGlitterSpec(value) {
+    const base = /^#[0-9a-f]{6}$/i.test(value || '') ? value.toLowerCase() : '#ef7caf';
+    return { id: 'hex-' + base.slice(1), base, flecks: window.NailColourWall.glitterFlecks(base) };
+  }
+  function glitterSpec(nail) {
+    const known = glitterPolishes.find(item => item.id === nail.glitter);
+    if (known) return known;
+    const fromId = typeof nail.glitter === 'string' && /^hex-([0-9a-f]{6})$/.exec(nail.glitter);
+    return hexGlitterSpec(fromId ? '#' + fromId[1] : nail.polish);
+  }
+  function ensureGlitterPattern(svg, spec) {
+    const defs = svg && svg.querySelector('defs');
+    if (!defs) return 'glitter';
+    const patternId = 'glitter-' + spec.id;
+    for (const node of defs.children) if (node.id === patternId) return patternId;
+    const pattern = el('pattern', { id: patternId, width: GLITTER_TILE, height: GLITTER_TILE, patternUnits: 'userSpaceOnUse' });
+    pattern.append(el('rect', { width: GLITTER_TILE, height: GLITTER_TILE, fill: spec.base }));
+    const colours = spec.flecks.concat(['#ffffff']);
+    GLITTER_SPOTS.forEach((spot, i) => {
+      const fill = colours[i % colours.length];
+      if (spot.kind === 'diamond') {
+        const x = spot.x, y = spot.y, r = spot.r;
+        pattern.append(el('path', { d: `M${x} ${y - r} L${x + r * .75} ${y} L${x} ${y + r} L${x - r * .75} ${y} Z`, fill, opacity: spot.o }));
+      } else pattern.append(el('circle', { cx: spot.x, cy: spot.y, r: spot.r, fill, opacity: spot.o }));
+    });
+    defs.append(pattern);
+    return patternId;
+  }
+  function svgOf(node) {
+    let current = node;
+    while (current) {
+      if (current.namespaceURI === svgNS && current.localName === 'svg') return current;
+      current = current.parentNode;
+    }
+    return document.querySelector('#handSvg');
+  }
+  function fillFor(nail, svg) {
+    if (nail.finish === 'glitter') return 'url(#' + ensureGlitterPattern(svg || document.querySelector('#handSvg'), glitterSpec(nail)) + ')';
+    if (nail.finish === 'shimmer') return 'url(#shimmer)';
+    if (nail.finish === 'chrome') return 'url(#chrome)';
+    return nail.polish;
+  }
+  function glitterDot(g) {
+    const f = g.flecks;
+    const style = `--color:${g.base};--f1:${f[0]};--f2:${f[1] || '#ffffff'};--f3:${f[2] || '#ffffff'};--f4:${f[3] || '#ffffff'};--f5:${f[4] || '#ffffff'}`;
+    return `<i class="glitter-dot" style="${style}"></i>`;
+  }
+  function drawNails(root, nails, interactive){
+    root.replaceChildren();
+    const scale = interactive && root.closest('.competition-design') ? root.getScreenCTM()?.a : 0;
+    const touchSize = scale > 0 ? 64 / scale : 0;
+    nails.forEach((nail,index)=>{
       const geo=geometry[index], m=shapeMetrics(nail,geo), d=nailPath(m,nail.shape), group=el('g',{transform:`rotate(${geo.r} ${m.cx} ${m.baseY})`});
+      const nailSvg = svgOf(root);
       const clipId=`nailMask${index}`;
       const clip=el('clipPath',{id:clipId}); clip.append(el('path',{d})); group.append(clip);
-      group.append(el('path',{class:'nail-base',d,fill:fillFor(nail)}));
+      group.append(el('path',{class:'nail-base',d,fill:fillFor(nail, nailSvg)}));
       addPattern(group,nail,m,clipId);
       const decorGroup=el('g',{'clip-path':`url(#${clipId})`});
       addDecorations(decorGroup,nail.stickers,'sticker',m);
@@ -115,15 +204,22 @@
       addSparkle(group,nail,m,clipId,index);
       group.append(el('path',{class:'nail-rim',d:rimPath(m,nail.shape)}));
       group.append(el('path',{class:'nail-shine',d:`M${m.x+m.w*.3} ${m.y+11} C${m.x+m.w*.22} ${m.y+m.h*.34} ${m.x+m.w*.25} ${m.y+m.h*.58} ${m.x+m.w*.34} ${m.y+m.h*.7}`}));
-      if(index===state.selected) group.append(el('path',{class:'nail-selected',d}));
-      const hitW=Math.max(70,m.w+24),hitH=Math.max(78,m.h+20);
-      const hit=el('rect',{class:'nail-hit',x:m.cx-hitW/2,y:m.baseY-hitH,width:hitW,height:hitH,rx:18,'data-nail':index,'aria-label':`Select nail ${index+1}`,role:'button',tabindex:'0'});
-      hit.addEventListener('click',()=>{S.select(state,index);renderNails();markFeedback(hit);sparkleOnSelect(hit)});
-      hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit.click();}});
-      group.append(hit); nailsRoot.append(group);
+      if (interactive) {
+        if(index===state.selected) group.append(el('path',{class:'nail-selected',d}));
+        const hitW=Math.max(70,m.w+24,touchSize),hitH=Math.max(78,m.h+20,touchSize);
+        const hit=el('rect',{class:'nail-hit',x:m.cx-hitW/2,y:m.baseY-hitH,width:hitW,height:hitH,rx:18,'data-nail':index,'aria-label':`Select nail ${index+1}`,role:'button',tabindex:'0'});
+        hit.addEventListener('click',()=>{S.select(state,index);renderNails();if(activeTab==='polish')renderTray();markFeedback(hit);sparkleOnSelect(hit)});
+        hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit.click();}});
+        group.append(hit);
+      }
+      root.append(group);
     });
+  }
+  function renderNails(){
+    drawNails(nailsRoot, state.nails, true);
     /* Dimmed, never disabled: a disabled button swallows the tap (pointAtTray). */
     renderAccessories(); undoButton.classList.toggle('not-ready',!state.history.length); undoButton.setAttribute('aria-disabled',String(!state.history.length));
+    document.dispatchEvent(new Event('nail-design-change'));
   }
   function addPattern(group,nail,m,clipId){
     if(nail.pattern==='none')return;
@@ -162,6 +258,9 @@
     list.forEach((id,i)=>{const [px,py,size]=poses[i];if(kind==='sticker'){root.append(el('image',{class:'decoration',href:`./assets/stickers/${id}.webp`,x:m.x+m.w*px-size/2,y:m.y+m.h*py-size/2,width:size,height:size,preserveAspectRatio:'xMidYMid meet'}));}else{const gem=gems.find(g=>g.id===id)||gems[0];if(gem.art){root.append(el('image',{class:'decoration',href:`./assets/icons/${gem.art}.webp`,x:m.x+m.w*px-size/2,y:m.y+m.h*py-size/2,width:size,height:size,preserveAspectRatio:'xMidYMid meet'}));}else{const cx=m.x+m.w*px,cy=m.y+m.h*py;root.append(el('path',{class:'decoration',d:`M${cx-size*.34} ${cy-size*.42}H${cx+size*.34}L${cx+size*.5} ${cy-size*.12}L${cx+size*.27} ${cy+size*.45}H${cx-size*.27}L${cx-size*.5} ${cy-size*.12}Z`,fill:'#42c891',stroke:'#d8ffed','stroke-width':2}));}}});
   }
   function renderAccessories(){
+    drawAccessories(state.accessories, accessoryBackLayer, accessoryLayer, true);
+  }
+  function drawAccessories(accessories, accessoryBackLayer, accessoryLayer, interactive){
     accessoryBackLayer.replaceChildren();
     accessoryLayer.replaceChildren();
     if(!handAnchors)return;
@@ -179,7 +278,7 @@
       'pink-bow':{anchor:'upperWrist',heightAnchor:'wrist',heightRatio:400/640,offsetY:0}
     };
     Object.entries(specs).forEach(([id,spec])=>{
-      if(!state.accessories.includes(id))return;
+      if(!accessories.includes(id))return;
       const a=handAnchors.anchors[spec.anchor].svg,coverage=accessoryMetrics.wrapCoverage[id],w=a.width/coverage.visibleSpanFraction,h=handAnchors.anchors[spec.heightAnchor].svg.width*spec.heightRatio,curved=coverage.splitRow!=null,x=curved?a.left-coverage.visibleLeft/640*w:a.centreX-w/2,bandY=a.row+spec.offsetY,y=bandY-h*(curved?coverage.splitRow/440:.43);
       const transform=`rotate(${a.bandAngleDegrees} ${a.centreX} ${bandY})`;
       const attrs={class:'worn-accessory',x,y,width:w,height:h,preserveAspectRatio:'none',transform,'data-accessory':id,'data-left':a.left,'data-right':a.right};
@@ -187,6 +286,7 @@
       const front=el('image',{...attrs,href:`./assets/accessories/${id}-front.webp`});
       front.setAttribute('mask','url(#handSkinMask)');
       accessoryLayer.append(front);
+      if (!interactive) return;
 
       /* ══ ACCESSORY REMOVAL HIT AREA ══
          Owner 2026-09-30: "it's hard for children to remove accessories."
@@ -220,6 +320,26 @@
     accessoryLayer.parentNode.append(accessoryLayer);
   }
 
+  function competitionHand(design, label, prefix) {
+    const svg = document.querySelector('#handSvg').cloneNode(true);
+    svg.removeAttribute('id');
+    svg.setAttribute('class', 'competition-hand');
+    svg.setAttribute('aria-label', label);
+    drawNails(svg.querySelector('#nails'), design.nails, false);
+    drawAccessories(design.accessories, svg.querySelector('#accessoryBackLayer'), svg.querySelector('#accessoryLayer'), false);
+
+    // Each display hand has its own paint fills, clip paths, and accessory mask.
+    for (const node of svg.querySelectorAll('[id]')) node.id = prefix + node.id;
+    const references = ['fill', 'clip-path', 'mask', 'filter'];
+    for (const node of svg.querySelectorAll(references.map(name => '[' + name + ']').join(','))) {
+      for (const name of references) {
+        const value = node.getAttribute(name);
+        if (value?.startsWith('url(#')) node.setAttribute(name, value.replace('url(#', 'url(#' + prefix));
+      }
+    }
+    return svg;
+  }
+
   /* ══ ACCESSORY REMOVAL ══
      Tapping a worn accessory lifts it with a small animation, then
      removes it. The tray icon toggle (S.setAccessories) still works. */
@@ -233,7 +353,10 @@
       renderTray();
     }, 300);
   }
-  window.addEventListener('resize', () => { if (state.accessories.length) renderAccessories(); });
+  window.addEventListener('resize', () => {
+    if (nailsRoot.closest('.competition-design')) renderNails();
+    else if (state.accessories.length) renderAccessories();
+  });
   async function accessoryPixelCheck() {
     const clone=document.querySelector('#handSvg').cloneNode(true);
     clone.querySelector('.painted-hand')?.remove(); clone.querySelector('#nails')?.remove();
@@ -273,11 +396,17 @@
     });
     parent.append(b);
   }
+  let prizePolishes = [];
   let groupJustFilled=false;
   const colourWall=window.NailColourWall.mount({
-    closed:group=>{
+    closed:(group, mode)=>{
       renderNails();
-      if(group){activeTab='polish';groupJustFilled=true;renderTabs();}
+      if(group){
+        activeTab='polish';
+        groupJustFilled=true;
+        if(mode==='glitter'){polishPage='glitter';polishPageNail=state.selected;}
+        renderTabs();
+      }
       renderTray();
       if(group){tray.scrollLeft=0;updateTrayHints();const band=tray.querySelector('.wall-group');if(band)sparkleOnSelect(band);}
     }
@@ -315,27 +444,99 @@
       ['round','square','oval'].forEach(id=>choice(`<i class="shape-icon shape-${id}"></i>`,()=>S.update(state,{shape:id}),nail.shape===id,id+' nail'));
       ['short','long'].forEach(id=>choice(`<i class="shape-icon shape-round ${id==='long'?'shape-long':''}"></i><small class="len-icon">${id==='short'?ICON.widthArrows:ICON.heightArrows}</small>`,()=>S.update(state,{length:id}),nail.length===id,id+' nails'));
     } else if(activeTab==='polish'){
+      /* Solid and Glitter are two displays. The switch is remembered until a
+         different nail is selected, or a design is undone, reset or restored. */
+      if (polishPageNail !== state.selected) {
+        const pageChanged = syncPolishPage();
+        if (pageChanged) tray.scrollLeft = 0;
+      }
+      const pages = document.createElement('div');
+      pages.className = 'polish-pages';
+      pages.setAttribute('role', 'group');
+      pages.setAttribute('aria-label', 'Solid or glitter polish');
+      [{ id: 'solid', label: 'Solid', dot: '<i class="page-dot" style="--color:#f15b9c"></i>' },
+        { id: 'glitter', label: 'Glitter', dot: '<i class="page-dot page-dot-glitter"></i>' }].forEach(page => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'polish-page' + (polishPage === page.id ? ' selected' : '');
+        b.setAttribute('aria-pressed', String(polishPage === page.id));
+        b.innerHTML = page.dot + '<small>' + page.label + '</small>';
+        b.addEventListener('click', () => {
+          if (polishPage === page.id) return;
+          polishPage = page.id;
+          renderTray();
+          tray.scrollLeft = 0;
+          updateTrayHints();
+        });
+        pages.append(b);
+      });
+      tray.append(pages);
+      if (polishPage === 'glitter') {
+        /* The same salon wall as Solid, drawn as glitter tips. A chosen row comes back
+           as ten glitter shades, then the 14 named glitter polishes. */
+        const wallTile = document.createElement('button');
+        wallTile.type = 'button';
+        wallTile.className = 'choice wall-open-tile wall-open-tile--glitter';
+        wallTile.setAttribute('aria-label', 'Open the glitter colour wall');
+        wallTile.innerHTML = '<i class="wall-fan" aria-hidden="true">' + ['#ff8fc4','#e0479a','#b78cf2','#7d5ee0','#7fc4f5','#3d86dc','#7bdcb4'].map(c => `<b style="--c:${c}"></b>`).join('') + '</i>';
+        wallTile.addEventListener('click', () => colourWall.show('glitter'));
+        tray.append(wallTile);
+        const glitterGroup = colourWall.group('glitter');
+        if (glitterGroup) {
+          const band = document.createElement('div');
+          band.className = 'wall-group' + (groupJustFilled ? ' fresh' : '');
+          band.setAttribute('role', 'group');
+          band.setAttribute('aria-label', 'Glitter colours from the wall');
+          glitterGroup.colours.forEach(c => {
+            const spec = hexGlitterSpec(c);
+            const glitterId = 'hex-' + spec.base.slice(1);
+            choice(glitterDot(spec), () => S.update(state, { polish: spec.base, finish: 'glitter', glitter: glitterId }), nail.finish === 'glitter' && nail.glitter === glitterId, 'wall glitter colour', band);
+          });
+          const reset = document.createElement('button');
+          reset.type = 'button';
+          reset.className = 'choice wall-group-reset';
+          reset.setAttribute('aria-label', 'Clear the glitter colours from the wall');
+          reset.innerHTML = '<i class="quick-ring" aria-hidden="true">' + basics.map((c, i) => `<b style="--c:${c};--i:${i}"></b>`).join('') + '<span>' + ICON.quickReset + '</span></i>';
+          reset.addEventListener('click', () => {
+            colourWall.clearGroup('glitter');
+            renderTray();
+            tray.scrollLeft = 0;
+            updateTrayHints();
+            sparkleOnSelect(tray.querySelector('.glitter-dot')?.closest('button'));
+          });
+          band.append(reset);
+          tray.append(band);
+        }
+        glitterPolishes.forEach(g => choice(glitterDot(g), () => S.update(state, { polish: g.base, finish: 'glitter', glitter: g.id }), nail.finish === 'glitter' && nail.glitter === g.id, g.name + ' glitter'));
+        groupJustFilled = false;
+      } else {
       /* 2026-10-20: the colour wall opens from the first tile. A stretch chosen there comes
          back as ten tiles right after it, in a marked band ending in a "quick colours"
-         reset; the eight basics follow. Without a wall stretch the 18 quick colours show. */
+         reset; the eight basics follow. Without a wall stretch the 18 quick colours show.
+         Shimmer and chrome stay on this page; glitter polishes have their own page. */
       const wallTile=document.createElement('button');wallTile.type='button';wallTile.className='choice wall-open-tile';wallTile.setAttribute('aria-label','Open the colour wall');
       wallTile.innerHTML='<i class="wall-fan" aria-hidden="true">'+['#ff8fc4','#e0479a','#b78cf2','#7d5ee0','#7fc4f5','#3d86dc','#7bdcb4'].map(c=>`<b style="--c:${c}"></b>`).join('')+'</i>';
       wallTile.addEventListener('click',()=>colourWall.show());tray.append(wallTile);
       const dot=c=>`<i class="polish-dot" style="--color:${c}"></i>`;
-      const paint=c=>()=>S.update(state,{polish:c,finish:'solid'});
+      const paint=c=>()=>S.update(state,{polish:c,finish:'solid',glitter:''});
       const isOn=c=>nail.polish===c&&nail.finish==='solid';
+      for (const { name, prize } of prizePolishes) {
+        choice(dot(prize) + '<i class="competition-ribbon" aria-hidden="true"></i>',
+          paint(prize), isOn(prize), name + ' prize polish');
+      }
       const group=colourWall.group();
       if(group){
         const band=document.createElement('div');band.className='wall-group'+(groupJustFilled?' fresh':'');band.setAttribute('role','group');band.setAttribute('aria-label','Colours from the wall');
         group.colours.forEach(c=>choice(dot(c),()=>{paint(c)();colourWall.remember(c);},isOn(c),'wall polish colour',band));
         const reset=document.createElement('button');reset.type='button';reset.className='choice wall-group-reset';reset.setAttribute('aria-label','Back to the quick colours');
         reset.innerHTML='<i class="quick-ring" aria-hidden="true">'+basics.map((c,i)=>`<b style="--c:${c};--i:${i}"></b>`).join('')+'<span>'+ICON.quickReset+'</span></i>';
-        reset.addEventListener('click',()=>{colourWall.clearGroup();renderTray();tray.scrollLeft=0;updateTrayHints();sparkleOnSelect(tray.querySelector('.choice:nth-child(2)'));});
+        reset.addEventListener('click',()=>{colourWall.clearGroup();renderTray();tray.scrollLeft=0;updateTrayHints();sparkleOnSelect(tray.querySelector('.polish-dot')?.closest('button'));});
         band.append(reset);tray.append(band);
         basics.forEach(c=>choice(dot(c),paint(c),isOn(c),'polish color'));
       } else polish.forEach(c=>choice(dot(c),paint(c),isOn(c),'polish color'));
       groupJustFilled=false;
-      ['glitter','shimmer','chrome'].forEach(id=>choice(`<img class="finish-art" src="./assets/icons/finish-${id}.webp" alt="">`,()=>S.update(state,{finish:id}),nail.finish===id,id));
+      ['shimmer','chrome'].forEach(id=>choice(`<img class="finish-art" src="./assets/icons/finish-${id}.webp" alt="">`,()=>S.update(state,{finish:id,glitter:''}),nail.finish===id,id));
+      }
     } else if(activeTab==='pattern'){
       const patternRow=document.createElement('div');patternRow.className='pattern-choices';patternRow.addEventListener('scroll',updateTrayHints,{passive:true});
       ['none','stripes','dots','hearts','stars','checks','rainbow','marble','flowers','waves','ombre','glitter-tip','moon-stars','leopard'].forEach(id=>choice(id==='none'?'○':`<i class="pattern-icon pattern-${id}" style="--base:${nail.polish};--pattern:${nail.patternColor}"></i>`,()=>S.update(state,{pattern:id}),nail.pattern===id,id,patternRow));
@@ -465,8 +666,8 @@
     clearTimeout(pointTimer);
     pointTimer=setTimeout(()=>{button.classList.remove('nothing-yet');tray.classList.remove('point-here');},900);
   }
-  undoButton.addEventListener('click',()=>{if(!state.history.length){pointAtTray(undoButton);return;}S.undo(state);renderNails();renderTray();});
-  document.querySelector('#reset').addEventListener('click',()=>{S.resetNail(state);renderNails();renderTray();});
+  undoButton.addEventListener('click',()=>{if(!state.history.length){pointAtTray(undoButton);return;}S.undo(state);polishPageNail=-1;renderNails();renderTray();});
+  document.querySelector('#reset').addEventListener('click',()=>{S.resetNail(state);polishPageNail=-1;renderNails();renderTray();});
 
   /* ══ CLEAR ALL ══
      First tap arms (button text -> "Tap again", voice plays). Second tap
@@ -508,6 +709,7 @@
     saveHistory();
     /* Reset everything */
     S.resetAll(state);
+    polishPageNail = -1;
     renderNails();
     renderTray();
     renderHistory();
@@ -532,7 +734,7 @@
   function snapshotDesign() {
     return {
       nails: state.nails.map(n => ({
-        shape: n.shape, length: n.length, polish: n.polish, finish: n.finish,
+        shape: n.shape, length: n.length, polish: n.polish, finish: n.finish, glitter: n.glitter || '',
         pattern: n.pattern, patternColor: n.patternColor,
         stickers: [...n.stickers], gems: [...n.gems], sparkle: n.sparkle
       })),
@@ -568,6 +770,7 @@
     }));
     state.accessories = Array.isArray(design.accessories) ? [...design.accessories] : [];
     state.selected = 2;
+    polishPageNail = -1;
     renderNails();
     renderTray();
     renderHistory();
@@ -590,7 +793,7 @@
 
     /* polish fill */
     let fill = nail.polish || '#ef7caf';
-    if (nail.finish === 'glitter') fill = 'url(#glitter)';
+    if (nail.finish === 'glitter') fill = 'url(#' + ensureGlitterPattern(document.querySelector('#handSvg'), glitterSpec(nail)) + ')';
     const base = el('path', { d, fill });
     svg.append(base);
 
@@ -702,14 +905,17 @@
      without delete?"). A design already in My nails is not added again: it moves to the
      front instead. A new one goes to the front; past six, the oldest (last) drops off. */
   const saveButton = document.querySelector('#saveDesign');
-  function chime() {
+  function chime(notes = [660, 880], spacing = .11) {
     try {
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      [660, 880].forEach((f, i) => {
-        const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + .1 + i * .11;
+      if (audio.state === 'suspended') audio.resume().catch(() => {});
+      notes.forEach((f, i) => {
+        const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + .1 + i * spacing;
         o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
         g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .22);
-        o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .24);
+        o.connect(g).connect(audio.destination);
+        o.onended = () => { o.disconnect(); g.disconnect(); };
+        o.start(t); o.stop(t + .24);
       });
     } catch (_e) {}
   }
@@ -745,6 +951,23 @@
     return existing < 0;
   }
   window.__nailSalonSave = saveDesign;
+  window.NailSalonCompetitionEditor = {
+    snapshot: snapshotDesign,
+    showHand: competitionHand,
+    refreshHand: renderNails,
+    chime,
+    setPrizePolishes(themes) {
+      prizePolishes = themes;
+      if (activeTab === 'polish') renderTray();
+    },
+    openPolish() {
+      activeTab = 'polish';
+      renderTabs();
+      renderTray();
+      tray.scrollLeft = 0;
+      updateTrayHints();
+    }
+  };
   saveButton.addEventListener('click', (e) => { e.stopPropagation(); saveDesign(); });
 
   function saveOnExit() {

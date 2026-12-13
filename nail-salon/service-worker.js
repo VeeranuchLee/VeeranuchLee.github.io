@@ -2,10 +2,15 @@
 //   (sound, a small shake, a glow on the tray) instead of doing nothing.
 // v9 2026-10-20: the salon colour wall (owner: "I want more color").
 // v8 2026-10-01: the pointed almond nail shape is removed (owner: "it's dangerous in real life").
-const CACHE_NAME = 'nail-salon-v15';
+const CACHE_NAME = 'nail-salon-v16';
 const CACHE_PREFIX = 'nail-salon-v';
 const SHELL = ['./','./index.html','./styles.css',
-  './cg-back.css',
+  './cg-back.css','./competition.css','./competition-core.js','./competition.js','./narration/competition-lines.json',
+  './assets/competition/judge-luma.webp','./assets/competition/rival-pip.webp','./assets/competition/stage-landscape.webp',
+  './assets/competition/stage-portrait.webp','./assets/competition/theme-animals.webp','./assets/competition/theme-birthday.webp',
+  './assets/competition/theme-fruit.webp','./assets/competition/theme-garden.webp','./assets/competition/theme-night.webp',
+  './assets/competition/theme-ocean.webp','./assets/competition/theme-rainbow.webp','./assets/competition/theme-snow.webp',
+  './assets/competition/theme-sunshine.webp','./assets/competition/theme-sweets.webp',
   './cg-update.js','./state-core.js','./app.js','./photo-album.js','./colour-wall.js','./tap-zoom-guard.js',
   './assets/art/hand.webp','./assets/art/hand-anchors.json','./assets/art/salon-landscape.webp','./assets/art/salon-portrait.webp',
   './assets/icons/polish-bottle.webp','./assets/icons/gem-heart.webp','./assets/icons/gem-blue.webp',

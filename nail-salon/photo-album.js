@@ -178,13 +178,13 @@
       }));
   }
 
-  function prepareHand() {
-    for (const image of hand.querySelectorAll('image')) prepareArt(image.getAttribute('href'));
+  function prepareHand(source = hand) {
+    for (const image of source.querySelectorAll('image')) prepareArt(image.getAttribute('href'));
   }
 
   prepareArt(background);
   prepareHand();
-  new MutationObserver(prepareHand).observe(hand, { childList: true, subtree: true });
+  new MutationObserver(() => prepareHand()).observe(hand, { childList: true, subtree: true });
   window.addEventListener('online', () => {
     prepareArt(background);
     prepareHand();
@@ -365,21 +365,22 @@
     }
   }
 
-  async function takePhoto() {
+  async function takePhoto(report = setSalonStatus, source = hand) {
     if (camera.disabled) return;
-    if (!hand.querySelector('.nail-base')) {
-      setSalonStatus('The salon is getting ready. Try again in a moment.');
+    if (!source.querySelector('.nail-base')) {
+      report('The salon is getting ready. Try again in a moment.');
       return;
     }
-    setSalonStatus('');
+    report('');
     camera.disabled = true;
     // Copied into an inert document: a clone in this document would start fetching every
     // <image> href again before the copies are swapped for the prepared data URLs.
-    const snapshot = document.implementation.createHTMLDocument('').importNode(hand, true);
+    const snapshot = document.implementation.createHTMLDocument('').importNode(source, true);
+    if (source !== hand) prepareHand(source);
     try {
       if (photos().length >= MAX_PHOTOS) await refreshSaved();
       if (photos().length >= MAX_PHOTOS) {
-        setSalonStatus(fullMessage);
+        report(fullMessage);
         return;
       }
       camera.dispatchEvent(new Event('nail-shutter'));
@@ -387,14 +388,14 @@
       void flash.offsetWidth;
       flash.classList.add('shutter');
       const message = await saveBlob(await renderPhoto(snapshot));
-      setSalonStatus(message);
+      report(message);
       if (album.open && !currentPhoto) {
         gridRequest += 1;
         showGrid();
         if (message === fullMessage) albumStatus.textContent = message;
       }
     } catch (_) {
-      setSalonStatus('The photo did not work. Try again.');
+      report('The photo did not work. Try again.');
     } finally {
       camera.disabled = false;
     }
@@ -425,7 +426,8 @@
     }
   }
 
-  camera.addEventListener('click', takePhoto);
+  camera.addEventListener('click', () => takePhoto());
+  window.NailSalonPhoto = { takePhoto };
   openButton.addEventListener('click', openAlbum);
   back.addEventListener('click', goBack);
   album.addEventListener('cancel', (event) => {
