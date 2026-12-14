@@ -1,7 +1,7 @@
 /* Paint Shelf. A blank shelf. When every spot has a pot, the shelf checks itself.
-   Tap a pot then a spot, or drag. Correct pots lock. Wrong ones leave a blob. */
+   Tap a pot then a spot, or drag. Correct pots lock. Each failed try paints one row. */
 
-import { colourName } from "./stages.js?v=2b529dbea-20261213211549";
+import { colourName } from "./stages.js?v=173364868-20261214232820";
 import {
   SAVE_KEY,
   STAGE_COUNT,
@@ -12,7 +12,16 @@ import {
   playAgain as logicAgain,
   publicState,
   resetProgress,
-} from "./game.js?v=2b529dbea-20261213211549";
+} from "./game.js?v=173364868-20261214232820";
+import {
+  isVoiceOn,
+  preload as preloadVoice,
+  queue as queueLine,
+  setVoiceOn,
+  speak,
+  speakId,
+  stop as stopVoice,
+} from "./voice.js?v=173364868-20261214232820";
 import {
   attachWake,
   isSoundOn,
@@ -25,7 +34,7 @@ import {
   playWrong,
   setSoundOn,
   unlock,
-} from "./sound.js?v=2b529dbea-20261213211549";
+} from "./sound.js?v=173364868-20261214232820";
 
 const TAP_PX = 8;
 const HIT_SCALE = 1.3;
@@ -55,6 +64,9 @@ let waitToken = 0;
 let finaleGen = 0;
 let finaleTimers = [];
 let autoCheckTimer = 0;
+let guideIntroDone = false;
+let voiceTimer = 0;
+let triedSpokenAt = 0;
 /* While a finished painting is still on the easel, the path keeps the new
    gift wrapped. The card opens when the picture lands on its box. */
 let pathLimit = null;
@@ -73,6 +85,101 @@ function say(text) {
   if (!live) return;
   live.textContent = "";
   live.textContent = text;
+}
+
+function hasFlag(key) {
+  try {
+    return localStorage.getItem(key) != null;
+  } catch (err) {
+    return false;
+  }
+}
+
+function setFlag(key) {
+  try {
+    localStorage.setItem(key, "1");
+  } catch (err) {
+    /* this visit still plays; the line can be heard again next time */
+  }
+}
+
+function stopGuide() {
+  if (voiceTimer) {
+    clearTimeout(voiceTimer);
+    voiceTimer = 0;
+  }
+  stopVoice();
+}
+
+function guideSoon(fn) {
+  if (voiceTimer) clearTimeout(voiceTimer);
+  voiceTimer = setTimeout(() => {
+    voiceTimer = 0;
+    try { fn(); } catch (err) { /* a guide line never breaks the shelf */ }
+  }, 350);
+}
+
+function onGuideGesture() {
+  unlock();
+  preloadVoice();
+  if (guideIntroDone) return;
+  if (!isSoundOn() || !isVoiceOn()) return;
+  if (progress.stage === 1 && !hasFlag("paintShelf.welcomed")) {
+    if (!speakId("welcome-1")) return;
+    queueLine("welcome-2");
+    setFlag("paintShelf.welcomed");
+    guideIntroDone = true;
+    return;
+  }
+  if (!speak("start")) return;
+  guideIntroDone = true;
+}
+
+function speakWrong(result, newlyGreen, wrongChecks) {
+  if (result.hint) {
+    if (!hasFlag("paintShelf.hintTold")) {
+      if (speakId("hint-1")) setFlag("paintShelf.hintTold");
+    } else {
+      speak("hint");
+    }
+    return;
+  }
+  const splashed = result.judged.some((entry) => !entry.correct);
+  if (splashed && !hasFlag("paintShelf.splashTold")) {
+    if (speakId("splash-first")) setFlag("paintShelf.splashTold");
+    return;
+  }
+  if (newlyGreen) {
+    if (!hasFlag("paintShelf.greenTold")) {
+      if (speakId("green-1")) setFlag("paintShelf.greenTold");
+    } else {
+      speak("green");
+    }
+    return;
+  }
+  if (wrongChecks >= 2) {
+    speak("encourage");
+    return;
+  }
+  speak("splash");
+}
+
+function speakForFinish(result) {
+  if (result.grandOpened) {
+    speakId("grand-1");
+    return;
+  }
+  if (result.boxOpened) {
+    speak("finished");
+    return;
+  }
+  speak("paint");
+}
+
+function speakTried() {
+  const now = Date.now();
+  if (now - triedSpokenAt < 4000) return;
+  if (speak("tried")) triedSpokenAt = now;
 }
 
 function readSave() {
@@ -175,16 +282,8 @@ function makePot(index, colour, locked) {
   return el;
 }
 
-function makeBlob(colour, index, turn) {
-  const el = document.createElement("span");
-  el.className = "blob-mark";
-  el.style.backgroundColor = colour;
-  el.style.zIndex = String(index + 1);
-  el.style.left = (12 + (index % 3) * 9) + "%";
-  el.style.bottom = ((index % 4) * 7) + "%";
-  const rot = Number.isFinite(turn) ? turn : ((index * 29) % 31) - 15;
-  el.style.transform = "rotate(" + rot + "deg)";
-  return el;
+function tryRotation(spot, row) {
+  return ((spot * 37 + row * 53) % 31) - 15;
 }
 
 const LANDSCAPE_MQ = "(orientation: landscape) and (min-height: 700px) and (min-width: 900px)";
@@ -335,8 +434,11 @@ function layoutRewardPath() {
   paintCurve(svg, points, w, h);
 }
 
-/* Worst case reserved here: 6 pots, two faded history rows, the blob wall.
-   A later pass only shrinks. */
+/* Worst case reserved here: 6 pots, plus the headroom above the shelf that
+   the try rows grow into (it used to be two history rows and the blob wall).
+   Jars keep that same floor. Try rows then shrink from about half a jar down
+   to 18px before a jar shrinks. If 18px still does not fit, only the newest
+   rows stay. A later pass only shrinks try rows, then jars. */
 function fitStage() {
   const root = document.documentElement;
   const vw = window.innerWidth;
@@ -361,7 +463,8 @@ function fitStage() {
   const cols = 6;
   const gapX = phone ? 8 : 10;
   const fixed = chrome + 76 + (phone ? 18 : 28) + plank;
-  const coeff = 0.68 + 0.46 + 1.12 + 1.12;
+  const tryHeadroom = 0.68 + 0.46;
+  const coeff = tryHeadroom + 1.12 + 1.12;
   let piece = Math.floor((budget - fixed) / coeff);
   const widthLimit = Math.floor((playW - chrome - gapX * (cols - 1) - 8) / cols);
   if (Number.isFinite(widthLimit)) piece = Math.min(piece, widthLimit);
@@ -374,6 +477,7 @@ function fitStage() {
   root.style.setProperty("--plank", plank + "px");
   root.style.setProperty("--frame", frame + "px");
   root.style.setProperty("--board-pad", boardPad + "px");
+  root.style.setProperty("--spot-gap", (phone ? 8 : 10) + "px");
   applyPiece(piece);
 }
 
@@ -394,9 +498,11 @@ function playOverflows() {
   for (let i = 0; i < kids.length; i += 1) {
     const kid = kids[i];
     if (kid.hidden || kid.classList.contains("picture")) continue;
-    const pos = getComputedStyle(kid).position;
+    const kidStyle = getComputedStyle(kid);
+    const pos = kidStyle.position;
     if (pos === "absolute" || pos === "fixed") continue;
-    total += kid.offsetHeight;
+    const margin = (parseFloat(kidStyle.marginTop) || 0) + (parseFloat(kidStyle.marginBottom) || 0);
+    total += kid.offsetHeight + margin;
     counted += 1;
   }
   const gap = parseFloat(style.rowGap || style.gap) || 0;
@@ -407,11 +513,17 @@ function playOverflows() {
 function settleFit() {
   const play = $("play");
   if (!play) return;
+  layoutTries();
   let piece = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--jar")) || 80;
+  const floor = piece;
   let guard = 0;
   while (playOverflows() && piece > 40 && guard < 8) {
     piece = Math.floor(piece * 0.92);
+    /* Try rows already gave up their height. Do not shrink a jar below the
+       size fitStage just chose because a row is still on the wall. */
+    if (piece < floor && ($("tries") && $("tries").children.length)) break;
     applyPiece(piece);
+    layoutTries();
     guard += 1;
   }
 }
@@ -448,38 +560,124 @@ function shelfFull() {
   return n > 0;
 }
 
+function renderTries(animateNewest) {
+  const tries = $("tries");
+  if (!tries) return;
+  const data = session.tries || [];
+  tries.textContent = "";
+  tries.classList.remove("is-faded");
+  if (!data.length) return;
+  const startNum = session.checks - data.length + 1;
+  data.forEach((row, rowIndex) => {
+    const rowEl = document.createElement("div");
+    rowEl.className = "try-row";
+    const rowNum = startNum + rowIndex;
+    rowEl.dataset.row = String(rowNum);
+    const newest = !!(animateNewest && rowIndex === data.length - 1 && !reduceMotion());
+    if (newest) rowEl.classList.add("is-newest");
+    row.forEach((cell, spot) => {
+      const cellEl = document.createElement("span");
+      cellEl.className = "try-cell";
+      cellEl.style.setProperty("--i", String(spot));
+      if (cell.state === "wrong") {
+        const pop = document.createElement("span");
+        pop.className = "try-pop";
+        const splash = document.createElement("span");
+        splash.className = "try-splash";
+        splash.style.backgroundColor = cell.colour;
+        splash.style.transform = "rotate(" + tryRotation(spot, rowNum) + "deg)";
+        pop.appendChild(splash);
+        cellEl.appendChild(pop);
+      } else if (cell.state === "right") {
+        const mark = document.createElement("span");
+        mark.className = "try-mark";
+        mark.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        cellEl.appendChild(mark);
+      }
+      rowEl.appendChild(cellEl);
+    });
+    tries.appendChild(rowEl);
+  });
+}
+
+/* Grow the try stack upward into the empty wall. The negative board margin
+   keeps the shelf where it was. Rows shrink before any jar does, and if the
+   18px minimum still does not fit, the oldest rows drop off. */
+function layoutTries() {
+  const root = document.documentElement;
+  const play = $("play");
+  const board = $("board");
+  const tries = $("tries");
+  if (!play || !board || !tries) return;
+  const rows = Array.prototype.slice.call(tries.querySelectorAll(".try-row"));
+  if (!rows.length) {
+    root.style.setProperty("--board-lift", "0px");
+    tries.classList.remove("is-faded");
+    return;
+  }
+
+  rows.forEach((row) => row.classList.remove("is-off"));
+  tries.classList.remove("is-faded");
+  root.style.setProperty("--board-lift", "0px");
+  tries.style.position = "absolute";
+  const playRect = play.getBoundingClientRect();
+  const playStyle = getComputedStyle(play);
+  const minTop = playRect.top + (parseFloat(playStyle.paddingTop) || 0) + 2;
+  const space = board.getBoundingClientRect().top - minTop;
+  tries.style.position = "";
+
+  const jar = parseFloat(getComputedStyle(root).getPropertyValue("--jar")) || 80;
+  /* Phones have the most spare wall (owner's screenshot), so rows can be bigger there. */
+  const ideal = Math.max(18, Math.round(jar * (window.innerWidth <= 680 ? 0.8 : 0.5)));
+  const tryStyle = getComputedStyle(tries);
+  const gap = parseFloat(tryStyle.rowGap || tryStyle.gap) || 0;
+  const tail = parseFloat(tryStyle.marginBottom) || 0;
+  const stackOf = (count, height) => {
+    if (count <= 0) return 0;
+    return count * height + Math.max(0, count - 1) * gap + tail;
+  };
+
+  let visible = rows.length;
+  let height = ideal;
+  if (space > 0 && stackOf(visible, height) > space) {
+    const gaps = Math.max(0, visible - 1) * gap + tail;
+    height = Math.floor((space - gaps) / visible);
+  }
+  while (visible > 1 && height < 18) {
+    visible -= 1;
+    const gaps = Math.max(0, visible - 1) * gap + tail;
+    height = space > 0 ? Math.floor((space - gaps) / visible) : 18;
+  }
+  if (height > ideal) height = ideal;
+  if (height < 18) height = 18;
+
+  const apply = () => {
+    root.style.setProperty("--try-h", height + "px");
+    rows.forEach((row, index) => {
+      row.classList.toggle("is-off", index < rows.length - visible);
+    });
+    tries.classList.toggle("is-faded", visible < rows.length);
+    const shown = tries.offsetHeight + (parseFloat(getComputedStyle(tries).marginBottom) || 0);
+    root.style.setProperty("--board-lift", Math.max(0, Math.round(shown)) + "px");
+  };
+  apply();
+
+  let guard = 0;
+  while (guard < 30 && board.getBoundingClientRect().top < minTop - 1 && height > 18) {
+    height -= 1;
+    apply();
+    guard += 1;
+  }
+  while (guard < 48 && board.getBoundingClientRect().top < minTop - 1 && visible > 1) {
+    visible -= 1;
+    apply();
+    guard += 1;
+  }
+}
+
 function makeColumn(index, fresh) {
   const column = document.createElement("div");
   column.className = "column";
-
-  const history = document.createElement("div");
-  history.className = "history-stack";
-  history.setAttribute("aria-hidden", "true");
-  session.history.forEach((row, rowIndex) => {
-    const entry = row[index];
-    const cell = document.createElement("div");
-    cell.className = "history-cell" + (entry && entry.correct ? " is-correct" : "");
-    if (rowIndex === session.history.length - 1) cell.classList.add("is-newest");
-    if (entry) {
-      const pot = document.createElement("span");
-      pot.className = "history-pot";
-      pot.style.backgroundColor = entry.colour;
-      const plank = document.createElement("span");
-      plank.className = "history-plank";
-      pot.appendChild(plank);
-      cell.appendChild(pot);
-    }
-    history.appendChild(cell);
-  });
-
-  const band = document.createElement("div");
-  band.className = "blob-band";
-  band.setAttribute("aria-hidden", "true");
-  const colours = session.blobs[index] || [];
-  const turns = session.blobTurns[index] || [];
-  colours.forEach((colour, blobIndex) => {
-    band.appendChild(makeBlob(colour, blobIndex, turns[blobIndex]));
-  });
 
   const potIndex = session.pots.findIndex((pot) => pot.at === index);
   const spot = document.createElement("div");
@@ -502,7 +700,7 @@ function makeColumn(index, fresh) {
     if (session.hint && session.hint.spotIndex === index) spot.classList.add("is-hint");
     spot.appendChild(jarSilhouette());
   }
-  column.append(history, band, spot);
+  column.appendChild(spot);
   return column;
 }
 
@@ -520,6 +718,7 @@ function render(flags) {
   spots.textContent = "";
   spots.classList.toggle("is-entering", enter && !reduceMotion());
   for (let i = 0; i < session.secret.length; i += 1) spots.appendChild(makeColumn(i, fresh));
+  renderTries(false);
 
   const shelves = $("shelves");
   shelves.textContent = "";
@@ -548,6 +747,10 @@ function render(flags) {
 
 function showFeedback(result) {
   let correctCount = 0;
+  if (!result.allCorrect) {
+    renderTries(true);
+    layoutTries();
+  }
   result.judged.forEach((entry) => {
     const spot = document.querySelector('#spots .spot[data-index="' + entry.spotIndex + '"]');
     if (!spot) return;
@@ -560,12 +763,6 @@ function showFeedback(result) {
       correctCount += 1;
       laterSound(() => playPlace(step), step * 90);
     } else {
-      const band = spot.parentElement ? spot.parentElement.querySelector(".blob-band") : null;
-      const turns = session.blobTurns[entry.spotIndex] || [];
-      if (band) {
-        while (band.children.length >= 5) band.removeChild(band.firstChild);
-        band.appendChild(makeBlob(entry.colour, band.children.length, turns[turns.length - 1]));
-      }
       laterSound(() => playBoop(), entry.spotIndex * 70);
     }
   });
@@ -767,7 +964,10 @@ function continuePlay() {
   render();
   save();
   pokeIdle();
-  if (!finished) say("Stage " + progress.stage + " of " + STAGE_COUNT);
+  if (!finished) {
+    say("Stage " + progress.stage + " of " + STAGE_COUNT);
+    speak("start");
+  }
 }
 
 function landPainting(result) {
@@ -852,6 +1052,7 @@ function openPicture(result, rects) {
   flyDrops(rects);
   playChime();
   say(item.name);
+  speakForFinish(result);
   arm(reduceMotion() ? 480 : 1200, () => afterReveal(result));
 }
 
@@ -876,6 +1077,7 @@ function onCheck() {
   clearAutoCheck();
   if (celebrating || resolving) return;
   const boxesBefore = progress.openedBoxes;
+  const wasLocked = session.pots.map((pot) => !!pot.locked);
   const result = checkShelf(progress, session);
   if (!result.ok) {
     say("Fill every spot");
@@ -899,6 +1101,9 @@ function onCheck() {
     arm(reduceMotion() ? 280 : 650, () => openPicture(result, rects));
     return;
   }
+  const newlyGreen = result.judged.some((entry) => entry.correct && !wasLocked[entry.potIndex]);
+  const wrongChecks = session.checks;
+  guideSoon(() => speakWrong(result, newlyGreen, wrongChecks));
   const token = waitToken;
   waitTimer = setTimeout(() => {
     if (token !== waitToken) return;
@@ -978,6 +1183,7 @@ function applyPlace(potIndex, spotIndex, dragEl) {
   if (result.reason === "tried") {
     playWrong();
     say("That colour was already tried there");
+    speakTried();
   }
   if (!result.ok || result.reason === "same") {
     if (dragEl) {
@@ -1036,7 +1242,9 @@ function onPointerDown(event) {
   if (pointer) return;
   if (event.pointerType === "mouse" && event.button !== 0) return;
   pokeIdle();
-  if (event.target.closest("#gear, #sound-btn, #leave-app, #path, #art-show, #lightbox, #play-again, #next-btn, #picture")) return;
+  onGuideGesture();
+  if (event.target.closest("#gear, #play-again")) stopGuide();
+  if (event.target.closest("#gear, #sound-btn, #voice-btn, #leave-app, #path, #art-show, #lightbox, #play-again, #next-btn, #picture")) return;
   if (celebrating || resolving) return;
   const jarEl = event.target.closest(".jar");
   if (jarEl) {
@@ -1163,6 +1371,7 @@ function onPointerCancel(event) {
 }
 
 function onKeyDown(event) {
+  onGuideGesture();
   if (event.key === "Escape") {
     $("lightbox").hidden = true;
     return;
@@ -1228,11 +1437,34 @@ function toggleSound() {
   save();
   if (isSoundOn()) {
     unlock();
+    preloadVoice();
     playPick();
+  } else {
+    stopGuide();
   }
 }
 
+function updateVoiceButton() {
+  const btn = $("voice-btn");
+  const on = isVoiceOn();
+  btn.classList.toggle("is-off", !on);
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  btn.setAttribute("aria-label", on ? "Voice on" : "Voice off");
+}
+
+function toggleVoice() {
+  const on = !isVoiceOn();
+  if (!on) stopGuide();
+  setVoiceOn(on);
+  updateVoiceButton();
+  if (!on) return;
+  unlock();
+  preloadVoice();
+  speak("encourage");
+}
+
 function resetGame() {
+  stopGuide();
   clearAutoCheck();
   cancelFinale();
   progress = resetProgress();
@@ -1248,6 +1480,7 @@ function resetGame() {
 }
 
 function goToStage(n) {
+  stopGuide();
   const stage = Math.round(Number(n));
   if (!Number.isInteger(stage) || stage < 1 || stage > STAGE_COUNT) return state();
   clearAutoCheck();
@@ -1320,6 +1553,7 @@ function bindGear(gear) {
   gear.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     if (gearPointer !== null) return;
+    stopGuide();
     gearPointer = event.pointerId;
     try { gear.setPointerCapture(event.pointerId); } catch (err) { /* pointerup on the button still counts */ }
     gear.classList.add("is-charging");
@@ -1375,6 +1609,7 @@ function init() {
   session = createSession(progress);
   attachWake();
   updateSoundButton();
+  updateVoiceButton();
   render();
   if (progress.finished) showArtShow();
   watchImages();
@@ -1393,6 +1628,7 @@ function init() {
   document.addEventListener("keydown", onKeyDown);
   $("play").addEventListener("contextmenu", (event) => event.preventDefault());
   $("sound-btn").addEventListener("click", toggleSound);
+  $("voice-btn").addEventListener("click", toggleVoice);
   $("next-btn").addEventListener("click", continuePlay);
   bindGear($("gear"));
   $("path").addEventListener("click", (event) => {
@@ -1411,6 +1647,7 @@ function init() {
     if (frame) openLightbox(Number(frame.dataset.painting));
   });
   $("play-again").addEventListener("click", () => {
+    stopGuide();
     clearAutoCheck();
     cancelFinale();
     logicAgain(progress);

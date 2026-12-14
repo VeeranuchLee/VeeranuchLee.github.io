@@ -1,14 +1,16 @@
 /* Paint Shelf rules. No DOM.
    The child fills a blank shelf, then checks. Correct pots lock.
    Wrong pots go back down and leave a blob of their own colour.
+   Each failed check also records one try row. At most eight rows are kept.
    A check with an empty spot changes nothing. */
 
-import { STAGES } from "./stages.js?v=2b529dbea-20261213211549";
+import { STAGES } from "./stages.js?v=173364868-20261214232820";
 
 export const STAGE_COUNT = STAGES.length;
 export const BOX_EVERY = 3;
 export const BOX_COUNT = 8;
 export const BLOB_CAP = 5;
+const TRY_CAP = 8;
 /* v1 was the splat-matching game. Those saves do not fit this shelf. */
 export const SAVE_KEY = "paintShelf.v2";
 
@@ -76,7 +78,7 @@ export function createSession(progress, random = Math.random) {
     pots: colours.map((colour) => ({ colour, at: null, locked: false })),
     blobs: colours.map(() => []),
     blobTurns: colours.map(() => []),
-    history: [],
+    tries: [],
     row: 1,
     checks: 0,
     hint: null,
@@ -186,6 +188,9 @@ export function checkShelf(progress, session) {
   }
 
   session.checks += 1;
+  /* Read before the loop locks anything, so a pot that was already green
+     is "locked" and one that turns green on this try is "right". */
+  const lockedBefore = filled.map((index) => !!session.pots[index].locked);
   const judged = [];
   let allCorrect = true;
   for (let i = 0; i < n; i += 1) {
@@ -247,8 +252,14 @@ export function checkShelf(progress, session) {
     };
   }
 
-  session.history.push(judged.map((entry) => ({ colour: entry.colour, correct: entry.correct })));
-  if (session.history.length > 2) session.history.shift();
+  const row = [];
+  for (let i = 0; i < n; i += 1) {
+    if (!judged[i].correct) row.push({ state: "wrong", colour: judged[i].colour });
+    else if (lockedBefore[i]) row.push({ state: "locked" });
+    else row.push({ state: "right" });
+  }
+  session.tries.push(row);
+  if (session.tries.length > TRY_CAP) session.tries.shift();
   session.pots.forEach((pot) => {
     if (!pot.locked) pot.at = null;
   });
@@ -298,6 +309,11 @@ export function publicState(progress, session) {
       locked: !!pot.locked,
     })),
     blobs: session.blobs.map((list) => list.slice()),
+    tries: session.tries.map((cells) => cells.map((cell) => {
+      const copy = { state: cell.state };
+      if (cell.colour) copy.colour = cell.colour;
+      return copy;
+    })),
     openedBoxes: progress.openedBoxes,
     paintedThirds: progress.paintedThirds,
     grandOpen: !!progress.grandOpen,

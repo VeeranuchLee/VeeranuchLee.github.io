@@ -12,6 +12,10 @@
   --plank: 32px;
   --frame: 11px;
   --board-pad: 12px;
+  --spot-gap: 10px;
+  --try-h: calc(var(--jar) * 0.5);
+  --try-gap: 4px;
+  --board-lift: 0px;
   --cg-back-fill: #fffaf2;
   --cg-back-ink: #5a3b2e;
   color: var(--ink);
@@ -96,6 +100,14 @@ button, .jar, .spot, .path-box {
 .sound-btn .slash { display: none; }
 .sound-btn.is-off .wave { display: none; }
 .sound-btn.is-off .slash { display: block; }
+
+.voice-btn {
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: calc(88px + env(safe-area-inset-right, 0px));
+}
+.voice-btn .slash { display: none; }
+.voice-btn.is-off .lines { display: none; }
+.voice-btn.is-off .slash { display: block; }
 
 .gear {
   z-index: 45;
@@ -273,6 +285,7 @@ button, .jar, .spot, .path-box {
   width: max-content;
   max-width: 100%;
   min-width: 0;
+  margin-top: calc(-1 * var(--board-lift, 0px));
   touch-action: pinch-zoom;
   border: var(--frame) solid transparent;
   border-radius: 28px;
@@ -284,15 +297,125 @@ button, .jar, .spot, .path-box {
 }
 
 .wall {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   touch-action: pinch-zoom;
+}
+
+.tries {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--try-gap, 4px);
+  width: max-content;
+  max-width: 100%;
+  /* The jar lid is drawn 108% tall and pokes above its spot; keep the newest
+     row clear of it. layoutTries counts this margin. */
+  margin: 0 0 calc(var(--jar) * 0.14 + 6px);
+  pointer-events: none;
+}
+
+.tries:empty {
+  display: none;
+  margin: 0;
+}
+
+.try-row {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--jar);
+  column-gap: var(--spot-gap, 10px);
+  height: var(--try-h);
+  align-items: center;
+}
+
+.try-row.is-off { display: none; }
+
+.try-row::before {
+  content: attr(data-row);
+  position: absolute;
+  right: calc(100% + 3px);
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a6a50;
+  font-size: max(11px, calc(var(--try-h) * 0.4));
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.try-cell {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-width: 0;
+}
+
+.try-pop {
+  width: 88%;
+  height: 88%;
+  display: grid;
+  place-items: center;
+}
+
+.try-splash {
+  display: block;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1;
+  max-width: 100%;
+  opacity: 0.85;
+  border-radius: 46% 54% 48% 52%;
+  pointer-events: none;
+}
+
+/* Same watercolour mask the old wall splashes used. The file is splat-mask.webp. */
+body.has-splat .try-splash {
+  border-radius: 0;
+  -webkit-mask-image: url("assets/art/splat-mask.webp?v=173364868-20261214232820");
+  mask-image: url("assets/art/splat-mask.webp?v=173364868-20261214232820");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.try-mark {
+  width: calc(var(--try-h) * 0.45);
+  height: calc(var(--try-h) * 0.45);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.4), transparent 60%),
+    linear-gradient(#d7f5d4, #7fd286 48%, #4aaf60);
+  box-shadow: 0 0 6px rgba(90, 180, 100, 0.35);
+}
+
+.try-mark svg {
+  width: 64%;
+  height: 64%;
+  display: block;
+}
+
+.tries.is-faded {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14px);
+  mask-image: linear-gradient(to bottom, transparent, #000 14px);
 }
 
 .spots {
   position: relative;
-  display: flex;
-  align-items: flex-end;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--jar);
+  align-items: end;
   justify-content: center;
-  gap: 8px 10px;
+  column-gap: var(--spot-gap, 10px);
   width: max-content;
   max-width: 100%;
   touch-action: pinch-zoom;
@@ -320,78 +443,6 @@ button, .jar, .spot, .path-box {
   width: var(--jar);
   flex: 0 0 auto;
   touch-action: pinch-zoom;
-}
-
-/* Hidden (Claude review): the faded rows of past tries sat on top of the wall
-   blobs and read as clutter; the blobs already show every colour tried per spot,
-   and the owner asked for "a new shelf", not a stack of old ones. */
-.history-stack {
-  width: 100%;
-  display: none;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 3px;
-  pointer-events: none;
-}
-
-.history-cell {
-  height: calc(var(--jar) * 0.34);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  opacity: 0.46;
-}
-
-.history-pot {
-  position: relative;
-  width: 62%;
-  height: 78%;
-  border-radius: 7px 7px 10px 10px;
-  box-shadow: inset 0 0 0 1px rgba(90, 59, 46, 0.12);
-}
-
-.history-plank {
-  position: absolute;
-  left: -20%;
-  right: -20%;
-  bottom: -2px;
-  height: 4px;
-  border-radius: 2px;
-  background: #e0bc84;
-}
-
-.history-cell.is-correct .history-plank { background: #6fce78; }
-
-/* The owner's words: "if not, see blob of color on the bg behind shelf". The
-   splashes sit on the wall ABOVE the spot, small and dripping (the splat mask has
-   drips), so they read as spilt paint, not as a target inside the spot; and a
-   colour splashed at a spot can no longer be placed there (game.js "tried"). */
-.blob-band {
-  position: relative;
-  width: 100%;
-  height: calc(var(--jar) * 0.5);
-  pointer-events: none;
-}
-
-.blob-mark {
-  position: absolute;
-  width: 52%;
-  height: 92%;
-  opacity: 0.5;
-  border-radius: 46% 54% 48% 52%;
-  pointer-events: none;
-}
-
-body.has-splat .blob-mark {
-  border-radius: 0;
-  -webkit-mask-image: url("assets/art/splat-mask.webp?v=2b529dbea-20261213211549");
-  mask-image: url("assets/art/splat-mask.webp?v=2b529dbea-20261213211549");
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
 }
 
 .spot {
@@ -501,7 +552,7 @@ body.has-splat .blob-mark {
 }
 
 body.has-shelf .shelf::after {
-  background: url("assets/art/shelf.webp?v=2b529dbea-20261213211549") center / 100% 100% no-repeat;
+  background: url("assets/art/shelf.webp?v=173364868-20261214232820") center / 100% 100% no-repeat;
 }
 
 .jar {
@@ -545,7 +596,7 @@ body.has-shelf .shelf::after {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: url(assets/art/splat-mask.webp?v=2b529dbea-20261213211549) center / 140% 140% no-repeat;
+  background: url(assets/art/splat-mask.webp?v=173364868-20261214232820) center / 140% 140% no-repeat;
   opacity: 0.12;
   mix-blend-mode: soft-light;
 }
@@ -876,6 +927,12 @@ body.has-jar .jar-glass { opacity: 1; }
     aspect-ratio: auto;
   }
   .play { padding: 14px 80px 16px 14px; }
+  /* Landscape keeps a clear right-hand column for the sound button; the voice
+     button stacks under it there instead of pushing the board down. */
+  .voice-btn {
+    top: calc(88px + env(safe-area-inset-top, 0px));
+    right: calc(16px + env(safe-area-inset-right, 0px));
+  }
 }
 
 @media (max-width: 680px) {
@@ -886,7 +943,7 @@ body.has-jar .jar-glass { opacity: 1; }
   .path-box.grand { flex-grow: 1.28; max-width: 56px; }
   .play { gap: 6px; padding: 4px 6px 6px; }
   .board { border-radius: 18px; }
-  .spots { gap: 6px 8px; }
+  :root { --spot-gap: 8px; }
   .shelves { gap: 4px; }
   .shelf { padding: 0 10px; gap: 8px; }
   .next-btn { font-size: 22px; }
@@ -925,9 +982,9 @@ body.has-jar .jar-glass { opacity: 1; }
   to { transform: none; opacity: 1; }
 }
 
-@keyframes history-up {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 0.46; transform: none; }
+@keyframes try-pop {
+  from { transform: scale(0.6); }
+  to { transform: scale(1); }
 }
 
 @keyframes box-bounce {
@@ -959,7 +1016,11 @@ body.has-jar .jar-glass { opacity: 1; }
 .jar.is-hint { animation: hint-bob 1.1s ease infinite; }
 .spot.is-hint { animation: spotpulse 1.1s ease infinite; }
 .spots.is-entering { animation: shelf-in 420ms ease; }
-.history-cell.is-newest { animation: history-up 420ms ease; }
+.try-row.is-newest .try-pop,
+.try-row.is-newest .try-mark {
+  animation: try-pop 280ms ease backwards;
+  animation-delay: calc(var(--i) * 70ms);
+}
 .path-box.is-opening { animation: box-bounce 400ms ease; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -974,7 +1035,8 @@ body.has-jar .jar-glass { opacity: 1; }
   .jar.is-hint,
   .spot.is-hint,
   .spots.is-entering,
-  .history-cell.is-newest,
+  .try-row.is-newest .try-pop,
+  .try-row.is-newest .try-mark,
   .path-box.is-opening,
   .path-box.is-next,
   .spark,
