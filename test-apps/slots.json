@@ -15,11 +15,11 @@
     "title": "Paint Shelf: guess the colour order with Vanilla (reworked)",
     "side": "candidate",
     "status": "your-turn",
-    "note": "Now with a try history and a voice. Each try adds its own row of splashes on the wall: row 1 is the first try, row 2 the second, with no mixing. Green ticks mark spots that came right. A spoken guide explains how to play, what green and splashes mean, gives the hint and cheers. The speech-bubble button turns the voice off. The voice is Alice, the British voice you picked before.",
+    "note": "Reworked from your notes. The shelf starts blank. Put the jars on, and when every spot is full the shelf checks itself, with no button. Spots that are right turn green and lock. A wrong jar leaves a soft splash of its own colour on the wall, meaning \"not this colour here\". Only the wrong jars need trying again. When all are right, the paint colours Vanilla's grey picture. No timer, no losing.",
     "entry": "index.html",
-    "ready_for_you": "2026-12-14",
+    "ready_for_you": "2026-12-13",
     "staged": true,
-    "ask": "Is Alice's voice right for Vanilla's guide, or should Vanilla get her own voice?"
+    "ask": "The Check button is gone, so the shelf now checks itself. Does that feel right?"
   },
   {
     "path": "mosaic-groups",
@@ -318,12 +318,12 @@
   },
   {
     "path": "ptable-place",
-    "title": "Periodic Table: Place It (put the elements in their spots)",
+    "title": "Periodic Table: Place It, twelve levels",
     "side": "experiment",
     "status": "your-turn",
-    "note": "From your 4 Dec note. Open Periodic Table, then the new Place It button in the mode row. The table starts as empty numbered spots and one element waits at the bottom. Drag it to its spot or tap the spot. A right answer stays and the next element comes; a wrong spot gives a soft sound and the element goes back, with a glow on the second try. Starter places 10 elements; First 20, Common and All 118 also work. Each empty spot shows its faint atomic number as the clue.",
-    "ready_for_you": "2026-12-05",
-    "ask": "Try Place It: drag one element and tap the spot for the next. Is this the game you wanted, and should the empty spots keep their faint numbers?"
+    "note": "Reworked from your 14 Dec answer. Open Periodic Table, then Place It. No numbers on the empty table now. Twelve levels like the planet and moon game: light gases, elements you know, then row by row, lanthanides and actinides, newest elements last. Each element is named and spoken; tap its spot or drag it. A wrong spot hints the row, then a glow and a neighbour, then shows it. Earlier levels stay on the board; progress is kept.",
+    "ready_for_you": "2026-12-14",
+    "ask": "Play levels 1 to 3: is the order right, and are the spots big enough?"
   },
   {
     "path": "color-garden-royal",

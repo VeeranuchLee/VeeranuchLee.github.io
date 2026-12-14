@@ -557,6 +557,7 @@ button {
 }
 
 .chip.is-tapped,
+.place-level.is-tapped,
 .element-tile.is-tapped,
 .symbol-choice.is-tapped,
 .speak-button.is-tapped,
@@ -764,10 +765,83 @@ button {
   }
 }
 
-/* ---------- Place It (owner note 2026-12-04): empty table, one element at a time ---------- */
+/* ---------- Place It: empty table, one element at a time, twelve levels ---------- */
 .place-tray { display: none; }
 
-.app[data-mode="place"] .periodic-zone { opacity: 1; }
+.place-levels { display: none; }
+
+.app[data-mode="place"] .set-picker { display: none; }
+
+/* 44px buttons (the QA crawl flags anything under 40). Two rows of six beside the mode
+   chips in landscape; one row of twelve when the strip stacks in portrait. */
+.app[data-mode="place"] .place-levels {
+  display: grid;
+  grid-template-columns: repeat(6, 44px);
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 850px) and (orientation: portrait) {
+  .app[data-mode="place"] .place-levels {
+    grid-template-columns: repeat(12, 44px);
+  }
+}
+
+.place-level {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border: 2px solid #ccdcf0;
+  border-radius: 50%;
+  background: #fff;
+  color: #244574;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.place-level.is-current {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+.place-level:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.app[data-mode="place"] .periodic-zone {
+  height: 100%;
+  min-height: 0;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 1;
+}
+
+/* Fewer rows share the same height, so --row-h (set while Place is on) grows. */
+.app[data-mode="place"] .main-grid {
+  grid-template-rows: 18px repeat(var(--place-rows, 7), var(--row-h));
+}
+
+.app[data-mode="place"] .element-tile.place-hidden,
+.app[data-mode="place"] .series-placeholder.place-hidden,
+.app[data-mode="place"] .f-block.place-hide-f {
+  display: none;
+}
+
+.app[data-mode="place"] .element-tile,
+.app[data-mode="place"] .series-placeholder {
+  width: min(100%, calc(var(--row-h) - 2px));
+  min-width: 0;
+  max-width: none;
+  height: calc(var(--row-h) - 4px);
+  min-height: 0;
+  max-height: none;
+}
 
 .app[data-mode="place"] .info-strip > :not(.place-tray) { display: none; }
 
@@ -783,8 +857,7 @@ button {
   gap: 14px;
 }
 
-/* An empty slot: the shape of the table stays, the answer does not. The faint
-   atomic number is the clue a child can match against the piece. */
+/* An empty slot keeps the shape of the table and shows no number, symbol or icon. */
 .app[data-mode="place"] .element-tile:not(.is-placed) {
   border: 2px dashed #a9c3e4;
   background: rgb(255 255 255 / 72%);
@@ -792,19 +865,28 @@ button {
 }
 
 .app[data-mode="place"] .element-tile:not(.is-placed) > .icon,
-.app[data-mode="place"] .element-tile:not(.is-placed) > .symbol-line {
-  visibility: hidden;
+.app[data-mode="place"] .element-tile:not(.is-placed) > .symbol-line,
+.app[data-mode="place"] .element-tile:not(.is-placed) > .atomic-number {
+  display: none;
 }
 
-.app[data-mode="place"] .element-tile:not(.is-placed) > .atomic-number {
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  background: none;
-  color: #8fa6c4;
-  font-size: 11px;
-  font-weight: 800;
+.app[data-mode="place"] .element-tile.row-hint:not(.is-placed) {
+  border-color: #7eaddf;
+  background: #e3f1ff;
+}
+
+.app[data-mode="place"] .element-tile.hint-glow:not(.is-placed) {
+  border: 3px solid #4b9cff;
+  background: #e7f3ff;
+  box-shadow: 0 0 0 3px rgb(75 156 255 / 26%), 0 0 13px rgb(75 156 255 / 44%);
+  z-index: 3;
+}
+
+.app[data-mode="place"] .element-tile.hint-shown:not(.is-placed) {
+  border: 3px solid var(--blue);
+  background: #e7f3ff;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 5px rgb(20 120 238 / 28%);
+  z-index: 5;
 }
 
 .app[data-mode="place"] .element-tile.drop-over {
@@ -862,19 +944,7 @@ button {
   pointer-events: none;
 }
 
-.place-piece .atomic-number {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  z-index: 2;
-  padding: 1px 4px;
-  border-radius: 5px;
-  background: rgb(255 255 255 / 82%);
-  color: #163964;
-  font-size: 13px;
-  font-weight: 950;
-  line-height: 1.2;
-}
+.place-piece .atomic-number { display: none; }
 
 .place-piece .symbol {
   position: absolute;
@@ -921,8 +991,15 @@ button {
   font-weight: 700;
 }
 
-.place-again {
+.place-actions {
   margin-left: auto;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.place-next,
+.place-again {
   font-size: 16px;
   padding-inline: 20px;
 }

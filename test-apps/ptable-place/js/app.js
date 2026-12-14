@@ -392,7 +392,7 @@
      still answer the child. One delegated listener gives every tappable
      control a visible press pulse; game logic stays in the click handlers. */
   function wirePressPulse() {
-    const tappable = ".chip, .element-tile, .symbol-choice, .speak-button, .next-question, .picture-door, .panel-speak, .element-chip, .scene-target";
+    const tappable = ".chip, .place-level, .element-tile, .symbol-choice, .speak-button, .next-question, .picture-door, .panel-speak, .element-chip, .scene-target";
     document.addEventListener("pointerdown", (event) => {
       const control = event.target instanceof Element ? event.target.closest(tappable) : null;
       if (!control) return;
@@ -492,27 +492,68 @@
 })();
 
 /*
- * Place It (owner note 2026-12-04, "Periodic Table: Place the elements"), modelled on the
- * Solar System game's planet placement. The table starts as empty slots; ONE element
- * waits in the tray at a time. The child drags it onto its slot, or taps the slot.
- * Right: it stays in the table and the next one comes. Not right: a soft sound, the slot
- * wobbles, the piece goes back to the tray, and help grows on the second and third try.
- * No score, no timer, nothing taken away. Interaction sounds are WebAudio only.
+ * Place It (owner note 2026-12-04, reworked 2026-12-14). Modelled on the Solar System
+ * game's levels: twelve rounds, the board keeping earlier levels, one element at a time.
+ * The child drags the piece onto its slot, or taps the slot. No atomic number is shown
+ * or spoken until the element is in its place. Interaction sounds are WebAudio only.
  */
 (function () {
   "use strict";
 
-  const elements = Array.isArray(window.PERIODIC_ELEMENTS) ? window.PERIODIC_ELEMENTS : [];
+  /* PLACE-LEVELS-BEGIN */
+  const PLACE_LEVELS = [
+    { name: "Light gases", symbols: ["H", "He", "Ne", "Ar"] },
+    { name: "Elements you know", symbols: ["O", "C", "N", "Fe", "Au", "Ag", "Cu", "Na", "Ca"] },
+    { name: "Finish rows 2 and 3", symbols: ["Li", "F", "Mg", "Al", "Si", "S", "Cl", "P", "B", "Be"] },
+    { name: "More famous ones", symbols: ["K", "Zn", "Ni", "Sn", "Pb", "Hg", "Pt", "I", "Ti", "W", "Cr", "Xe"] },
+    { name: "Finish row 4", symbols: ["Kr", "Br", "Co", "Mn", "Se", "As", "Ge", "Ga", "V", "Sc"] },
+    { name: "Row 5, first half", symbols: ["Sr", "Rb", "Zr", "Mo", "Y", "Nb", "Tc"] },
+    { name: "Row 5, second half", symbols: ["Pd", "Cd", "Sb", "Te", "In", "Rh", "Ru"] },
+    { name: "Finish row 6", symbols: ["Rn", "Ba", "Cs", "Bi", "Ir", "Os", "Tl", "Po", "At", "Re", "Ta", "Hf"] },
+    { name: "Lanthanides", symbols: ["La", "Ce", "Nd", "Eu", "Gd", "Pr", "Sm", "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu", "Pm"] },
+    { name: "Actinides", symbols: ["U", "Pu", "Th", "Ac", "Pa", "Np", "Am", "Cm", "Bk", "Cf", "Es", "Fm", "Md", "No", "Lr"] },
+    { name: "Row 7, first half", symbols: ["Ra", "Fr", "Rf", "Db", "Sg", "Bh", "Hs", "Mt"] },
+    { name: "The newest elements", symbols: ["Og", "Ds", "Rg", "Cn", "Nh", "Fl", "Mc", "Lv", "Ts"] }
+  ];
+  /* PLACE-LEVELS-END */
+
+  const LEVEL_LINES = [
+    "Level one. Light gases. Hydrogen and helium live in the very top row.",
+    "Level two. Elements you know, like oxygen, iron and gold.",
+    "Level three. Let's finish rows two and three.",
+    "Level four. More famous ones, like zinc, tin and platinum.",
+    "Level five. Let's finish row four.",
+    "Level six. The first half of row five.",
+    "Level seven. The second half of row five.",
+    "Level eight. Let's finish row six.",
+    "Level nine. The lanthanides. They live in their own row at the bottom.",
+    "Level ten. The actinides. Uranium lives here.",
+    "Level eleven. The first half of row seven. These are very heavy.",
+    "Level twelve. The newest elements. Scientists made them in laboratories."
+  ];
+
+  const ROW_WORDS = ["one", "two", "three", "four", "five", "six", "seven"];
+  const STORAGE_KEY = "ptable-place";
   const DRAG_START = 9;    /* px a finger must travel before a press becomes a drag */
   const SLACK = 8;         /* px of forgiveness around a slot for a drop */
+  const FACT_CAP = 7000;   /* a clip that never ends must not freeze the next piece */
+  const LINE_CAP = 5500;
+
+  const elements = Array.isArray(window.PERIODIC_ELEMENTS) ? window.PERIODIC_ELEMENTS : [];
+  const bySymbol = new Map(elements.map((element) => [element.symbol, element]));
+  const byNumber = new Map(elements.map((element) => [element.atomicNumber, element]));
 
   const state = {
     active: false,
+    level: 1,
+    unlocked: 1,
     queue: [],
-    index: 0,
+    placed: [],
     misses: 0,
     drag: null,
-    busy: false
+    offering: false,
+    advancing: false,
+    rowsShown: 7
   };
 
   /* ---------- WebAudio interaction sounds (AUDIO-DIRECTION.md: synthesised, no files) ---------- */
@@ -559,56 +600,141 @@
   const piece = document.getElementById("place-piece");
   const words = document.getElementById("place-words");
   const again = document.getElementById("place-again");
-  if (!app || !tray || !piece) return;
+  const nextBtn = document.getElementById("place-next");
+  if (!app || !tray || !piece || !again || !nextBtn) return;
+
+  let flow = 0;
+  let speakSerial = 0;
+  const numberText = new Map();
+  const originalLabel = new Map();
 
   function tiles() { return Array.from(document.querySelectorAll(".element-tile")); }
   function tileFor(number) { return document.querySelector(`.element-tile[data-atomic-number="${number}"]`); }
-  function current() { return state.queue[state.index] || null; }
+  function queueFor(level) {
+    const info = PLACE_LEVELS[level - 1];
+    if (!info) return [];
+    return info.symbols.map((symbol) => bySymbol.get(symbol)).filter(Boolean);
+  }
+  function current() {
+    const done = new Set(state.placed);
+    return state.queue.find((element) => !done.has(element.atomicNumber)) || null;
+  }
+  function clamp(n, lo, hi) {
+    if (!Number.isFinite(n)) return lo;
+    return Math.min(hi, Math.max(lo, Math.round(n)));
+  }
+  function delay(ms) {
+    return new Promise((resolve) => { window.setTimeout(resolve, ms); });
+  }
 
   function say(message) {
+    if (!prompt) return;
     prompt.replaceChildren(document.createTextNode(message));
     prompt.classList.add("is-question");
   }
 
+  function setTray(name, how) {
+    words.querySelector(".place-name").textContent = name;
+    words.querySelector(".place-how").textContent = how;
+  }
+
   function clearHelp() {
-    for (const node of document.querySelectorAll(".element-tile.hint-glow, .element-tile.hint-shown, .element-tile.drop-over")) {
-      node.classList.remove("hint-glow", "hint-shown", "drop-over");
+    for (const node of document.querySelectorAll(".element-tile.hint-glow, .element-tile.hint-shown, .element-tile.drop-over, .element-tile.row-hint")) {
+      node.classList.remove("hint-glow", "hint-shown", "drop-over", "row-hint");
     }
   }
 
-  function categoryClass(category) { return `category-${category.replace(/\s+/g, "-")}`; }
+  function categoryClass(category) { return `category-${String(category).replace(/\s+/g, "-")}`; }
 
-  function showPiece() {
-    const element = current();
-    clearHelp();
-    state.misses = 0;
-    if (!element) {
-      piece.hidden = true;
-      words.querySelector(".place-name").textContent = "All done!";
-      words.querySelector(".place-how").textContent = `Every element is in its place.`;
-      again.hidden = false;
-      say(`You placed all ${state.queue.length}! The table is full.`);
-      sfx.done();
-      return;
+  function askId(element) {
+    return `place-ask-${String(element.atomicNumber).padStart(3, "0")}`;
+  }
+
+  function levelAudioId(level) {
+    return `place-level-${String(level).padStart(2, "0")}`;
+  }
+
+  /* A new speak() pauses the clip already playing, and that older promise can
+     stay pending. A newer line settles the older wait so the two never overlap. */
+  function speakLine(audioId, text) {
+    const serial = ++speakSerial;
+    const voice = window.PeriodicVoice;
+    const spoken = voice ? voice.speak(audioId, text) : Promise.resolve();
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        window.clearInterval(timer);
+        resolve();
+      };
+      const timer = window.setInterval(() => {
+        if (speakSerial !== serial) finish();
+      }, 40);
+      spoken.then(finish, finish);
+    });
+  }
+
+  function capped(audioId, text, capMs) {
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        resolve();
+      };
+      const timer = window.setTimeout(finish, capMs);
+      speakLine(audioId, text).then(finish);
+    });
+  }
+
+  function voiceLines() {
+    const lines = [];
+    for (const element of elements) {
+      lines.push({ audioId: askId(element), text: `Where does ${element.name} go?` });
     }
-    again.hidden = true;
-    piece.hidden = false;
-    piece.className = `place-piece ${categoryClass(element.category)} is-arriving`;
-    piece.dataset.atomicNumber = String(element.atomicNumber);
-    piece.setAttribute("aria-label", `${element.name}, element number ${element.atomicNumber}. Drag it to its spot, or tap its spot in the table.`);
-    piece.querySelector(".atomic-number").textContent = String(element.atomicNumber);
-    piece.querySelector(".symbol").textContent = element.symbol;
-    const icon = piece.querySelector(".icon");
-    const img = document.createElement("img");
-    img.src = `icons/${String(element.atomicNumber).padStart(3, "0")}-${element.symbol}.webp`;
-    img.alt = "";
-    img.draggable = false;
-    img.onerror = function () { this.onerror = null; this.remove(); };
-    icon.replaceChildren(img);
-    words.querySelector(".place-name").textContent = element.name;
-    words.querySelector(".place-how").textContent = "Drag it to its spot, or tap its spot.";
-    say(`Where does ${element.name} go? Find number ${element.atomicNumber}.`);
-    window.setTimeout(() => piece.classList.remove("is-arriving"), 360);
+    LEVEL_LINES.forEach((text, index) => {
+      lines.push({ audioId: levelAudioId(index + 1), text });
+    });
+    ROW_WORDS.forEach((word, index) => {
+      lines.push({
+        audioId: `place-row-${index + 1}`,
+        text: `Not that spot. Try row ${word}.`
+      });
+    });
+    lines.push(
+      { audioId: "place-row-la", text: "Not that spot. Try the lanthanide row at the bottom." },
+      { audioId: "place-row-ac", text: "Not that spot. Try the actinide row at the bottom." },
+      { audioId: "place-glow", text: "Almost! Look for the gentle glow." },
+      { audioId: "place-show", text: "It goes in the glowing spot." },
+      { audioId: "place-level-done", text: "Level done! Every one is in its place." },
+      { audioId: "place-all-done", text: "You built the whole periodic table! All one hundred and eighteen." }
+    );
+    return lines;
+  }
+
+  function rowSpeech(element) {
+    if (element.series === "lanthanide") {
+      return {
+        audioId: "place-row-la",
+        spoken: "Not that spot. Try the lanthanide row at the bottom.",
+        screen: "Not that spot. Try the lanthanide row at the bottom."
+      };
+    }
+    if (element.series === "actinide") {
+      return {
+        audioId: "place-row-ac",
+        spoken: "Not that spot. Try the actinide row at the bottom.",
+        screen: "Not that spot. Try the actinide row at the bottom."
+      };
+    }
+    const period = clamp(element.period, 1, 7);
+    return {
+      audioId: `place-row-${period}`,
+      spoken: `Not that spot. Try row ${ROW_WORDS[period - 1]}.`,
+      screen: `Not that spot. Try row ${period}.`
+    };
   }
 
   function resetPiece(animate) {
@@ -618,25 +744,257 @@
     if (animate) window.setTimeout(() => piece.classList.remove("is-returning"), 320);
   }
 
+  function rememberFace() {
+    if (numberText.size) return;
+    for (const tile of tiles()) {
+      const node = tile.querySelector(":scope > .atomic-number");
+      if (node) numberText.set(tile, node.textContent);
+      originalLabel.set(tile, tile.getAttribute("aria-label") || "");
+    }
+  }
+
+  function applyFace() {
+    rememberFace();
+    for (const tile of tiles()) {
+      const element = byNumber.get(Number(tile.dataset.atomicNumber));
+      const node = tile.querySelector(":scope > .atomic-number");
+      const placed = tile.classList.contains("is-placed");
+      if (node) node.textContent = placed ? (numberText.get(tile) || "") : "";
+      if (element) {
+        /* An empty spot must not name its element either: VoiceOver would read the answer. */
+        tile.setAttribute("aria-label", placed ? (originalLabel.get(tile) || element.name) : "Empty spot");
+      }
+    }
+  }
+
+  function restoreFace() {
+    for (const [tile, text] of numberText) {
+      const node = tile.querySelector(":scope > .atomic-number");
+      if (node) node.textContent = text;
+    }
+    for (const [tile, label] of originalLabel) tile.setAttribute("aria-label", label);
+  }
+
+  function fitSpots() {
+    if (!state.active) return;
+    const zone = document.getElementById("periodic-zone");
+    if (!zone) return;
+    const zoneH = zone.clientHeight;
+    if (zoneH < 80) return;
+    const showF = state.level >= 9;
+    const bands = state.rowsShown + (showF ? 2 : 0);
+    const overhead = 18 + 10 + (showF ? 8 : 0);
+    let rowH = Math.floor((zoneH - overhead) / Math.max(1, bands));
+    if (!Number.isFinite(rowH)) return;
+    /* The 18 columns fix a spot's width, so a row taller than about 1.25 widths only makes
+       towers; and the whole table (levels 9-12) must still fit, so no high floor. */
+    const grid = document.getElementById("main-grid");
+    const colW = grid && grid.clientWidth ? grid.clientWidth / 18 : 56;
+    rowH = Math.max(34, Math.min(rowH, Math.round(colW * 1.25)));
+    document.documentElement.style.setProperty("--row-h", `${rowH}px`);
+  }
+
+  function scheduleFit() {
+    fitSpots();
+    window.requestAnimationFrame(() => { if (state.active) fitSpots(); });
+  }
+
+  function paint() {
+    const done = new Set(state.placed);
+    for (let i = 0; i < state.level - 1; i += 1) {
+      for (const symbol of PLACE_LEVELS[i].symbols) {
+        const element = bySymbol.get(symbol);
+        if (element) done.add(element.atomicNumber);
+      }
+    }
+    for (const tile of tiles()) {
+      tile.classList.remove("is-placed", "just-placed", "wrong-gently", "hint-glow", "hint-shown", "drop-over", "row-hint", "place-hidden");
+      if (done.has(Number(tile.dataset.atomicNumber))) tile.classList.add("is-placed");
+    }
+    const full = state.level >= 9;
+    const rows = full ? 7 : queueFor(state.level).reduce((max, element) => Math.max(max, element.period), 1);
+    state.rowsShown = rows;
+    const grid = document.getElementById("main-grid");
+    const fBlock = document.getElementById("f-block");
+    app.style.setProperty("--place-rows", String(rows));
+    if (grid) {
+      grid.style.gridTemplateRows = `18px repeat(${rows}, var(--row-h))`;
+      for (const tile of grid.querySelectorAll(".element-tile")) {
+        const element = byNumber.get(Number(tile.dataset.atomicNumber));
+        tile.classList.toggle("place-hidden", !element || element.period > rows);
+      }
+      for (const node of grid.querySelectorAll(".series-placeholder")) {
+        const period = Number(node.style.gridRow) - 1;
+        node.classList.toggle("place-hidden", !(period >= 1 && period <= rows));
+      }
+    }
+    if (fBlock) fBlock.classList.toggle("place-hide-f", !full);
+    applyFace();
+    scheduleFit();
+  }
+
+  function clearBoardChrome() {
+    const grid = document.getElementById("main-grid");
+    const fBlock = document.getElementById("f-block");
+    if (grid) {
+      grid.style.gridTemplateRows = "";
+      for (const node of grid.querySelectorAll(".place-hidden")) node.classList.remove("place-hidden");
+    }
+    if (fBlock) fBlock.classList.remove("place-hide-f");
+    app.style.removeProperty("--place-rows");
+    document.documentElement.style.removeProperty("--row-h");
+  }
+
+  function offer(token) {
+    if (token !== flow || !state.active) return;
+    const element = current();
+    if (!element) {
+      showComplete(token, null);
+      return;
+    }
+    clearHelp();
+    state.misses = 0;
+    state.advancing = false;
+    state.offering = true;
+    again.hidden = true;
+    nextBtn.hidden = true;
+    piece.className = `place-piece ${categoryClass(element.category)} is-arriving`;
+    piece.dataset.atomicNumber = String(element.atomicNumber);
+    piece.setAttribute("aria-label", `${element.name}. Drag it to its spot, or tap its spot.`);
+    const numberNode = piece.querySelector(".atomic-number");
+    if (numberNode) numberNode.textContent = "";
+    piece.querySelector(".symbol").textContent = element.symbol;
+    const icon = piece.querySelector(".icon");
+    const img = document.createElement("img");
+    img.src = `icons/${String(element.atomicNumber).padStart(3, "0")}-${element.symbol}.webp`;
+    img.alt = "";
+    img.draggable = false;
+    img.onerror = function () { this.onerror = null; this.remove(); };
+    icon.replaceChildren(img);
+    setTray(element.name, "Drag it to its spot, or tap its spot.");
+    say(`Where does ${element.name} go?`);
+    scheduleFit();
+    piece.hidden = false;
+    window.setTimeout(() => piece.classList.remove("is-arriving"), 360);
+    speakLine(askId(element), `Where does ${element.name} go?`);
+  }
+
+  async function intro(token) {
+    const info = PLACE_LEVELS[state.level - 1];
+    say(`Level ${state.level}: ${info.name}`);
+    setTray(info.name, "A new level.");
+    piece.hidden = true;
+    state.offering = false;
+    await capped(levelAudioId(state.level), LEVEL_LINES[state.level - 1], LINE_CAP);
+    if (token !== flow || !state.active) return;
+    offer(token);
+  }
+
+  async function nextAfter(element, token, started) {
+    await capped(element.audioId, element.fact, FACT_CAP);
+    const remain = 650 - (performance.now() - started);
+    if (remain > 0) await delay(remain);
+    if (token !== flow || !state.active) return;
+    state.advancing = false;
+    offer(token);
+  }
+
+  async function celebrate(element, level, token) {
+    await capped(element.audioId, element.fact, FACT_CAP);
+    if (token !== flow || !state.active) return;
+    if (level >= 12) {
+      await capped("place-all-done", "You built the whole periodic table! All one hundred and eighteen.", LINE_CAP);
+    } else {
+      await capped("place-level-done", "Level done! Every one is in its place.", LINE_CAP);
+    }
+  }
+
+  function showComplete(token, element) {
+    const level = state.level;
+    if (level < 12) state.unlocked = Math.max(state.unlocked, level + 1);
+    state.offering = false;
+    state.advancing = false;
+    piece.hidden = true;
+    again.hidden = false;
+    nextBtn.hidden = level >= 12;
+    if (level >= 12) {
+      setTray("You built the whole periodic table!", "All one hundred and eighteen.");
+      say("You built the whole periodic table!");
+    } else {
+      setTray(`Level ${level} done!`, "Every one is in its place.");
+      say(`Level ${level} done!`);
+    }
+    saveProgress();
+    syncLevels();
+    if (element) {
+      sfx.done();
+      celebrate(element, level, token);
+    }
+  }
+
   function land(tile) {
     const element = current();
+    if (!element) return;
     tile.classList.add("is-placed", "just-placed");
     window.setTimeout(() => tile.classList.remove("just-placed"), 700);
+    state.placed.push(element.atomicNumber);
+    state.misses = 0;
+    state.offering = false;
+    clearHelp();
+    applyFace();
+    saveProgress();
     sfx.yes();
-    if (window.PeriodicVoice) window.PeriodicVoice.speak(element.audioId, element.fact);
     resetPiece(false);
-    state.index += 1;
-    state.busy = true;
     piece.hidden = true;
     say(`Yes! ${element.name} is number ${element.atomicNumber}.`);
-    window.setTimeout(() => {
-      state.busy = false;
-      if (state.active) showPiece();
-    }, 650);
+    const token = flow;
+    const started = performance.now();
+    if (!current()) {
+      showComplete(token, element);
+      return;
+    }
+    state.advancing = true;
+    nextAfter(element, token, started);
+  }
+
+  function hintRow(element) {
+    for (const tile of tiles()) {
+      if (tile.classList.contains("is-placed") || tile.classList.contains("place-hidden")) continue;
+      if (tile.closest(".f-block.place-hide-f")) continue;
+      const other = byNumber.get(Number(tile.dataset.atomicNumber));
+      if (!other) continue;
+      const same = element.series === "main"
+        ? other.series === "main" && other.period === element.period
+        : other.series === element.series;
+      if (same) tile.classList.add("row-hint");
+    }
+  }
+
+  /* A placed element beside the answer, and where the answer sits from it. */
+  function placedNeighbour(element) {
+    const find = (test) => elements.find(test);
+    const candidates = element.series === "main" && element.group != null
+      ? [
+          [find((o) => o.series === "main" && o.period === element.period && o.group === element.group - 1), "just right of"],
+          [find((o) => o.series === "main" && o.period === element.period && o.group === element.group + 1), "just left of"],
+          [find((o) => o.series === "main" && o.group === element.group && o.period === element.period - 1), "just below"],
+          [find((o) => o.series === "main" && o.group === element.group && o.period === element.period + 1), "just above"]
+        ]
+      : [
+          [find((o) => o.series === element.series && o.atomicNumber === element.atomicNumber - 1), "just right of"],
+          [find((o) => o.series === element.series && o.atomicNumber === element.atomicNumber + 1), "just left of"]
+        ];
+    const hit = candidates.find(([other]) => {
+      if (!other) return false;
+      const tile = tileFor(other.atomicNumber);
+      return Boolean(tile && tile.classList.contains("is-placed"));
+    });
+    return hit ? { name: hit[0].name, where: hit[1] } : null;
   }
 
   function miss(tile) {
     const element = current();
+    if (!element) return;
     state.misses += 1;
     sfx.no();
     if (tile) {
@@ -648,36 +1006,53 @@
     resetPiece(true);
     const target = tileFor(element.atomicNumber);
     if (state.misses === 1) {
-      say(`Not that spot. ${element.name} is number ${element.atomicNumber}. Try another one.`);
+      const row = rowSpeech(element);
+      hintRow(element);
+      say(row.screen);
+      speakLine(row.audioId, row.spoken);
     } else if (state.misses === 2) {
-      say("Almost! Look for the gentle glow.");
+      let message = "Almost! Look for the gentle glow.";
+      const neighbour = placedNeighbour(element);
+      if (neighbour) message += ` It sits ${neighbour.where} ${neighbour.name}.`;
+      say(message);
       if (target) target.classList.add("hint-glow");
+      speakLine("place-glow", "Almost! Look for the gentle glow.");
     } else {
       say(`${element.name} goes in the glowing spot.`);
-      if (target) { target.classList.remove("hint-glow"); target.classList.add("hint-shown"); }
+      if (target) {
+        target.classList.remove("hint-glow");
+        target.classList.add("hint-shown");
+      }
+      speakLine("place-show", "It goes in the glowing spot.");
     }
   }
 
   /* A tap on a slot, or a drop onto one: one decision point for both. */
   function answer(tile) {
-    const element = current();
-    if (!state.active || state.busy || !element || !tile) return;
+    if (!state.active || !tile) return;
     if (tile.classList.contains("is-placed")) {
-      const placed = window.__periodicApp && window.__periodicApp.getElement(Number(tile.dataset.atomicNumber));
-      if (placed && window.PeriodicVoice) window.PeriodicVoice.speak(placed.audioId, placed.fact);
-      resetPiece(true);
+      const placed = byNumber.get(Number(tile.dataset.atomicNumber));
+      if (placed) speakLine(placed.audioId, placed.fact);
+      if (state.offering) resetPiece(true);
       return;
     }
+    if (!state.offering || state.advancing) return;
+    const element = current();
+    if (!element) return;
     if (Number(tile.dataset.atomicNumber) === element.atomicNumber) land(tile);
     else miss(tile);
   }
 
-  /* The slot under a point, nearest centre wins; empty space answers nothing. */
+  /* The slot under a point, nearest centre wins; empty space answers nothing.
+     Hidden rows (display:none, or a closed f-block) are not slots. */
   function slotAt(x, y) {
     let best = null;
     let bestDist = Infinity;
     for (const tile of tiles()) {
+      if (tile.classList.contains("place-hidden")) continue;
+      if (tile.closest(".f-block.place-hide-f")) continue;
       const r = tile.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
       if (x < r.left - SLACK || x > r.right + SLACK || y < r.top - SLACK || y > r.bottom + SLACK) continue;
       const d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
       if (d < bestDist) { bestDist = d; best = tile; }
@@ -686,7 +1061,7 @@
   }
 
   function onDown(event) {
-    if (!state.active || state.busy || state.drag || !current()) return;
+    if (!state.active || !state.offering || state.drag || !current()) return;
     if (event.button !== undefined && event.button !== 0) return;
     event.preventDefault();
     /* An entrance or wiggle animation owns transform while it runs and would pin the piece. */
@@ -753,47 +1128,166 @@
   piece.addEventListener("pointercancel", onUp);
   piece.addEventListener("lostpointercapture", onLost);
   piece.addEventListener("animationend", () => piece.classList.remove("is-wiggle"));
-  again.addEventListener("click", () => start(state.setName));
+  again.addEventListener("click", () => startLevel(state.level));
+  nextBtn.addEventListener("click", () => {
+    if (state.level < 12) startLevel(state.level + 1);
+  });
 
-  function start(setName) {
+  const levelBar = document.createElement("div");
+  levelBar.id = "place-levels";
+  levelBar.className = "place-levels";
+  levelBar.setAttribute("role", "group");
+  levelBar.setAttribute("aria-label", "Level");
+  const setPicker = document.querySelector(".set-picker");
+  const controlStrip = document.querySelector(".control-strip");
+  if (setPicker) setPicker.insertAdjacentElement("afterend", levelBar);
+  else if (controlStrip) controlStrip.append(levelBar);
+  for (let i = 0; i < PLACE_LEVELS.length; i += 1) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "place-level";
+    button.dataset.level = String(i + 1);
+    button.textContent = String(i + 1);
+    button.setAttribute("aria-label", `Level ${i + 1}: ${PLACE_LEVELS[i].name}`);
+    button.addEventListener("click", () => {
+      if (!state.active || button.disabled) return;
+      startLevel(i + 1);
+    });
+    levelBar.append(button);
+  }
+
+  function syncLevels() {
+    for (const button of levelBar.querySelectorAll(".place-level")) {
+      const level = Number(button.dataset.level);
+      const current = state.active && level === state.level;
+      button.classList.toggle("is-current", current);
+      button.disabled = level > state.unlocked;
+      if (current) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    }
+  }
+
+  function loadProgress() {
+    let unlocked = 1;
+    let level = 1;
+    let placed = [];
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+        unlocked = clamp(Number(raw.unlocked), 1, 12);
+        level = clamp(Number(raw.level), 1, unlocked);
+        const allowed = new Set(queueFor(level).map((element) => element.atomicNumber));
+        const seen = new Set();
+        if (Array.isArray(raw.placed)) {
+          for (const value of raw.placed) {
+            const n = Number(value);
+            if (!allowed.has(n) || seen.has(n)) continue;
+            seen.add(n);
+            placed.push(n);
+          }
+        }
+      }
+    } catch (_error) { /* private mode, or a value that is not JSON */ }
+    return { unlocked, level, placed };
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        unlocked: state.unlocked,
+        level: state.level,
+        placed: state.placed.slice()
+      }));
+    } catch (_error) { /* private mode */ }
+  }
+
+  function begin(token, withIntro) {
     state.active = true;
-    state.setName = setName || "starter";
-    state.queue = elements
-      .filter((element) => element.difficultySets.includes(state.setName))
-      .slice()
-      .sort((a, b) => a.atomicNumber - b.atomicNumber);
-    state.index = 0;
+    state.queue = queueFor(state.level);
+    state.misses = 0;
     state.drag = null;
-    state.busy = false;
-    for (const tile of tiles()) tile.classList.remove("is-placed", "just-placed", "wrong-gently");
+    state.offering = false;
+    state.advancing = false;
     resetPiece(false);
-    showPiece();
+    piece.hidden = true;
+    again.hidden = true;
+    nextBtn.hidden = true;
+    paint();
+    syncLevels();
+    saveProgress();
+    if (state.queue.length && state.placed.length >= state.queue.length) {
+      showComplete(token, null);
+      return;
+    }
+    if (withIntro && state.placed.length === 0) intro(token);
+    else offer(token);
+  }
+
+  function start() {
+    const saved = loadProgress();
+    state.unlocked = saved.unlocked;
+    state.level = saved.level;
+    state.placed = saved.placed.slice();
+    flow += 1;
+    begin(flow, state.placed.length === 0);
+  }
+
+  function startLevel(n) {
+    const level = clamp(Math.round(Number(n)), 1, 12);
+    state.active = true;
+    state.level = level;
+    state.placed = [];
+    flow += 1;
+    begin(flow, true);
   }
 
   function stop() {
+    flow += 1;
     state.active = false;
+    state.offering = false;
+    state.advancing = false;
     state.drag = null;
+    state.rowsShown = 7;
     clearHelp();
     resetPiece(false);
-    for (const tile of tiles()) tile.classList.remove("is-placed", "just-placed");
+    piece.hidden = true;
+    again.hidden = true;
+    nextBtn.hidden = true;
+    for (const tile of tiles()) {
+      tile.classList.remove("is-placed", "just-placed", "wrong-gently", "place-hidden", "row-hint");
+    }
+    clearBoardChrome();
+    restoreFace();
+    syncLevels();
+  }
+
+  window.addEventListener("resize", () => { if (state.active) fitSpots(); });
+  const zone = document.getElementById("periodic-zone");
+  if (zone && window.ResizeObserver) {
+    const observer = new ResizeObserver(() => { if (state.active) fitSpots(); });
+    observer.observe(zone);
   }
 
   window.__periodicPlace = Object.freeze({
     start,
     stop,
     answer,
+    startLevel,
+    voiceLines,
     isActive() { return state.active; },
     getState() {
-      const element = current();
+      const element = state.offering ? current() : null;
       return {
         active: state.active,
-        set: state.setName,
+        level: state.level,
+        unlocked: state.unlocked,
         total: state.queue.length,
-        placed: state.index,
+        placed: state.placed.length,
         currentNumber: element ? element.atomicNumber : null,
         currentName: element ? element.name : null,
         misses: state.misses,
-        offered: piece.hidden ? 0 : 1
+        offered: piece.hidden ? 0 : 1,
+        rowsShown: state.rowsShown
       };
     }
   });
