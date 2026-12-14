@@ -1,0 +1,186 @@
+{
+ "tool": "Grok Build CLI image_gen / imagine-edit (xAI)",
+ "model": "Grok built-in image model (identifier not exposed)",
+ "date": "2026-12-12",
+ "tier": "Preparation tier: all 15 pages generated fresh on 2026-12-12 after family-style QA round 1 rejected the PR #1714 restyle; pre-#1714 pages (commit bdaeefc2c) used only as content/layout guides.",
+ "style": "Reading Tree family style target (ART-BRIEF.md style block, QA round 1 2026-12-12): soft storybook watercolour and gouache on cream paper, fine pencil line, plain daylight, no glow/bokeh/glitter/prism light, one focal subject, cast as in the gems/comets/rain covers.",
+ "master_format": "2026-12-12 family masters: Grok JPEG 1024x1024 named <page>.family-2026-12-12.jpg; private, checksum-listed in art-source/MASTERS.sha256 and filed in the OneDrive sidecar",
+ "runtime_encoding": "Pillow WebP, 1024x1024, quality 85, method 6",
+ "shared_references": [
+  "../../comets/art/cover.webp",
+  "../../how-much-rain/art/cover.webp",
+  "../../gems/art/back-home.webp",
+  "../../where-rain-goes/art/cover.webp",
+  "../../gems/art/geode.webp",
+  "../../why-places-flood/art/low-places.webp",
+  "../../how-much-rain/art/rain-gauge.webp",
+  "../../where-rain-goes/art/soil-sponge.webp",
+  "../../../../shared-art/kid-characters/sheets/guide-vanilla-poses.png"
+ ],
+ "prompts": "qa/family-style-2026-12-12-grok-prompt-*.md (round 1 a-e, round 2 r2a-r2c)",
+ "rejected_attempts": "Sidecar reading-app/books/flower-colours/qa/rejected/ (2026-12-12 Grok intermediates in qa/rejected/gemstyle-2026-12-12/); never under art/",
+ "qa": {
+  "master_review": "Every master inspected at full size by the controller (Claude) on 2026-12-07 with a binary verdict against ART-BRIEF.md.",
+  "faces": "Child pages (cover, plant-makes-colour, blue-tea, closing): both children look out at the reader; eyes cropped and enlarged.",
+  "hands": "Every visible hand cropped and enlarged: relaxed, partly curled child hands and the adult spoon hand on blue-tea; no extra, missing or fused fingers seen.",
+  "edges": "Outermost three pixels on all four sides contain no pixel darker than luminance 40; no frame or seam.",
+  "text": "No readable text, letters or numbers in any page.",
+  "poses": "2026-12-07 owner feedback: the four child pages had the same standing front-facing pose. Redrawn with four different actions (kneel and point, crouch and sit, lean on the table, walk and wave); eyes still meet the reader.",
+  "family_style_review_2026_12_12": "Pending: independent QA session reviews against the family sheet (up to 3 rounds) before staging."
+ },
+ "images": [
+  {
+   "name": "cover",
+   "verdict": "PASS",
+   "master": "../art-source/cover.family-r2-2026-12-12.jpg",
+   "master_sha256": "eeab08f1aa257501b1ad82703273992a8d11ffdf86491de7c18ab7e0f22f7805",
+   "runtime_sha256": "69e4e180fe09ee9bece7616841ac1c7d48416044f8fb72edf95361dbd047cb04",
+   "attempt": "2026-12-12 family-style regeneration, QA round 2 redo",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide and Vanilla's reference sheet.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "plant-makes-colour",
+   "verdict": "PASS",
+   "master": "../art-source/plant-makes-colour.family-r2-2026-12-12.jpg",
+   "master_sha256": "2419b8e043659034dc23d186f49ac894f19010d5f5fc60ef4df2348d29c7c4cd",
+   "runtime_sha256": "4657b97b0cd2076290fe6420b7975a93a985262f9f2b44bd4f7adbe75840bf9f",
+   "attempt": "2026-12-12 family-style regeneration, QA round 2 redo",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide and Vanilla's reference sheet.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "inside-the-petal",
+   "verdict": "PASS",
+   "master": "../art-source/inside-the-petal.family-r3-2026-12-12.jpg",
+   "master_sha256": "925947b7aeef097542d415f005c0a24d9b0702013f0b0af19a2c4e3cdea4c6e7",
+   "runtime_sha256": "552fef4349e1239952b9fcb1236e106c7c1e1b712273dca0215c70d7a7678529",
+   "attempt": "2026-12-12 family-style, QA round 3 content redo",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "red-and-blue",
+   "verdict": "PASS",
+   "master": "../art-source/red-and-blue.family-r4-2026-12-14.jpg",
+   "master_sha256": "3634222eeac726f88817df5b40d91742c39a72decabbf029801b9fa9c90160e0",
+   "runtime_sha256": "4e218da4d864c8104847f796f1a1cdcb8650a97df1318d1fff127fa06bff5327",
+   "attempt": "2026-12-14 owner redo: natural pond-garden scene",
+   "source": "2026-12-14 Grok fresh generation (family style, approved flower pages as style refs); Codex image-edit refinement in place (round uncut lotus pads, varied pea-flower views, pinnate leaves, painting to every edge).",
+   "note": "Owner rejected the 2026-12-12 ledge still life as unnatural. Codex review of the Grok render: REJECT (cleft pad, stamped pea flowers, cream vignette); Codex edited; Claude Code (not the editor) reviewed the edit: PASS."
+  },
+  {
+   "name": "yellow-and-orange",
+   "verdict": "PASS",
+   "master": "../art-source/yellow-and-orange.family-r2-2026-12-12.jpg",
+   "master_sha256": "459760dcd347ee61a44562a3c5484afa2093b5992d776ec5c5e4ace519fb04ff",
+   "runtime_sha256": "d78054709794fa28cc302f4ac80b82a52fa5f834815abe344ee59004a787d1f8",
+   "attempt": "2026-12-12 family-style regeneration, QA round 2 redo",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "bright-leaves",
+   "verdict": "PASS",
+   "master": "../art-source/bright-leaves.family-r2-2026-12-12.jpg",
+   "master_sha256": "c1552e70ff0413c181addcaf63d6ec7e7a0239a95b764016c7a8d004a38bdd0a",
+   "runtime_sha256": "bfcad8adab69186d7f095e7c2d092d7be5a7c097ecfb676420dfe9fb9c8cf55f",
+   "attempt": "2026-12-12 family-style regeneration, QA round 2 redo",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "white-petals",
+   "verdict": "PASS",
+   "master": "../art-source/white-petals.family-r3-2026-12-12.jpg",
+   "master_sha256": "068ccba13bbfe175096f90b73d5400bcfacfc8a82a8597a2178347b0ac9896c7",
+   "runtime_sha256": "467573ccaa54a32f81982f4219d9118e95a740a882691dec8b068f3deb40a4e0",
+   "attempt": "2026-12-12 family-style, QA round 3 content redo",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "two-colours",
+   "verdict": "PASS",
+   "master": "../art-source/two-colours.family-r2-2026-12-12.jpg",
+   "master_sha256": "db70676530818060c86aff1d3f7f2e62bb74083c426cbd61aedfd4135a9c1796",
+   "runtime_sha256": "44398705abf851d5100ee5a40112a84c063c81c9677f1bbc5f53fd98cac3f7a9",
+   "attempt": "2026-12-12 family-style regeneration, QA round 2 redo",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "blue-tea",
+   "verdict": "PASS",
+   "master": "../art-source/blue-tea.family-r2-2026-12-12.jpg",
+   "master_sha256": "d5d48ab4345e2efc4cef36f95ea1610a11c066a8c89511d05e8f92808a27c986",
+   "runtime_sha256": "72fcd8c165c481316d8e3c94744c598a626e92ad2d87d840b345ed4b62505f13",
+   "attempt": "2026-12-12 family-style regeneration, QA round 2 redo",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "soil-colour",
+   "verdict": "PASS",
+   "master": "../art-source/soil-colour.family-2026-12-12.jpg",
+   "master_sha256": "aefb0bf09995ca43da89d3660c8afb841fc96e59c917fa8a9aa8f200d41c8968",
+   "runtime_sha256": "60a28d36984d52666614677213cf33a81bd33f154fb1b8507ac98a9286eff2bd",
+   "attempt": "2026-12-12 family-style regeneration",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "animal-visitors",
+   "verdict": "PASS",
+   "master": "../art-source/animal-visitors.family-2026-12-12.jpg",
+   "master_sha256": "beb30458dcc478ba01a8041dbb7f17e245103cf422afe64b598d16e8d2c79c5c",
+   "runtime_sha256": "b4ddbebaa3764bf62e9999876105c05b36f3c3ded81608b9a8539c66107717d6",
+   "attempt": "2026-12-12 family-style regeneration",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide.",
+   "rejected": "REJECTED attempt 1 (Grok first pass): three-panel triptych with vertical seams and the sunbird standing on the petals; the brief asks for one continuous full-bleed scene.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "bee-patterns",
+   "verdict": "PASS",
+   "master": "../art-source/bee-patterns.family-2026-12-12.jpg",
+   "master_sha256": "822baf78d49e958e0c8d0dba952ab7d071e07bb84123974bc64a07f08466fcd7",
+   "runtime_sha256": "5904a4bb5bc1045b9f1314f2a6f36a4d93adf5c2bfbeeef37c5cd49cd42a9466",
+   "attempt": "2026-12-12 family-style regeneration",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide.",
+   "rejected": "REJECTED attempt 1: the inset showed only a thin maroon ring at the disk edge, not a clear ultraviolet bull's-eye across the inner rays, and no bee for the text \"leads the bee to the nectar\".",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "changing-colour",
+   "verdict": "PASS",
+   "master": "../art-source/changing-colour.family-2026-12-12.jpg",
+   "master_sha256": "1378f59252ce4d852c37cbdae556e40191f24695d67d819d819ade709f875c38",
+   "runtime_sha256": "ab01fdb3800959bb2815a246391c7c075dbeb97ee2a62dee911de6c67f9f8cc7",
+   "attempt": "2026-12-12 family-style regeneration",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "making-seeds",
+   "verdict": "PASS",
+   "master": "../art-source/making-seeds.family-2026-12-12.jpg",
+   "master_sha256": "f320a2ff3e58c9bcb2a5ca280238d22e363ba870f7105c7ae210fbf86db853dc",
+   "runtime_sha256": "8b63d804209cef2eef7b9e908e41816b20bf24b7ab36112b9edb6221a41a55ea",
+   "attempt": "2026-12-12 family-style regeneration",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  },
+  {
+   "name": "closing",
+   "verdict": "PASS",
+   "master": "../art-source/closing.family-r2-2026-12-12.jpg",
+   "master_sha256": "2858f6f140fcf70f9b85c54066d1dd4af03cce701a113315d5e5874def7c64ea",
+   "runtime_sha256": "d4c3dd4f2627eaffcdb7afa7cadd59ece83e78725dbe33180f33626da977e308",
+   "attempt": "2026-12-12 family-style regeneration, QA round 2 redo",
+   "source": "2026-12-12 Grok fresh generation from the sibling-book style references; pre-#1714 page as content guide and Vanilla's reference sheet.",
+   "rejected": "REJECTED attempt 1: the girl's irises sat toward one side (sideways glance), an automatic reject under the reader-gaze rule.",
+   "note": "Screened by Claude Code (not the maker); family-style QA by a separate session pending."
+  }
+ ]
+}
