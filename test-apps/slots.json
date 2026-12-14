@@ -15,11 +15,11 @@
     "title": "Paint Shelf: guess the colour order with Vanilla (reworked)",
     "side": "candidate",
     "status": "your-turn",
-    "note": "Reworked from your notes. The shelf starts blank. Put the jars on, and when every spot is full the shelf checks itself, with no button. Spots that are right turn green and lock. A wrong jar leaves a soft splash of its own colour on the wall, meaning \"not this colour here\". Only the wrong jars need trying again. When all are right, the paint colours Vanilla's grey picture. No timer, no losing.",
+    "note": "Now with a try history and a voice. Each try adds its own row of splashes on the wall: row 1 is the first try, row 2 the second, with no mixing. Green ticks mark spots that came right. A spoken guide explains how to play, what green and splashes mean, gives the hint and cheers. The speech-bubble button turns the voice off. The voice is Alice, the British voice you picked before.",
     "entry": "index.html",
-    "ready_for_you": "2026-12-13",
+    "ready_for_you": "2026-12-14",
     "staged": true,
-    "ask": "The Check button is gone, so the shelf now checks itself. Does that feel right?"
+    "ask": "Is Alice's voice right for Vanilla's guide, or should Vanilla get her own voice?"
   },
   {
     "path": "mosaic-groups",
