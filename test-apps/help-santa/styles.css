@@ -94,7 +94,7 @@ button:disabled { opacity: 0.45; }
   display: none;
   position: fixed;
   inset: 0;
-  background: #f7efe2 url("assets/art/village-map.webp?v=0f892a762-20261215103207") center / cover no-repeat;
+  background: #f7efe2 url("assets/art/village-map.webp?v=6b28dd0b6-20261215222441") center / cover no-repeat;
   filter: blur(16px) saturate(0.85);
   transform: scale(1.06);
   opacity: 0.45;
@@ -213,7 +213,7 @@ body.is-job .job-bg { display: block; }
   margin: 0 auto;
   position: relative;
   border-radius: 0 0 20px 20px;
-  background: #f7efe2 url("assets/art/village-map.webp?v=0f892a762-20261215103207") center / cover no-repeat;
+  background: #f7efe2 url("assets/art/village-map.webp?v=6b28dd0b6-20261215222441") center / cover no-repeat;
   box-shadow: 0 12px 32px rgba(58, 42, 34, 0.16);
   flex: 0 1 auto;
   overflow: hidden;
@@ -420,7 +420,7 @@ body.is-job .job-bg { display: block; }
   height: 460%;
   left: calc(50% - var(--x) * 4.6%);
   top: calc(50% - var(--y) * 4.6%);
-  background-image: url("assets/art/village-map.webp?v=0f892a762-20261215103207");
+  background-image: url("assets/art/village-map.webp?v=6b28dd0b6-20261215222441");
   background-repeat: no-repeat;
   background-size: 100% 100%;
   background-position: center;
@@ -1130,6 +1130,7 @@ button.letter-box, .letter-box.is-filled { border-style: solid; border-color: va
 
 .clue-card {
   margin: 0;
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 8px;

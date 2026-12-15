@@ -33,4 +33,19 @@ export const HINT = {
   logic: "logic.hint",
 };
 
+export const TITLES = {
+  add: "Add and take away",
+  baubles: "Bauble rules",
+  spell: "Spell the tag",
+  lights: "Light the tree",
+  logic: "Whose present?",
+};
+
+export const FINALE_GO = "Off you go, Santa!";
+
+/* A title or name read on its own still ends like a sentence. */
+export function asSentence(text) {
+  return /[.?!]$/.test(text) ? text : text + ".";
+}
+
 export const ANSWER_SHOWN = "Here is the answer. You put it in place.";

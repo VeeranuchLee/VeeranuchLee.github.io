@@ -1,70 +1,94 @@
-/* Plays assets/voice/<key>.m4a. A missing clip is skipped quietly.
-   The code never builds a spoken sentence that is not in voice/lines.json. */
+/* Alice's voice. Plays pre-rendered clips from assets/voice/ through the shared
+   AudioContext, back to back, so a sentence built from pieces (see say.js) runs on
+   without gaps the ear catches. One voice at a time: anything new cancels what is
+   speaking. A missing clip is skipped quietly. */
 
-let active = null;
+import { ready } from "./sound.js?v=6b28dd0b6-20261215222441";
+import { clips } from "./say.js?v=6b28dd0b6-20261215222441";
 
-export const NUMBER_KEYS = [
-  "numbers.0", "numbers.1", "numbers.2", "numbers.3", "numbers.4",
-  "numbers.5", "numbers.6", "numbers.7", "numbers.8", "numbers.9",
-  "numbers.10", "numbers.11", "numbers.12", "numbers.13", "numbers.14",
-  "numbers.15", "numbers.16", "numbers.17", "numbers.18", "numbers.19",
-  "numbers.20", "numbers.30", "numbers.40", "numbers.50", "numbers.60",
-  "numbers.70", "numbers.80", "numbers.90", "numbers.100",
-];
+const buffers = new Map();
+let decodedOn = null;
+let ticket = 0;
+let sources = [];
 
 export function numberKey(n) {
-  const key = "numbers." + n;
-  return NUMBER_KEYS.indexOf(key) >= 0 ? key : null;
+  return Number.isInteger(n) && n >= 0 && n <= 100 ? "numbers." + n : null;
 }
 
 function url(key) {
   return "assets/voice/" + key + ".m4a";
 }
 
+function load(ctx, key) {
+  if (decodedOn !== ctx) {
+    buffers.clear();
+    decodedOn = ctx;
+  }
+  if (buffers.has(key)) return buffers.get(key);
+  const job = fetch(url(key))
+    .then(function (res) { return res.ok ? res.arrayBuffer() : null; })
+    .then(function (bytes) {
+      if (!bytes) return null;
+      return new Promise(function (resolve) {
+        ctx.decodeAudioData(bytes, resolve, function () { resolve(null); });
+      });
+    })
+    .catch(function () { return null; });
+  buffers.set(key, job);
+  return job;
+}
+
 export function stop() {
-  if (!active) return;
-  try { active.pause(); } catch (err) { /* already gone */ }
-  active = null;
+  ticket += 1;
+  for (const src of sources) {
+    try { src.stop(); } catch (err) { /* already ended */ }
+  }
+  sources = [];
+}
+
+/* items: clip keys ("praise.1") or { say: "On-screen sentence." } */
+function expand(items) {
+  const out = [];
+  for (const item of items) {
+    if (!item) continue;
+    if (typeof item === "string") out.push({ key: item, gap: 0.3 });
+    else if (item.say) out.push(...clips(item.say));
+  }
+  return out;
+}
+
+export function playChain(items) {
+  stop();
+  const list = expand(items || []);
+  const ctx = ready();
+  if (!list.length || !ctx) return;
+  const mine = ticket;
+  Promise.all(list.map(function (item) { return load(ctx, item.key); })).then(function (decoded) {
+    if (mine !== ticket) return;
+    let at = ctx.currentTime + 0.05;
+    decoded.forEach(function (buffer, i) {
+      if (!buffer) return;
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(ctx.destination);
+      src.start(at);
+      sources.push(src);
+      at += buffer.duration + list[i].gap;
+    });
+  });
 }
 
 export function play(key) {
-  stop();
-  if (!key || typeof Audio === "undefined") return;
-  const audio = new Audio(url(key));
-  active = audio;
-  audio.preload = "auto";
-  audio.addEventListener("error", function () {
-    if (active === audio) active = null;
-  });
-  const started = audio.play();
-  if (started && typeof started.catch === "function") {
-    started.catch(function () {
-      if (active === audio) active = null;
-    });
-  }
+  playChain([key]);
 }
 
-export function playChain(keys) {
-  stop();
-  if (!keys || !keys.length || typeof Audio === "undefined") return;
-  let index = 0;
-  const step = function () {
-    if (index >= keys.length) return;
-    const key = keys[index];
-    index += 1;
-    const audio = new Audio(url(key));
-    active = audio;
-    audio.preload = "auto";
-    let moved = false;
-    const go = function () {
-      if (moved || active !== audio) return;
-      moved = true;
-      step();
-    };
-    audio.addEventListener("error", go);
-    audio.addEventListener("ended", go);
-    const started = audio.play();
-    if (started && typeof started.catch === "function") started.catch(go);
-  };
-  step();
+export function say(text) {
+  playChain([{ say: text }]);
+}
+
+/* Fetch and decode ahead, so the first words of a round are not late. */
+export function warm(items) {
+  const ctx = ready();
+  if (!ctx) return;
+  for (const item of expand(items || [])) load(ctx, item.key);
 }

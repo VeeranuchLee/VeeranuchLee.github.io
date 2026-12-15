@@ -1,8 +1,8 @@
 /* Whose present? Tap a cell: empty, then a grey cross, then a gold star. */
 
-import { el } from "../dom.js?v=0f892a762-20261215103207";
-import { star, crossMark } from "../icons.js?v=0f892a762-20261215103207";
-import { check } from "../gen/logic.js?v=0f892a762-20261215103207";
+import { el } from "../dom.js?v=6b28dd0b6-20261215222441";
+import { star, crossMark } from "../icons.js?v=6b28dd0b6-20261215222441";
+import { check } from "../gen/logic.js?v=6b28dd0b6-20261215222441";
 
 function photo(src, className, fallback) {
   const img = el("img", { src: src, alt: "", class: className });
@@ -68,6 +68,8 @@ export function create(board, hooks) {
       card.append(row);
     }
     card.append(el("figcaption", { text: clue.text }));
+    /* Tap a clue to hear just that one again. */
+    card.addEventListener("click", function () { if (hooks.say) hooks.say(clue.text); });
     return card;
   }
 

@@ -1,33 +1,26 @@
 /* Help Santa. Hash screens, five jobs, saved progress, voice and sound. */
 
-import { mulberry32 } from "./gen/rng.js?v=0f892a762-20261215103207";
-import { generate as genAdd, signature as sigAdd } from "./gen/add.js?v=0f892a762-20261215103207";
-import { generate as genBaubles, signature as sigBaubles } from "./gen/baubles.js?v=0f892a762-20261215103207";
-import { generate as genSpell, signature as sigSpell } from "./gen/spell.js?v=0f892a762-20261215103207";
-import { generate as genLights, signature as sigLights } from "./gen/lights.js?v=0f892a762-20261215103207";
-import { generate as genLogic, signature as sigLogic } from "./gen/logic.js?v=0f892a762-20261215103207";
-import { nextState, clampLevel } from "./adapt.js?v=0f892a762-20261215103207";
-import { JOB_IDS, OPEN_JOBS, load, save, applyBand, clearSaved } from "./progress.js?v=0f892a762-20261215103207";
-import { play, playChain, stop, numberKey } from "./voice.js?v=0f892a762-20261215103207";
-import { install, pop, bonk, chime, sparkle, bells, whoosh } from "./sound.js?v=0f892a762-20261215103207";
-import { renderVillage, cancelHold } from "./village.js?v=0f892a762-20261215103207";
-import { mount } from "./round-ui.js?v=0f892a762-20261215103207";
-import { el } from "./dom.js?v=0f892a762-20261215103207";
-import { speaker, helperFigure } from "./icons.js?v=0f892a762-20261215103207";
-import { PRAISE, TRY, INTRO, HINT, ANSWER_SHOWN } from "./copy.js?v=0f892a762-20261215103207";
-import { create as createAdd } from "./jobs/add.js?v=0f892a762-20261215103207";
-import { create as createBaubles } from "./jobs/baubles.js?v=0f892a762-20261215103207";
-import { create as createSpell } from "./jobs/spell.js?v=0f892a762-20261215103207";
-import { create as createLights } from "./jobs/lights.js?v=0f892a762-20261215103207";
-import { create as createLogic } from "./jobs/logic.js?v=0f892a762-20261215103207";
+import { mulberry32 } from "./gen/rng.js?v=6b28dd0b6-20261215222441";
+import { generate as genAdd, signature as sigAdd } from "./gen/add.js?v=6b28dd0b6-20261215222441";
+import { generate as genBaubles, signature as sigBaubles } from "./gen/baubles.js?v=6b28dd0b6-20261215222441";
+import { generate as genSpell, signature as sigSpell } from "./gen/spell.js?v=6b28dd0b6-20261215222441";
+import { generate as genLights, signature as sigLights } from "./gen/lights.js?v=6b28dd0b6-20261215222441";
+import { generate as genLogic, signature as sigLogic } from "./gen/logic.js?v=6b28dd0b6-20261215222441";
+import { nextState, clampLevel } from "./adapt.js?v=6b28dd0b6-20261215222441";
+import { JOB_IDS, OPEN_JOBS, load, save, applyBand, clearSaved } from "./progress.js?v=6b28dd0b6-20261215222441";
+import { play, playChain, stop, numberKey, warm } from "./voice.js?v=6b28dd0b6-20261215222441";
+import { install, pop, bonk, chime, sparkle, bells, whoosh } from "./sound.js?v=6b28dd0b6-20261215222441";
+import { renderVillage, cancelHold, PLACES } from "./village.js?v=6b28dd0b6-20261215222441";
+import { mount } from "./round-ui.js?v=6b28dd0b6-20261215222441";
+import { el } from "./dom.js?v=6b28dd0b6-20261215222441";
+import { speaker, helperFigure } from "./icons.js?v=6b28dd0b6-20261215222441";
+import { PRAISE, TRY, INTRO, HINT, ANSWER_SHOWN, TITLES, FINALE_GO, asSentence } from "./copy.js?v=6b28dd0b6-20261215222441";
+import { create as createAdd } from "./jobs/add.js?v=6b28dd0b6-20261215222441";
+import { create as createBaubles } from "./jobs/baubles.js?v=6b28dd0b6-20261215222441";
+import { create as createSpell } from "./jobs/spell.js?v=6b28dd0b6-20261215222441";
+import { create as createLights } from "./jobs/lights.js?v=6b28dd0b6-20261215222441";
+import { create as createLogic } from "./jobs/logic.js?v=6b28dd0b6-20261215222441";
 
-const TITLES = {
-  add: "Add and take away",
-  baubles: "Bauble rules",
-  spell: "Spell the tag",
-  lights: "Light the tree",
-  logic: "Whose present?",
-};
 
 const GENS = {
   add: { generate: genAdd, signature: sigAdd, create: createAdd },
@@ -50,6 +43,8 @@ const hooks = {
   success: function () { onSuccess(); },
   placed: function () { onPlaced(); },
   solved: function (count) { onSolved(count); },
+  /* A clue card read on its own when tapped. */
+  say: function (text) { armIdle(); playChain([{ say: text }]); },
 };
 
 function picture(src, className) {
@@ -110,14 +105,14 @@ function renderBand() {
   const head = el("div", { class: "band-head" });
   head.append(el("h1", { class: "village-title", text: "Help Santa" }));
   const speak = el("button", { type: "button", class: "tap icon-btn", "aria-label": "Hear it again" }, [speaker()]);
-  speak.addEventListener("click", function () { play("band.ask"); });
+  speak.addEventListener("click", function () { playChain(["band.ask", "band.choices"]); });
   head.append(speak);
   const ask = el("p", { class: "band-ask", text: "How old is the helper today?" });
   const row = el("div", { class: "band-row" });
   row.append(bandCard("5-6", "Ages 5-6", "assets/art/band-younger.webp", "young"));
   row.append(bandCard("7-9", "Ages 7-9", "assets/art/band-older.webp", "older"));
   root.append(head, ask, row);
-  play("band.ask");
+  playChain(["band.ask", "band.choices"]);
 }
 
 function showVillage() {
@@ -134,7 +129,7 @@ function showVillage() {
       pop();
       go("job/" + id);
     },
-    onSoon: function () { play("job.soon"); },
+    onSoon: function (id) { playChain([{ say: asSentence(placeName(id)) }, "job.soon"]); },
     onVanilla: function () { play("village.hello"); },
     onBand: function () { go("band"); },
     onReset: function () {
@@ -149,6 +144,7 @@ function showVillage() {
     greeted = true;
     const keys = ["village.hello"];
     if (saved.today) keys.push("village.today");
+    if (JOB_IDS.every(function (id) { return done[id]; })) keys.push({ say: FINALE_GO });
     playChain(keys);
   }
 }
@@ -224,21 +220,37 @@ function armIdle() {
   }, 12000);
 }
 
+function placeName(id) {
+  const place = PLACES.find(function (p) { return p.id === id; });
+  return place ? place.name : "";
+}
+
+/* What is written on the board this round, read out (owner: "I want all read out."). */
+function roundSpeech() {
+  const r = session.round;
+  if (session.id === "add") return [{ say: r.prompt }];
+  if (session.id === "logic") return r.clues.map(function (clue) { return { say: clue.text }; });
+  if (session.id === "spell") return [r.voice];
+  return [];
+}
+
 function speakRound(fromButton) {
   if (!session || !session.round) return;
   const intro = INTRO[session.id];
-  const word = session.id === "spell" ? session.round.voice : "";
+  const question = roundSpeech();
   if (fromButton) {
-    play(word || intro);
+    playChain(question.length ? question : [intro]);
     armIdle();
     return;
   }
-  if (session.id === "spell") {
-    if (saved.band === "5-6" || session.index === 0) playChain([intro, word]);
-    else play(word);
-    return;
-  }
-  if (saved.band === "5-6") play(intro);
+  let items;
+  if (session.index === 0) {
+    items = [{ say: asSentence(placeName(session.id)) }, { say: asSentence(TITLES[session.id]) }, intro].concat(question);
+  } else if (saved.band === "5-6" || !question.length) {
+    items = [intro].concat(question);
+  } else items = question;
+  playChain(items);
+  if (session.round.hintText) warm([{ say: session.round.hintText }]);
 }
 
 function showHint(fromButton) {
@@ -249,7 +261,12 @@ function showHint(fromButton) {
   session.chrome.setHint(session.round.hintText || "");
   if (session.id === "lights" && typeof count === "number") session.hintCount = count;
   else session.hinted = true;
-  play(HINT[session.id]);
+  playChain([hintSpeech()]);
+}
+
+function hintSpeech() {
+  const text = session.round && session.round.hintText;
+  return text ? { say: text } : HINT[session.id];
 }
 
 function onMiss() {
@@ -263,7 +280,7 @@ function onMiss() {
     else session.hinted = true;
     session.view.wobble();
     const line = TRY[Math.floor(random() * TRY.length)];
-    playChain([line[0], HINT[session.id]]);
+    playChain([line[0], hintSpeech()]);
     armIdle();
     return;
   }
@@ -272,12 +289,8 @@ function onMiss() {
   session.view.reveal();
   const keys = ["answer.shown"];
   if (session.id === "add") {
-    const n = session.round.answer;
-    const key = numberKey(n);
+    const key = numberKey(session.round.answer);
     if (key) keys.push(key);
-    else if (n > 20 && n < 100 && numberKey(n - (n % 10)) && numberKey(n % 10)) {
-      keys.push(numberKey(n - (n % 10)), numberKey(n % 10));
-    }
   }
   playChain(keys);
   session.chrome.setHint(ANSWER_SHOWN);
@@ -323,7 +336,7 @@ function finishRound(outcome) {
     chime();
     sparkle();
     bells();
-    play("job.done");
+    playChain(["job.done", "reward.choices"]);
     session.chrome.showReward({
       onAgain: replay,
       onHome: leaveJob,

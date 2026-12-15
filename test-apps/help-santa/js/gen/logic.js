@@ -1,7 +1,7 @@
 /* Whose present? Pure logic-grid generator.
    A round is kept only when exactly one assignment fits the clues. */
 
-import { shuffle } from "./rng.js?v=0f892a762-20261215103207";
+import { shuffle } from "./rng.js?v=6b28dd0b6-20261215222441";
 
 const ORDER = ["Ava", "Ben", "Mia", "Leo"];
 

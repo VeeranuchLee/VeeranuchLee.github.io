@@ -15,7 +15,8 @@ export function install() {
   }
 }
 
-function ready() {
+/* Shared with voice.js: one AudioContext for effects and speech. */
+export function ready() {
   const ctx = getContext();
   if (!ctx) return null;
   if (ctx.state !== "running") {

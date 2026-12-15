@@ -1,7 +1,7 @@
 /* Home map. Places sit on the painted village. */
 
-import { el } from "./dom.js?v=0f892a762-20261215103207";
-import { lantern, gift, gear, holdRing } from "./icons.js?v=0f892a762-20261215103207";
+import { el } from "./dom.js?v=6b28dd0b6-20261215222441";
+import { lantern, gift, gear, holdRing } from "./icons.js?v=6b28dd0b6-20261215222441";
 
 export const PLACES = [
   { id: "add", name: "Toy workshop", x: 14, y: 22, open: true },
@@ -136,7 +136,7 @@ function placeButton(place, model, actions, asCard) {
         void icon.offsetWidth;
         icon.classList.add("is-wiggle");
       }
-      actions.onSoon();
+      actions.onSoon(place.id);
       return;
     }
     actions.onPlace(place.id);
