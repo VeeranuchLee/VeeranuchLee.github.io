@@ -1,0 +1,202 @@
+/* Whose present? Tap a cell: empty, then a grey cross, then a gold star. */
+
+import { el } from "../dom.js?v=0f892a762-20261215103207";
+import { star, crossMark } from "../icons.js?v=0f892a762-20261215103207";
+import { check } from "../gen/logic.js?v=0f892a762-20261215103207";
+
+function photo(src, className, fallback) {
+  const img = el("img", { src: src, alt: "", class: className });
+  img.addEventListener("error", function () {
+    img.replaceWith(fallback());
+  });
+  return img;
+}
+
+function face(name) {
+  return photo("assets/art/kid-" + name.toLowerCase() + ".webp", "kid-img", function () {
+    return el("span", { class: "initial", text: name.slice(0, 1) });
+  });
+}
+
+function toy(name) {
+  return photo("assets/art/toy-" + name + ".webp", "toy-img", function () {
+    return el("span", { class: "toy-img missing", "aria-hidden": "true" });
+  });
+}
+
+export function create(board, hooks) {
+  let round = null;
+  let marks = {};
+  let locked = false;
+  let revealed = false;
+  let glowClue = -1;
+  let bad = false;
+
+  function blankMarks() {
+    const next = {};
+    round.children.forEach(function (child) {
+      next[child.name] = {};
+      round.presents.forEach(function (present) {
+        next[child.name][present.name] = "";
+      });
+    });
+    return next;
+  }
+
+  function assignment() {
+    const result = {};
+    for (const child of round.children) {
+      const ticks = round.presents.filter(function (present) {
+        return marks[child.name][present.name] === "tick";
+      });
+      if (ticks.length !== 1) return null;
+      result[child.name] = ticks[0].name;
+    }
+    const used = Object.values(result);
+    if (new Set(used).size !== used.length) return null;
+    return result;
+  }
+
+  function paintClue(clue, index) {
+    const card = el("figure", { class: glowClue === index ? "clue-card is-glow" : "clue-card" });
+    if (clue.card) {
+      const row = el("div", { class: "clue-pictures" });
+      row.append(face(clue.card.child));
+      if (clue.card.symbol === "is") row.append(el("span", { class: "logic-tick" }, [star()]));
+      else row.append(el("span", { class: "logic-cross" }, [crossMark()]));
+      row.append(toy(clue.card.toy));
+      card.append(row);
+    }
+    card.append(el("figcaption", { text: clue.text }));
+    return card;
+  }
+
+  function paint() {
+    if (!round) return;
+    board.replaceChildren();
+    const clues = el("div", { class: "clues" });
+    round.clues.forEach(function (clue, index) { clues.append(paintClue(clue, index)); });
+    const layout = el("div", { class: "logic-layout" });
+    layout.append(clues);
+
+    const grid = el("div", {
+      class: "logic-grid" + (bad ? " is-wobble" : "") + (revealed ? " is-shown" : ""),
+      style: "--cols:" + round.presents.length,
+    });
+    grid.append(el("span", { class: "logic-corner" }));
+    round.presents.forEach(function (present) {
+      const head = el("span", { class: "logic-head" }, [toy(present.name)]);
+      grid.append(head);
+    });
+    round.children.forEach(function (child) {
+      const name = el("span", { class: "logic-name" }, [
+        face(child.name),
+        el("span", { class: "kid-label", text: child.name }),
+      ]);
+      if (round.showAges) name.append(el("span", { class: "age", text: String(child.age) }));
+      grid.append(name);
+      round.presents.forEach(function (present) {
+        const mark = marks[child.name][present.name];
+        const button = el("button", {
+          type: "button",
+          class: "logic-cell tap",
+          "aria-label": child.name + " and the " + present.name,
+        });
+        if (mark === "tick") button.append(el("span", { class: "logic-tick" }, [star()]));
+        else if (mark === "cross") button.append(el("span", { class: "logic-cross" }, [crossMark()]));
+        if (!revealed && !locked) {
+          button.addEventListener("click", function () { cycle(child.name, present.name); });
+        } else button.disabled = true;
+        grid.append(button);
+      });
+    });
+    layout.append(grid);
+    if (revealed && !locked) {
+      const place = el("button", { type: "button", class: "tap primary", text: "Place it" });
+      place.addEventListener("click", function () {
+        if (locked) return;
+        locked = true;
+        hooks.placed();
+      });
+      layout.append(place);
+    }
+    board.append(layout);
+  }
+
+  function cycle(child, present) {
+    if (locked || revealed) return;
+    hooks.poke();
+    bad = false;
+    const now = marks[child][present];
+    marks[child][present] = now === "" ? "cross" : now === "cross" ? "tick" : "";
+    const guess = assignment();
+    paint();
+    if (!guess) return;
+    if (check(round, guess)) {
+      locked = true;
+      hooks.success();
+      return;
+    }
+    hooks.miss();
+  }
+
+  function fillSolution() {
+    round.children.forEach(function (child) {
+      round.presents.forEach(function (present) {
+        marks[child.name][present.name] = round.solution[child.name] === present.name ? "tick" : "";
+      });
+    });
+  }
+
+  return {
+    show: function (next) {
+      round = next;
+      marks = blankMarks();
+      locked = false;
+      revealed = false;
+      glowClue = -1;
+      bad = false;
+      paint();
+    },
+    hint: function () {
+      if (!round || !round.hintCross) return;
+      const hint = round.hintCross;
+      if (!marks[hint.child]) return;
+      marks[hint.child][hint.toy] = "cross";
+      glowClue = hint.clue;
+      paint();
+    },
+    reveal: function () {
+      revealed = true;
+      fillSolution();
+      paint();
+    },
+    answer: function (value) {
+      if (locked || !round) return;
+      hooks.poke();
+      if (!check(round, value)) {
+        if (!revealed) hooks.miss();
+        return;
+      }
+      round.children.forEach(function (child) {
+        round.presents.forEach(function (present) {
+          marks[child.name][present.name] = value[child.name] === present.name ? "tick" : "";
+        });
+      });
+      locked = true;
+      paint();
+      if (revealed) hooks.placed();
+      else hooks.success();
+    },
+    wobble: function () {
+      bad = true;
+      const node = board.querySelector(".logic-grid");
+      if (!node) return;
+      node.classList.remove("is-wobble");
+      void node.offsetWidth;
+      node.classList.add("is-wobble");
+    },
+    destroy: function () { board.replaceChildren(); },
+    getRound: function () { return round; },
+  };
+}
