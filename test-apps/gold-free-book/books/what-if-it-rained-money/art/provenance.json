@@ -1,0 +1,185 @@
+{
+  "tool": "Codex built-in image generation",
+  "model": "OpenAI built-in image model (model identifier not exposed)",
+  "date": "2026-11-10",
+  "style": "Calm luminous paper-cut watercolour and gouache on subtly textured cream paper; butter-yellow, soft-coral, leaf-green and lamp-amber; quiet, safe and unbranded.",
+  "runtime_encoding": "Pillow WebP, 1024x1024, quality 85, method 6",
+  "redraw_round": {
+    "date": "2026-11-10",
+    "reason": "Owner feedback: remove every small arm, nub and hand from all Wisps and the Cookie Jar; ground all props; replace Wisp sewing with a small sewing machine; reduce Vanilla to knee height on cover and closing.",
+    "tool": "Codex built-in reference-based image editing",
+    "verdict": "PASS",
+    "images": ["cover", "piles-of-money", "the-queue", "no-bear-left", "new-tag", "one-small-cookie", "the-new-word", "not-greedy", "thin-harvest", "making-more", "share-and-trade", "closing"]
+  },
+  "redraw_round_2": {
+    "date": "2026-11-10",
+    "reason": "Owner feedback: the Wisps should go into the shop rather than face the viewer and appear to leave.",
+    "tool": "Codex built-in reference-based image editing",
+    "verdict": "PASS",
+    "images": ["the-queue"]
+  },
+  "cast_reference": {
+    "master_sha256": "61b5f164a6111e56c87b696df4110a1986bfbcf6a0dd4f0ec0ba40e6e1e91a8d",
+    "verdict": "PASS",
+    "prompt": "Reference sheet of five pastel cushion-shaped wisps, one taller grown-up wisp, the amber Jar shopkeeper, sleepy Money Cloud, blank paper slips, blank coins and coin-picture tags, cookie tray, bucket, wheelbarrow, and the exact three-bear/one-drum/one-red-bicycle toy shelf; no text."
+  },
+  "images": [
+    {
+      "name": "cover",
+      "runtime_sha256": "120bd400416bd7654d007e2631c310e54d675e18fedbe8bd23b16b7b9b27f8d2",
+      "master_sha256": "67f07e2f80c6275c4b4cc787f773682a766750b3c312243a0b7edf2e92c8999e",
+      "references": ["../../../../shared-art/kid-characters/sheets/reading-tree-cast.webp", "../../../../shared-art/kid-characters/sheets/guide-vanilla-poses.png", "../../how-much-rain/art/cover.webp"],
+      "verdict": "PASS",
+      "attempt": 1,
+      "prompt": "Reference edit of the accepted cover: reduce only Vanilla to about 55% of her former height, with her back at the children's knees; preserve her design, markings, pose and place and keep both children unchanged.",
+      "redraw_attempt": 1,
+      "redraw_reason": "Owner feedback: Vanilla was too big."
+    },
+    {
+      "name": "money-rain",
+      "runtime_sha256": "9d5c5d082b87b08bc2f97955e5ffec51d10fe2ee7e4c6d273b22e1fc465e4ce9",
+      "master_sha256": "1edcf9fc1f2544a4dcb0b568f062fa8e5712b86b25fa63fbd79ff998e4172aa1",
+      "references": ["../art-source/cast-reference.png", "../../how-much-rain/art/cover.webp"],
+      "verdict": "PASS",
+      "attempt": 1,
+      "prompt": "Warm safe night over the same little town; the sleepy cloud gently sprinkles plain coloured paper slips onto roofs, gardens and an empty street; no characters or text."
+    },
+    {
+      "name": "piles-of-money",
+      "runtime_sha256": "dab026c0f45b807f383638ff4eae1c1c35ac6c92aa8c3c367d5c071caa0998ea",
+      "master_sha256": "28c92abf7393b79635992795ee7d1f67473b997da0602cdc06c086dc9a06be77",
+      "references": ["../art-source/cast-reference.png", "../art-source/same-toys.png", "../art-source/new-tag.png"],
+      "verdict": "PASS",
+      "attempt": 1,
+      "prompt": "Reference edit of the accepted page: remove all Wisp arms and side nubs; keep each paper-slip stack grounded directly in front; preserve the street, composition and all other content.",
+      "redraw_attempt": 1,
+      "redraw_reason": "Owner feedback: no small arms or nubs."
+    },
+    {
+      "name": "same-toys",
+      "runtime_sha256": "ebc5940d66230610093c1c4628eca792351e4260155c87995132e5480f9f5814",
+      "master_sha256": "ab1765fba9529e00386da9e3cc219dcf49e6a9e252434518b93dd0f4b1a09171",
+      "references": ["../art-source/cast-reference.png", "../../how-much-rain/art/cover.webp"],
+      "verdict": "PASS",
+      "attempt": 1,
+      "prompt": "Unchanged toy-shop window in morning light with exactly three identical honey-brown bears, one red-and-cream drum and one red bicycle; no character, tag, price or text."
+    },
+    {
+      "name": "the-queue",
+      "runtime_sha256": "b99a5989694ad6042afc93931da1d12678b029186fe5ee085e8c162790d95e33",
+      "master_sha256": "566ccb5acaef610cf8dc96f2a25f2251ebacf61cb252c64dd6a6006e926b3d68",
+      "references": ["../art-source/cast-reference.png", "../art-source/same-toys.png"],
+      "verdict": "PASS",
+      "attempt": 2,
+      "rejected_attempts": [{"attempt": 1, "reason": "REJECT: introduced a cloud-shaped customer instead of the approved cushion-shaped wisp cast."}],
+      "prompt": "Reference edit of the accepted page: remove every arm and nub from all six Wisps and the Jar; place each slip stack on the pavement; preserve the patient queue and toy-shop scene.",
+      "redraw_attempt": 1,
+      "redraw_reason": "Owner feedback: no small arms or nubs, including the Jar.",
+      "redraw_round_2_attempt": 1,
+      "redraw_round_2_reason": "Owner feedback: the Wisps should face and enter the shop, not face the viewer.",
+      "redraw_round_2_prompt": "Reference edit of the accepted page: turn only the six armless Wisps so they are seen from behind or three-quarter behind and clearly queue into the open shop door, with the front Wisp at the doorstep; keep their grounded slip stacks, colours and line, and preserve the shop, Jar, shelf, toys, street, plants, palette and lighting. No text."
+    },
+    {
+      "name": "no-bear-left",
+      "runtime_sha256": "977d697e49681c575307db87947a68443a082c16902fa1b373f88147bb8e6c98",
+      "master_sha256": "deb24e42bea5a97c3fbbdf9be400af4c78d481d85c1f2412cdd1ce377749df46",
+      "references": ["../art-source/cast-reference.png", "../art-source/same-toys.png"],
+      "verdict": "PASS",
+      "attempt": 2,
+      "rejected_attempts": [{"attempt": 1, "reason": "REJECT: departing wisps gained legs and feet, breaking the cast sheet."}],
+      "prompt": "Reference edit of the accepted page: remove all Wisp arms and nubs; ground the slip stack; rest the final bear naturally between the departing Wisps; preserve the empty shelf and calm meaning.",
+      "redraw_attempt": 1,
+      "redraw_reason": "Owner feedback: no small arms or nubs and no held props."
+    },
+    {
+      "name": "new-tag",
+      "runtime_sha256": "2ddadae4e9eccafb494ef78129f73e2a7bcf4853380ed6fe11976e2b847f1a77",
+      "master_sha256": "a6bf4801ceb3b7a762002c31cbbf6623249b93ed738f70a90193bae301481e42",
+      "references": ["../art-source/cast-reference.png", "../../how-much-rain/art/cover.webp"],
+      "verdict": "PASS",
+      "attempt": 1,
+      "prompt": "Reference edit of the accepted page: remove every arm and nub from the Jar and background Wisps; stand both price tags on their counter blocks; preserve the coin-picture contrast.",
+      "redraw_attempt": 1,
+      "redraw_reason": "Owner feedback: no small arms or nubs, including the Jar."
+    },
+    {
+      "name": "one-small-cookie",
+      "runtime_sha256": "8af8513ac1fca29a897685c5a8e27649cf6fde9fc0bec72f016bc7efa97e363f",
+      "master_sha256": "fc4dd120872ff45249c320cf85994b7bc07f2125dafa440514e6a29e4297624d",
+      "references": ["../art-source/cast-reference.png", "../art-source/new-tag.png"],
+      "verdict": "PASS",
+      "attempt": 1,
+      "prompt": "Reference edit of the accepted page: remove both side nubs from the blue Wisp; keep the cookie plate grounded in front and preserve the size contrast and all other content.",
+      "redraw_attempt": 1,
+      "redraw_reason": "Owner feedback: no small arms or nubs."
+    },
+    {
+      "name": "the-new-word",
+      "runtime_sha256": "eaa59affbdc1d13ba0aca989e529304e623603f0649e8eff4c0868118d60f69b",
+      "master_sha256": "bc8e6ecf08a4f1b4b8dc81037d3b5f3554a4c9330ed6bdd26f5bb191a18405b5",
+      "references": ["../art-source/cast-reference.png", "../art-source/same-toys.png"],
+      "verdict": "PASS",
+      "attempt": 2,
+      "rejected_attempts": [{"attempt": 1, "reason": "REJECT: added a cloud-shaped resident and placed wisps on the toy shelf."}],
+      "prompt": "Reference edit of the accepted page: remove every arm and nub from all Wisps; ground the paper-slip stacks; the taller grown-up teaches without gesturing; preserve the semicircle and shops.",
+      "redraw_attempt": 1,
+      "redraw_reason": "Owner feedback: no small arms or nubs."
+    },
+    {
+      "name": "not-greedy",
+      "runtime_sha256": "779459bdff3a63cf67254d4c687311766611fad52ac406ca04dbe2d63d239b98",
+      "master_sha256": "03098c7cb6dd103fcd1319957e2076f4b9c77bc2c52eb9eb851a9813ce4b7cc2",
+      "references": ["../art-source/cast-reference.png", "../art-source/new-tag.png"],
+      "verdict": "PASS",
+      "attempt": 1,
+      "prompt": "Reference edit of the accepted page: remove every arm and nub from the Wisps and Jar; ground each slip stack; preserve the kind Jar, three cookies and patient queue.",
+      "redraw_attempt": 1,
+      "redraw_reason": "Owner feedback: no small arms or nubs, including the Jar."
+    },
+    {
+      "name": "thin-harvest",
+      "runtime_sha256": "5075d2894310e5941746727cbcffff8f127946a1513a0099603f15dca3c68c61",
+      "master_sha256": "191e445a741c333a883653a341a2027101966b3fd1d2752954f3eb0d1116cf83",
+      "references": ["../art-source/cast-reference.png", "../art-source/new-tag.png"],
+      "verdict": "PASS",
+      "attempt": 1,
+      "prompt": "Reference edit of the accepted page: remove every arm and nub from the background Wisps and Jar; preserve the sparse wheat, exactly two loaves and coin-stack tag.",
+      "redraw_attempt": 1,
+      "redraw_reason": "Owner feedback: no small arms or nubs, including the Jar."
+    },
+    {
+      "name": "making-more",
+      "runtime_sha256": "53f0673407ed66f4d0ba6d089171ae467751c3ab28d7d21ff3f8fbf341e5f327",
+      "master_sha256": "843d1a597897c17f397a6673c0fc894ff207d9f819f328368aa9f71d9a53e57f",
+      "references": ["../art-source/cast-reference.png", "../art-source/same-toys.png"],
+      "verdict": "PASS",
+      "attempt": 1,
+      "prompt": "Reference edit of the accepted page: remove every Wisp and Jar arm or nub; put a small sewing machine on the little table stitching the bear while the mint Wisp watches; ground all other activity and preserve production meaning.",
+      "redraw_attempt": 1,
+      "redraw_reason": "Owner feedback: no small arms or nubs; no Wisp sewing by hand."
+    },
+    {
+      "name": "share-and-trade",
+      "runtime_sha256": "2c6798e3251e67eff636bb1487f07fbe6ea896d4b7a46caa8c500a994f0d6bfb",
+      "master_sha256": "a474a5180137c43c36bcb01f2f17685f18d590fc8c683918184ab07696e6c878",
+      "references": ["../art-source/cast-reference.png", "../art-source/same-toys.png"],
+      "verdict": "PASS",
+      "attempt": 1,
+      "prompt": "Reference edit of the accepted page: remove every Wisp arm and nub; rest the cookie tray and crayon box naturally between the two Wisps on the step; preserve the saving jar and bicycle drawing.",
+      "redraw_attempt": 1,
+      "redraw_reason": "Owner feedback: no small arms or nubs and no held props."
+    },
+    {
+      "name": "closing",
+      "runtime_sha256": "c279b7b309a4d248d15a14a8b6407e713239e0ac279787345ca08dd2774482b5",
+      "master_sha256": "12c68bdbc16e537dba5244d2b97d09a28c52ced6d0709cdd7f2cdc798397d6c4",
+      "references": ["../../../../shared-art/kid-characters/sheets/reading-tree-cast.webp", "../../../../shared-art/kid-characters/sheets/guide-vanilla-poses.png", "../art-source/cover.png", "../art-source/closing-attempt1.png"],
+      "verdict": "PASS",
+      "attempt": 2,
+      "rejected_attempts": [{"attempt": 1, "master_sha256": "49390c657bf7962166f390007a2aba8c748f835102ced4dd6ce22b9085654966", "reason": "REJECT: both children knelt or crouched instead of returning in the required plain standing poses."}],
+      "prompt": "Reference edit of the accepted closing page, using the corrected cover as a size reference: reduce only Vanilla so her back is at the children's knees and her standing height is one quarter to one third of theirs; preserve her design, markings and pose and keep the children unchanged.",
+      "redraw_attempt": 1,
+      "redraw_reason": "Owner feedback: Vanilla was too big."
+    }
+  ]
+}
