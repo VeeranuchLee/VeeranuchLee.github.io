@@ -1,6 +1,7 @@
 /* PICTURE CLUES (owner note 2026-12-06, "Spelling Stars - Picture clue quiz").
    Keyed by week index (0-based, the index into SETS in app.js), then by word. Each clue is a
-   short question for a 6-7-year-old whose answer is that word; it never contains the word.
+   short question for a 6-7-year-old whose answer is that word; it never contains the word
+   NOR any other answer of the same week (the week is shuffled; tools/test-clues.js enforces it).
    Each has a picture at assets/clues/<word>.webp that supports the clue without showing the
    written answer, and the question read aloud at assets/audio/clue/<word>.m4a
    (tools/build-clue-audio.py reads THIS file -- keep it one JSON object after the "=").
@@ -32,7 +33,7 @@ window.CLUES={
   "blouse": "It is a pretty top with puffy sleeves and a bow at the neck. What is it?",
   "pants": "They cover both your legs, from your waist down to your ankles. What are they?",
   "shoes": "You wear them on your feet to walk outside, and they have laces. What are they?",
-  "socks": "You pull these soft things onto your feet before your shoes. What are they?"
+  "socks": "You pull these soft things onto your feet first, then your sneakers go on. What are they?"
  },
  "4": {
   "big": "An elephant is very large. What is another word for large?",
@@ -43,7 +44,7 @@ window.CLUES={
  },
  "5": {
   "box": "It is made of cardboard, and its flaps fold shut on top. What is it?",
-  "vase": "We put flowers in water in this glass pot. What is it called?",
+  "vase": "We fill this glass pot with water and stand green stems in it. What is it called?",
   "basket": "We carry a picnic in it. It is woven and has a handle. What is it?",
   "flower": "What has soft petals on a green stem and smells sweet?",
   "balloon": "What do you fill with air so it floats on a string?"
@@ -53,11 +54,11 @@ window.CLUES={
   "on": "Look at the cat and the closed box. Where is the cat?",
   "under": "Look at the cat and the table. Where is the cat?",
   "tree": "It has a thick brown trunk and a big round top of green leaves. What is it?",
-  "picture": "It hangs on the wall in a wooden frame and shows a sunny meadow. What is it?"
+  "picture": "It hangs up high, with a wooden frame around a sunny meadow. What is it?"
  },
  "7": {
   "school": "Children with bags walk to this big building with a bell and a slide. What is it?",
-  "bank": "A person saves a coin in a big pig in front of this building. What place is it?",
+  "bank": "People keep their money safe inside this building with a big gold coin on it. What place is it?",
   "temple": "This building has a tall roof in many orange layers with golden tips. What is it?",
   "house": "A parent and a child wave from the yellow door of this little building. What is it?",
   "market": "Fruit sits in baskets under a roof, and a seller stands behind it. What place is it?"
