@@ -164,18 +164,25 @@ function whileHere(fn,ms){const v=visit;return setTimeout(()=>{if(v===visit)fn()
    Magic Spelling has for every other route (Practise Now, Word Sets, Weak Words, Mock
    Exam, Write Words) are not offered: one path, done in order, is what a child follows. */
 let viewWeek=thisWeek(), examWeek=null;
-function wk(i){db.weeks=db.weeks||{};return db.weeks[i]||(db.weeks[i]={learn:false,practise:false,best:null,paper:null})}
+function wk(i){db.weeks=db.weeks||{};return db.weeks[i]||(db.weeks[i]={learn:false,practise:false,clue:false,best:null,paper:null})}
 function markStep(i,step){wk(i)[step]=true;save()}
 function weekQueue(i){return SETS[i].map(word=>({word,set:i+1}))}
-const STEPS=[['learn','Learn','Look, listen, copy'],['practise','Practise','Build it, then spell it'],['dictation','Dictation','Just like Friday']];
+const STEPS=[['learn','Learn','Look, listen, copy'],['practise','Practise','Build it, then spell it'],['clue','Picture clue','Think, then spell it'],['dictation','Dictation','Just like Friday']];
+/* PICTURE CLUE (owner note 2026-12-06). A week gets the step only when clues.js has a clue
+   (and so a picture and a spoken question) for each of its five words; the other weeks keep
+   their three stones until their clues are written. */
+function clueFor(i,word){const c=(window.CLUES||{})[i];return c&&c[word]}
+function hasClues(i){return SETS[i].every(w=>clueFor(i,w))}
+function stepsFor(i){return STEPS.filter(([k])=>k!=='clue'||hasClues(i))}
+function stepDone(i,k){const w=wk(i);if(k==='dictation')return Math.max(w.best??-1,w.paper??-1)>=0;return!!w[k]}
 function sayWord(w){try{if(audio)audio.pause();audio=new Audio(`assets/audio/us/${w}.m4a`);audio.play().catch(()=>{})}catch{}}
-function home(){leave();state.screen='home';state.buddy='';scene('hall');const i=viewWeek,w=wk(i),score=Math.max(w.best??-1,w.paper??-1);
-  const done=[w.learn,w.practise,score>=0];
+function home(){leave();state.screen='home';state.buddy='';scene('hall');const i=viewWeek,w=wk(i),score=Math.max(w.best??-1,w.paper??-1),steps=stepsFor(i);
+  const done=steps.map(([k])=>stepDone(i,k));
   app.innerHTML=`<div class="topline"><span class="cg-back-slot" aria-hidden="true"></span><a class="cg-back" href="${HUB}" aria-label="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="bedtoggle" aria-pressed="${bedOn()}">${speakerMark(!bedOn())} Music</button></div>
   <section class="ss-head"><div class="ss-mascot" aria-hidden="true">${mascot()}</div><div class="ss-title"><h1>Spelling Stars</h1><div class="worlds" role="group" aria-label="Choose a world"><button class="world${WORLD==='princess'?' on':''}" data-world="princess" aria-pressed="${WORLD==='princess'}"><img src="assets/princess/princess.webp" alt="">Princess</button><button class="world${WORLD==='mermaid'?' on':''}" data-world="mermaid" aria-pressed="${WORLD==='mermaid'}"><img src="assets/mermaid/mermaid.webp" alt="">Mermaid</button></div></div></section>
   <section class="ss-week"><button class="ss-arrow" data-week="-1" aria-label="Words ${i}" ${i===0?'disabled':''}>${CG.back}</button><button class="ss-weekname" data-pickweek aria-label="Choose any week"><b>Words ${i+1} <i class="ss-caret" aria-hidden="true">▾</i></b><span>${i===thisWeek()?'This week · ':''}test on ${weekDate(i)}</span></button><button class="ss-arrow ss-next" data-week="1" aria-label="Words ${i+2}" ${i===SETS.length-1?'disabled':''}>${CG.back}</button></section>
   <section class="ss-chips">${SETS[i].map(x=>`<button class="ss-chip" data-say="${x}" aria-label="Hear ${show(x)}"><img src="assets/words/${x}.webp" alt=""><span>${show(x)}</span></button>`).join('')}</section>
-  <section class="ss-path">${STEPS.map(([k,name,sub],n)=>`<button class="ss-stone${done[n]?' done':''}${!done[n]&&done.slice(0,n).every(Boolean)?' next':''}" data-step="${k}"><span class="ss-art"><img src="assets/${WORLD}/step-${k}.webp" alt=""></span><span class="ss-num">${n+1}</span><span class="ss-text"><b>${name}</b><small>${k==='dictation'&&score>=0?`Best: ${score} / 5`:sub}</small></span>${done[n]?'<i class="ss-star" aria-label="done">★</i>':''}</button>`).join('<span class="ss-trail" aria-hidden="true"></span>')}</section>`;
+  <section class="ss-path${steps.length>3?' ss-four':''}">${steps.map(([k,name,sub],n)=>`<button class="ss-stone${done[n]?' done':''}${!done[n]&&done.slice(0,n).every(Boolean)?' next':''}" data-step="${k}"><span class="ss-art"><img src="assets/${WORLD}/step-${k}.webp" alt=""></span><span class="ss-num">${n+1}</span><span class="ss-text"><b>${name}</b><small>${k==='dictation'&&score>=0?`Best: ${score} / 5`:sub}</small></span>${done[n]?'<i class="ss-star" aria-label="done">★</i>':''}</button>`).join('<span class="ss-trail" aria-hidden="true"></span>')}</section>`;
   document.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>{setWorld(b.dataset.world);home()});
   document.querySelectorAll('[data-week]').forEach(b=>b.onclick=()=>{viewWeek=Math.max(0,Math.min(SETS.length-1,viewWeek+(+b.dataset.week)));home()});
   document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>sayWord(b.dataset.say));
@@ -185,11 +192,12 @@ function home(){leave();state.screen='home';state.buddy='';scene('hall');const i
 /* Every week on one screen, so a child (or a parent catching up) can jump straight to any
    list instead of tapping the arrows week by week. Stars show which steps are done. */
 function weekPicker(){leave();state.screen='weeks';scene('hall');const now=thisWeek();
-  app.innerHTML=headerBar('Choose a week','','Back to the menu')+`<section class="ss-weeks">${SETS.map((w,i)=>{const d=wk(i),sc=Math.max(d.best??-1,d.paper??-1),stars=[d.learn,d.practise,sc>=0].filter(Boolean).length;return`<button class="ss-wk${i===viewWeek?' on':''}${i===now?' now':''}" data-goweek="${i}"><b>Words ${i+1}</b><small>${i===now?'This week':weekDate(i)}</small><span class="ss-wkwords">${w.slice(0,3).map(show).join(', ')}…</span><span class="ss-wkstars" aria-label="${stars} of 3 steps done">${'★'.repeat(stars)}<em>${'★'.repeat(3-stars)}</em></span></button>`}).join('')}</section>`;
+  app.innerHTML=headerBar('Choose a week','','Back to the menu')+`<section class="ss-weeks">${SETS.map((w,i)=>{const nSteps=stepsFor(i).length,stars=stepsFor(i).filter(([k])=>stepDone(i,k)).length;return`<button class="ss-wk${i===viewWeek?' on':''}${i===now?' now':''}" data-goweek="${i}"><b>Words ${i+1}</b><small>${i===now?'This week':weekDate(i)}</small><span class="ss-wkwords">${w.slice(0,3).map(show).join(', ')}…</span><span class="ss-wkstars" aria-label="${stars} of ${nSteps} steps done">${'★'.repeat(stars)}<em>${'★'.repeat(nSteps-stars)}</em></span></button>`}).join('')}</section>`;
   wireBack(home);document.querySelectorAll('[data-goweek]').forEach(b=>b.onclick=()=>{viewWeek=+b.dataset.goweek;home()})}
 function runStep(k){const i=viewWeek;bedStop();
   if(k==='learn')return start('learn',weekQueue(i),'',()=>{markStep(i,'learn');home()});
   if(k==='practise')return startBlocks(i,null,()=>start('practice',weekQueue(i),'',()=>{markStep(i,'practise');home()}),true);
+  if(k==='clue')return startClue(i);
   dictationChoice(i)}
 function dictationChoice(i){leave();scene('hall');app.innerHTML=headerBar(`Dictation · Words ${i+1}`)+`<section class="ss-choose"><p class="ss-lead">Just like Friday: listen, then spell all five words.</p><button class="ss-big" data-how="screen"><img src="assets/${WORLD}/step-dictation.webp" alt=""><b>On the screen</b><small>Type each word</small></button><button class="ss-big" data-how="paper"><span class="ss-paper" aria-hidden="true">✏️</span><b>On paper</b><small>Write on real paper, then check</small></button></section>`;wireBack(home);
   $('[data-how="screen"]').onclick=()=>{examWeek=i;start('exam',weekQueue(i),'dictation')};
@@ -332,7 +340,7 @@ function hintFirst(){const ch=current().word[0],occ=state.slots[0];
   if(occ!=null){if(state.fixed.has(occ))return;unplace(occ)}
   const t=state.tiles.filter(x=>x.ch===ch&&!state.fixed.has(x.id)).sort((a,b)=>(a.at==null?0:1)-(b.at==null?0:1))[0];
   if(!t)return;place(t.id,0);state.fixed.add(t.id)}
-function checkBlocks(){if(state.locked)return;const answer=built();
+function checkBlocks(){if(state.mode==='clue')return checkClue();if(state.locked)return;const answer=built();
   if(!answer)return feedback('Put some letters in the row first.','try');
   const q=current(),r=rec(q.word);r.lastPracticedAt=Date.now();
   if(answer===q.word){state.locked=true;r.blocksCorrect=(r.blocksCorrect||0)+1;save();
@@ -372,6 +380,41 @@ function blocksDone(){if(state.after)return state.after();const words=state.word
   blocksPanel(`<div class="reveal">All five built ${CG.sparkle}</div><p class="prompt">Now spell them on the keyboard.</p><div class="actions"><button class="primary keys">Keyboard ${CG.forward}</button><button class="secondary again">Word cards again</button><button class="secondary done">Done</button></div>`);
   say('good','You built every one of them!');
   $('.keys').onclick=()=>start('practice',words);$('.again').onclick=()=>startBlocks(idx);$('.done').onclick=home}
+/* ---- PICTURE CLUE ------------------------------------------------------------
+   Owner note 2026-12-06: "Instead of hearing the target word directly, children get a
+   question whose answer is one of the words they're learning to spell. They work out the
+   answer, then tap letter tiles in order to spell it." So this is the Letter Blocks board
+   (same tiles, same eleven slots that hide the length, same Check) under a different card:
+   the clue picture and the question, read aloud in the same teacher voice. The one thing it
+   must never do is SAY THE WORD before the child has built it -- so every place the blocks
+   flow replays the word, this flow replays the question instead, and the word is spoken
+   only after it is right (or shown after three misses, the blocks rule). */
+let clueAudio=null;
+function playClue(){const q=current();if(!q)return;try{if(clueAudio)clueAudio.pause();if(audio)audio.pause();clueAudio=new Audio(`assets/audio/clue/${q.word}.m4a`);clueAudio.play().catch(()=>{})}catch{}}
+function startClue(i){const words=weekQueue(i);
+  state={screen:'clue',mode:'clue',setIndex:i,words,queue:shuffle(words),i:0,attempts:0,hinted:false,locked:false,showWord:false,accent:'us',answers:[],tiles:[],slots:[],fixed:new Set(),buddy:buddyFor(i)};
+  nextClue()}
+function nextClue(){if(state.i>=state.queue.length)return clueDone();
+  state.attempts=0;state.hinted=false;state.locked=false;state.showWord=false;dealTiles();renderClue();whileHere(playClue,350)}
+function renderClue(){const q=current();bedStop();
+  scene('reef');app.innerHTML=buddyHTML()+headerBar('Picture clue',`<span class="pill">${state.i+1} / ${state.queue.length}</span>`,'Back to this week')+`<section class="bstage cstage"><div class="card"><div class="picture clue-picture"><img src="assets/clues/${q.word}.webp" alt="" draggable="false"></div><div class="clue-q"><button class="sound" aria-label="Hear the question again">${CG.speaker}</button><p class="clue-text">${clueFor(state.setIndex,q.word)}</p></div>${state.showWord?`<div class="reveal">${show(q.word)}</div>`:'<p class="prompt">Spell the answer with the letters.</p>'}<div class="feedback"></div></div>${blocksBoard()}</section>`;
+  wireBack(home);$('.sound').onclick=playClue;wireBoard();
+  window.onkeydown=e=>{if(e.key==='Enter')checkClue()}}
+function checkClue(){if(state.locked)return;const answer=built();
+  if(!answer)return feedback('Put some letters in the row first.','try');
+  const q=current(),r=rec(q.word);r.lastPracticedAt=Date.now();
+  if(answer===q.word){if(clueAudio)clueAudio.pause();state.locked=true;r.clueCorrect=(r.clueCorrect||0)+1;save();
+    feedback('You spelled it!','good');const row=document.querySelector('.bslots');if(row)row.classList.add('win');
+    chime(true);celebrate();cheer('spelled-it');
+    /* Now that it is built, hear the word itself once, after the praise. */
+    whileHere(()=>sayWord(q.word),1100);state.i++;whileHere(nextClue,2300);return}
+  state.attempts++;r.clueIncorrect=(r.clueIncorrect||0)+1;save();chime(false);
+  if(state.attempts===1)return feedback('Not yet. Listen to the question again.','try'),playClue();
+  if(state.attempts===2){state.hinted=true;hintFirst();renderBoard();return feedback(`It starts with “${q.word[0].toUpperCase()}”.`,'try')}
+  state.hinted=true;state.showWord=true;renderClue();feedback('Here is the word. Build it the same way.','try')}
+function clueDone(){const i=state.setIndex;markStep(i,'clue');
+  scene('reef');app.innerHTML=buddyHTML()+headerBar('Picture clue','','Back to this week')+`<section class="bstage"><div class="card"><div class="reveal">Every clue solved ${CG.star}</div><p class="prompt">You worked out all five words.</p><div class="actions"><button class="primary done">Done</button></div></div></section>`;
+  wireBack(home);window.onkeydown=null;say('good','You solved every clue!');celebrate();cheer('you-did-it');$('.done').onclick=home}
 /* ---- WRITE WORDS ------------------------------------------------------------
    The owner's 2026-09-14 progression, one word per screen: TRACE the dotted word,
    COPY it on a blank line with the word still in view, then WRITE it from memory

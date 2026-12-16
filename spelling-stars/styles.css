@@ -408,3 +408,13 @@ body.world-princess.scene-reef::before{background-image:url(assets/princess/bg-c
 .ss-wkwords{font-size:.8rem;color:#8a6a96;text-align:center}
 .ss-wkstars{color:#f2b630;font-size:1.1rem;letter-spacing:2px}.ss-wkstars em{font-style:normal;color:#e6d6ec}
 .ss-wk.now{border-color:#f2b630}.ss-wk.on{background:#fff3fb;border-color:#c86fd0}
+
+/* PICTURE CLUE (2026-12-06): the clue picture, then the question beside its speaker. The
+   question is the thing to read, so it is bigger than a prompt and left-aligned to the button. */
+.cstage .clue-picture img{border-radius:22px;height:clamp(120px,24vh,230px);width:auto;max-width:100%}
+.clue-q{display:flex;align-items:center;gap:12px;justify-content:center;margin:8px auto 2px;max-width:640px}
+.clue-q .sound{flex:none}
+.clue-text{margin:0;text-align:left;font-size:clamp(1.15rem,3.2vw,1.55rem);line-height:1.3;color:#4a2a5c}
+@media (orientation:portrait){.ss-path.ss-four .ss-art{width:clamp(84px,11vh,112px)}.ss-path.ss-four .ss-trail{flex-basis:16px;height:16px}}
+@media (orientation:landscape){.ss-path.ss-four .ss-art{width:clamp(104px,13vw,150px)}.ss-path.ss-four .ss-trail{flex-basis:44px}}
+@media(max-height:640px){.cstage .clue-picture img{height:clamp(84px,17vh,150px)}}

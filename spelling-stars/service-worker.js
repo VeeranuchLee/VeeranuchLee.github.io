@@ -14,7 +14,13 @@
 //        throws and keeps the visit's progress in memory instead.
 // v24 2026-11-01: Back retires the screen it left -- its advance timers, word and keyboard
 //        handler -- so the next question no longer lands on the menu.
-const CACHE_NAME='term2-spelling-v1';
+// (unbumped) 2026-12-06: ./clues.js joins SHELL for the Picture clue step. A SHELL list is
+//        only read when CACHE_NAME changes, so this rides the next owner-approved bump; the
+//        runtime fetch handler caches clues.js meanwhile. Not bumped here: staging only.
+// v2 2026-12-16: carries the Picture clue step (clues.js now in SHELL) for all 12 weeks,
+//        with four clues reworded so no clue prints another answer of its week
+//        (tools/test-clues.js). Arms a release; publishing still needs the owner's SHA approval.
+const CACHE_NAME='term2-spelling-v2';
 /* Owner decision 2026-10-25: the installed worker takes over immediately so cg-update.js
    can detect it on an open page. cg-update.js waits until a child-touched page has been
    left alone for at least five minutes before reloading it. */
@@ -26,7 +32,7 @@ const CACHE_NAME='term2-spelling-v1';
 const SHELL=['./','./index.html',
   "./audio-wake.js",'./styles.css',
   './cg-back.css',
-  './cg-update.js','./tap-zoom-guard.js','./safe-storage.js','./app.js','./manifest.webmanifest','./handwriting/letters.js','./handwriting/strokes.js'];
+  './cg-update.js','./tap-zoom-guard.js','./safe-storage.js','./clues.js','./app.js','./manifest.webmanifest','./handwriting/letters.js','./handwriting/strokes.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(SHELL)));self.skipWaiting();});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('term2-spelling-v')&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{if(r.ok&&new URL(e.request.url).origin===location.origin){const copy=r.clone();caches.open(CACHE_NAME).then(c=>c.put(e.request,copy));}return r;})));});
