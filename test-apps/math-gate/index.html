@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Gate: set it up on Windows</title><style>
+:root{color-scheme:light}
+body{margin:0;background:#fbf6ee;color:#2b2420;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+h2{color:#1f4e8c;font-size:1.6em;line-height:1.2;margin:1.4em 0 .4em}
+h3{color:#2a6b4f;margin:1.4em 0 .3em}
+h4{margin:1.1em 0 .3em}
+.tw{overflow-x:auto;margin:.6em 0}
+table{border-collapse:collapse;font-size:.92em;min-width:100%}
+th,td{border:1px solid #e3d6c3;padding:6px 8px;vertical-align:top;text-align:left}
+th{background:#f1e6d4}
+code{background:#f1e6d4;padding:0 4px;border-radius:4px;font-size:.88em}
+hr{border:0;border-top:2px dashed #e3d6c3;margin:48px 0}
+nav a{display:inline-block;margin:0 12px 8px 0;padding:12px 16px;min-height:40px;border-radius:12px;background:#2a6b4f;color:#fff;text-decoration:none}
+
+.box{background:#fff;border:2px solid #e3d6c3;border-radius:14px;padding:16px;margin:16px 0}
+.dl a,.box button{display:inline-block;margin:4px 8px 4px 0;padding:12px 16px;border-radius:12px;background:#1f4e8c;color:#fff;text-decoration:none;border:0;font:inherit;cursor:pointer}
+.box input{font:inherit;padding:10px;width:100%;box-sizing:border-box;border:1px solid #c9b99f;border-radius:10px}
+#regmsg{min-height:1.5em}
+</style></head>
+<body><main>
+<h2>Math Gate: set it up on the Windows computer</h2>
+<p>Two parts. <strong>Part 1</strong> works today, in about 10 minutes. <strong>Part 2</strong> locks it so the children cannot switch it off; it needs a free Microsoft sign-up and up to 7 working days for Microsoft to check the add-on, then about 10 minutes.</p>
+<p>Before you start: the children should use their <strong>own Windows account that is a Standard user, not an Administrator</strong>. An Administrator account can undo every lock below. To check: Start → Settings → Accounts → Family &amp; other users (or Other users). Your own account stays Administrator.</p>
+<div class="box dl"><h3>Downloads</h3>
+<a href="math-gate-extension.zip" download>math-gate-extension.zip</a>
+<a href="logo-300.png" download>logo-300.png</a>
+<a href="math-gate-unlock.reg" download>math-gate-unlock.reg</a>
+<a href="privacy.html">privacy page</a>
+<p>Math Gate version 1.0.0.</p></div>
+<h3>Part 1: install it today (simple, ~10 minutes)</h3>
+<p>Do this signed in to the <strong>children's</strong> Windows account.</p>
+<ul><li><strong>1.</strong> On this page, download <strong>math-gate-extension.zip</strong>. Open Downloads, right-click it, <strong>Extract All…</strong>, change the folder to <code>C:\MathGate</code>, and click <strong>Extract</strong>. Keep that folder: Edge runs Math Gate from it.</li><li><strong>2.</strong> Open <strong>Edge</strong>, type <code>edge://extensions</code> in the address bar, press Enter.</li><li><strong>3.</strong> Switch on <strong>Developer mode</strong> (bottom left). Click <strong>Load unpacked</strong> and choose the folder <code>C:\MathGate</code>.</li><li><strong>4.</strong> Math Gate opens a page asking for a <strong>parent PIN</strong> (4 to 8 digits). Choose one only you know.</li><li><strong>5.</strong> Pick the sums: tick + − × ÷, choose how many digits, and keep 10 minutes per top-up.</li><li><strong>6.</strong> Click the puzzle-piece button right of the address bar, then the pin next to <strong>Math Gate</strong>, so the countdown shows.</li></ul>
+<p>To try it: on the parent page, pause, resume, or set minutes per top-up to 1 and wait a minute.</p>
+<p>Until Part 2 is done, a child who finds <code>edge://extensions</code> can switch Math Gate off. The parent page then shows "Math Gate not running from … to …".</p>
+<h3>Part 2: lock it (after the Microsoft sign-up)</h3>
+<h4>2a. Sign up as a Microsoft Edge add-on developer (free, you do this)</h4>
+<ul><li><strong>1.</strong> Go to <code>partner.microsoft.com/dashboard/microsoftedge</code> and sign in with a <strong>personal Microsoft account</strong> (outlook.com, hotmail.com, or the one you use for Windows). Work or school accounts are not accepted.</li><li><strong>2.</strong> Fill in the form: country, account type <strong>Individual</strong>, a publisher name (anything, e.g. your family name), your contact details. Accept the agreement and click <strong>Finish</strong>.</li><li><strong>3.</strong> Wait for Microsoft's email saying the account is verified (individual accounts are usually quick).</li></ul>
+<p>There is no fee.</p>
+<h4>2b. Submit Math Gate, hidden (you do this, ~10 minutes)</h4>
+<ul><li><strong>1.</strong> In Partner Center → Microsoft Edge → <strong>Create new extension</strong>. Upload <strong>math-gate-extension.zip</strong> from this page (the zip itself, not the folder).</li><li><strong>2.</strong> <strong>Availability → Visibility: Hidden.</strong> It will not appear in searches; only someone with the link can find it. Markets: leave as is.</li><li><strong>3.</strong> <strong>Properties → Category:</strong> Productivity.</li><li><strong>4.</strong> <strong>Privacy:</strong> paste the text from the "Store answers" box on this page (what the add-on does, why it needs each permission, "no remote code", "does not collect or send any data"), and the privacy page link from this page.</li><li><strong>5.</strong> <strong>Store listing:</strong> paste the description from the "Store answers" box and upload <strong>logo-300.png</strong> from this page.</li><li><strong>6.</strong> Click <strong>Publish</strong>. Microsoft checks it, which can take up to 7 working days. You get an email when it is live.</li><li><strong>7.</strong> Open your extension in Partner Center and copy its <strong>Extension ID</strong> (32 letters) or its store link. Send it to me if you like; I can also make the settings file for you.</li></ul>
+<h4>2c. Turn on the Windows settings (on the computer, ~5 minutes, as Administrator)</h4>
+<ul><li><strong>1.</strong> On this page, paste the Extension ID or store link into the box and click <strong>Make settings file</strong>. It downloads <strong>math-gate-lock.reg</strong>.</li><li><strong>2.</strong> Sign in to <strong>your</strong> (Administrator) Windows account. Double-click <strong>math-gate-lock.reg</strong> → <strong>Yes</strong> → <strong>Yes</strong> → <strong>OK</strong>.</li><li><strong>3.</strong> Sign in to the children's account. Open <code>edge://extensions</code>, find the Part 1 copy of Math Gate (it says "Unpacked"), and click <strong>Remove</strong>. Then close Edge and open it again.</li><li><strong>4.</strong> Math Gate now installs itself from the store. Its switch is greyed out, with the note "Your organization manages this". Set the parent PIN again; your Part 1 settings and history do not carry over.</li><li><strong>5.</strong> Check: <code>edge://policy</code> lists the settings below, and a new InPrivate window is not offered.</li></ul>
+<p>What the settings file turns on, for every Windows account on the computer:</p>
+<div class="tw"><table><thead><tr><th>Setting</th><th>Effect</th></tr></thead><tbody><tr><td>ExtensionInstallForcelist</td><td>Installs Math Gate from the store and stops anyone switching it off or removing it</td></tr><tr><td>InPrivateModeAvailability = 1</td><td>No InPrivate windows</td></tr><tr><td>BrowserGuestModeEnabled = 0</td><td>No guest browsing</td></tr><tr><td>BrowserAddProfileEnabled = 0</td><td>No new Edge profiles</td></tr><tr><td>DeveloperToolsAvailability = 2</td><td>No developer tools (they could be used to change Math Gate's saved time)</td></tr><tr><td>ExtensionDeveloperModeSettings = 1</td><td>No developer mode, so no home-made add-ons</td></tr></tbody></table></div>
+<p><strong>Your own account too.</strong> These settings cover every account on the computer, so Math Gate also appears in your Edge and InPrivate is off for you as well. In your account, open Math Gate, set your own PIN and choose <strong>Pause → until I resume</strong>. Each Windows account keeps its own Math Gate settings, so your pause never affects the children.</p>
+<p>To undo all of it: double-click <strong>math-gate-unlock.reg</strong> from this page as Administrator, then restart Edge.</p>
+<div class="box" id="maker"><h3>Make the settings file (Part 2c)</h3>
+<p>Paste the Extension ID or the store link from Partner Center:</p>
+<input id="extid" autocomplete="off" spellcheck="false" placeholder="e.g. https://microsoftedge.microsoft.com/addons/detail/…">
+<p><button id="make" type="button">Make settings file</button></p><p id="regmsg" role="status"></p>
+<p>Nothing is sent anywhere: the file is made on this page.</p></div>
+<h3>Other browsers on the computer</h3>
+<p>Math Gate only lives in Edge. If Chrome, Firefox or another browser is installed, uninstall it, or block it for the children's account. A Standard account cannot install new programs, which keeps new browsers out.</p>
+<h3>If something goes wrong</h3>
+<ul><li><strong>Every page shows the sum and you cannot solve it</strong> (for example while setting up): click <strong>Parent</strong> at the bottom of the sum page, enter your PIN, and press <strong>Pause</strong> or <strong>Add 10 min</strong>.</li><li><strong>Forgot the PIN:</strong> Part 1: remove the add-on at <code>edge://extensions</code> and load it again. Part 2: run <strong>math-gate-unlock.reg</strong> as Administrator and restart Edge (Math Gate disappears), then run <strong>math-gate-lock.reg</strong> again and restart Edge; it comes back fresh and asks for a new PIN.</li></ul>
+<hr>
+<section id="store"><h3>Store answers: answers for the Edge Add-ons submission</h3>
+<p>Copy each box into the matching Partner Center field.</p>
+<h3>Store listing → Description</h3>
+<p>Math Gate is a parent tool for a family computer. Every 10 minutes of browsing, Edge pauses and shows one arithmetic problem, such as 3,507 − 1,869. The child works it out on paper and types the answer; a correct answer unlocks the next 10 minutes, like topping up time with maths instead of money. A wrong answer gets a gentle "try again" and the answer is never shown.</p>
+<p>A parent PIN protects the settings: which operations (+ − × ÷), how many digits (1 to 4) on each side, how many problems per top-up, and the minutes per top-up. Subtraction never goes below zero and division always comes out exact unless the parent changes it. The parent can pause the gate, add time, and see a history of each problem with the time taken and number of tries.</p>
+<p>The clock counts only time the browser is actually being used. Math Gate makes no network requests and sends no data anywhere: everything stays in the browser on that computer.</p>
+<h3>Privacy → Single purpose</h3>
+<p>Limits a child's browsing to blocks of time, each unlocked by solving an arithmetic problem set by the parent.</p>
+<h3>Privacy → Permission justification</h3>
+<ul><li><strong>storage:</strong> saves the time left, the parent's settings, the hashed PIN and the problem history on this computer.</li><li><strong>alarms:</strong> counts down the remaining time every 30 seconds.</li><li><strong>tabs:</strong> sends open tabs to the problem page when time is up, and returns them afterwards.</li><li><strong>idle:</strong> stops counting when nobody is using the computer.</li><li><strong>declarativeNetRequest:</strong> redirects web pages to the problem page while time is up.</li><li><strong>Host permission (all sites):</strong> needed so that any site can be redirected to the problem page while time is up. No page content is read.</li></ul>
+<h3>Privacy → Remote code</h3>
+<p>No, this extension does not use remote code.</p>
+<h3>Privacy → Data usage</h3>
+<p>Does not collect or transmit any user data. (Tick the certification that you comply with the developer policies.)</p>
+<h3>Privacy policy URL</h3>
+<p>https://veeranuchlee.github.io/test-apps/math-gate/privacy.html</p>
+<h3>Properties → Category</h3>
+<p>Productivity</p>
+<h3>Logo</h3>
+<p><code>logo-300.png</code> (300 × 300).</p></section>
+</main><script>
+const VALUES = [["InPrivateModeAvailability", 1], ["BrowserGuestModeEnabled", 0], ["BrowserAddProfileEnabled", 0], ["DeveloperToolsAvailability", 2], ["ExtensionDeveloperModeSettings", 1]], KEY = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Edge", UPDATE = "https://edge.microsoft.com/extensionwebstorebase/v1/crx";
+document.getElementById('make').addEventListener('click', () => {
+  const raw = document.getElementById('extid').value.trim().toLowerCase();
+  const m = raw.match(/[a-p]{32}/);
+  const msg = document.getElementById('regmsg');
+  if (!m) { msg.textContent = 'That does not look like an Extension ID (32 letters a to p) or a store link. Copy it again from Partner Center.'; return; }
+  const lines = ['Windows Registry Editor Version 5.00', '', '[' + KEY + ']'];
+  for (const [name, v] of VALUES) lines.push('"' + name + '"=dword:' + v.toString(16).padStart(8, '0'));
+  lines.push('', '[' + KEY + '\\ExtensionInstallForcelist]', '"1"="' + m[0] + ';' + UPDATE + '"', '');
+  const blob = new Blob([lines.join('\r\n')], { type: 'application/octet-stream' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'math-gate-lock.reg'; a.click();
+  msg.textContent = 'Downloaded math-gate-lock.reg for Extension ID ' + m[0] + '.';
+});
+</script></body></html>
