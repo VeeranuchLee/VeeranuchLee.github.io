@@ -1,6 +1,6 @@
 /* Saved progress for Help Santa. Storage goes through SafeStorage only. */
 
-import { clampLevel, bandStart } from "./adapt.js?v=6b28dd0b6-20261215222441";
+import { clampLevel, bandStart } from "./adapt.js?v=222fd337e-20261218114514";
 
 export const STORAGE_KEY = "cg.helpSanta.v1";
 
@@ -17,8 +17,9 @@ export const JOB_IDS = [
   "slide",
 ];
 
-/* Part 1 jobs, in the "today" order from the build spec: 1, 3, 4, 7, 9. */
-export const OPEN_JOBS = ["add", "baubles", "spell", "lights", "logic"];
+/* All ten are open (part 2, 18 Dec 2026). The "today" order: part-1 jobs first, as before,
+   so a child who started them is not sent somewhere new, then the five new ones. */
+export const OPEN_JOBS = ["add", "baubles", "spell", "lights", "logic", "sacks", "world", "route", "box", "slide"];
 
 const memory = {
   bag: Object.create(null),

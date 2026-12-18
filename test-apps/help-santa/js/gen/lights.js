@@ -4,7 +4,7 @@
    The solution array is all zeros. check(round, rotations) is true when every star
    is joined to the plug. */
 
-import { shuffle } from "./rng.js?v=6b28dd0b6-20261215222441";
+import { shuffle } from "./rng.js?v=222fd337e-20261218114514";
 
 export const N = 1;
 export const E = 2;

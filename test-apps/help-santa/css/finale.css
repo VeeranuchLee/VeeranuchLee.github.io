@@ -1,0 +1,74 @@
+/* Sleigh finale (js/finale.js). */
+body.is-finale #screen-finale { padding: 0; }
+.fin-stage {
+  position: relative;
+  width: min(100vw, calc(100dvh * 1.5));
+  aspect-ratio: 3 / 2;
+  max-height: 100dvh;
+  margin: auto;
+  overflow: hidden;
+  border-radius: clamp(0px, 2vw, 24px);
+  background: #1d2f55;
+}
+#screen-finale:has(.fin-stage) { display: grid; place-items: center; height: 100dvh; background: #1d2f55; }
+.fin-plate {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: 0;
+}
+.fin-plate.is-in { animation: fin-fade 900ms ease forwards; }
+@keyframes fin-fade { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+
+.fin-team {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1600 / 640;
+  left: 0; top: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgba(20, 20, 40, 0.28));
+}
+.fin-sleigh { position: absolute; left: 0; bottom: 0; width: 56%; height: auto; }
+.fin-reindeer { position: absolute; right: 0; top: 0; width: 50%; height: auto; }
+.fin-team.fly-ready { left: 39%; top: 33%; animation: fin-bob 1.6s ease-in-out infinite; }
+.fin-team.fly-snow { animation: fin-snow 9s ease-in-out forwards; }
+.fin-team.fly-beach { animation: fin-beach 9s ease-in-out forwards; }
+@keyframes fin-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2%); } }
+@keyframes fin-snow {
+  0% { left: -48%; top: 62%; transform: rotate(-6deg); }
+  60% { left: 30%; top: 22%; transform: rotate(-10deg); }
+  100% { left: 104%; top: 4%; transform: rotate(-4deg); }
+}
+@keyframes fin-beach {
+  0% { left: -48%; top: 8%; transform: rotate(4deg); }
+  55% { left: 26%; top: 16%; transform: rotate(0deg); }
+  100% { left: 104%; top: 6%; transform: rotate(-4deg); }
+}
+.fin-caption {
+  position: absolute; left: 50%; bottom: 4%;
+  transform: translateX(-50%);
+  width: max-content; max-width: 86%;
+  margin: 0; padding: 0.4em 0.9em;
+  background: rgba(255, 250, 241, 0.92);
+  border-radius: 16px;
+  font-size: clamp(18px, 2.6vw, 30px);
+  text-align: center;
+}
+.fin-home { position: fixed; top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); z-index: 5; }
+.fin-card {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(8px, 2vh, 20px);
+  background: radial-gradient(circle at 50% 40%, #fffaf1 0%, #f3e3c8 70%);
+  padding: 4%;
+  text-align: center;
+}
+.fin-card-art { display: flex; align-items: flex-end; gap: 2%; height: 52%; }
+.fin-santa { height: 100%; width: auto; }
+.fin-vanilla { height: 62%; width: auto; }
+.fin-thanks { margin: 0; font-size: clamp(20px, 3vw, 34px); }
+@media (max-aspect-ratio: 1/1) {
+  .fin-stage { width: 100vw; height: 72dvh; aspect-ratio: auto; border-radius: 0; }
+  .fin-team { width: 86%; }
+  .fin-team.fly-ready { left: 8%; top: 40%; }
+  .fin-card-art { height: 40%; }
+}

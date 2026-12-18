@@ -23,6 +23,11 @@ export const INTRO = {
   spell: "spell.intro",
   lights: "lights.intro",
   logic: "logic.intro",
+  sacks: "sacks.intro",
+  world: "world.intro",
+  route: "route.intro",
+  box: "box.intro",
+  slide: "slide.intro",
 };
 
 export const HINT = {
@@ -31,6 +36,11 @@ export const HINT = {
   spell: "spell.hint",
   lights: "lights.hint",
   logic: "logic.hint",
+  sacks: "sacks.hint",
+  world: "world.hint",
+  route: "route.hint",
+  box: "box.hint",
+  slide: "slide.hint",
 };
 
 export const TITLES = {
@@ -39,7 +49,15 @@ export const TITLES = {
   spell: "Spell the tag",
   lights: "Light the tree",
   logic: "Whose present?",
+  sacks: "Equal sacks",
+  world: "Around the world",
+  route: "Sleigh route",
+  box: "Fit the box",
+  slide: "Slide the picture",
 };
+
+/* Jobs that finish themselves and count hint presses (hint() returns the count). */
+export const PUZZLES = ["lights", "route", "box", "slide"];
 
 export const FINALE_GO = "Off you go, Santa!";
 

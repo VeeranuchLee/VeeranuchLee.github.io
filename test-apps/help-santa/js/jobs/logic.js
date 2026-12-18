@@ -1,8 +1,8 @@
 /* Whose present? Tap a cell: empty, then a grey cross, then a gold star. */
 
-import { el } from "../dom.js?v=6b28dd0b6-20261215222441";
-import { star, crossMark } from "../icons.js?v=6b28dd0b6-20261215222441";
-import { check } from "../gen/logic.js?v=6b28dd0b6-20261215222441";
+import { el } from "../dom.js?v=222fd337e-20261218114514";
+import { star, crossMark } from "../icons.js?v=222fd337e-20261218114514";
+import { check } from "../gen/logic.js?v=222fd337e-20261218114514";
 
 function photo(src, className, fallback) {
   const img = el("img", { src: src, alt: "", class: className });

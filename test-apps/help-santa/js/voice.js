@@ -3,8 +3,8 @@
    without gaps the ear catches. One voice at a time: anything new cancels what is
    speaking. A missing clip is skipped quietly. */
 
-import { ready } from "./sound.js?v=6b28dd0b6-20261215222441";
-import { clips } from "./say.js?v=6b28dd0b6-20261215222441";
+import { ready } from "./sound.js?v=222fd337e-20261218114514";
+import { clips } from "./say.js?v=222fd337e-20261218114514";
 
 const buffers = new Map();
 let decodedOn = null;

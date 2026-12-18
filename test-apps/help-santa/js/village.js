@@ -1,19 +1,19 @@
 /* Home map. Places sit on the painted village. */
 
-import { el } from "./dom.js?v=6b28dd0b6-20261215222441";
-import { lantern, gift, gear, holdRing } from "./icons.js?v=6b28dd0b6-20261215222441";
+import { el } from "./dom.js?v=222fd337e-20261218114514";
+import { lantern, gift, gear, holdRing } from "./icons.js?v=222fd337e-20261218114514";
 
 export const PLACES = [
   { id: "add", name: "Toy workshop", x: 14, y: 22, open: true },
-  { id: "sacks", name: "Sack store", x: 28, y: 33, open: false },
+  { id: "sacks", name: "Sack store", x: 28, y: 33, open: true },
   { id: "baubles", name: "Big tree", x: 46, y: 20, open: true },
   { id: "spell", name: "Letter office", x: 12, y: 48, open: true },
-  { id: "world", name: "Globe tower", x: 67, y: 22, open: false },
-  { id: "route", name: "Sleigh yard", x: 85, y: 37, open: false },
+  { id: "world", name: "Globe tower", x: 67, y: 22, open: true },
+  { id: "route", name: "Sleigh yard", x: 85, y: 37, open: true },
   { id: "lights", name: "Lights shed", x: 12, y: 76, open: true },
-  { id: "box", name: "Wrapping room", x: 36, y: 78, open: false },
+  { id: "box", name: "Wrapping room", x: 36, y: 78, open: true },
   { id: "logic", name: "Name-tag booth", x: 67, y: 80, open: true },
-  { id: "slide", name: "Snow-globe shop", x: 88, y: 72, open: false },
+  { id: "slide", name: "Snow-globe shop", x: 88, y: 72, open: true },
 ];
 
 const PRESENT_ART = ["present-red", "present-green", "present-blue", "present-gold"];

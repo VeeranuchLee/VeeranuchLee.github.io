@@ -1,25 +1,36 @@
 /* Help Santa. Hash screens, five jobs, saved progress, voice and sound. */
 
-import { mulberry32 } from "./gen/rng.js?v=6b28dd0b6-20261215222441";
-import { generate as genAdd, signature as sigAdd } from "./gen/add.js?v=6b28dd0b6-20261215222441";
-import { generate as genBaubles, signature as sigBaubles } from "./gen/baubles.js?v=6b28dd0b6-20261215222441";
-import { generate as genSpell, signature as sigSpell } from "./gen/spell.js?v=6b28dd0b6-20261215222441";
-import { generate as genLights, signature as sigLights } from "./gen/lights.js?v=6b28dd0b6-20261215222441";
-import { generate as genLogic, signature as sigLogic } from "./gen/logic.js?v=6b28dd0b6-20261215222441";
-import { nextState, clampLevel } from "./adapt.js?v=6b28dd0b6-20261215222441";
-import { JOB_IDS, OPEN_JOBS, load, save, applyBand, clearSaved } from "./progress.js?v=6b28dd0b6-20261215222441";
-import { play, playChain, stop, numberKey, warm } from "./voice.js?v=6b28dd0b6-20261215222441";
-import { install, pop, bonk, chime, sparkle, bells, whoosh } from "./sound.js?v=6b28dd0b6-20261215222441";
-import { renderVillage, cancelHold, PLACES } from "./village.js?v=6b28dd0b6-20261215222441";
-import { mount } from "./round-ui.js?v=6b28dd0b6-20261215222441";
-import { el } from "./dom.js?v=6b28dd0b6-20261215222441";
-import { speaker, helperFigure } from "./icons.js?v=6b28dd0b6-20261215222441";
-import { PRAISE, TRY, INTRO, HINT, ANSWER_SHOWN, TITLES, FINALE_GO, asSentence } from "./copy.js?v=6b28dd0b6-20261215222441";
-import { create as createAdd } from "./jobs/add.js?v=6b28dd0b6-20261215222441";
-import { create as createBaubles } from "./jobs/baubles.js?v=6b28dd0b6-20261215222441";
-import { create as createSpell } from "./jobs/spell.js?v=6b28dd0b6-20261215222441";
-import { create as createLights } from "./jobs/lights.js?v=6b28dd0b6-20261215222441";
-import { create as createLogic } from "./jobs/logic.js?v=6b28dd0b6-20261215222441";
+import { mulberry32 } from "./gen/rng.js?v=222fd337e-20261218114514";
+import { generate as genAdd, signature as sigAdd } from "./gen/add.js?v=222fd337e-20261218114514";
+import { generate as genBaubles, signature as sigBaubles } from "./gen/baubles.js?v=222fd337e-20261218114514";
+import { generate as genSpell, signature as sigSpell } from "./gen/spell.js?v=222fd337e-20261218114514";
+import { generate as genLights, signature as sigLights } from "./gen/lights.js?v=222fd337e-20261218114514";
+import { generate as genLogic, signature as sigLogic } from "./gen/logic.js?v=222fd337e-20261218114514";
+import { generate as genSacks, signature as sigSacks } from "./gen/sacks.js?v=222fd337e-20261218114514";
+import { generate as genWorld, signature as sigWorld } from "./gen/world.js?v=222fd337e-20261218114514";
+import { generate as genRoute, signature as sigRoute } from "./gen/route.js?v=222fd337e-20261218114514";
+import { generate as genBox, signature as sigBox } from "./gen/box.js?v=222fd337e-20261218114514";
+import { generate as genSlide, signature as sigSlide } from "./gen/slide.js?v=222fd337e-20261218114514";
+import { nextState, clampLevel } from "./adapt.js?v=222fd337e-20261218114514";
+import { JOB_IDS, OPEN_JOBS, load, save, applyBand, clearSaved } from "./progress.js?v=222fd337e-20261218114514";
+import { play, playChain, stop, numberKey, warm } from "./voice.js?v=222fd337e-20261218114514";
+import { install, pop, bonk, chime, sparkle, bells, whoosh } from "./sound.js?v=222fd337e-20261218114514";
+import { renderVillage, cancelHold, PLACES } from "./village.js?v=222fd337e-20261218114514";
+import { mount } from "./round-ui.js?v=222fd337e-20261218114514";
+import { el } from "./dom.js?v=222fd337e-20261218114514";
+import { speaker, helperFigure } from "./icons.js?v=222fd337e-20261218114514";
+import { PRAISE, TRY, INTRO, HINT, ANSWER_SHOWN, TITLES, FINALE_GO, PUZZLES, asSentence } from "./copy.js?v=222fd337e-20261218114514";
+import { renderFinale as paintFinale, cancelFinale } from "./finale.js?v=222fd337e-20261218114514";
+import { create as createAdd } from "./jobs/add.js?v=222fd337e-20261218114514";
+import { create as createBaubles } from "./jobs/baubles.js?v=222fd337e-20261218114514";
+import { create as createSpell } from "./jobs/spell.js?v=222fd337e-20261218114514";
+import { create as createLights } from "./jobs/lights.js?v=222fd337e-20261218114514";
+import { create as createLogic } from "./jobs/logic.js?v=222fd337e-20261218114514";
+import { create as createSacks } from "./jobs/sacks.js?v=222fd337e-20261218114514";
+import { create as createWorld } from "./jobs/world.js?v=222fd337e-20261218114514";
+import { create as createRoute } from "./jobs/route.js?v=222fd337e-20261218114514";
+import { create as createBox } from "./jobs/box.js?v=222fd337e-20261218114514";
+import { create as createSlide } from "./jobs/slide.js?v=222fd337e-20261218114514";
 
 
 const GENS = {
@@ -28,6 +39,11 @@ const GENS = {
   spell: { generate: genSpell, signature: sigSpell, create: createSpell },
   lights: { generate: genLights, signature: sigLights, create: createLights },
   logic: { generate: genLogic, signature: sigLogic, create: createLogic },
+  sacks: { generate: genSacks, signature: sigSacks, create: createSacks },
+  world: { generate: genWorld, signature: sigWorld, create: createWorld },
+  route: { generate: genRoute, signature: sigRoute, create: createRoute },
+  box: { generate: genBox, signature: sigBox, create: createBox },
+  slide: { generate: genSlide, signature: sigSlide, create: createSlide },
 };
 
 const random = mulberry32((Date.now() ^ 0x9e3779b9) >>> 0);
@@ -151,14 +167,24 @@ function showVillage() {
 
 function renderFinale() {
   const root = document.getElementById("screen-finale");
-  root.replaceChildren();
-  root.append(picture("assets/art/santa-wave.webp", "finale-art"));
-  root.append(picture("assets/art/vanilla-scarf-cheer.webp", "cheer"));
-  root.append(el("p", { class: "finale-copy", text: "The sleigh flies when every present is on." }));
-  const back = el("button", { type: "button", class: "tap primary", text: "Back to the village" });
-  back.addEventListener("click", function () { go("village"); });
-  root.append(back);
-  play("finale.soon");
+  const allDone = JOB_IDS.every(function (id) { return saved.jobs[id] && saved.jobs[id].done; });
+  if (!allDone) {
+    root.replaceChildren();
+    root.append(picture("assets/art/santa-wave.webp", "finale-art"));
+    root.append(el("p", { class: "finale-copy", text: "The sleigh flies when every present is on." }));
+    const back = el("button", { type: "button", class: "tap primary", text: "Back to the village" });
+    back.addEventListener("click", function () { go("village"); });
+    root.append(back);
+    play("finale.soon");
+    return;
+  }
+  paintFinale(root, {
+    onBack: function () { go("village"); },
+    onSeen: function () {
+      saved.finaleSeen = true;
+      saved = save(saved);
+    },
+  });
 }
 
 function show() {
@@ -167,6 +193,7 @@ function show() {
     go("band");
     return;
   }
+  cancelFinale();
   if (route.name === "job") {
     if (OPEN_JOBS.indexOf(route.id) < 0) {
       go("village");
@@ -181,6 +208,7 @@ function show() {
   }
   stop();
   clearSession();
+  document.body.classList.toggle("is-finale", route.name === "finale");
   if (route.name === "band") {
     paint("band");
     renderBand();
@@ -231,6 +259,7 @@ function roundSpeech() {
   if (session.id === "add") return [{ say: r.prompt }];
   if (session.id === "logic") return r.clues.map(function (clue) { return { say: clue.text }; });
   if (session.id === "spell") return [r.voice];
+  if (Array.isArray(r.speech)) return r.speech.map(function (text) { return { say: text }; });
   return [];
 }
 
@@ -259,7 +288,7 @@ function showHint(fromButton) {
   const count = session.view.hint();
   if (!session || session.phase !== "play" || session.closing) return;
   session.chrome.setHint(session.round.hintText || "");
-  if (session.id === "lights" && typeof count === "number") session.hintCount = count;
+  if (PUZZLES.indexOf(session.id) >= 0 && typeof count === "number") session.hintCount = count;
   else session.hinted = true;
   playChain([hintSpeech()]);
 }
@@ -276,7 +305,7 @@ function onMiss() {
   if (session.misses === 1) {
     const count = session.view.hint();
     session.chrome.setHint(session.round.hintText || "");
-    if (session.id === "lights" && typeof count === "number") session.hintCount = count;
+    if (PUZZLES.indexOf(session.id) >= 0 && typeof count === "number") session.hintCount = count;
     else session.hinted = true;
     session.view.wobble();
     const line = TRY[Math.floor(random() * TRY.length)];
@@ -288,7 +317,7 @@ function onMiss() {
   session.phase = "reveal";
   session.view.reveal();
   const keys = ["answer.shown"];
-  if (session.id === "add") {
+  if (typeof session.round.answer === "number") {
     const key = numberKey(session.round.answer);
     if (key) keys.push(key);
   }
