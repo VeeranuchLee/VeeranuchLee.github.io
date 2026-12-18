@@ -1,6 +1,6 @@
 /* Inline icons. No picture-font characters. */
 
-import { svg } from "./dom.js?v=222fd337e-20261218114514";
+import { svg } from "./dom.js?v=685796452-20261218121043";
 
 function stroke(d, extra) {
   return svg("path", Object.assign({

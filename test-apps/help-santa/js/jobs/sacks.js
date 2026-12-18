@@ -1,8 +1,8 @@
 /* Equal sacks. Number pad or fact choices. Calls hooks.success and hooks.miss. */
 
-import { el, svg } from "../dom.js?v=222fd337e-20261218114514";
-import { backArrow } from "../icons.js?v=222fd337e-20261218114514";
-import { check } from "../gen/sacks.js?v=222fd337e-20261218114514";
+import { el, svg } from "../dom.js?v=685796452-20261218121043";
+import { backArrow } from "../icons.js?v=685796452-20261218121043";
+import { check } from "../gen/sacks.js?v=685796452-20261218121043";
 
 const COLOURS = ["red", "green", "blue", "gold"];
 const FILLS = ["#a3262e", "#235c3f", "#d9a84a", "#3a6f9a"];

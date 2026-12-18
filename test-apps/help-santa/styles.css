@@ -94,7 +94,7 @@ button:disabled { opacity: 0.45; }
   display: none;
   position: fixed;
   inset: 0;
-  background: #f7efe2 url("assets/art/village-map.webp?v=222fd337e-20261218114514") center / cover no-repeat;
+  background: #f7efe2 url("assets/art/village-map.webp?v=685796452-20261218121043") center / cover no-repeat;
   filter: blur(16px) saturate(0.85);
   transform: scale(1.06);
   opacity: 0.45;
@@ -213,7 +213,7 @@ body.is-job .job-bg { display: block; }
   margin: 0 auto;
   position: relative;
   border-radius: 0 0 20px 20px;
-  background: #f7efe2 url("assets/art/village-map.webp?v=222fd337e-20261218114514") center / cover no-repeat;
+  background: #f7efe2 url("assets/art/village-map.webp?v=685796452-20261218121043") center / cover no-repeat;
   box-shadow: 0 12px 32px rgba(58, 42, 34, 0.16);
   flex: 0 1 auto;
   overflow: hidden;
@@ -420,7 +420,7 @@ body.is-job .job-bg { display: block; }
   height: 460%;
   left: calc(50% - var(--x) * 4.6%);
   top: calc(50% - var(--y) * 4.6%);
-  background-image: url("assets/art/village-map.webp?v=222fd337e-20261218114514");
+  background-image: url("assets/art/village-map.webp?v=685796452-20261218121043");
   background-repeat: no-repeat;
   background-size: 100% 100%;
   background-position: center;
@@ -1397,4 +1397,23 @@ button.letter-box, .letter-box.is-filled { border-style: solid; border-color: va
   .is-today, .is-wiggle, .is-wobble, .holding .hold-ring, .logic-grid.is-shown .logic-tick,
   .reward-present { animation: none; }
   .wires, .ladder-step { transition: none; }
+}
+
+/* Phone held sideways (board under 420 px tall): story on top, pictures left, a compact pad
+   right, so the OK key stays on screen (found 18 Dec 2026 at 844x390). */
+@container board (max-height: 420px) {
+  .add-play {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 216px;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 4px;
+  }
+  .add-play > :not(.add-controls) { grid-column: 1; }
+  .add-play > .story, .add-play > .equation { grid-column: 1 / -1; font-size: 18px; }
+  .add-play > .add-controls { grid-column: 2; grid-row: 2; align-self: center; width: 216px; gap: 4px; }
+  .add-controls .pad { gap: 4px; }
+  .add-controls .pad button { height: 64px; font-size: 26px; }
+  .add-controls .readout { min-height: 40px; padding: 0 8px; font-size: 28px; }
 }

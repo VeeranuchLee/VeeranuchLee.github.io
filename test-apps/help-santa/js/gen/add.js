@@ -1,6 +1,6 @@
 /* Add and take away. Pure generator: generate(level, rng) and check(round, answer). */
 
-import { ri, pick } from "./rng.js?v=222fd337e-20261218114514";
+import { ri, pick } from "./rng.js?v=685796452-20261218121043";
 
 export const TOYS = ["teddy", "train", "ball", "drum", "kite", "doll", "robot", "boat", "puppet", "car"];
 export const PLACES = ["London", "Paris", "Sydney", "Bangkok", "Rome", "Tokyo"];

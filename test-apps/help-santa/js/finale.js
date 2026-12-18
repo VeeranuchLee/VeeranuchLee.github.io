@@ -3,10 +3,10 @@
    beach, and a thank-you card with "Watch again" and "Back to the village". Every line is
    read in Alice's voice (finale.1 .. finale.4, finale.choices). */
 
-import { el } from "./dom.js?v=222fd337e-20261218114514";
-import { house } from "./icons.js?v=222fd337e-20261218114514";
-import { playChain, stop } from "./voice.js?v=222fd337e-20261218114514";
-import { bells, chime, sparkle, whoosh } from "./sound.js?v=222fd337e-20261218114514";
+import { el } from "./dom.js?v=685796452-20261218121043";
+import { house } from "./icons.js?v=685796452-20261218121043";
+import { playChain, stop } from "./voice.js?v=685796452-20261218121043";
+import { bells, chime, sparkle, whoosh } from "./sound.js?v=685796452-20261218121043";
 
 const SCENES = [
   { plate: "village-map", line: "finale.1", text: "Every present is on the sleigh. Santa's sleigh is ready!", ms: 6500, fly: "ready" },

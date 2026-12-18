@@ -1,7 +1,7 @@
 /* Around the world. Map taps and choices. Calls hooks.success and hooks.miss. */
 
-import { el, svg } from "../dom.js?v=222fd337e-20261218114514";
-import { check } from "../gen/world.js?v=222fd337e-20261218114514";
+import { el, svg } from "../dom.js?v=685796452-20261218121043";
+import { check } from "../gen/world.js?v=685796452-20261218121043";
 
 function sunIcon() {
   return svg("svg", { viewBox: "0 0 64 64", class: "world-icon", "aria-hidden": "true" }, [

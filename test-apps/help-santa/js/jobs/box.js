@@ -3,9 +3,9 @@
    A piece that does not fit slides back to the tray. That is not a miss.
    Hint 2 slides every piece into the cut. The child taps Place it, which calls hooks.solved(2). */
 
-import { el } from "../dom.js?v=222fd337e-20261218114514";
-import { check, rotateCells } from "../gen/box.js?v=222fd337e-20261218114514";
-import { bonk, chime, pop } from "../sound.js?v=222fd337e-20261218114514";
+import { el } from "../dom.js?v=685796452-20261218121043";
+import { check, rotateCells } from "../gen/box.js?v=685796452-20261218121043";
+import { bonk, chime, pop } from "../sound.js?v=685796452-20261218121043";
 
 function bounds(cells) {
   let rows = 1;
@@ -207,9 +207,19 @@ export function create(board, hooks) {
     drag.moved = true;
     drag.left = event.clientX - drag.ox;
     drag.top = event.clientY - drag.oy;
+    if (drag.originX == null) {
+      /* The board has container-type: size, so it, not the viewport, is the containing
+         block for position: fixed (GLM review 18 Dec). Measure where (0, 0) lands once. */
+      drag.node.style.position = "fixed";
+      drag.node.style.left = "0px";
+      drag.node.style.top = "0px";
+      const at = drag.node.getBoundingClientRect();
+      drag.originX = at.left;
+      drag.originY = at.top;
+    }
     drag.node.style.position = "fixed";
-    drag.node.style.left = drag.left + "px";
-    drag.node.style.top = drag.top + "px";
+    drag.node.style.left = (drag.left - drag.originX) + "px";
+    drag.node.style.top = (drag.top - drag.originY) + "px";
     drag.node.style.width = drag.w + "px";
     drag.node.style.height = drag.h + "px";
     drag.node.style.margin = "0";

@@ -3,9 +3,9 @@
    A bump that leaves the snow or hits a roof counts inside the job.
    It does not call hooks.miss(). Hint 2 fills the shortest plan; the child presses Go. */
 
-import { el, svg } from "../dom.js?v=222fd337e-20261218114514";
-import { play } from "../gen/route.js?v=222fd337e-20261218114514";
-import { bonk, chime, pop, sparkle } from "../sound.js?v=222fd337e-20261218114514";
+import { el, svg } from "../dom.js?v=685796452-20261218121043";
+import { play } from "../gen/route.js?v=685796452-20261218121043";
+import { bonk, chime, pop, sparkle } from "../sound.js?v=685796452-20261218121043";
 
 const PRESENTS = ["red", "green", "blue", "gold"];
 
@@ -215,6 +215,7 @@ export function create(board, hooks) {
       if (outcome.ok) {
         running = false;
         locked = true;
+        paint();
         chime();
         if (steps.length === round.answer.length) sparkle();
         hooks.solved(score());

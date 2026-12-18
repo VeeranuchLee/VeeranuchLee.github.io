@@ -1,7 +1,7 @@
 /* Shared job chrome: house, title, ladder, speaker, hint, dots, reward. */
 
-import { el } from "./dom.js?v=222fd337e-20261218114514";
-import { house, speaker, bulb } from "./icons.js?v=222fd337e-20261218114514";
+import { el } from "./dom.js?v=685796452-20261218121043";
+import { house, speaker, bulb } from "./icons.js?v=685796452-20261218121043";
 
 function picture(src, className) {
   const img = el("img", { src: src, alt: "", class: className });
