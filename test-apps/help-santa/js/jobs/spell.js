@@ -1,8 +1,8 @@
 /* Spell the tag. Tap letters in order. Tap a box to send letters back. */
 
-import { el } from "../dom.js?v=76123d548-20261218165013";
-import { gift } from "../icons.js?v=76123d548-20261218165013";
-import { check } from "../gen/spell.js?v=76123d548-20261218165013";
+import { el } from "../dom.js?v=7ffc1150b-20261218175958";
+import { gift } from "../icons.js?v=7ffc1150b-20261218175958";
+import { check } from "../gen/spell.js?v=7ffc1150b-20261218175958";
 
 function photo(src, className) {
   const img = el("img", { src: src, alt: "", class: className });

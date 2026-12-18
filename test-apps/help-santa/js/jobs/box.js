@@ -3,9 +3,9 @@
    A piece that does not fit slides back to the tray. That is not a miss.
    Hint 2 slides every piece into the cut. The child taps Place it, which calls hooks.solved(2). */
 
-import { el } from "../dom.js?v=76123d548-20261218165013";
-import { check, rotateCells } from "../gen/box.js?v=76123d548-20261218165013";
-import { bonk, chime, pop } from "../sound.js?v=76123d548-20261218165013";
+import { el } from "../dom.js?v=7ffc1150b-20261218175958";
+import { check, rotateCells } from "../gen/box.js?v=7ffc1150b-20261218175958";
+import { bonk, chime, pop } from "../sound.js?v=7ffc1150b-20261218175958";
 
 function bounds(cells) {
   let rows = 1;

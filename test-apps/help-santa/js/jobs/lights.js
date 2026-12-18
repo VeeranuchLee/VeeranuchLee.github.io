@@ -1,9 +1,9 @@
 /* Light the tree. Turn a tile a quarter turn. Stars finish the round. */
 
-import { el, svg } from "../dom.js?v=76123d548-20261218165013";
-import { treeBackdrop, star } from "../icons.js?v=76123d548-20261218165013";
-import { check, powerState, rotateMask, N, E, S, W } from "../gen/lights.js?v=76123d548-20261218165013";
-import { whoosh, chime } from "../sound.js?v=76123d548-20261218165013";
+import { el, svg } from "../dom.js?v=7ffc1150b-20261218175958";
+import { treeBackdrop, star } from "../icons.js?v=7ffc1150b-20261218175958";
+import { check, powerState, rotateMask, N, E, S, W } from "../gen/lights.js?v=7ffc1150b-20261218175958";
+import { whoosh, chime } from "../sound.js?v=7ffc1150b-20261218175958";
 
 const ARMS = [
   [N, 50, 6],
@@ -68,12 +68,68 @@ function plugGraphic() {
   ]);
 }
 
-const BULB_SPOTS = [
-  ["50%", "18%"],
-  ["32%", "42%"],
-  ["68%", "40%"],
-  ["50%", "62%"],
+/* The light string on the tree (owner, 2026-12-18: "turn the wire -> need better light
+   effect as the level progress"). Every bulb is on the tree from the start, dim; as more
+   wire carries power they light from the bottom up, each one blooming on, and the tree's
+   glow grows with them. Finishing lights them all, runs a chase, lights the top star and
+   throws a sparkle burst before the round closes. Higher levels hang more bulbs in more
+   colours. Points are in percent of the tree picture (tree-bare.webp, 473x900). */
+const GARLAND = [
+  /* y, half-width of the tree at that height; bottom row first */
+  [68, 36], [57, 31], [46, 26], [35, 20], [24, 14],
 ];
+const PALETTES = [
+  ["#ffd76a"],
+  ["#ffd76a"],
+  ["#ffd76a", "#ff8a6b"],
+  ["#ffd76a", "#ff8a6b", "#ffefb0"],
+  ["#ffd76a", "#ff6b6b", "#86dd94", "#8cc4ff"],
+  ["#ffd76a", "#ff6b6b", "#86dd94", "#8cc4ff", "#f7a6ff"],
+];
+
+function garlandPath() {
+  const pts = [];
+  GARLAND.forEach(function (row, k) {
+    const y = row[0];
+    const hw = row[1] * 0.86;
+    const leftToRight = k % 2 === 0;
+    for (let t = 0; t <= 1.0001; t += 0.125) {
+      const u = leftToRight ? t : 1 - t;
+      const x = 50 - hw + 2 * hw * u;
+      /* Drapes: slants a little and sags in the middle. */
+      pts.push([x, y + (leftToRight ? 3 - 6 * t : -3 + 6 * t) * 0.5 + 2.2 * Math.sin(Math.PI * t)]);
+    }
+  });
+  return pts;
+}
+
+const PATH = garlandPath();
+
+function sampleBulbs(n) {
+  const lengths = [0];
+  for (let i = 1; i < PATH.length; i++) {
+    const dx = PATH[i][0] - PATH[i - 1][0];
+    const dy = (PATH[i][1] - PATH[i - 1][1]) * 1.9; /* the picture is tall */
+    lengths.push(lengths[i - 1] + Math.hypot(dx, dy));
+  }
+  const total = lengths[lengths.length - 1];
+  const out = [];
+  for (let b = 0; b < n; b++) {
+    const want = (total * (b + 0.5)) / n;
+    let i = 1;
+    while (i < lengths.length - 1 && lengths[i] < want) i++;
+    const t = (want - lengths[i - 1]) / (lengths[i] - lengths[i - 1] || 1);
+    out.push([
+      PATH[i - 1][0] + (PATH[i][0] - PATH[i - 1][0]) * t,
+      PATH[i - 1][1] + (PATH[i][1] - PATH[i - 1][1]) * t,
+    ]);
+  }
+  return out;
+}
+
+function stillMotion() {
+  return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
 
 export function create(board, hooks) {
   let round = null;
@@ -81,6 +137,63 @@ export function create(board, hooks) {
   let locked = false;
   let glow = -1;
   let hintCount = 0;
+  let shownLit = 0;
+  let finishTimer = 0;
+
+  function bulbCount() { return 10 + 2 * (round.level || 1); }
+
+  function litCount(state, done) {
+    const n = bulbCount();
+    if (done) return n;
+    let need = 0;
+    let have = 0;
+    round.cells.forEach(function (cell, i) {
+      if (cell.decoy) return;
+      need += 1;
+      if (state.powered[i]) have += 1;
+    });
+    /* Never all of them until the stars are lit: the full string is the finish. */
+    return Math.min(n - 1, Math.round((n * have) / Math.max(1, need)));
+  }
+
+  function treeLights(state) {
+    const n = bulbCount();
+    const lit = litCount(state, locked);
+    const palette = PALETTES[Math.max(0, Math.min(5, (round.level || 1) - 1))];
+    const layer = el("span", { class: "tree-string" + (locked ? " is-done" : ""), "aria-hidden": "true" });
+    layer.style.setProperty("--glow", String(lit / n));
+    const wire = svg("svg", { viewBox: "0 0 100 100", preserveAspectRatio: "none", class: "tree-wire" }, [
+      svg("polyline", {
+        points: PATH.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "),
+        fill: "none", stroke: "#3c4a3a", "stroke-width": "1.4", "vector-effect": "non-scaling-stroke", opacity: "0.55",
+      }),
+    ]);
+    layer.append(wire);
+    sampleBulbs(n).forEach(function (pt, i) {
+      const on = i < lit;
+      const fresh = on && i >= shownLit;
+      const bulb = el("span", {
+        class: "tree-bulb2" + (on ? " is-on" : "") + (fresh ? " is-new" : ""),
+        style: "left:" + pt[0].toFixed(2) + "%;top:" + pt[1].toFixed(2) + "%;--c:" + palette[i % palette.length] +
+          ";--i:" + i + ";--fresh:" + Math.max(0, i - shownLit),
+      });
+      layer.append(bulb);
+    });
+    layer.append(el("span", { class: "tree-topstar" + (locked ? " is-on" : "") }, [star()]));
+    if (locked) {
+      const burst = el("span", { class: "tree-burst" });
+      for (let k = 0; k < 14; k++) burst.append(el("span", { class: "burst-bit", style: "--a:" + (k * 360 / 14) + "deg;--d:" + (k % 3) }));
+      layer.append(burst);
+    }
+    shownLit = lit;
+    return layer;
+  }
+
+  /* Let the finish play before the round closes. */
+  function solvedSoon() {
+    clearTimeout(finishTimer);
+    finishTimer = setTimeout(function () { hooks.solved(hintCount); }, stillMotion() ? 500 : 1900);
+  }
 
   function shown(index) {
     return rotateMask(round.cells[index].solution, current[index]);
@@ -102,16 +215,11 @@ export function create(board, hooks) {
     photo.addEventListener("error", function () {
       photo.replaceWith(treeBackdrop());
     });
-    treeSide.append(photo);
+    const frame = el("span", { class: "tree-frame" });
+    frame.append(photo);
     const state = powerState(round, current);
-    state.lit.forEach(function (on, index) {
-      const spot = BULB_SPOTS[index % BULB_SPOTS.length];
-      treeSide.append(el("span", {
-        class: on ? "tree-bulb is-on" : "tree-bulb",
-        style: "left:" + spot[0] + ";top:" + spot[1],
-        "aria-hidden": "true",
-      }));
-    });
+    frame.append(treeLights(state));
+    treeSide.append(frame);
     wrap.append(treeSide);
     const host = el("div", { class: "grid-host" });
     const box = el("div", { class: "grid-box" });
@@ -158,7 +266,7 @@ export function create(board, hooks) {
     if (!check(round, current)) return;
     locked = true;
     paint();
-    hooks.solved(hintCount);
+    solvedSoon();
   }
 
   function turn(index) {
@@ -173,8 +281,9 @@ export function create(board, hooks) {
     if (after > before) chime();
     if (check(round, current)) {
       locked = true;
+      chime();
       paint();
-      hooks.solved(hintCount);
+      solvedSoon();
       return;
     }
     paint();
@@ -187,10 +296,12 @@ export function create(board, hooks) {
       locked = false;
       glow = -1;
       hintCount = 0;
+      shownLit = 0;
+      clearTimeout(finishTimer);
       paint();
     },
     hint: function () {
-      if (!round) return hintCount;
+      if (!round || locked) return hintCount;
       hintCount += 1;
       if (hintCount === 1) {
         glow = turnedTile();
@@ -216,11 +327,9 @@ export function create(board, hooks) {
       current.forEach(function (turnValue, index) {
         round.cells[index].rotation = turnValue;
       });
+      if (!locked && check(round, current)) locked = true;
       paint();
-      if (!locked && check(round, current)) {
-        locked = true;
-        hooks.solved(hintCount);
-      }
+      if (locked) solvedSoon();
     },
     answer: function (value) {
       if (locked || !round || !Array.isArray(value) || value.length !== current.length) return;
@@ -230,14 +339,12 @@ export function create(board, hooks) {
       current.forEach(function (turnValue, index) {
         round.cells[index].rotation = turnValue;
       });
+      if (check(round, current)) locked = true;
       paint();
-      if (check(round, current)) {
-        locked = true;
-        hooks.solved(hintCount);
-      }
+      if (locked) solvedSoon();
     },
     wobble: function () {},
-    destroy: function () { board.replaceChildren(); },
+    destroy: function () { clearTimeout(finishTimer); board.replaceChildren(); },
     getRound: function () { return round; },
   };
 }

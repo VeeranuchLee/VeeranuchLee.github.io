@@ -1,7 +1,7 @@
 /* Bauble rules. Tap the bauble that belongs on the empty hook. */
 
-import { el, svg } from "../dom.js?v=76123d548-20261218165013";
-import { check, sameItem } from "../gen/baubles.js?v=76123d548-20261218165013";
+import { el, svg } from "../dom.js?v=7ffc1150b-20261218175958";
+import { check, sameItem } from "../gen/baubles.js?v=7ffc1150b-20261218175958";
 
 const COLOR = {
   red: "#a3262e",

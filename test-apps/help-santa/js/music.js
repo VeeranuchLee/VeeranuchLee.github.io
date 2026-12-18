@@ -10,7 +10,7 @@
    It starts only after a tap (iOS), plays quietly, dips well under Alice's voice, is
    quieter still inside a job, and has one remembered off switch. */
 
-import { ready } from "./sound.js?v=76123d548-20261218165013";
+import { ready } from "./sound.js?v=7ffc1150b-20261218175958";
 
 const KEY = "help-santa:music";
 

@@ -1,8 +1,8 @@
 /* Home map. Places sit on the painted village. */
 
-import { el } from "./dom.js?v=76123d548-20261218165013";
-import { lantern, gift, gear, holdRing } from "./icons.js?v=76123d548-20261218165013";
-import { vanillaFigure, hop } from "./vanilla.js?v=76123d548-20261218165013";
+import { el } from "./dom.js?v=7ffc1150b-20261218175958";
+import { lantern, gift, gear, holdRing } from "./icons.js?v=7ffc1150b-20261218175958";
+import { vanillaFigure, hop } from "./vanilla.js?v=7ffc1150b-20261218175958";
 
 export const PLACES = [
   { id: "add", name: "Toy workshop", x: 14, y: 22, open: true },

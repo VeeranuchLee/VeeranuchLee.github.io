@@ -1,6 +1,6 @@
 /* Spell the tag. Pure generator. Tiles are lower-case letters. */
 
-import { pick, shuffle } from "./rng.js?v=76123d548-20261218165013";
+import { pick, shuffle } from "./rng.js?v=7ffc1150b-20261218175958";
 
 export const WORD_LISTS = {
   1: ["car", "hat", "top", "bell", "star", "drum", "doll", "kite"],

@@ -1,7 +1,7 @@
 /* Equal sacks. Pure generator. Pad rounds answer with a number.
    Fact rounds answer with the matching fact, such as "6 × 4". */
 
-import { ri, pick, shuffle } from "./rng.js?v=76123d548-20261218165013";
+import { ri, pick, shuffle } from "./rng.js?v=7ffc1150b-20261218175958";
 
 const STEPS_EASY = [2, 5, 10];
 const STEPS_GROUPS = [2, 3, 4, 5];

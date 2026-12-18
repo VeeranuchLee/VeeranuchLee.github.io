@@ -1,8 +1,8 @@
 /* Add and take away. Number pad into the blank. */
 
-import { el, svg } from "../dom.js?v=76123d548-20261218165013";
-import { backArrow } from "../icons.js?v=76123d548-20261218165013";
-import { check } from "../gen/add.js?v=76123d548-20261218165013";
+import { el, svg } from "../dom.js?v=7ffc1150b-20261218175958";
+import { backArrow } from "../icons.js?v=7ffc1150b-20261218175958";
+import { check } from "../gen/add.js?v=7ffc1150b-20261218175958";
 
 function toyImg(name) {
   const img = el("img", { src: "assets/art/toy-" + name + ".webp", alt: "", class: "toy-img" });
@@ -184,6 +184,43 @@ export function create(board, hooks) {
     const play = el("div", { class: "add-play" });
     play.append(story, stage, controls);
     board.append(play);
+    fit(play, stage);
+  }
+
+  /* Owner, 2026-12-18: "add and take away box cover the text". Two or more ten-frames (a
+     teen number) used to grow taller than the board and run over the sum and the
+     question. Shrink the pictures step by step until the whole job fits. */
+  function fit(play, stage) {
+    let size = 480;
+    stage.style.setProperty("--frame-w", size + "px");
+    stage.style.setProperty("--pic", "80px");
+    /* A centred column that is too tall spills off the top as well as the bottom, where
+       scrollHeight cannot see it, so test the boxes themselves. */
+    function crowded() {
+      const box = play.getBoundingClientRect();
+      /* The stage can be squeezed by the column while its pictures still overflow it. */
+      const inner = stage.querySelectorAll(".ten-frame, .toy-row, .equation, .number-line, .bundles");
+      const area = stage.getBoundingClientRect();
+      for (const n of inner) {
+        const r = n.getBoundingClientRect();
+        if (r.top < Math.max(area.top, box.top) - 1 || r.bottom > Math.min(area.bottom, box.bottom) + 1) return true;
+      }
+      const kids = Array.from(play.children).map(function (n) { return n.getBoundingClientRect(); });
+      if (kids.some(function (r) { return r.top < box.top - 1 || r.bottom > box.bottom + 1; })) return true;
+      for (let a = 0; a < kids.length; a++) {
+        for (let b = a + 1; b < kids.length; b++) {
+          const p = kids[a];
+          const q = kids[b];
+          if (p.left < q.right - 2 && q.left < p.right - 2 && p.top < q.bottom - 2 && q.top < p.bottom - 2) return true;
+        }
+      }
+      return false;
+    }
+    for (let i = 0; i < 12 && crowded(); i++) {
+      size = Math.round(size * 0.86);
+      stage.style.setProperty("--frame-w", size + "px");
+      stage.style.setProperty("--pic", Math.max(30, Math.round(size / 6)) + "px");
+    }
   }
 
   function typeDigit(digit) {

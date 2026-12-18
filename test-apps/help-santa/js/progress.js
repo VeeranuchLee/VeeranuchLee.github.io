@@ -1,6 +1,6 @@
 /* Saved progress for Help Santa. Storage goes through SafeStorage only. */
 
-import { clampLevel, bandStart } from "./adapt.js?v=76123d548-20261218165013";
+import { clampLevel, bandStart } from "./adapt.js?v=7ffc1150b-20261218175958";
 
 export const STORAGE_KEY = "cg.helpSanta.v1";
 

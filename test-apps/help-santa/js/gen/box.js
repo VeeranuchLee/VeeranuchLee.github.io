@@ -5,7 +5,7 @@
    rot 0 at the stored anchor is the cut the pieces came from.
    A piece's rotation field is how it starts in the tray (0 means unturned). */
 
-import { shuffle } from "./rng.js?v=76123d548-20261218165013";
+import { shuffle } from "./rng.js?v=7ffc1150b-20261218175958";
 
 const COLOURS = ["#a3262e", "#235c3f", "#d9a84a", "#3a6f9a", "#8d4a2f", "#2b8a86", "#7a3e6a"];
 

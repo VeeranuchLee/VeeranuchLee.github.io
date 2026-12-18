@@ -1,8 +1,8 @@
 /* Shared job chrome: house, title, ladder, speaker, hint, dots, reward. */
 
-import { el } from "./dom.js?v=76123d548-20261218165013";
-import { house, speaker, bulb } from "./icons.js?v=76123d548-20261218165013";
-import { vanillaFigure, hop } from "./vanilla.js?v=76123d548-20261218165013";
+import { el } from "./dom.js?v=7ffc1150b-20261218175958";
+import { house, speaker, bulb } from "./icons.js?v=7ffc1150b-20261218175958";
+import { vanillaFigure, hop } from "./vanilla.js?v=7ffc1150b-20261218175958";
 
 function picture(src, className) {
   const img = el("img", { src: src, alt: "", class: className });
@@ -14,6 +14,7 @@ function picture(src, className) {
 
 export function mount(root, actions) {
   root.replaceChildren();
+  root.classList.remove("has-overlay");
   const bar = el("header", { class: "job-bar" });
   const home = el("button", { type: "button", class: "tap icon-btn", "aria-label": "Back to the village" }, [house()]);
   home.addEventListener("click", actions.onHome);
@@ -70,6 +71,7 @@ export function mount(root, actions) {
       reward.hidden = true;
       reward.replaceChildren();
       between.hidden = false;
+      root.classList.add("has-overlay");
       between.replaceChildren(
         vanillaFigure("vanilla-scarf-cheer", "cheer"),
         el("p", { class: "overlay-copy", text: message }),
@@ -81,6 +83,7 @@ export function mount(root, actions) {
       next.focus();
     },
     hideBetween: function () {
+      if (reward.hidden) root.classList.remove("has-overlay");
       between.hidden = true;
       between.replaceChildren();
     },
@@ -88,6 +91,7 @@ export function mount(root, actions) {
       between.hidden = true;
       between.replaceChildren();
       reward.hidden = false;
+      root.classList.add("has-overlay");
       const sleigh = el("div", { class: "sleigh-strip" });
       sleigh.append(picture("assets/art/santa-sleigh.webp", "sleigh-art"));
       sleigh.append(picture("assets/art/present-gold.webp", "reward-present"));
@@ -105,6 +109,7 @@ export function mount(root, actions) {
       again.focus();
     },
     hideReward: function () {
+      if (between.hidden) root.classList.remove("has-overlay");
       reward.hidden = true;
       reward.replaceChildren();
     },

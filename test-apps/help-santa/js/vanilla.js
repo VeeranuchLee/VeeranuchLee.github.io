@@ -5,7 +5,7 @@
    that same picture, so the lids sit exactly on her eyes. All motion is CSS (see
    "Vanilla's idle life" in styles.css) and stops under prefers-reduced-motion. */
 
-import { el } from "./dom.js?v=76123d548-20261218165013";
+import { el } from "./dom.js?v=7ffc1150b-20261218175958";
 
 const BLINKS = { "vanilla-scarf-point": true, "vanilla-scarf-cheer": true };
 

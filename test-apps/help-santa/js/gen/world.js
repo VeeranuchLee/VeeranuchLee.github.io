@@ -4,7 +4,7 @@
    from the first midnight to the last. Time rounds answer with a clock
    label such as "5 pm", "11 am", "noon" or "midnight". */
 
-import { pick, shuffle } from "./rng.js?v=76123d548-20261218165013";
+import { pick, shuffle } from "./rng.js?v=7ffc1150b-20261218175958";
 
 export const PLACES = [
   { id: "new-zealand", name: "New Zealand", city: "Auckland", x: 91, y: 85, offset: 13, season: "summer", fact: "Red pohutukawa trees flower at Christmas." },

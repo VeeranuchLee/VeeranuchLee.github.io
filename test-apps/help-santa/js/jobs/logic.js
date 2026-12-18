@@ -1,8 +1,14 @@
-/* Whose present? Tap a cell: empty, then a grey cross, then a gold star. */
+/* Whose present? Tap a cell: empty, then a grey cross, then a gold star.
 
-import { el } from "../dom.js?v=76123d548-20261218165013";
-import { star, crossMark } from "../icons.js?v=76123d548-20261218165013";
-import { check } from "../gen/logic.js?v=76123d548-20261218165013";
+   Owner, 2026-12-18: "whose present -> need better UI such that user know that they need to
+   put star on." So: empty squares carry a faint star outline (the slot), the grid's empty
+   corner holds a picture key (one tap: cross, two taps: star) that reads the rule aloud when
+   tapped, and if no star is placed for a while the key demonstrates the taps once, the
+   outlines pulse and Alice says the rule. The demo never points at the answer. */
+
+import { el } from "../dom.js?v=7ffc1150b-20261218175958";
+import { star, crossMark } from "../icons.js?v=7ffc1150b-20261218175958";
+import { check } from "../gen/logic.js?v=7ffc1150b-20261218175958";
 
 function photo(src, className, fallback) {
   const img = el("img", { src: src, alt: "", class: className });
@@ -31,6 +37,59 @@ export function create(board, hooks) {
   let revealed = false;
   let glowClue = -1;
   let bad = false;
+  let nudgeTimer = 0;
+  let nudges = 0;
+  let toldHow = false;
+
+  function hasStar() {
+    return Object.values(marks).some(function (row) {
+      return Object.values(row).some(function (m) { return m === "tick"; });
+    });
+  }
+
+  function armNudge() {
+    clearTimeout(nudgeTimer);
+    if (!round || locked || revealed || hasStar() || nudges >= 3) return;
+    nudgeTimer = setTimeout(nudge, nudges === 0 ? 7000 : 12000);
+  }
+
+  function nudge() {
+    if (!round || locked || revealed || hasStar()) return;
+    nudges += 1;
+    const grid = board.querySelector(".logic-grid");
+    if (grid) {
+      grid.classList.remove("is-demo");
+      void grid.offsetWidth;
+      grid.classList.add("is-demo");
+    }
+    if (!toldHow && hooks.line) {
+      toldHow = true;
+      hooks.line("logic.how");
+    }
+    armNudge();
+  }
+
+  function keyCard() {
+    const key = el("button", { type: "button", class: "logic-corner logic-key", "aria-label": "How to give a star" });
+    function row(dots, mark, cls) {
+      const r = el("span", { class: "key-row " + cls });
+      const taps = el("span", { class: "key-taps", "aria-hidden": "true" });
+      for (let i = 0; i < dots; i++) taps.append(el("span", { class: "key-dot" }));
+      r.append(taps, el("span", { class: "key-cell" }, [mark]));
+      return r;
+    }
+    key.append(row(1, crossMark(), "key-cross"), row(2, star(), "key-star"));
+    key.addEventListener("click", function () {
+      if (hooks.line) hooks.line("logic.how");
+      const grid = board.querySelector(".logic-grid");
+      if (grid) {
+        grid.classList.remove("is-demo");
+        void grid.offsetWidth;
+        grid.classList.add("is-demo");
+      }
+    });
+    return key;
+  }
 
   function blankMarks() {
     const next = {};
@@ -85,7 +144,7 @@ export function create(board, hooks) {
       class: "logic-grid" + (bad ? " is-wobble" : "") + (revealed ? " is-shown" : ""),
       style: "--cols:" + round.presents.length,
     });
-    grid.append(el("span", { class: "logic-corner" }));
+    grid.append(keyCard());
     round.presents.forEach(function (present) {
       const head = el("span", { class: "logic-head" }, [toy(present.name)]);
       grid.append(head);
@@ -106,6 +165,7 @@ export function create(board, hooks) {
         });
         if (mark === "tick") button.append(el("span", { class: "logic-tick" }, [star()]));
         else if (mark === "cross") button.append(el("span", { class: "logic-cross" }, [crossMark()]));
+        else button.append(el("span", { class: "logic-slot", "aria-hidden": "true" }, [star()]));
         if (!revealed && !locked) {
           button.addEventListener("click", function () { cycle(child.name, present.name); });
         } else button.disabled = true;
@@ -133,6 +193,7 @@ export function create(board, hooks) {
     marks[child][present] = now === "" ? "cross" : now === "cross" ? "tick" : "";
     const guess = assignment();
     paint();
+    armNudge();
     if (!guess) return;
     if (check(round, guess)) {
       locked = true;
@@ -158,7 +219,9 @@ export function create(board, hooks) {
       revealed = false;
       glowClue = -1;
       bad = false;
+      nudges = 0;
       paint();
+      armNudge();
     },
     hint: function () {
       if (!round || !round.hintCross) return;
@@ -198,7 +261,7 @@ export function create(board, hooks) {
       void node.offsetWidth;
       node.classList.add("is-wobble");
     },
-    destroy: function () { board.replaceChildren(); },
+    destroy: function () { clearTimeout(nudgeTimer); board.replaceChildren(); },
     getRound: function () { return round; },
   };
 }

@@ -3,9 +3,9 @@
    A bump that leaves the snow or hits a roof counts inside the job.
    It does not call hooks.miss(). Hint 2 fills the shortest plan; the child presses Go. */
 
-import { el, svg } from "../dom.js?v=76123d548-20261218165013";
-import { play } from "../gen/route.js?v=76123d548-20261218165013";
-import { bonk, chime, pop, sparkle } from "../sound.js?v=76123d548-20261218165013";
+import { el, svg } from "../dom.js?v=7ffc1150b-20261218175958";
+import { play } from "../gen/route.js?v=7ffc1150b-20261218175958";
+import { bonk, chime, pop, sparkle } from "../sound.js?v=7ffc1150b-20261218175958";
 
 const PRESENTS = ["red", "green", "blue", "gold"];
 

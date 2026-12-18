@@ -1,38 +1,38 @@
 /* Help Santa. Hash screens, five jobs, saved progress, voice and sound. */
 
-import { mulberry32 } from "./gen/rng.js?v=76123d548-20261218165013";
-import { generate as genAdd, signature as sigAdd } from "./gen/add.js?v=76123d548-20261218165013";
-import { generate as genBaubles, signature as sigBaubles } from "./gen/baubles.js?v=76123d548-20261218165013";
-import { generate as genSpell, signature as sigSpell } from "./gen/spell.js?v=76123d548-20261218165013";
-import { generate as genLights, signature as sigLights } from "./gen/lights.js?v=76123d548-20261218165013";
-import { generate as genLogic, signature as sigLogic } from "./gen/logic.js?v=76123d548-20261218165013";
-import { generate as genSacks, signature as sigSacks } from "./gen/sacks.js?v=76123d548-20261218165013";
-import { generate as genWorld, signature as sigWorld } from "./gen/world.js?v=76123d548-20261218165013";
-import { generate as genRoute, signature as sigRoute } from "./gen/route.js?v=76123d548-20261218165013";
-import { generate as genBox, signature as sigBox } from "./gen/box.js?v=76123d548-20261218165013";
-import { generate as genSlide, signature as sigSlide } from "./gen/slide.js?v=76123d548-20261218165013";
-import { nextState, clampLevel } from "./adapt.js?v=76123d548-20261218165013";
-import { JOB_IDS, OPEN_JOBS, load, save, applyBand, clearSaved } from "./progress.js?v=76123d548-20261218165013";
-import { play, playChain, stop, numberKey, warm } from "./voice.js?v=76123d548-20261218165013";
-import { install, pop, bonk, chime, sparkle, bells, whoosh } from "./sound.js?v=76123d548-20261218165013";
-import { renderVillage, cancelHold, PLACES } from "./village.js?v=76123d548-20261218165013";
-import { mount } from "./round-ui.js?v=76123d548-20261218165013";
-import { el } from "./dom.js?v=76123d548-20261218165013";
-import { speaker, helperFigure } from "./icons.js?v=76123d548-20261218165013";
-import { PRAISE, TRY, INTRO, HINT, ANSWER_SHOWN, TITLES, FINALE_GO, PUZZLES, asSentence } from "./copy.js?v=76123d548-20261218165013";
-import { renderFinale as paintFinale, cancelFinale } from "./finale.js?v=76123d548-20261218165013";
-import { install as installAir, setMode as setAir } from "./ambient.js?v=76123d548-20261218165013";
-import { install as installMusic, setPlace as setMusicPlace, button as musicButton } from "./music.js?v=76123d548-20261218165013";
-import { create as createAdd } from "./jobs/add.js?v=76123d548-20261218165013";
-import { create as createBaubles } from "./jobs/baubles.js?v=76123d548-20261218165013";
-import { create as createSpell } from "./jobs/spell.js?v=76123d548-20261218165013";
-import { create as createLights } from "./jobs/lights.js?v=76123d548-20261218165013";
-import { create as createLogic } from "./jobs/logic.js?v=76123d548-20261218165013";
-import { create as createSacks } from "./jobs/sacks.js?v=76123d548-20261218165013";
-import { create as createWorld } from "./jobs/world.js?v=76123d548-20261218165013";
-import { create as createRoute } from "./jobs/route.js?v=76123d548-20261218165013";
-import { create as createBox } from "./jobs/box.js?v=76123d548-20261218165013";
-import { create as createSlide } from "./jobs/slide.js?v=76123d548-20261218165013";
+import { mulberry32 } from "./gen/rng.js?v=7ffc1150b-20261218175958";
+import { generate as genAdd, signature as sigAdd } from "./gen/add.js?v=7ffc1150b-20261218175958";
+import { generate as genBaubles, signature as sigBaubles } from "./gen/baubles.js?v=7ffc1150b-20261218175958";
+import { generate as genSpell, signature as sigSpell } from "./gen/spell.js?v=7ffc1150b-20261218175958";
+import { generate as genLights, signature as sigLights } from "./gen/lights.js?v=7ffc1150b-20261218175958";
+import { generate as genLogic, signature as sigLogic } from "./gen/logic.js?v=7ffc1150b-20261218175958";
+import { generate as genSacks, signature as sigSacks } from "./gen/sacks.js?v=7ffc1150b-20261218175958";
+import { generate as genWorld, signature as sigWorld } from "./gen/world.js?v=7ffc1150b-20261218175958";
+import { generate as genRoute, signature as sigRoute } from "./gen/route.js?v=7ffc1150b-20261218175958";
+import { generate as genBox, signature as sigBox } from "./gen/box.js?v=7ffc1150b-20261218175958";
+import { generate as genSlide, signature as sigSlide } from "./gen/slide.js?v=7ffc1150b-20261218175958";
+import { nextState, clampLevel } from "./adapt.js?v=7ffc1150b-20261218175958";
+import { JOB_IDS, OPEN_JOBS, load, save, applyBand, clearSaved } from "./progress.js?v=7ffc1150b-20261218175958";
+import { play, playChain, stop, numberKey, warm } from "./voice.js?v=7ffc1150b-20261218175958";
+import { install, pop, bonk, chime, sparkle, bells, whoosh } from "./sound.js?v=7ffc1150b-20261218175958";
+import { renderVillage, cancelHold, PLACES } from "./village.js?v=7ffc1150b-20261218175958";
+import { mount } from "./round-ui.js?v=7ffc1150b-20261218175958";
+import { el } from "./dom.js?v=7ffc1150b-20261218175958";
+import { speaker, helperFigure } from "./icons.js?v=7ffc1150b-20261218175958";
+import { PRAISE, TRY, INTRO, HINT, ANSWER_SHOWN, TITLES, FINALE_GO, PUZZLES, asSentence } from "./copy.js?v=7ffc1150b-20261218175958";
+import { renderFinale as paintFinale, cancelFinale } from "./finale.js?v=7ffc1150b-20261218175958";
+import { install as installAir, setMode as setAir } from "./ambient.js?v=7ffc1150b-20261218175958";
+import { install as installMusic, setPlace as setMusicPlace, button as musicButton } from "./music.js?v=7ffc1150b-20261218175958";
+import { create as createAdd } from "./jobs/add.js?v=7ffc1150b-20261218175958";
+import { create as createBaubles } from "./jobs/baubles.js?v=7ffc1150b-20261218175958";
+import { create as createSpell } from "./jobs/spell.js?v=7ffc1150b-20261218175958";
+import { create as createLights } from "./jobs/lights.js?v=7ffc1150b-20261218175958";
+import { create as createLogic } from "./jobs/logic.js?v=7ffc1150b-20261218175958";
+import { create as createSacks } from "./jobs/sacks.js?v=7ffc1150b-20261218175958";
+import { create as createWorld } from "./jobs/world.js?v=7ffc1150b-20261218175958";
+import { create as createRoute } from "./jobs/route.js?v=7ffc1150b-20261218175958";
+import { create as createBox } from "./jobs/box.js?v=7ffc1150b-20261218175958";
+import { create as createSlide } from "./jobs/slide.js?v=7ffc1150b-20261218175958";
 
 
 const GENS = {
@@ -64,6 +64,8 @@ const hooks = {
   solved: function (count) { onSolved(count); },
   /* A clue card read on its own when tapped. */
   say: function (text) { armIdle(); playChain([{ say: text }]); },
+  /* A whole recorded line, such as the Whose Present rule. */
+  line: function (key) { armIdle(); play(key); },
 };
 
 function picture(src, className) {
@@ -94,6 +96,15 @@ function paint(name) {
   document.getElementById("leave-app").hidden = !(name === "band" || name === "village");
   document.body.classList.toggle("is-job", name === "job");
   setAir(name === "job" ? "job" : "scene");
+  /* Each job has its own painted room behind it (owner, 2026-12-18: "pls make good bg for each"). */
+  const bg = document.querySelector(".job-bg");
+  const route = parseHash();
+  if (bg) {
+    const known = name === "job" && OPEN_JOBS.indexOf(route.id) >= 0;
+    bg.classList.toggle("has-scene", known);
+    bg.style.backgroundImage = known ? "url(assets/art/bg-" + route.id + ".webp)" : "";
+    document.body.dataset.job = known ? route.id : "";
+  }
   setMusicPlace(name === "job" ? "job" : "scene");
 }
 

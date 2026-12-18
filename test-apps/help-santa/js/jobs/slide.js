@@ -1,8 +1,8 @@
 /* Slide the picture. Tap a tile beside the gap.
    Finishes itself: hooks.solved(hintCount). hint() returns how many hints have been used. */
 
-import { el, svg } from "../dom.js?v=76123d548-20261218165013";
-import { check, nextMove, GAP } from "../gen/slide.js?v=76123d548-20261218165013";
+import { el, svg } from "../dom.js?v=7ffc1150b-20261218175958";
+import { check, nextMove, GAP } from "../gen/slide.js?v=7ffc1150b-20261218175958";
 
 const PICTURE = "assets/art/finale-snow.webp";
 

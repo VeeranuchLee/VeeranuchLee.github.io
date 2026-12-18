@@ -3,7 +3,7 @@
    check(round, plan) is true when the plan stays on the snow, misses every roof,
    and visits every house. Rows are numbered from the top. Column A is the left. */
 
-import { pick, shuffle } from "./rng.js?v=76123d548-20261218165013";
+import { pick, shuffle } from "./rng.js?v=7ffc1150b-20261218175958";
 
 const DIRS = [
   { name: "up", dr: -1, dc: 0 },
