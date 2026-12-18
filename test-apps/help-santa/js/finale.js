@@ -3,10 +3,12 @@
    beach, and a thank-you card with "Watch again" and "Back to the village". Every line is
    read in Alice's voice (finale.1 .. finale.4, finale.choices). */
 
-import { el } from "./dom.js?v=685796452-20261218121043";
-import { house } from "./icons.js?v=685796452-20261218121043";
-import { playChain, stop } from "./voice.js?v=685796452-20261218121043";
-import { bells, chime, sparkle, whoosh } from "./sound.js?v=685796452-20261218121043";
+import { el } from "./dom.js?v=76123d548-20261218165013";
+import { house } from "./icons.js?v=76123d548-20261218165013";
+import { playChain, stop } from "./voice.js?v=76123d548-20261218165013";
+import { bells, chime, sparkle, whoosh } from "./sound.js?v=76123d548-20261218165013";
+import { setMode as setAir } from "./ambient.js?v=76123d548-20261218165013";
+import { vanillaFigure, hop } from "./vanilla.js?v=76123d548-20261218165013";
 
 const SCENES = [
   { plate: "village-map", line: "finale.1", text: "Every present is on the sleigh. Santa's sleigh is ready!", ms: 6500, fly: "ready" },
@@ -72,6 +74,7 @@ export function renderFinale(root, actions) {
     plate.classList.add("is-in");
     flyer.className = "fin-team fly-" + s.fly;
     caption.textContent = s.text;
+    setAir(s.fly === "beach" ? "sun" : "scene");
     playChain([s.line]);
     if (s.fly === "ready") chime();
     else {
@@ -84,11 +87,14 @@ export function renderFinale(root, actions) {
 
   function thanks() {
     actions.onSeen();
+    setAir("scene");
     stage.replaceChildren();
     const card = el("div", { class: "fin-card" });
     const art = el("div", { class: "fin-card-art" });
     art.append(picture("assets/art/santa-wave.webp", "fin-santa"));
-    art.append(picture("assets/art/vanilla-scarf-cheer.webp", "fin-vanilla"));
+    const pup = vanillaFigure("vanilla-scarf-cheer", "fin-vanilla");
+    art.append(pup);
+    later(function () { hop(pup); }, 500);
     card.append(art, el("p", { class: "fin-thanks", text: THANKS }));
     const buttons = el("div", { class: "reward-actions" });
     const again = el("button", { type: "button", class: "tap primary", text: "Watch again" });

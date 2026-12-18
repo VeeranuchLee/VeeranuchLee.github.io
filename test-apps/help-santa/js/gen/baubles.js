@@ -1,6 +1,6 @@
 /* Bauble rules. Pure generator. Items are { shape, color, n } or a number, or null for a gap. */
 
-import { ri, pick, shuffle } from "./rng.js?v=685796452-20261218121043";
+import { ri, pick, shuffle } from "./rng.js?v=76123d548-20261218165013";
 
 export const SHAPES = ["round", "star", "bell", "drop"];
 export const COLORS = ["red", "green", "gold", "blue", "silver"];

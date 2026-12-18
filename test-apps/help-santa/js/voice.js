@@ -3,8 +3,9 @@
    without gaps the ear catches. One voice at a time: anything new cancels what is
    speaking. A missing clip is skipped quietly. */
 
-import { ready } from "./sound.js?v=685796452-20261218121043";
-import { clips } from "./say.js?v=685796452-20261218121043";
+import { ready } from "./sound.js?v=76123d548-20261218165013";
+import { clips } from "./say.js?v=76123d548-20261218165013";
+import { speaking } from "./music.js?v=76123d548-20261218165013";
 
 const buffers = new Map();
 let decodedOn = null;
@@ -44,6 +45,7 @@ export function stop() {
     try { src.stop(); } catch (err) { /* already ended */ }
   }
   sources = [];
+  speaking(0);
 }
 
 /* items: clip keys ("praise.1") or { say: "On-screen sentence." } */
@@ -62,6 +64,7 @@ export function playChain(items) {
   const list = expand(items || []);
   const ctx = ready();
   if (!list.length || !ctx) return;
+  speaking(ctx.currentTime + 3); /* dip now, while the clips decode */
   const mine = ticket;
   Promise.all(list.map(function (item) { return load(ctx, item.key); })).then(function (decoded) {
     if (mine !== ticket) return;
@@ -75,6 +78,8 @@ export function playChain(items) {
       sources.push(src);
       at += buffer.duration + list[i].gap;
     });
+    /* The music dips under Alice until she has finished. */
+    speaking(at);
   });
 }
 

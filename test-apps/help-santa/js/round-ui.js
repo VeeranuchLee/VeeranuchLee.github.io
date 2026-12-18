@@ -1,7 +1,8 @@
 /* Shared job chrome: house, title, ladder, speaker, hint, dots, reward. */
 
-import { el } from "./dom.js?v=685796452-20261218121043";
-import { house, speaker, bulb } from "./icons.js?v=685796452-20261218121043";
+import { el } from "./dom.js?v=76123d548-20261218165013";
+import { house, speaker, bulb } from "./icons.js?v=76123d548-20261218165013";
+import { vanillaFigure, hop } from "./vanilla.js?v=76123d548-20261218165013";
 
 function picture(src, className) {
   const img = el("img", { src: src, alt: "", class: className });
@@ -70,9 +71,10 @@ export function mount(root, actions) {
       reward.replaceChildren();
       between.hidden = false;
       between.replaceChildren(
-        picture("assets/art/vanilla-scarf-cheer.webp", "cheer"),
+        vanillaFigure("vanilla-scarf-cheer", "cheer"),
         el("p", { class: "overlay-copy", text: message }),
       );
+      hop(between.firstChild);
       const next = el("button", { type: "button", class: "tap primary", text: "Next" });
       next.addEventListener("click", onNext);
       between.append(next);

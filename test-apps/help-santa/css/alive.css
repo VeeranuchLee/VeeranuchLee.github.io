@@ -1,0 +1,134 @@
+/* Help Santa, alive (owner, 2026-12-18): the air layer, sunlight, the music switch and
+   Vanilla's idle life. Nothing here can take a tap: every layer is pointer-events: none. */
+
+/* ---- The air: one canvas of snow, wind and sparkle dust (js/ambient.js) ---- */
+.air {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* In a job the air goes behind the board, thin, and the sunlight steps out. */
+body.air-job .air { z-index: 0; opacity: 0.8; }
+body.air-job #app { position: relative; z-index: 1; }
+body.air-job .sun-rays { display: none; }
+
+/* ---- Sunlight: three slow, soft rays from the top left ---- */
+.sun-rays {
+  position: fixed;
+  left: -10%;
+  top: -10%;
+  width: 120%;
+  height: 90%;
+  pointer-events: none;
+  z-index: 29;
+  background: linear-gradient(118deg,
+    rgba(255, 226, 150, 0) 8%,
+    rgba(255, 226, 150, 0.36) 13%,
+    rgba(255, 226, 150, 0) 20%,
+    rgba(255, 226, 150, 0) 27%,
+    rgba(255, 226, 150, 0.27) 31%,
+    rgba(255, 226, 150, 0) 37%,
+    rgba(255, 226, 150, 0) 45%,
+    rgba(255, 226, 150, 0.2) 48%,
+    rgba(255, 226, 150, 0) 54%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 0% 0%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 80% at 0% 0%, #000 20%, transparent 75%);
+  transform-origin: 0 0;
+  animation: rays-breathe 11s ease-in-out infinite alternate;
+}
+
+body.air-sun .sun-rays { opacity: 1; filter: saturate(1.4); }
+
+@keyframes rays-breathe {
+  from { opacity: 0.55; transform: rotate(-1.2deg); }
+  to { opacity: 1; transform: rotate(1.2deg); }
+}
+
+/* ---- Music switch (js/music.js) ---- */
+.music-btn { flex: none; }
+.music-btn .music-slash { opacity: 0; }
+.music-btn.is-off { color: #9b8a7a; }
+.music-btn.is-off .music-slash { opacity: 1; }
+
+/* ---- Vanilla's idle life (js/vanilla.js) ---- */
+.vanilla-life {
+  display: inline-block;
+  position: relative;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  animation: v-sway 7.5s ease-in-out infinite;
+}
+
+.vanilla-breath {
+  display: block;
+  position: relative;
+  height: 100%;
+  transform-origin: 50% 100%;
+  animation: v-breathe 3.4s ease-in-out infinite;
+}
+
+.vanilla-pic {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.vanilla-blink {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: v-blink 5.8s linear infinite 1.2s;
+}
+
+.cheer .vanilla-blink { animation-duration: 4.7s; animation-delay: 0.6s; }
+
+@keyframes v-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, 1.03); }
+}
+
+@keyframes v-sway {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-1.2deg); }
+  70% { transform: rotate(1deg); }
+}
+
+/* Mostly open; one quick blink, sometimes two. */
+@keyframes v-blink {
+  0%, 90% { opacity: 0; }
+  91%, 93% { opacity: 1; }
+  94%, 95.5% { opacity: 0; }
+  96.5%, 98% { opacity: 1; }
+  99%, 100% { opacity: 0; }
+}
+
+.vanilla-life.is-hop { animation: v-hop 0.8s cubic-bezier(.3, .7, .4, 1) 1; }
+
+@keyframes v-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  12% { transform: translateY(0) scale(1.06, 0.92); }
+  38% { transform: translateY(-18%) scale(0.97, 1.04); }
+  62% { transform: translateY(0) scale(1.05, 0.94); }
+  78% { transform: translateY(-6%) scale(1, 1); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun-rays, .vanilla-life, .vanilla-breath, .vanilla-blink, .vanilla-life.is-hop { animation: none; }
+  .air { display: none; }
+}
+
+/* The music switch makes the village header one button wider; on the narrowest phones the
+   title steps aside (still read by screen readers) so the age and start-over controls stay on screen. */
+@media (max-width: 359px) {
+  .village-top { gap: 4px; padding-right: 4px; padding-left: 76px; }
+  .village-top .band-chip { padding-left: 8px; padding-right: 8px; font-size: 16px; }
+  .village-top .village-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .village-top .music-btn { margin-left: auto; }
+}

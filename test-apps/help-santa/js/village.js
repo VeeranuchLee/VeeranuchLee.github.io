@@ -1,7 +1,8 @@
 /* Home map. Places sit on the painted village. */
 
-import { el } from "./dom.js?v=685796452-20261218121043";
-import { lantern, gift, gear, holdRing } from "./icons.js?v=685796452-20261218121043";
+import { el } from "./dom.js?v=76123d548-20261218165013";
+import { lantern, gift, gear, holdRing } from "./icons.js?v=76123d548-20261218165013";
+import { vanillaFigure, hop } from "./vanilla.js?v=76123d548-20261218165013";
 
 export const PLACES = [
   { id: "add", name: "Toy workshop", x: 14, y: 22, open: true },
@@ -51,6 +52,7 @@ export function renderVillage(root, model, actions) {
     "aria-label": "Hold to start over",
   }, [gear(), holdRing()]);
   wireHold(gearBtn, actions.onReset);
+  if (actions.musicButton) top.append(actions.musicButton());
   top.append(band, gearBtn);
 
   const stage = el("div", { class: "village-stage" });
@@ -61,9 +63,14 @@ export function renderVillage(root, model, actions) {
     type: "button",
     class: "vanilla",
     "aria-label": "Vanilla says hello",
-  }, [picture("assets/art/vanilla-scarf-point.webp", "vanilla-art")]);
-  vanilla.addEventListener("click", actions.onVanilla);
+  }, [vanillaFigure("vanilla-scarf-point", "vanilla-art")]);
+  vanilla.addEventListener("click", function () {
+    hop(vanilla.firstChild);
+    actions.onVanilla();
+  });
   stage.append(vanilla);
+  /* Back from a finished job: she hops for the new present. */
+  if (model.justDone) setTimeout(function () { hop(vanilla.firstChild); }, 450);
 
   const row = el("div", { class: "present-row", "aria-hidden": "true" });
   PLACES.forEach(function (place, index) {

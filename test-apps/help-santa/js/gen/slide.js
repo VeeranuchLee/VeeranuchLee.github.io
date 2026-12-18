@@ -2,7 +2,7 @@
    Tiles are home indexes 0..n-2 and GAP (-1) in the missing corner.
    Shortest distance comes from one BFS per board size, cached. */
 
-import { ri } from "./rng.js?v=685796452-20261218121043";
+import { ri } from "./rng.js?v=76123d548-20261218165013";
 
 export const GAP = -1;
 
