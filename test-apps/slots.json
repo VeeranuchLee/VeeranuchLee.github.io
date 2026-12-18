@@ -1,13 +1,93 @@
 [
   {
-    "path": "help-santa",
-    "title": "Help Santa: the first five jobs, now all read out",
+    "path": "chess-handbook-voice",
+    "title": "Kingdom Chess: the handbook read aloud",
     "side": "candidate",
     "status": "your-turn",
-    "ask": "Play a job or two with sound on: is every question read out, and do the joined-up sentences sound natural enough?",
-    "note": "Your answer on the first build: \"I want all read out.\" Now Alice reads everything a child is meant to read: the place and job name when a job opens, every question (numbers included), every logic clue (tap a clue to hear just that one), the hint strip, praise and try-again, the shown answer, and the choices on the age and end-of-job screens. Number keys are not read. Questions that change each time are joined from short pieces and number words, so listen for any join that sounds odd. Five jobs: Toy workshop, Big tree, Letter office, Lights shed and Name-tag booth; the other five and the finale come next.",
+    "ask": "Listen to the narration: open the handbook and tap a speaker button. Is Alice right for the chess stories and rules?",
+    "note": "Your answer: \"narration: just render all.\" Every heading, paragraph and list item of the handbook (the five kingdom stories and the rules) has a small speaker button; Alice, the books' British voice, reads it. One plays at a time; closing the handbook stops it; with Sound off the buttons hide. Hoot's tutorial lines stay as text.",
+    "entry": "index.html",
+      "ready_for_you": "2026-12-16",
+      "staged": true
+    },
+    {
+    "path": "math-gate",
+    "title": "Math Gate: the Edge add-on, ready to install on Windows",
+    "side": "candidate",
+    "status": "answered",
+    "note": "Your answers: \"Windows, using time, locked, yes install Edge\". Every 10 minutes of using Edge (it pauses when nobody is using it, but a playing video still counts), every tab turns into a sum page; the right answer gives 10 more minutes, a wrong one says try again and never shows the answer. Sums start at Age 8 (default): + and − up to 3 digits, 2-digit × 1-digit, ÷ times tables up to 12 × 12; the parent page can raise them to 4 digits. Parent PIN for settings, pause, add time and a history of every sum. Part 1 works today in Developer mode. Part 2 locks it: you sign up free as a Microsoft Edge developer, submit the zip as a hidden add-on (Microsoft checks it in up to 7 working days), then double-click a settings file this page makes. Tested here in Edge 159 on a Mac.",
+    "entry": "index.html",
+    "staged": true,
+    "answered": "2026-12-17",
+    "answer": "Owner asked for age-8 difficulty (\"make it so that the difficulty is for 8 years old to do\"). Restaged with the Age 8 (default) level: + and − up to 3 digits, 2-digit × 1-digit, ÷ times tables up to 12 × 12; the parent page can raise it back to 4 digits.",
+    "ready_for_you": "2026-12-16"
+  },
+  {
+    "path": "math-gate-plan",
+    "title": "Math Gate: plan for a browser time blocker",
+    "side": "candidate",
+    "status": "answered",
+    "note": "Your words: \"Like when we top up internet cafe hours, but with math questions instead of pay more.\" Every 10 minutes the browser stops and shows a sum such as 3,507 - 1,869; a right answer gives 10 more minutes. It works in Microsoft Edge, as you asked (and Chrome too). My pick for the first version: the Edge add-on on the computer, simple setup; Edge install steps are on the page. The iPad needs a different route, explained on the page. Nothing is built yet.",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-16",
+    "staged": true,
+    "answered": "2026-12-16",
+    "answer": "\"Windows, using time, locked, yes install Edge\". Building the Edge add-on now: the clock counts using time, with the locked setup (Edge store listing plus Windows settings)."
+  },
+  {
+    "path": "gold-free-book",
+    "title": "Book: What If Gold Were Free? (all 14 pictures, full voice)",
+    "side": "candidate",
+    "status": "your-turn",
+    "ask": "Read the whole book: does it feel like the same series as the money-rain book, and is any picture wrong?",
+    "note": "Your daughter's question, now a full draft: all 14 pages painted and read aloud by Alice, every word tappable. Grok drew 4 pages, Codex the other 10 while Grok was out of credit; a different model checked every page. The word \"inflation\" never appears. Draft only: not on the live shelf.",
+    "entry": "reader/?book=what-if-gold-were-free&page=0",
+    "ready_for_you": "2026-12-16",
+    "staged": true
+  },
+  {
+    "path": "animal-voice",
+    "title": "Animal Book: every pop-up now read by Alice",
+    "side": "candidate",
+    "status": "your-turn",
+    "ask": "Listen to the narration: open a room, tap animals and words. Is Alice better than the old device voice?",
+    "note": "Your answer: \"narration: just render all.\" The rooms used the iPad's own voice. Now Alice, the British voice of the other books, reads every animal name and every pop-up card in Farm, Rainforest and Home & Pets (Garden is not public yet, and the Underground room's lines are recorded for when it is built). If a sentence is ever changed later, that tap falls back to the device voice until it is re-recorded. Sound button still turns it off.",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-16",
+    "staged": true
+  },
+  {
+    "path": "shadow-voice",
+    "title": "Shadow Matching: every line now read aloud",
+    "side": "experiment",
+    "status": "your-turn",
+    "ask": "Listen to the narration: play a set with sound on. Is Alice nice here, and is it too much or too little?",
+    "note": "Alice, the same British voice as the books, now says the game's 24 fixed lines: the question on the first picture of a set, yes, the hint after two misses, the shown answer, and the finish line, in all four modes. Tap the line under the picture to hear it again. The speaker button turns the voice off with the sounds. Paid for from this month's credits before they reset.",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-16",
+    "staged": true
+  },
+  {
+    "path": "gold-free-plan",
+    "title": "Book plan: What If Gold Were Free? (sequel to the money rain)",
+    "side": "candidate",
+    "status": "answered",
+    "note": "Your daughter's question: \"what if gold cost 0, now everyone will be rich.\" A plan only, nothing drawn or recorded yet. Same street, Wisps, the Jar, narrator and reading level as the money-rain book; the children and Vanilla only on the cover and last page. Free gold lands everywhere, everyone feels rich, but the toys and cookies do not grow, so a heap of gold buys less and then nothing. A wisp who saved gold is honoured, not laughed at. Page 10 is the true aluminium story (once dearer than gold, now sandwich wrap). Ends: \"Real riches are not shiny metal.\" Grok did the sourced research and the draft; Claude checked the facts and fixed one line.",
     "entry": "index.html",
     "ready_for_you": "2026-12-15",
+    "staged": true,
+    "answered": "2026-12-16",
+    "answer": "\"Yes, build it.\" Building the book now: 14 pages, no word \"inflation\"."
+  },
+  {
+    "path": "help-santa",
+    "title": "Help Santa: all ten jobs and the sleigh finale",
+    "side": "candidate",
+    "status": "your-turn",
+    "ask": "Play the five new jobs and the finale on the iPad with sound on: is each one at the right level for your children, and does anything look or sound wrong?",
+    "note": "All ten places in the village are open now. New: Sack store (equal groups, times tables, sharing), Globe tower (map, seasons, which city reaches midnight first, time zones), Sleigh yard (plan the arrows, then Go; grid references from level 4), Wrapping room (drag pieces into a gift box, tap to turn), Snow-globe shop (sliding picture). Everything on screen is read in Alice's voice. When all ten presents are on the sleigh, the \"Off you go, Santa!\" button plays a 30-second finale over the snowy roofs and a sunny beach. Progress from the first five jobs is kept.",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-18",
     "staged": true
   },
   {
@@ -299,9 +379,9 @@
     "title": "Spelling Stars: Picture clue quiz",
     "side": "experiment",
     "status": "your-turn",
-    "ask": "Pick any week, tap the magnifying-glass step 3 and solve a few clues: are the questions and pictures right for the children, and should it stay before Dictation?",
-    "note": "Your 6 Dec idea, now done for all 12 weeks (60 clues). A new step 3, Picture clue, sits before Dictation: a picture and a question read aloud, and the child builds the answer with the same letter tiles as Practise. A wrong try reads the question again, the second gives the first letter, the third shows the word; the word is spoken only after it is built. New today: colours, days on a little calendar with a star (\"The star is on Monday. What day comes after Monday?\"), clothes, a cat in/on/under a box, places (a Thai temple, a fruit market), transport, jobs and fruit. Grok drew the pictures and wrote most questions; Claude checked every one.",
-    "ready_for_you": "2026-12-07"
+    "ask": "Try the four clues reworded on 16 Dec (socks in Words 4, vase in Words 6, picture in Words 7, bank in Words 8), then approve the release before the Words 6 test on Fri 18 Dec.",
+    "note": "Your 6 Dec idea, now done for all 12 weeks (60 clues). A new step 3, Picture clue, sits before Dictation: a picture and a question read aloud, and the child builds the answer with the same letter tiles as Practise. A wrong try reads the question again, the second gives the first letter, the third shows the word; the word is spoken only after it is built. New today: colours, days on a little calendar with a star (\"The star is on Monday. What day comes after Monday?\"), clothes, a cat in/on/under a box, places (a Thai temple, a fruit market), transport, jobs and fruit. Grok drew the pictures and wrote most questions; Claude checked every one. 16 Dec, after your \"ok, reword\": four clues printed or hinted at another answer from the same week (\"before your shoes\", \"flowers\", \"on the wall in a frame\", a piggy bank), so a child could copy that spelling. They are reworded and re-recorded, and a check now refuses any clue that contains an answer from its own week. The day clues still name the day the star marks, like your own example.",
+    "ready_for_you": "2026-12-16"
   },
   {
     "path": "nail-photos",
