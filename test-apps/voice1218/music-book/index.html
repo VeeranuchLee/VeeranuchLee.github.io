@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Music Book</title>
+<link rel="stylesheet" href="app/styles.css?v=fb8af44d5-20261222055029">
+  <link rel="stylesheet" href="./cg-back.css?v=fb8af44d5-20261222055029" />
+    <script src="./cg-update.js?v=fb8af44d5-20261222055029" defer></script>
+<style>html,body{touch-action:manipulation}</style>
+<script src="./tap-zoom-guard.js?v=fb8af44d5-20261222055029"></script>
+</head>
+<body>
+  <main id="stage" class="stage"></main>
+
+  <div id="chrome">
+    <button id="sound" class="chrome-btn" type="button" aria-pressed="true" aria-label="Sound on">Sound</button>
+  </div>
+
+  <div id="popup" hidden>
+    <div class="popup__card">
+      <button class="popup__close" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div id="popup-body"></div>
+    </div>
+  </div>
+
+  <script src="app/audio-wake.js?v=fb8af44d5-20261222055029"></script>
+  <script type="module" src="app/app.js?v=fb8af44d5-20261222055029"></script>
+    <script>
+      /* Offline support. Best-effort on purpose: opened straight off the filesystem
+         the browser refuses to register a worker, and the book must still work. */
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          Promise.resolve() /* Test Hub staging: no service worker */.catch(function () {});
+        });
+      }
+    </script>
+</body>
+</html>

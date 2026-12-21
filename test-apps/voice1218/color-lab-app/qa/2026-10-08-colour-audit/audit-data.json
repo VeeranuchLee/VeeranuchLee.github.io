@@ -1,0 +1,1414 @@
+{
+  "mixes": [
+    {
+      "label": "Red primary",
+      "recipe": "1R + 0Y + 0B",
+      "before": "#EA1317",
+      "after": "#EA1317",
+      "reference": "#EA1317",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "expectation": "red",
+      "referenceSource": "paint-pot art sample",
+      "flag": "\u2014"
+    },
+    {
+      "label": "Yellow primary",
+      "recipe": "0R + 1Y + 0B",
+      "before": "#F8C71D",
+      "after": "#F8C71D",
+      "reference": "#F8C71D",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "expectation": "yellow",
+      "referenceSource": "paint-pot art sample",
+      "flag": "\u2014"
+    },
+    {
+      "label": "Blue primary",
+      "recipe": "0R + 0Y + 1B",
+      "before": "#0946DF",
+      "after": "#0946DF",
+      "reference": "#0946DF",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "expectation": "blue",
+      "referenceSource": "paint-pot art sample",
+      "flag": "\u2014"
+    },
+    {
+      "label": "Orange secondary",
+      "recipe": "1R + 1Y + 0B",
+      "before": "#FF7700",
+      "after": "#FF7700",
+      "reference": "#FF7700",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "expectation": "clear orange",
+      "referenceSource": "owner-approved 2026-10-07 anchor",
+      "flag": "\u2014"
+    },
+    {
+      "label": "Green secondary",
+      "recipe": "0R + 1Y + 1B",
+      "before": "#3AAD5E",
+      "after": "#3AAD5E",
+      "reference": "#3AAD5E",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "expectation": "clear green",
+      "referenceSource": "owner-approved 2026-10-07 anchor",
+      "flag": "\u2014"
+    },
+    {
+      "label": "Purple secondary",
+      "recipe": "1R + 0Y + 1B",
+      "before": "#A12FB7",
+      "after": "#A12FB7",
+      "reference": "#A12FB7",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "expectation": "clear purple",
+      "referenceSource": "owner-approved 2026-10-07 anchor",
+      "flag": "\u2014"
+    },
+    {
+      "label": "Equal-primary brown",
+      "recipe": "1R + 1Y + 1B",
+      "before": "#9E8777",
+      "after": "#96643A",
+      "reference": "#96643A",
+      "beforeDeltaE": 15.3,
+      "afterDeltaE": 0.0,
+      "expectation": "warm brown",
+      "referenceSource": "pedagogical warm/cool paint-brown anchor",
+      "flag": "before \u0394E > 10"
+    },
+    {
+      "label": "Warm brown",
+      "recipe": "2R + 2Y + 1B",
+      "before": "#B68C6B",
+      "after": "#AD6928",
+      "reference": "#A36C3F",
+      "beforeDeltaE": 11.2,
+      "afterDeltaE": 4.5,
+      "expectation": "warm brown",
+      "referenceSource": "pedagogical warm/cool paint-brown anchor",
+      "flag": "before \u0394E > 10"
+    },
+    {
+      "label": "Cool brown",
+      "recipe": "1R + 1Y + 2B",
+      "before": "#847E82",
+      "after": "#7E5F4D",
+      "reference": "#70564B",
+      "beforeDeltaE": 17.7,
+      "afterDeltaE": 4.8,
+      "expectation": "cool brown",
+      "referenceSource": "pedagogical warm/cool paint-brown anchor",
+      "flag": "before \u0394E > 10"
+    }
+  ],
+  "namedTargets": [
+    {
+      "family": "red",
+      "name": "bright red",
+      "before": "#C10430",
+      "after": "#C10430",
+      "reference": "#C10430",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "red",
+      "name": "apple red",
+      "before": "#C13C4B",
+      "after": "#C13C4B",
+      "reference": "#C13C4B",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "red",
+      "name": "crimson",
+      "before": "#85102A",
+      "after": "#85102A",
+      "reference": "#85102A",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "red",
+      "name": "burgundy",
+      "before": "#500022",
+      "after": "#500022",
+      "reference": "#500022",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "red",
+      "name": "brick red",
+      "before": "#B04C52",
+      "after": "#B04C52",
+      "reference": "#B04C52",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "red",
+      "name": "maroon",
+      "before": "#732A33",
+      "after": "#732A33",
+      "reference": "#732A33",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "tomato orange",
+      "before": "#EC5119",
+      "after": "#EC5119",
+      "reference": "#EC5119",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "vermilion",
+      "before": "#DC603A",
+      "after": "#DC603A",
+      "reference": "#DC603A",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "chilli orange",
+      "before": "#AD3619",
+      "after": "#AD3619",
+      "reference": "#AD3619",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "coral orange",
+      "before": "#CC6B4F",
+      "after": "#CC6B4F",
+      "reference": "#CC6B4F",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "terracotta",
+      "before": "#A0432E",
+      "after": "#A0432E",
+      "reference": "#A0432E",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "orange",
+      "before": "#F58700",
+      "after": "#F58700",
+      "reference": "#F58700",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "apricot",
+      "before": "#FFBB87",
+      "after": "#FFBB87",
+      "reference": "#FFBB87",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "tangerine",
+      "before": "#ED8629",
+      "after": "#ED8629",
+      "reference": "#ED8629",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "burnt orange",
+      "before": "#BC6100",
+      "after": "#BC6100",
+      "reference": "#BC6100",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "peach orange",
+      "before": "#FFB987",
+      "after": "#FFB987",
+      "reference": "#FFB987",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "mango orange",
+      "before": "#DA8F58",
+      "after": "#DA8F58",
+      "reference": "#DA8F58",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "pumpkin orange",
+      "before": "#B06732",
+      "after": "#B06732",
+      "reference": "#B06732",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "amber",
+      "before": "#F0A400",
+      "after": "#F0A400",
+      "reference": "#F0A400",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "golden peach",
+      "before": "#FFCB81",
+      "after": "#FFCB81",
+      "reference": "#FFCB81",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "marigold orange",
+      "before": "#F0A311",
+      "after": "#F0A311",
+      "reference": "#F0A311",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "dark amber",
+      "before": "#C98600",
+      "after": "#C98600",
+      "reference": "#C98600",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "orange",
+      "name": "melon orange",
+      "before": "#FFD193",
+      "after": "#FFD193",
+      "reference": "#FFD193",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "yellow",
+      "name": "lemon yellow",
+      "before": "#E9BF00",
+      "after": "#E9BF00",
+      "reference": "#E9BF00",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "yellow",
+      "name": "sunshine yellow",
+      "before": "#FFDB60",
+      "after": "#FFDB60",
+      "reference": "#FFDB60",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "yellow",
+      "name": "golden yellow",
+      "before": "#D4AF2E",
+      "after": "#D4AF2E",
+      "reference": "#D4AF2E",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "yellow",
+      "name": "mustard yellow",
+      "before": "#B38F00",
+      "after": "#B38F00",
+      "reference": "#B38F00",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "yellow",
+      "name": "butter yellow",
+      "before": "#F8DC82",
+      "after": "#F8DC82",
+      "reference": "#F8DC82",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "yellow",
+      "name": "honey yellow",
+      "before": "#CDB05D",
+      "after": "#CDB05D",
+      "reference": "#CDB05D",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "yellow",
+      "name": "ochre yellow",
+      "before": "#AD913F",
+      "after": "#AD913F",
+      "reference": "#AD913F",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "yellow",
+      "name": "cream yellow",
+      "before": "#F0E0AC",
+      "after": "#F0E0AC",
+      "reference": "#F0E0AC",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "yellow",
+      "name": "lime yellow",
+      "before": "#CFC800",
+      "after": "#CFC800",
+      "reference": "#CFC800",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "yellow",
+      "name": "chartreuse yellow",
+      "before": "#EBE350",
+      "after": "#EBE350",
+      "reference": "#EBE350",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "yellow",
+      "name": "canary yellow",
+      "before": "#E8E27D",
+      "after": "#E8E27D",
+      "reference": "#E8E27D",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "yellow",
+      "name": "straw yellow",
+      "before": "#E8E3A3",
+      "after": "#E8E3A3",
+      "reference": "#E8E3A3",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "chartreuse green",
+      "before": "#A2C900",
+      "after": "#A2C900",
+      "reference": "#A2C900",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "spring green",
+      "before": "#C5E25C",
+      "after": "#C5E25C",
+      "reference": "#C5E25C",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "grass green",
+      "before": "#819F1E",
+      "after": "#819F1E",
+      "reference": "#819F1E",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "moss green",
+      "before": "#4F6900",
+      "after": "#4F6900",
+      "reference": "#4F6900",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "pistachio green",
+      "before": "#D0E093",
+      "after": "#D0E093",
+      "reference": "#D0E093",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "avocado green",
+      "before": "#899B59",
+      "after": "#899B59",
+      "reference": "#899B59",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "olive green",
+      "before": "#3C5400",
+      "after": "#3C5400",
+      "reference": "#3C5400",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "lime green",
+      "before": "#00C940",
+      "after": "#00C940",
+      "reference": "#00C940",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "mint green",
+      "before": "#83DC82",
+      "after": "#83DC82",
+      "reference": "#83DC82",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "leaf green",
+      "before": "#3B9948",
+      "after": "#3B9948",
+      "reference": "#3B9948",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "forest green",
+      "before": "#006029",
+      "after": "#006029",
+      "reference": "#006029",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "seafoam green",
+      "before": "#C0F3BC",
+      "after": "#C0F3BC",
+      "reference": "#C0F3BC",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "emerald green",
+      "before": "#008B6D",
+      "after": "#008B6D",
+      "reference": "#008B6D",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "jade green",
+      "before": "#41CF9C",
+      "after": "#41CF9C",
+      "reference": "#41CF9C",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "eucalyptus green",
+      "before": "#6BAE90",
+      "after": "#6BAE90",
+      "reference": "#6BAE90",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "pine green",
+      "before": "#064A37",
+      "after": "#064A37",
+      "reference": "#064A37",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "green",
+      "name": "sea green",
+      "before": "#61AEA4",
+      "after": "#61AEA4",
+      "reference": "#61AEA4",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "turquoise",
+      "before": "#008C84",
+      "after": "#008C84",
+      "reference": "#008C84",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "aqua",
+      "before": "#00CBBB",
+      "after": "#00CBBB",
+      "reference": "#00CBBB",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "teal",
+      "before": "#007872",
+      "after": "#007872",
+      "reference": "#007872",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "peacock blue",
+      "before": "#00889D",
+      "after": "#00889D",
+      "reference": "#00889D",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "cyan blue",
+      "before": "#00B8D5",
+      "after": "#00B8D5",
+      "reference": "#00B8D5",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "lagoon blue",
+      "before": "#00768B",
+      "after": "#00768B",
+      "reference": "#00768B",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "ice blue",
+      "before": "#8ED9E9",
+      "after": "#8ED9E9",
+      "reference": "#8ED9E9",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "ocean blue",
+      "before": "#006C98",
+      "after": "#006C98",
+      "reference": "#006C98",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "sky blue",
+      "before": "#43A4EC",
+      "after": "#43A4EC",
+      "reference": "#43A4EC",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "cobalt blue",
+      "before": "#006AA2",
+      "after": "#006AA2",
+      "reference": "#006AA2",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "midnight blue",
+      "before": "#00344E",
+      "after": "#00344E",
+      "reference": "#00344E",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "baby blue",
+      "before": "#9CD3FF",
+      "after": "#9CD3FF",
+      "reference": "#9CD3FF",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "cornflower blue",
+      "before": "#72A5D2",
+      "after": "#72A5D2",
+      "reference": "#72A5D2",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "soft blue",
+      "before": "#356996",
+      "after": "#356996",
+      "reference": "#356996",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "blue",
+      "name": "navy blue",
+      "before": "#042C4B",
+      "after": "#042C4B",
+      "reference": "#042C4B",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "indigo",
+      "before": "#4000B4",
+      "after": "#4000B4",
+      "reference": "#4000B4",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "periwinkle",
+      "before": "#818EDC",
+      "after": "#818EDC",
+      "reference": "#818EDC",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "iris purple",
+      "before": "#525BAD",
+      "after": "#525BAD",
+      "reference": "#525BAD",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "midnight purple",
+      "before": "#241E5F",
+      "after": "#241E5F",
+      "reference": "#241E5F",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "pale periwinkle",
+      "before": "#B2C2EE",
+      "after": "#B2C2EE",
+      "reference": "#B2C2EE",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "bluebell purple",
+      "before": "#8691C1",
+      "after": "#8691C1",
+      "reference": "#8691C1",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "violet",
+      "before": "#6200A3",
+      "after": "#6200A3",
+      "reference": "#6200A3",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "lavender",
+      "before": "#9884D6",
+      "after": "#9884D6",
+      "reference": "#9884D6",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "grape purple",
+      "before": "#614296",
+      "after": "#614296",
+      "reference": "#614296",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "aubergine purple",
+      "before": "#350C59",
+      "after": "#350C59",
+      "reference": "#350C59",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "lilac",
+      "before": "#C8BEF5",
+      "after": "#C8BEF5",
+      "reference": "#C8BEF5",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "wisteria",
+      "before": "#978CC0",
+      "after": "#978CC0",
+      "reference": "#978CC0",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "bright purple",
+      "before": "#9100A6",
+      "after": "#9100A6",
+      "reference": "#9100A6",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "orchid purple",
+      "before": "#CA90DD",
+      "after": "#CA90DD",
+      "reference": "#CA90DD",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "soft purple",
+      "before": "#855F90",
+      "after": "#855F90",
+      "reference": "#855F90",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "purple",
+      "name": "dark purple",
+      "before": "#52365A",
+      "after": "#52365A",
+      "reference": "#52365A",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "bright pink",
+      "before": "#FF8D98",
+      "after": "#FF8D98",
+      "reference": "#FF8D98",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "bubblegum pink",
+      "before": "#FFA1A7",
+      "after": "#FFA1A7",
+      "reference": "#FFA1A7",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "raspberry pink",
+      "before": "#E46E7B",
+      "after": "#E46E7B",
+      "reference": "#E46E7B",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "candy pink",
+      "before": "#FFB0D0",
+      "after": "#FFB0D0",
+      "reference": "#FFB0D0",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "hot pink",
+      "before": "#FF87BF",
+      "after": "#FF87BF",
+      "reference": "#FF87BF",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "berry pink",
+      "before": "#DC6EA3",
+      "after": "#DC6EA3",
+      "reference": "#DC6EA3",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "baby pink",
+      "before": "#FFBED7",
+      "after": "#FFBED7",
+      "reference": "#FFBED7",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "rose pink",
+      "before": "#DC9AB6",
+      "after": "#DC9AB6",
+      "reference": "#DC9AB6",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "dusky pink",
+      "before": "#C57F95",
+      "after": "#C57F95",
+      "reference": "#C57F95",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "magenta pink",
+      "before": "#BC0069",
+      "after": "#BC0069",
+      "reference": "#BC0069",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "deep berry pink",
+      "before": "#BA3E70",
+      "after": "#BA3E70",
+      "reference": "#BA3E70",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "fuchsia",
+      "before": "#B20096",
+      "after": "#B20096",
+      "reference": "#B20096",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "mulberry pink",
+      "before": "#A54C8E",
+      "after": "#A54C8E",
+      "reference": "#A54C8E",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "pink",
+      "name": "mauve pink",
+      "before": "#BA82A7",
+      "after": "#BA82A7",
+      "reference": "#BA82A7",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "acorn brown",
+      "before": "#83420B",
+      "after": "#83420B",
+      "reference": "#83420B",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "dark chocolate",
+      "before": "#552505",
+      "after": "#552505",
+      "reference": "#552505",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "teddy brown",
+      "before": "#A97D5E",
+      "after": "#A97D5E",
+      "reference": "#A97D5E",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "walnut brown",
+      "before": "#704B34",
+      "after": "#704B34",
+      "reference": "#704B34",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "chocolate brown",
+      "before": "#421F0E",
+      "after": "#421F0E",
+      "reference": "#421F0E",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "taupe brown",
+      "before": "#998272",
+      "after": "#998272",
+      "reference": "#998272",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "cocoa brown",
+      "before": "#654F43",
+      "after": "#654F43",
+      "reference": "#654F43",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "clay brown",
+      "before": "#B77660",
+      "after": "#B77660",
+      "reference": "#B77660",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "mahogany brown",
+      "before": "#8C1C00",
+      "after": "#8C1C00",
+      "reference": "#8C1C00",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "espresso brown",
+      "before": "#3D1619",
+      "after": "#3D1619",
+      "reference": "#3D1619",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "caramel brown",
+      "before": "#9B6400",
+      "after": "#9B6400",
+      "reference": "#9B6400",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "coffee brown",
+      "before": "#623D05",
+      "after": "#623D05",
+      "reference": "#623D05",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "sand brown",
+      "before": "#C29D70",
+      "after": "#C29D70",
+      "reference": "#C29D70",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "cinnamon brown",
+      "before": "#866743",
+      "after": "#866743",
+      "reference": "#866743",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "brown",
+      "name": "dark oak",
+      "before": "#493015",
+      "after": "#493015",
+      "reference": "#493015",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "grey",
+      "name": "rose grey",
+      "before": "#C3B8B6",
+      "after": "#C3B8B6",
+      "reference": "#C3B8B6",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "grey",
+      "name": "silver grey",
+      "before": "#B4BCC0",
+      "after": "#B4BCC0",
+      "reference": "#B4BCC0",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "grey",
+      "name": "blue-grey",
+      "before": "#80888C",
+      "after": "#80888C",
+      "reference": "#80888C",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "grey",
+      "name": "pearl grey",
+      "before": "#BEB9BD",
+      "after": "#BEB9BD",
+      "reference": "#BEB9BD",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "grey",
+      "name": "mauve grey",
+      "before": "#8B8489",
+      "after": "#8B8489",
+      "reference": "#8B8489",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "grey",
+      "name": "light grey",
+      "before": "#BBBBBA",
+      "after": "#BBBBBA",
+      "reference": "#BBBBBA",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "grey",
+      "name": "pebble grey",
+      "before": "#878686",
+      "after": "#878686",
+      "reference": "#878686",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "grey",
+      "name": "charcoal grey",
+      "before": "#545454",
+      "after": "#545454",
+      "reference": "#545454",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "black",
+      "name": "black",
+      "before": "#212121",
+      "after": "#212121",
+      "reference": "#212121",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "black",
+      "name": "ruby black",
+      "before": "#211819",
+      "after": "#211819",
+      "reference": "#211819",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "black",
+      "name": "forest black",
+      "before": "#161B1A",
+      "after": "#161B1A",
+      "reference": "#161B1A",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "black",
+      "name": "ink black",
+      "before": "#191D21",
+      "after": "#191D21",
+      "reference": "#191D21",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "black",
+      "name": "plum black",
+      "before": "#201B20",
+      "after": "#201B20",
+      "reference": "#201B20",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "white",
+      "name": "white",
+      "before": "#EAEAE9",
+      "after": "#EAEAE9",
+      "reference": "#EAEAE9",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "white",
+      "name": "pink-white",
+      "before": "#EFE7E5",
+      "after": "#EFE7E5",
+      "reference": "#EFE7E5",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "white",
+      "name": "cream",
+      "before": "#EEE8D8",
+      "after": "#EEE8D8",
+      "reference": "#EEE8D8",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "white",
+      "name": "mint-white",
+      "before": "#E0EBE6",
+      "after": "#E0EBE6",
+      "reference": "#E0EBE6",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    },
+    {
+      "family": "white",
+      "name": "ice white",
+      "before": "#E0E7EA",
+      "after": "#E0E7EA",
+      "reference": "#E0E7EA",
+      "beforeDeltaE": 0.0,
+      "afterDeltaE": 0.0,
+      "flag": "\u2014"
+    }
+  ]
+}

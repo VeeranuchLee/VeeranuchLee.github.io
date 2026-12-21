@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-07",
+  "tool": "Codex built-in image generation",
+  "model": "OpenAI built-in image generation model (identifier not exposed)",
+  "styleReferences": [
+    "qa/2026-10-05-stamp-library/contact-sheet.webp",
+    "temporary contact sheet assembled from the 40 existing assets/blank-stamps/*.webp files"
+  ],
+  "promptFamilies": {
+    "blankStickerSheets": "Create the named subjects as separate cells in the requested order. Match the supplied Little Color Garden reference exactly: polished cute glossy app sticker, rounded soft-moulded pastel-bright forms, fine dark-purple outline, clean white sticker rim, one fully visible centred subject per cell, generous separation. Flat uniform chroma-key background; no scene, extra subject, text, letters, numbers, logo, brand, watermark, grid line, cast shadow or contact shadow.",
+    "isolatedStamp": "One Little Color Garden Stamping-mode source matching the supplied 2026-10-05 reference: polished warm soft-moulded cartoon sticker art, bright child-friendly colour, rounded readable silhouette, fine darker outline, subtle glossy shading and a clean thin white sticker rim. Exactly one centred fully visible subject with generous padding on a flat chroma-key background; no scene, extra object, text, logo, brand or watermark. Requested anatomy and exact counts are mandatory.",
+    "anatomyRetry": "Regenerate the named subject alone with every requested limb or wing fully visible, separated and individually countable; retain all common style and exclusion constraints.",
+    "controllerFollowUp": "Replace the controller-rejected realistic Bugs & Garden subjects with isolated kawaii glossy versions matching the accepted ladybird, snail, worm and caterpillar references. Friendly faces are mandatory; insect anatomy remains exact. Replace the three duplicate Mermaid additions with unique glossy mermaid accessories absent from every pack."
+  },
+  "blankStickerPacks": {
+    "animals": ["cat", "puppy", "bunny", "panda", "fox", "owl", "hamster", "turtle", "duck", "koala"],
+    "ocean": ["fish", "octopus", "whale", "starfish", "shell", "crab", "seahorse", "dolphin", "jellyfish", "coral"],
+    "food": ["cupcake", "ice-cream", "donut", "strawberry", "lollipop", "cookie", "cake-slice", "watermelon", "cherries", "candy"],
+    "vehicles": ["car", "bus", "train", "plane", "boat", "bicycle", "fire-truck", "tractor", "hot-air-balloon", "scooter"],
+    "spaceAdditions": ["satellite", "telescope", "galaxy", "astronaut-boot", "lunar-rover"],
+    "princessAdditions": ["sceptre", "pearl-necklace", "hand-fan", "royal-pony", "teacup"],
+    "mermaidAdditions": ["trident", "hair-comb", "harp", "kelp", "anchor"],
+    "castleAdditions": ["wizard-hat", "cauldron", "broom", "shield", "lantern"]
+  },
+  "stampingGroups": {
+    "weatherAndSky": ["sun", "cloud", "rain-cloud", "rainbow", "snowflake", "lightning", "moon", "star", "wind-swirl", "umbrella"],
+    "bugsAndGardenFriends": ["ladybird", "bee", "butterfly", "snail", "caterpillar", "dragonfly", "ant", "beetle", "worm", "spider"]
+  },
+  "rejections": [
+    {"item": "ocean-octopus", "attempt": 1, "reason": "eight arms were not unambiguous", "acceptedAttempt": 2},
+    {"item": "ocean-crab", "attempt": 1, "reason": "eight walking legs were not unambiguous", "acceptedAttempt": 2},
+    {"item": "stamp-garden-caterpillar", "attempt": 1, "reason": "true-leg and proleg groups were ambiguous", "acceptedAttempt": 2},
+    {"item": "animals-panda", "attempt": 1, "reason": "attached edge artifacts remained after the first sheet cut", "acceptedAttempt": 2},
+    {"item": "animals-duck", "attempt": 1, "reason": "attached edge artifacts remained after the first sheet cut", "acceptedAttempt": 2},
+    {"item": "stamp-garden-ant", "attempt": 1, "reason": "controller review found a realistic style mismatch", "acceptedAttempt": 2},
+    {"item": "stamp-garden-beetle", "attempt": 1, "reason": "controller review found a realistic style mismatch", "acceptedAttempt": 2},
+    {"item": "stamp-garden-dragonfly", "attempt": 1, "reason": "controller review found a realistic style mismatch", "acceptedAttempt": 2},
+    {"item": "stamp-garden-spider", "attempt": 1, "reason": "controller review found a scary realistic tarantula-like result", "acceptedAttempt": 2},
+    {"item": "stamp-garden-bee", "attempt": 1, "reason": "controller follow-up review found a realistic style mismatch", "acceptedAttempt": 3},
+    {"item": "stamp-garden-bee", "attempt": 2, "reason": "cute redraw had only five countable legs", "acceptedAttempt": 3},
+    {"item": "stamp-garden-butterfly", "attempt": 1, "reason": "controller follow-up review found a realistic style mismatch", "acceptedAttempt": 2},
+    {"item": "mermaid-jellyfish", "attempt": 1, "reason": "duplicate of the Ocean pack jellyfish", "acceptedReplacement": "mermaid-trident"},
+    {"item": "mermaid-sea-turtle", "attempt": 1, "reason": "duplicate of the Animals pack turtle", "acceptedReplacement": "mermaid-hair-comb"},
+    {"item": "mermaid-octopus", "attempt": 1, "reason": "duplicate of the Ocean pack octopus", "acceptedReplacement": "mermaid-harp"}
+  ],
+  "acceptedRuntimeFiles": {
+    "verdictForEveryListedFile": "PASS at full size and 154 px placed size",
+    "blankStickers": [
+      "animals-cat.webp", "animals-puppy.webp", "animals-bunny.webp", "animals-panda.webp", "animals-fox.webp", "animals-owl.webp", "animals-hamster.webp", "animals-turtle.webp", "animals-duck.webp", "animals-koala.webp",
+      "ocean-fish.webp", "ocean-octopus.webp", "ocean-whale.webp", "ocean-starfish.webp", "ocean-shell.webp", "ocean-crab.webp", "ocean-seahorse.webp", "ocean-dolphin.webp", "ocean-jellyfish.webp", "ocean-coral.webp",
+      "food-cupcake.webp", "food-ice-cream.webp", "food-donut.webp", "food-strawberry.webp", "food-lollipop.webp", "food-cookie.webp", "food-cake-slice.webp", "food-watermelon.webp", "food-cherries.webp", "food-candy.webp",
+      "vehicles-car.webp", "vehicles-bus.webp", "vehicles-train.webp", "vehicles-plane.webp", "vehicles-boat.webp", "vehicles-bicycle.webp", "vehicles-fire-truck.webp", "vehicles-tractor.webp", "vehicles-hot-air-balloon.webp", "vehicles-scooter.webp",
+      "space-satellite.webp", "space-telescope.webp", "space-galaxy.webp", "space-astronaut-boot.webp", "space-lunar-rover.webp",
+      "princess-sceptre.webp", "princess-pearl-necklace.webp", "princess-hand-fan.webp", "princess-royal-pony.webp", "princess-teacup.webp",
+      "mermaid-trident.webp", "mermaid-hair-comb.webp", "mermaid-harp.webp", "mermaid-kelp.webp", "mermaid-anchor.webp",
+      "castle-wizard-hat.webp", "castle-cauldron.webp", "castle-broom.webp", "castle-shield.webp", "castle-lantern.webp"
+    ],
+    "stamps": [
+      "stamp-weather-sun.webp", "stamp-weather-cloud.webp", "stamp-weather-rain-cloud.webp", "stamp-weather-rainbow.webp", "stamp-weather-snowflake.webp", "stamp-weather-lightning.webp", "stamp-weather-moon.webp", "stamp-weather-star.webp", "stamp-weather-wind-swirl.webp", "stamp-weather-umbrella.webp",
+      "stamp-garden-ladybird.webp", "stamp-garden-bee.webp", "stamp-garden-butterfly.webp", "stamp-garden-snail.webp", "stamp-garden-caterpillar.webp", "stamp-garden-dragonfly.webp", "stamp-garden-ant.webp", "stamp-garden-beetle.webp", "stamp-garden-worm.webp", "stamp-garden-spider.webp"
+    ]
+  }
+}

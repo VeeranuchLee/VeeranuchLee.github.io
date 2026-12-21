@@ -1,0 +1,533 @@
+{
+ "app": "music-book",
+ "mode": "Learn More room scripts and core-word meanings",
+ "format": {
+  "container": "m4a",
+  "codec": "aac",
+  "channels": 1,
+  "sampleRateHz": 24000,
+  "targetPeakDbfs": -3.0,
+  "why": "AUDIO-DIRECTION.md decision 5: AAC in .m4a plays in Safari on iOS, Chrome, Edge and Firefox on all three target platforms. Mono 24 kHz is plenty for speech. Decision 7 allows .m4a under music-book/audio/titles/ and nowhere else, and scripts/preflight.sh enforces exactly that."
+ },
+ "provenance": {
+  "REQUIRED_BEFORE_SHIPPING": "AUDIO-DIRECTION.md: every asset records the tool and model that generated it, the date, and the prompt or voice it came from. render-titles.py refuses to run while any of tool/model/voiceId/voiceName/designedOn/renderedOn is null.",
+  "policy": "AUDIO-DIRECTION.md decisions 7 and 8; owner-approved Learn More scope, 2026-09-27",
+  "tool": "ElevenLabs Voice Design",
+  "model": "eleven_multilingual_v2",
+  "voiceId": "5KZlmCsS3xs5UrEZIZGy",
+  "voiceName": "Music Book Narrator",
+  "voiceOrigin": "Designed from the text prompt below on 2026-08-21, not cloned from any person and not taken from the Voice Library. Candidate 2 of 3 from a single generation that billed 186 characters, chosen by the owner by ear against the audition text. The two candidates heard and passed over were u9VR0ANnoMrPMMmBw4hz and U9USfN4M8ir7x0b79jZJ.",
+  "voicePrompt": "A calm adult man with a low, warm, unhurried voice - the register of a history documentary narrator. Measured and quietly authoritative, confident rather than grand. Speaks as though he has known these pieces for years and is glad to name them for you. Crisp diction with authentic pronunciation of European names and titles - German, French, Italian and Russian - spoken naturally rather than anglicised. Neutral English accent. Perfect studio audio quality, completely clean, no background noise or music.",
+  "voiceBrief": "Owner, 2026-08-21: 'calm male voice, kind of voice we hear narrating history.' A deliberate contrast with the maths app's bright primary-school teacher, because these clips are naming rather than encouraging or instructing.",
+  "rejectIf": "Solemn rather than calm - this is a man who finds the music delightful, not a man narrating a war. Or portentous: the register carries a slow weighted delivery that reads as gravitas across a paragraph and as an announcement across two words, and every clip here is two or three words. Reject a candidate that makes 'Ode to Joy' sound like a verdict. And reject any candidate that anglicises the names, however lovely it sounds - that is the whole reason speechSynthesis was refused.",
+  "auditionText": "Für Elise. Moonlight Sonata. Eine kleine Nachtmusik. Ah! vous dirai-je, maman. Pyotr Ilyich Tchaikovsky. Ludwig van Beethoven. Wolfgang Amadeus Mozart. Symphony Number Five, the opening.",
+  "auditionRationale": "Every hard case in the catalogue is in the audition on purpose, exactly as the maths voice put 13/30 and 14/40 in on purpose. speechSynthesis was rejected on pronunciation, so an audition that only proves the voice is pleasant tests nothing. A candidate that says 'fur ee-lyse' is rejected however lovely it sounds.",
+  "cloningForbidden": "Decision 1: designed from a text prompt via Voice Design, never cloned from any person, and never taken from the Voice Library, so no third-party voice-owner terms travel into this repository.",
+  "designedOn": "2026-08-21",
+  "renderedOn": "2026-10-04",
+  "termsCheckedForPublicRedistribution": true,
+  "modelNote": "Voice Design created the voice; this TTS model rendered each clip, at 1 credit/char. Flash is half the price and flatter, and this catalogue is foreign names - see tools/render-titles.py.",
+  "sentencePolicy": "Owner, 2026-09-24: songs use 'This song is called <title>.', classical pieces use 'This music is called <title>.'. Classification comes from the catalogue's composerId field. Composers use 'This composer is called <name>.' and composer-traditional 'These are traditional songs.' -- an agent default of 2026-09-24 the owner may overturn.",
+  "approval": "Owner, 2026-09-27: \"room scripts + core words ≈ 5,600 credits\""
+ },
+ "counts": {
+  "clips": 82,
+  "roomScripts": 24,
+  "coreWords": 58,
+  "characters": 6955
+ },
+ "clips": [
+  {
+   "id": "room-01",
+   "kind": "room",
+   "file": "room-01.m4a",
+   "text": "One tune can have more than one name. Twinkle Twinkle Little Star and The ABC Song use the same tune. Sing either set of words, and the notes take the same path."
+  },
+  {
+   "id": "room-02",
+   "kind": "room",
+   "file": "room-02.m4a",
+   "text": "A part that comes back makes a song easy to join. Old MacDonald brings back the farm sounds. BINGO brings back the dog's name."
+  },
+  {
+   "id": "room-03",
+   "kind": "room",
+   "file": "room-03.m4a",
+   "text": "A steady beat can guide your feet. Skip to My Lou gives you dance steps. When the Saints Go Marching In gives you march steps."
+  },
+  {
+   "id": "room-04",
+   "kind": "room",
+   "file": "room-04.m4a",
+   "text": "A song can make you think of someone far away. In My Bonnie Lies over the Ocean, the singer asks for Bonnie to come back. The words make the tune feel like a song about missing someone."
+  },
+  {
+   "id": "room-05",
+   "kind": "room",
+   "file": "room-05.m4a",
+   "text": "People in different countries sing different songs about flowers. Sakura Sakura sings of cherry blooms in Japan. Mo Li Hua sings of jasmine in China."
+  },
+  {
+   "id": "room-06",
+   "kind": "room",
+   "file": "room-06.m4a",
+   "text": "Songs from nearby places can have their own tunes. Rasa Sayang comes from the Malay world. Lao Duang Duen comes from Thailand, and its tune sounds different."
+  },
+  {
+   "id": "room-07",
+   "kind": "room",
+   "file": "room-07.m4a",
+   "text": "A song can move from place to place and change as people play it. Misirlou has been played by many kinds of bands. Each band can keep the tune and change the sound."
+  },
+  {
+   "id": "room-08",
+   "kind": "room",
+   "file": "room-08.m4a",
+   "text": "A tune can stay while its words change. The tune from Shchedryk was given new English words in Carol of the Bells. Listen for the same notes in both songs."
+  },
+  {
+   "id": "room-09",
+   "kind": "room",
+   "file": "room-09.m4a",
+   "text": "A song can make people think of a place. El Cóndor Pasa was written in Peru, and its title means The Condor Passes. The tune can bring Peru to mind."
+  },
+  {
+   "id": "room-10",
+   "kind": "room",
+   "file": "room-10.m4a",
+   "text": "Some songs tell us what is being marked. Happy Birthday to You marks a birthday. Auld Lang Syne is sung as one year ends and a new one starts."
+  },
+  {
+   "id": "room-11",
+   "kind": "room",
+   "file": "room-11.m4a",
+   "text": "Winter songs can begin in very different ways. Silent Night was made as a carol. Deck the Hall uses an old Welsh tune called Nos Galan."
+  },
+  {
+   "id": "room-12",
+   "kind": "room",
+   "file": "room-12.m4a",
+   "text": "A low part can repeat while the rest of the music moves. In Pachelbel's Canon in D, the same low notes come back again and again. New lines grow above them."
+  },
+  {
+   "id": "room-13",
+   "kind": "room",
+   "file": "room-13.m4a",
+   "text": "Instruments can make you picture the weather. In Vivaldi's Spring, bright notes come back like bird calls. In his Summer Storm, quick notes rush like wind and rain."
+  },
+  {
+   "id": "room-14",
+   "kind": "room",
+   "file": "room-14.m4a",
+   "text": "A tune can come back with parts changed. In Mozart's Twinkle set, the same tune gets new notes around it each time. You can still hear Twinkle inside."
+  },
+  {
+   "id": "room-15",
+   "kind": "room",
+   "file": "room-15.m4a",
+   "text": "A few notes can grow into a big piece. Beethoven's Fifth Symphony starts with four short notes. He brings those notes back and builds more music from them."
+  },
+  {
+   "id": "room-16",
+   "kind": "room",
+   "file": "room-16.m4a",
+   "text": "An instrument can sound as if it sings, even with no words. In Mendelssohn's Violin Concerto, the violin plays a long, smooth tune. The rest of the orchestra plays below it."
+  },
+  {
+   "id": "room-17",
+   "kind": "room",
+   "file": "room-17.m4a",
+   "text": "One note can paint a picture when it comes back. In Chopin's Raindrop Prelude, one note taps again and again. It can make you think of drops of rain."
+  },
+  {
+   "id": "room-18",
+   "kind": "room",
+   "file": "room-18.m4a",
+   "text": "Dance beats can move from the dance floor into a big music hall. In Dvořák's Slavonic Dance, the orchestra plays strong dance beats. You can hear music made to move."
+  },
+  {
+   "id": "room-19",
+   "kind": "room",
+   "file": "room-19.m4a",
+   "text": "Ballet music helps dancers know how to move. The Swan Lake tune glides in long lines. The Russian Dance races ahead for quick steps."
+  },
+  {
+   "id": "room-20",
+   "kind": "room",
+   "file": "room-20.m4a",
+   "text": "Music can make a creature appear in your mind. In The Swan, the cello plays one long, smooth tune. The tune moves like a swan on water."
+  },
+  {
+   "id": "room-21",
+   "kind": "room",
+   "file": "room-21.m4a",
+   "text": "Fast notes can make you picture fast flight. In Flight of the Bumblebee, the notes race up and down. They sound like a bee that will not sit still."
+  },
+  {
+   "id": "room-22",
+   "kind": "room",
+   "file": "room-22.m4a",
+   "text": "Music can help a show race to its end. In the William Tell finale, quick notes gallop like horses. The fast beat tells your ears that the end is near."
+  },
+  {
+   "id": "room-23",
+   "kind": "room",
+   "file": "room-23.m4a",
+   "text": "Quiet gaps can be part of the music. In Satie's First Gymnopédie, slow notes have room to fade. The gaps help the piece feel calm and still."
+  },
+  {
+   "id": "room-24",
+   "kind": "room",
+   "file": "room-24.m4a",
+   "text": "Two pieces in this room sound very different. Joplin's Maple Leaf Rag has a bouncy piano beat. Holst's Jupiter uses a large orchestra for a wide, bold sound."
+  },
+  {
+   "id": "chip-melody",
+   "kind": "core-word",
+   "file": "chip-melody.m4a",
+   "text": "A melody is a line of notes that you can follow and remember."
+  },
+  {
+   "id": "chip-tune-family",
+   "kind": "core-word",
+   "file": "chip-tune-family.m4a",
+   "text": "A tune family is a group of songs that share the same tune or a closely related tune."
+  },
+  {
+   "id": "chip-repeat",
+   "kind": "core-word",
+   "file": "chip-repeat.m4a",
+   "text": "Repeat means to play or sing something again."
+  },
+  {
+   "id": "chip-up-down",
+   "kind": "core-word",
+   "file": "chip-up-down.m4a",
+   "text": "Up and down tells whether notes move towards higher or lower sounds."
+  },
+  {
+   "id": "chip-round",
+   "kind": "core-word",
+   "file": "chip-round.m4a",
+   "text": "A round is one tune sung by different groups starting at different times."
+  },
+  {
+   "id": "chip-pattern",
+   "kind": "core-word",
+   "file": "chip-pattern.m4a",
+   "text": "A pattern is an order of sounds that you can recognise when it returns."
+  },
+  {
+   "id": "chip-refrain",
+   "kind": "core-word",
+   "file": "chip-refrain.m4a",
+   "text": "A refrain is the part of a song that comes back."
+  },
+  {
+   "id": "chip-verse",
+   "kind": "core-word",
+   "file": "chip-verse.m4a",
+   "text": "A verse is a section of a song that has its own set of words."
+  },
+  {
+   "id": "chip-call-and-response",
+   "kind": "core-word",
+   "file": "chip-call-and-response.m4a",
+   "text": "Call-and-response is music in which one sound or group is answered by another."
+  },
+  {
+   "id": "chip-pulse",
+   "kind": "core-word",
+   "file": "chip-pulse.m4a",
+   "text": "A pulse is the steady beat you can tap along with."
+  },
+  {
+   "id": "chip-rhythm",
+   "kind": "core-word",
+   "file": "chip-rhythm.m4a",
+   "text": "Rhythm is the pattern of long, short, strong, and quiet sounds in music."
+  },
+  {
+   "id": "chip-step",
+   "kind": "core-word",
+   "file": "chip-step.m4a",
+   "text": "A step moves from one note to the next."
+  },
+  {
+   "id": "chip-dance",
+   "kind": "core-word",
+   "file": "chip-dance.m4a",
+   "text": "A dance is movement shaped to music."
+  },
+  {
+   "id": "chip-lullaby",
+   "kind": "core-word",
+   "file": "chip-lullaby.m4a",
+   "text": "A lullaby is a gentle song sung to help someone rest."
+  },
+  {
+   "id": "chip-hymn-tune",
+   "kind": "core-word",
+   "file": "chip-hymn-tune.m4a",
+   "text": "A hymn tune is a tune for a song of praise."
+  },
+  {
+   "id": "chip-phrase",
+   "kind": "core-word",
+   "file": "chip-phrase.m4a",
+   "text": "A phrase is a short musical idea that feels like one part of a melody."
+  },
+  {
+   "id": "chip-lyrics",
+   "kind": "core-word",
+   "file": "chip-lyrics.m4a",
+   "text": "Lyrics are the words that are sung in a song."
+  },
+  {
+   "id": "chip-arrangement",
+   "kind": "core-word",
+   "file": "chip-arrangement.m4a",
+   "text": "An arrangement is a way of choosing and organising the sounds in a piece."
+  },
+  {
+   "id": "chip-carol",
+   "kind": "core-word",
+   "file": "chip-carol.m4a",
+   "text": "A carol is a joyful song for Christmas time."
+  },
+  {
+   "id": "chip-dance-tune",
+   "kind": "core-word",
+   "file": "chip-dance-tune.m4a",
+   "text": "A dance tune has a beat that makes you move."
+  },
+  {
+   "id": "chip-baroque",
+   "kind": "core-word",
+   "file": "chip-baroque.m4a",
+   "text": "Baroque music is old and full of fancy, twirling tunes."
+  },
+  {
+   "id": "chip-sequence",
+   "kind": "core-word",
+   "file": "chip-sequence.m4a",
+   "text": "A sequence repeats a tune a little higher or lower."
+  },
+  {
+   "id": "chip-bass-line",
+   "kind": "core-word",
+   "file": "chip-bass-line.m4a",
+   "text": "A bass line is a line of low notes beneath the other parts."
+  },
+  {
+   "id": "chip-concerto",
+   "kind": "core-word",
+   "file": "chip-concerto.m4a",
+   "text": "In this book, a concerto gives a solo instrument a leading role with a larger group."
+  },
+  {
+   "id": "chip-contrast",
+   "kind": "core-word",
+   "file": "chip-contrast.m4a",
+   "text": "Contrast is a clear difference between sounds or musical ideas."
+  },
+  {
+   "id": "chip-classical-era",
+   "kind": "core-word",
+   "file": "chip-classical-era.m4a",
+   "text": "The Classical era has clear, neat tunes from long ago."
+  },
+  {
+   "id": "chip-question-and-answer",
+   "kind": "core-word",
+   "file": "chip-question-and-answer.m4a",
+   "text": "Question and answer is one musical phrase followed by another that sounds like a reply."
+  },
+  {
+   "id": "chip-variation",
+   "kind": "core-word",
+   "file": "chip-variation.m4a",
+   "text": "A variation is a changed form of a musical idea that can still be recognised."
+  },
+  {
+   "id": "chip-motif",
+   "kind": "core-word",
+   "file": "chip-motif.m4a",
+   "text": "A motif is a short musical idea used to build a piece."
+  },
+  {
+   "id": "chip-symphony",
+   "kind": "core-word",
+   "file": "chip-symphony.m4a",
+   "text": "In this book, a symphony is a large piece for orchestra with several sections called movements."
+  },
+  {
+   "id": "chip-sonata",
+   "kind": "core-word",
+   "file": "chip-sonata.m4a",
+   "text": "A sonata is a piece in parts for one or two players."
+  },
+  {
+   "id": "chip-scale",
+   "kind": "core-word",
+   "file": "chip-scale.m4a",
+   "text": "A scale is a set of notes arranged from lower to higher or higher to lower."
+  },
+  {
+   "id": "chip-accompaniment",
+   "kind": "core-word",
+   "file": "chip-accompaniment.m4a",
+   "text": "An accompaniment is music that supports the main melody."
+  },
+  {
+   "id": "chip-nocturne",
+   "kind": "core-word",
+   "file": "chip-nocturne.m4a",
+   "text": "A nocturne is a quiet, dreamy night-time piece."
+  },
+  {
+   "id": "chip-waltz",
+   "kind": "core-word",
+   "file": "chip-waltz.m4a",
+   "text": "In this book, a waltz is a dance in groups of three beats."
+  },
+  {
+   "id": "chip-prelude",
+   "kind": "core-word",
+   "file": "chip-prelude.m4a",
+   "text": "A prelude is a short piece played before something else."
+  },
+  {
+   "id": "chip-texture",
+   "kind": "core-word",
+   "file": "chip-texture.m4a",
+   "text": "Texture is how the musical parts sound when they are heard together."
+  },
+  {
+   "id": "chip-ballet",
+   "kind": "core-word",
+   "file": "chip-ballet.m4a",
+   "text": "A ballet is a story or idea performed through dance and music."
+  },
+  {
+   "id": "chip-march",
+   "kind": "core-word",
+   "file": "chip-march.m4a",
+   "text": "A march is music with a strong, steady beat for walking together."
+  },
+  {
+   "id": "chip-programme-music",
+   "kind": "core-word",
+   "file": "chip-programme-music.m4a",
+   "text": "Programme music tells a story with sounds."
+  },
+  {
+   "id": "chip-register",
+   "kind": "core-word",
+   "file": "chip-register.m4a",
+   "text": "Register tells whether sounds are in a low, middle, or high part of their range."
+  },
+  {
+   "id": "chip-acceleration",
+   "kind": "core-word",
+   "file": "chip-acceleration.m4a",
+   "text": "Acceleration means the music gets faster and faster."
+  },
+  {
+   "id": "chip-suite",
+   "kind": "core-word",
+   "file": "chip-suite.m4a",
+   "text": "A suite is a set of short pieces played in turn."
+  },
+  {
+   "id": "chip-promenade",
+   "kind": "core-word",
+   "file": "chip-promenade.m4a",
+   "text": "A promenade is music like someone taking a walk."
+  },
+  {
+   "id": "chip-polka",
+   "kind": "core-word",
+   "file": "chip-polka.m4a",
+   "text": "A polka is a bouncy, lively dance in two beats."
+  },
+  {
+   "id": "chip-opera",
+   "kind": "core-word",
+   "file": "chip-opera.m4a",
+   "text": "An opera is a show where people sing the story."
+  },
+  {
+   "id": "chip-overture",
+   "kind": "core-word",
+   "file": "chip-overture.m4a",
+   "text": "An overture is the music that opens a show."
+  },
+  {
+   "id": "chip-resonance",
+   "kind": "core-word",
+   "file": "chip-resonance.m4a",
+   "text": "Resonance is a sound that keeps ringing after it starts."
+  },
+  {
+   "id": "chip-ragtime",
+   "kind": "core-word",
+   "file": "chip-ragtime.m4a",
+   "text": "Ragtime is bouncy music over a steady low beat."
+  },
+  {
+   "id": "chip-syncopation",
+   "kind": "core-word",
+   "file": "chip-syncopation.m4a",
+   "text": "Syncopation puts a strong note between the beats."
+  },
+  {
+   "id": "chip-steady-bass",
+   "kind": "core-word",
+   "file": "chip-steady-bass.m4a",
+   "text": "A steady bass is low notes that keep going underneath."
+  },
+  {
+   "id": "chip-orchestral-suite",
+   "kind": "core-word",
+   "file": "chip-orchestral-suite.m4a",
+   "text": "An orchestral suite is short pieces played by an orchestra."
+  },
+  {
+   "id": "chip-gong",
+   "kind": "core-word",
+   "file": "chip-gong.m4a",
+   "text": "A gong is a big metal plate that rings when hit."
+  },
+  {
+   "id": "chip-sing-along",
+   "kind": "core-word",
+   "file": "chip-sing-along.m4a",
+   "text": "A sing-along is a song everyone can join."
+  },
+  {
+   "id": "chip-drone",
+   "kind": "core-word",
+   "file": "chip-drone.m4a",
+   "text": "A drone is one low note humming under the tune."
+  },
+  {
+   "id": "chip-minor-key",
+   "kind": "core-word",
+   "file": "chip-minor-key.m4a",
+   "text": "A minor key makes a tune sound serious or mysterious."
+  },
+  {
+   "id": "chip-harmony",
+   "kind": "core-word",
+   "file": "chip-harmony.m4a",
+   "text": "Harmony is different notes sounding together."
+  },
+  {
+   "id": "chip-pan-pipes",
+   "kind": "core-word",
+   "file": "chip-pan-pipes.m4a",
+   "text": "Pan pipes are tubes you blow across for soft notes."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-25",
+  "tool": "Codex built-in image generation",
+  "model": "OpenAI built-in image generation model (identifier not exposed)",
+  "styleReferences": [
+    "assets/scenes/scene-garden.webp",
+    "assets/scenes/scene-sky.webp",
+    "temporary full-library contact assembled from assets/stamps/*.webp"
+  ],
+  "promptFamilies": {
+    "scene": "Landscape 3:2 Little Color Garden Stamping background matching the supplied soft painterly scenes; named environment; gentle pastel light; at least 65 percent uncluttered open central placement area; objects restricted to edges; no characters, text, letters, numbers, logos, watermark or border.",
+    "stampSheet": "Exactly twelve named subjects in strict 4x3 row-major cells, matching the supplied polished glossy rounded sticker art with fine dark-purple outline and thin white rim; flat uniform chroma-key request; no overlap, extra object, text, letters, numbers, brand, watermark, unsafe tool or cut-off edge.",
+    "isolatedRetry": "Regenerate only the rejected subject with the same style and exclusions while making the rejected anatomy or safety property explicit and countable."
+  },
+  "scenes": {
+    "scene-space.webp": {"attempt": 1, "verdict": "PASS", "subject": "calm starry space with edge planets"},
+    "scene-princess.webp": {"attempt": 1, "verdict": "PASS", "subject": "pastel castle courtyard"},
+    "scene-unicorn.webp": {"attempt": 1, "verdict": "PASS", "subject": "pastel rainbow meadow"},
+    "scene-undersea.webp": {"attempt": 1, "verdict": "PASS", "subject": "underwater sand, light rays and edge seaweed"},
+    "scene-school.webp": {"attempt": 1, "verdict": "PASS", "subject": "ordinary classroom with blank chalkboard and edge desks"}
+  },
+  "groups": {
+    "unicorn": ["unicorn", "unicorn-head", "rainbow", "star-wand", "moon-wand", "crown", "pastel-cloud", "heart-balloon", "cupcake", "sparkle-star", "castle-tower", "winged-pony"],
+    "school": ["backpack", "pencil", "crayon-box", "book", "ruler", "scissors", "apple", "school-bus", "globe", "lunchbox", "paint-palette", "alarm-clock"]
+  },
+  "rejections": [
+    {"item": "stamp-unicorn-unicorn", "attempt": 1, "reason": "only three legs clearly countable", "acceptedAttempt": 2},
+    {"item": "stamp-unicorn-winged-pony", "attempt": 1, "reason": "only three legs clearly countable", "acceptedAttempt": 2},
+    {"item": "stamp-school-pencil", "attempt": 1, "reason": "graphite end read as a sharp point", "acceptedAttempt": 2}
+  ],
+  "acceptedRuntimeFiles": {
+    "verdictForEveryListedFile": "PASS at full size and at 154 px on its corresponding scene",
+    "unicorn": ["stamp-unicorn-unicorn.webp", "stamp-unicorn-unicorn-head.webp", "stamp-unicorn-rainbow.webp", "stamp-unicorn-star-wand.webp", "stamp-unicorn-moon-wand.webp", "stamp-unicorn-crown.webp", "stamp-unicorn-pastel-cloud.webp", "stamp-unicorn-heart-balloon.webp", "stamp-unicorn-cupcake.webp", "stamp-unicorn-sparkle-star.webp", "stamp-unicorn-castle-tower.webp", "stamp-unicorn-winged-pony.webp"],
+    "school": ["stamp-school-backpack.webp", "stamp-school-pencil.webp", "stamp-school-crayon-box.webp", "stamp-school-book.webp", "stamp-school-ruler.webp", "stamp-school-scissors.webp", "stamp-school-apple.webp", "stamp-school-school-bus.webp", "stamp-school-globe.webp", "stamp-school-lunchbox.webp", "stamp-school-paint-palette.webp", "stamp-school-alarm-clock.webp"]
+  }
+}

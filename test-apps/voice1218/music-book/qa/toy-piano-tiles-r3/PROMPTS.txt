@@ -1,0 +1,44 @@
+# Toy Piano batch-3 song tiles — prompts and provenance
+
+- Date: 2026-10-19
+- Tool: Codex built-in image generation (`image_gen`)
+- Use: Toy Piano song-selection tiles
+- Runtime encode: accepted full-resolution PNG resized to 640×640 with Lanczos and saved as lossy WebP, quality 88, method 6
+- Style references: `music-book/assets/songs/twinkle.webp`, `hickory-dickory-dock.webp`, `silent-night.webp`
+
+## Shared prompt
+
+Square Toy Piano song-selection tile for pre-readers, matching the supplied approved references: soft hand-painted children's storybook watercolor, warm translucent washes, fine watercolor-paper texture, rounded friendly forms, delicate edges, rich gentle color, polished classic picture-book finish. One immediately readable central scene, uncluttered, generous safe margins, no border. No text, letters, numbers, captions, logos, signatures, watermarks, music notation, staffs, clefs, or note symbols. Child-safe and gentle; nothing scary; no injury. Every visible human hand must have exactly five natural fingers.
+
+## Per-tile prompt and review
+
+- `in-the-bleak-midwinter` — Snowy quiet countryside at dusk with bare trees and a warmly glowing distant cottage. Attempt 1: **PASS**.
+- `the-holly-and-the-ivy` — Holly and ivy with red berries, lightly dusted with snow. Attempt 1: **PASS**.
+- `girls-and-boys-come-out-to-play` — Cheerful children coming out to play with hoop and ball on a village green. Attempt 1: **PASS**.
+- `little-boy-blue` — Blue-clad boy with toy horn on hay beside a friendly sheep. Attempt 1: **PASS**.
+- `what-are-little-boys-made-of` — Two curious children admiring a friendly frog and snail in a sunny garden. Attempt 1: **PASS**.
+- `i-love-little-pussy` — Child cuddling a soft kitten by a warm fireplace. Attempt 1: **PASS**.
+- `tom-tom-the-pipers-son` — Boy playing a wooden pipe in a flower field; no pig, theft, punishment, or distress. Attempt 1: **PASS**.
+- `curly-locks` — Cheerful golden-curled child with flower basket in a cottage garden. Attempt 1: **PASS**.
+- `simple-simon` — Simple Simon cheerfully meeting a friendly pieman at a village stall. Attempt 1: **PASS**.
+- `see-saw-margery-daw` — Two children safely balanced on a sturdy wooden seesaw. Attempt 1: **PASS**.
+- `little-tom-tucker` — Boy singing for his supper at a cozy table. Attempt 1: **PASS**.
+- `little-polly-flinders` — Girl safely warming her toes by fireplace cinders; no punishment. Attempt 1: **PASS**.
+- `there-was-a-crooked-man` — Funny crooked cottage with friendly cat and mouse. Attempt 1: **PASS**.
+- `aiken-drum` — Jolly food-shaped man on the moon. Attempt 1: **PASS**.
+- `le-bon-roi-dagobert` — Cheerful king with comic backwards red trousers. Attempt 1: **REJECT** — the king read clearly but the backwards-trousers joke did not. Attempt 2 emphasized front-facing rear pockets and back fastening: **PASS**.
+- `j-ai-du-bon-tabac` — Friendly old French gentleman offering a small closed tin; no smoking or tobacco depiction. Attempt 1: **PASS**.
+- `savez-vous-planter-les-choux` — Children planting cabbages in a sunny garden. Attempt 1: **PASS**.
+- `compere-guilleri` — Whimsical French gentleman and friendly bird on a village lane. Attempt 1: **PASS**.
+- `the-north-wind-doth-blow` — Healthy robin sheltering warmly in a barn while snow falls outside. Attempt 1: **PASS**.
+- `young-lambs-to-sell` — Shepherd child with three fluffy lambs in a spring meadow. Attempt 1: **PASS**.
+- `four-and-twenty-tailors` — Cheerful tailors measuring a friendly smiling snail. Attempt 1: **PASS**.
+- `ye-jolly-miller` — Jolly miller beside a sunny watermill and wheat field. Attempt 1: **PASS**.
+- `dance-a-baby-diddy` — Toddler dancing safely while a smiling parent claps. Attempt 1: **PASS**.
+- `a-little-cock-sparrow` — Sweet sparrow on a flowering branch. Attempt 1: **PASS**.
+- `there-came-to-my-window` — Child greeting a songbird at a cottage window. Attempt 1: **PASS**.
+- `lazy-sheep-pray-tell-me-why` — Sleepy healthy sheep resting with two lambs in a meadow. Attempt 1: **PASS**.
+- `a-frog-he-would-a-wooing-go` — Hatted frog walking with a flower gift; safe and never eaten. Attempt 1: **REJECT** — flower omitted. Attempt 2 made the carried pink flower the dominant cue: **PASS**.
+- `little-jumping-joan` — Cheerful girl safely jumping over a ribbon laid flat on a garden path. Attempt 1: **PASS**.
+
+Accepted full-resolution masters and both rejected attempts are preserved under the protected external source folder `music-book/raw-downloads/2026-10-19-toy-piano-tiles-r3/`. The contact sheet places three approved older references first, followed by all 28 accepted batch-3 tiles.

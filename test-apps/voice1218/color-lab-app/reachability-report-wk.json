@@ -1,0 +1,3532 @@
+{
+  "version": "rybwk-reachability-1.0.0",
+  "model": "ColorLabMixing R/Y/B model plus optional Oklab white tint and black shade",
+  "acceptance": {
+    "method": "Oklab neighbourhood",
+    "radius": 0.095,
+    "distinctRecipePerTarget": true,
+    "preference": "fewest drops, then closest match"
+  },
+  "preservedRYBTargets": [
+    {
+      "id": "target-copper",
+      "name": "copper",
+      "slug": "copper",
+      "family": "orange",
+      "swatchHex": "#B66325",
+      "centreOklab": [
+        0.5856852,
+        0.07768512,
+        0.10356243
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 3,
+        "yellow": 2,
+        "blue": 1
+      },
+      "provenResultHex": "#B36022",
+      "bestDistance": 0.010308,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "copper",
+        "surveyHex": "#B66325",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-leather",
+      "name": "leather",
+      "slug": "leather",
+      "family": "brown",
+      "swatchHex": "#AC7434",
+      "centreOklab": [
+        0.60503983,
+        0.04187017,
+        0.09768445
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 1,
+        "yellow": 2,
+        "blue": 1
+      },
+      "provenResultHex": "#A87724",
+      "bestDistance": 0.018923,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "leather",
+        "surveyHex": "#AC7434",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-umber",
+      "name": "umber",
+      "slug": "umber",
+      "family": "brown",
+      "swatchHex": "#B26400",
+      "centreOklab": [
+        0.58018231,
+        0.06537512,
+        0.11786066
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 2,
+        "yellow": 2,
+        "blue": 1
+      },
+      "provenResultHex": "#AD6928",
+      "bestDistance": 0.018939,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "umber",
+        "surveyHex": "#B26400",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-sienna",
+      "name": "sienna",
+      "slug": "sienna",
+      "family": "orange",
+      "swatchHex": "#A9561E",
+      "centreOklab": [
+        0.54479084,
+        0.08159002,
+        0.09793612
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 2,
+        "yellow": 1,
+        "blue": 1
+      },
+      "provenResultHex": "#A45733",
+      "bestDistance": 0.018973,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "sienna",
+        "surveyHex": "#A9561E",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-jade",
+      "name": "jade",
+      "slug": "jade",
+      "family": "green",
+      "swatchHex": "#1FA774",
+      "centreOklab": [
+        0.64703674,
+        -0.12812075,
+        0.04237785
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 0,
+        "yellow": 2,
+        "blue": 3
+      },
+      "provenResultHex": "#00A174",
+      "bestDistance": 0.023369,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "jade",
+        "surveyHex": "#1FA774",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-saffron",
+      "name": "saffron",
+      "slug": "saffron",
+      "family": "yellow",
+      "swatchHex": "#FEB209",
+      "centreOklab": [
+        0.81508443,
+        0.03639735,
+        0.16498171
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 1,
+        "yellow": 5,
+        "blue": 0
+      },
+      "provenResultHex": "#FFAB00",
+      "bestDistance": 0.023631,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "saffron",
+        "surveyHex": "#FEB209",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-blood-orange",
+      "name": "blood orange",
+      "slug": "blood-orange",
+      "family": "orange",
+      "swatchHex": "#FE4B03",
+      "centreOklab": [
+        0.66412682,
+        0.18007339,
+        0.13311954
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 4,
+        "yellow": 1,
+        "blue": 0
+      },
+      "provenResultHex": "#F94100",
+      "bestDistance": 0.026608,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "blood orange",
+        "surveyHex": "#FE4B03",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-slate-grey",
+      "name": "slate grey",
+      "slug": "slate-grey",
+      "family": "grey",
+      "swatchHex": "#59656D",
+      "centreOklab": [
+        0.49939705,
+        -0.01062156,
+        -0.01637375
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 1,
+        "yellow": 1,
+        "blue": 4
+      },
+      "provenResultHex": "#635C67",
+      "bestDistance": 0.027959,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "slate grey",
+        "surveyHex": "#59656D",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-orange-red",
+      "name": "orange red",
+      "slug": "orange-red",
+      "family": "orange",
+      "swatchHex": "#FD411E",
+      "centreOklab": [
+        0.65432204,
+        0.19253953,
+        0.12251989
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 5,
+        "yellow": 1,
+        "blue": 0
+      },
+      "provenResultHex": "#F83A00",
+      "bestDistance": 0.031868,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "orange red",
+        "surveyHex": "#FD411E",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-cerise",
+      "name": "cerise",
+      "slug": "cerise",
+      "family": "pink",
+      "swatchHex": "#DE0C62",
+      "centreOklab": [
+        0.58019728,
+        0.2266926,
+        0.02912296
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 5,
+        "yellow": 0,
+        "blue": 1
+      },
+      "provenResultHex": "#D61474",
+      "bestDistance": 0.031961,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "cerise",
+        "surveyHex": "#DE0C62",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-magenta",
+      "name": "magenta",
+      "slug": "magenta",
+      "family": "purple",
+      "swatchHex": "#C20078",
+      "centreOklab": [
+        0.53369336,
+        0.21883509,
+        -0.02743485
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 3,
+        "yellow": 0,
+        "blue": 1
+      },
+      "provenResultHex": "#CA2089",
+      "bestDistance": 0.033563,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "magenta",
+        "surveyHex": "#C20078",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-brick-orange",
+      "name": "brick orange",
+      "slug": "brick-orange",
+      "family": "orange",
+      "swatchHex": "#C14A09",
+      "centreOklab": [
+        0.56284898,
+        0.12290185,
+        0.11109799
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 4,
+        "yellow": 1,
+        "blue": 1
+      },
+      "provenResultHex": "#B44930",
+      "bestDistance": 0.034804,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "brick orange",
+        "surveyHex": "#C14A09",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-mocha",
+      "name": "mocha",
+      "slug": "mocha",
+      "family": "brown",
+      "swatchHex": "#9D7651",
+      "centreOklab": [
+        0.59565871,
+        0.03095088,
+        0.06418608
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 1,
+        "yellow": 2,
+        "blue": 2
+      },
+      "provenResultHex": "#8D6F3F",
+      "bestDistance": 0.03916,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "mocha",
+        "surveyHex": "#9D7651",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-viridian",
+      "name": "viridian",
+      "slug": "viridian",
+      "family": "green",
+      "swatchHex": "#1E9167",
+      "centreOklab": [
+        0.58476457,
+        -0.11272812,
+        0.03474104
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 0,
+        "yellow": 1,
+        "blue": 2
+      },
+      "provenResultHex": "#009982",
+      "bestDistance": 0.040414,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "viridian",
+        "surveyHex": "#1E9167",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-purple",
+      "name": "purple",
+      "slug": "purple",
+      "family": "purple",
+      "swatchHex": "#A12FB7",
+      "centreOklab": [
+        0.53542527,
+        0.16571108,
+        -0.1370692
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 2,
+        "yellow": 0,
+        "blue": 3
+      },
+      "provenResultHex": "#9031C7",
+      "bestDistance": 0.043181,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "purple",
+        "surveyHex": "#7E1E9C",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-fern",
+      "name": "fern",
+      "slug": "fern",
+      "family": "green",
+      "swatchHex": "#63A950",
+      "centreOklab": [
+        0.66775825,
+        -0.1079191,
+        0.09280639
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 0,
+        "yellow": 3,
+        "blue": 2
+      },
+      "provenResultHex": "#63B743",
+      "bestDistance": 0.044293,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "fern",
+        "surveyHex": "#63A950",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-pea-green",
+      "name": "pea green",
+      "slug": "pea-green",
+      "family": "green",
+      "swatchHex": "#8EAB12",
+      "centreOklab": [
+        0.69461702,
+        -0.0844768,
+        0.13933406
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 0,
+        "yellow": 2,
+        "blue": 1
+      },
+      "provenResultHex": "#7ABC2A",
+      "bestDistance": 0.048569,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "pea green",
+        "surveyHex": "#8EAB12",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-light-orange",
+      "name": "light orange",
+      "slug": "light-orange",
+      "family": "orange",
+      "swatchHex": "#FDAA48",
+      "centreOklab": [
+        0.80241577,
+        0.05746386,
+        0.1356063
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 1,
+        "yellow": 4,
+        "blue": 0
+      },
+      "provenResultHex": "#FFA600",
+      "bestDistance": 0.050037,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "light orange",
+        "surveyHex": "#FDAA48",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-pale-orange",
+      "name": "pale orange",
+      "slug": "pale-orange",
+      "family": "orange",
+      "swatchHex": "#FFA756",
+      "centreOklab": [
+        0.80078645,
+        0.06850766,
+        0.12378588
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 1,
+        "yellow": 3,
+        "blue": 0
+      },
+      "provenResultHex": "#FF9E00",
+      "bestDistance": 0.063028,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "pale orange",
+        "surveyHex": "#FFA756",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-pastel-orange",
+      "name": "pastel orange",
+      "slug": "pastel-orange",
+      "family": "orange",
+      "swatchHex": "#FF964F",
+      "centreOklab": [
+        0.77105592,
+        0.09274957,
+        0.12072088
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 1,
+        "yellow": 2,
+        "blue": 0
+      },
+      "provenResultHex": "#FF9100",
+      "bestDistance": 0.06314,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "pastel orange",
+        "surveyHex": "#FF964F",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-camel",
+      "name": "camel",
+      "slug": "camel",
+      "family": "brown",
+      "swatchHex": "#C69F59",
+      "centreOklab": [
+        0.72355325,
+        0.01605099,
+        0.09855261
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 1,
+        "yellow": 4,
+        "blue": 1
+      },
+      "provenResultHex": "#BC8E00",
+      "bestDistance": 0.067863,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "camel",
+        "surveyHex": "#C69F59",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-auburn",
+      "name": "auburn",
+      "slug": "auburn",
+      "family": "brown",
+      "swatchHex": "#9A3001",
+      "centreOklab": [
+        0.46406706,
+        0.116233,
+        0.09313851
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 3,
+        "yellow": 1,
+        "blue": 2
+      },
+      "provenResultHex": "#975044",
+      "bestDistance": 0.073576,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "auburn",
+        "surveyHex": "#9A3001",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    },
+    {
+      "id": "target-water-blue",
+      "name": "water blue",
+      "slug": "water-blue",
+      "family": "blue",
+      "swatchHex": "#0E87CC",
+      "centreOklab": [
+        0.59853758,
+        -0.06435015,
+        -0.12502572
+      ],
+      "toleranceOklab": 0.095,
+      "provenRecipe": {
+        "red": 0,
+        "yellow": 1,
+        "blue": 5
+      },
+      "provenResultHex": "#0080A4",
+      "bestDistance": 0.0852,
+      "source": {
+        "dataset": "xkcd-rgb.txt",
+        "url": "https://xkcd.com/color/rgb.txt",
+        "licence": "CC0",
+        "surveyName": "water blue",
+        "surveyHex": "#0E87CC",
+        "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+      }
+    }
+  ],
+  "sixDrops": {
+    "maxDrops": 6,
+    "recipesTested": 461,
+    "modifierRecipesTested": 378,
+    "selected": [
+      {
+        "id": "target-black",
+        "name": "black",
+        "slug": "black",
+        "family": "black",
+        "swatchHex": "#212121",
+        "centreOklab": [
+          0.2477587084976901,
+          2.0056872829243844e-11,
+          9.234935260948873e-9
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 0,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#222222",
+        "bestDistance": 0.005807
+      },
+      {
+        "id": "target-grey",
+        "name": "Grey",
+        "slug": "grey",
+        "family": "grey",
+        "swatchHex": "#878686",
+        "centreOklab": [
+          0.6209161320739387,
+          0.0011423749054391141,
+          0.0003534277080815551
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 0,
+          "white": 1,
+          "black": 1
+        },
+        "provenResultHex": "#838383",
+        "bestDistance": 0.012069
+      },
+      {
+        "id": "target-peachy-pink",
+        "name": "peachy pink",
+        "slug": "peachy-pink",
+        "family": "pink",
+        "swatchHex": "#FF9A8A",
+        "centreOklab": [
+          0.78678263,
+          0.10774245,
+          0.06160802
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 0,
+          "blue": 0,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#FF9486",
+        "bestDistance": 0.013072,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "peachy pink",
+          "surveyHex": "#FF9A8A",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-mustard-yellow",
+        "name": "mustard yellow",
+        "slug": "mustard-yellow",
+        "family": "yellow",
+        "swatchHex": "#B38F00",
+        "centreOklab": [
+          0.6646335610448565,
+          -0.0018172232573280545,
+          0.13584207757834077
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 2,
+          "blue": 0,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#AC8B25",
+        "bestDistance": 0.020608
+      },
+      {
+        "id": "target-butter-yellow",
+        "name": "butter yellow",
+        "slug": "butter-yellow",
+        "family": "yellow",
+        "swatchHex": "#F8DC82",
+        "centreOklab": [
+          0.8988683167835566,
+          -0.005266679492374415,
+          0.11413905953819825
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 0,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#F9DE96",
+        "bestDistance": 0.020826
+      },
+      {
+        "id": "target-mahogany-brown",
+        "name": "mahogany brown",
+        "slug": "mahogany-brown",
+        "family": "brown",
+        "swatchHex": "#8C1C00",
+        "centreOklab": [
+          0.4175104979794316,
+          0.12546557643460476,
+          0.08394527809262853
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 0,
+          "blue": 0,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#882620",
+        "bestDistance": 0.022843
+      },
+      {
+        "id": "target-orchid",
+        "name": "orchid",
+        "slug": "orchid",
+        "family": "purple",
+        "swatchHex": "#C875C4",
+        "centreOklab": [
+          0.679758,
+          0.12382102,
+          -0.07509989
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 0,
+          "blue": 1,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#C175D2",
+        "bestDistance": 0.023768,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "orchid",
+          "surveyHex": "#C875C4",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-cool-grey",
+        "name": "cool grey",
+        "slug": "cool-grey",
+        "family": "grey",
+        "swatchHex": "#95A3A6",
+        "centreOklab": [
+          0.70533655,
+          -0.01397268,
+          -0.00873704
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 0,
+          "white": 2,
+          "black": 1
+        },
+        "provenResultHex": "#A7A7A7",
+        "bestDistance": 0.027501,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "cool grey",
+          "surveyHex": "#95A3A6",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-white",
+        "name": "white",
+        "slug": "white",
+        "family": "white",
+        "swatchHex": "#EAEAE9",
+        "centreOklab": [
+          0.9367670322331934,
+          -0.0003776575292584461,
+          0.0012811117469562205
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 0,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#F3F3F3",
+        "bestDistance": 0.027512
+      },
+      {
+        "id": "target-rust-orange",
+        "name": "rust orange",
+        "slug": "rust-orange",
+        "family": "orange",
+        "swatchHex": "#C45508",
+        "centreOklab": [
+          0.58268564,
+          0.11034006,
+          0.11574239
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 1,
+          "blue": 0,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#B65800",
+        "bestDistance": 0.032505,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "rust orange",
+          "surveyHex": "#C45508",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-spruce",
+        "name": "spruce",
+        "slug": "spruce",
+        "family": "green",
+        "swatchHex": "#0A5F38",
+        "centreOklab": [
+          0.42878412,
+          -0.09070947,
+          0.03957332
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 1,
+          "white": 0,
+          "black": 2
+        },
+        "provenResultHex": "#2F653D",
+        "bestDistance": 0.033427,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "spruce",
+          "surveyHex": "#0A5F38",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-coral-pink",
+        "name": "coral pink",
+        "slug": "coral-pink",
+        "family": "pink",
+        "swatchHex": "#FF6163",
+        "centreOklab": [
+          0.69789522,
+          0.1776935,
+          0.07481615
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 2,
+          "yellow": 0,
+          "blue": 0,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#FC7365",
+        "bestDistance": 0.034558,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "coral pink",
+          "surveyHex": "#FF6163",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-pale-periwinkle",
+        "name": "pale periwinkle",
+        "slug": "pale-periwinkle",
+        "family": "purple",
+        "swatchHex": "#B2C2EE",
+        "centreOklab": [
+          0.8167865691701202,
+          -0.0007906435063032569,
+          -0.06467087559978846
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 1,
+          "white": 2,
+          "black": 0
+        },
+        "provenResultHex": "#9EBEFD",
+        "bestDistance": 0.035893
+      },
+      {
+        "id": "target-khaki",
+        "name": "khaki",
+        "slug": "khaki",
+        "family": "brown",
+        "swatchHex": "#AAA662",
+        "centreOklab": [
+          0.71295396,
+          -0.02397916,
+          0.08636581
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 0,
+          "white": 1,
+          "black": 1
+        },
+        "provenResultHex": "#AB9A69",
+        "bestDistance": 0.038313,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "khaki",
+          "surveyHex": "#AAA662",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-french-blue",
+        "name": "french blue",
+        "slug": "french-blue",
+        "family": "blue",
+        "swatchHex": "#436BAD",
+        "centreOklab": [
+          0.53004747,
+          -0.01990428,
+          -0.11203829
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 1,
+          "white": 1,
+          "black": 1
+        },
+        "provenResultHex": "#5875AF",
+        "bestDistance": 0.039661,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "french blue",
+          "surveyHex": "#436BAD",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-caramel-brown",
+        "name": "caramel brown",
+        "slug": "caramel-brown",
+        "family": "brown",
+        "swatchHex": "#9B6400",
+        "centreOklab": [
+          0.5495529172568865,
+          0.036479411479797774,
+          0.11191411551206099
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 0,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#886F26",
+        "bestDistance": 0.040123
+      },
+      {
+        "id": "target-scarlet",
+        "name": "scarlet",
+        "slug": "scarlet",
+        "family": "red",
+        "swatchHex": "#BE0119",
+        "centreOklab": [
+          0.50482733,
+          0.18405279,
+          0.08972462
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 2,
+          "yellow": 0,
+          "blue": 0,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#A8241E",
+        "bestDistance": 0.043646,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "scarlet",
+          "surveyHex": "#BE0119",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-lichen",
+        "name": "lichen",
+        "slug": "lichen",
+        "family": "green",
+        "swatchHex": "#8FB67B",
+        "centreOklab": [
+          0.73271963,
+          -0.06568752,
+          0.06484643
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 1,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#7DC68D",
+        "bestDistance": 0.044223,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "lichen",
+          "surveyHex": "#8FB67B",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-charcoal-grey",
+        "name": "charcoal grey",
+        "slug": "charcoal-grey",
+        "family": "grey",
+        "swatchHex": "#545454",
+        "centreOklab": [
+          0.44589783725460386,
+          3.609670895521333e-11,
+          1.6620354870156007e-8
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 0,
+          "white": 1,
+          "black": 2
+        },
+        "provenResultHex": "#606060",
+        "bestDistance": 0.044562
+      },
+      {
+        "id": "target-silver",
+        "name": "silver",
+        "slug": "silver",
+        "family": "grey",
+        "swatchHex": "#C5C9C7",
+        "centreOklab": [
+          0.83218443,
+          -0.00500394,
+          0.00134272
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 0,
+          "white": 3,
+          "black": 1
+        },
+        "provenResultHex": "#B9B9B9",
+        "bestDistance": 0.045901,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "silver",
+          "surveyHex": "#C5C9C7",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-prussian-blue",
+        "name": "prussian blue",
+        "slug": "prussian-blue",
+        "family": "blue",
+        "swatchHex": "#004577",
+        "centreOklab": [
+          0.38197534,
+          -0.03814933,
+          -0.09681342
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 1,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#163884",
+        "bestDistance": 0.046305,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "prussian blue",
+          "surveyHex": "#004577",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-cocoa-brown",
+        "name": "cocoa brown",
+        "slug": "cocoa-brown",
+        "family": "brown",
+        "swatchHex": "#654F43",
+        "centreOklab": [
+          0.4469352751701218,
+          0.0226900176056761,
+          0.027092984857401636
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 0,
+          "white": 0,
+          "black": 2
+        },
+        "provenResultHex": "#655425",
+        "bestDistance": 0.047522
+      },
+      {
+        "id": "target-coral-orange",
+        "name": "coral orange",
+        "slug": "coral-orange",
+        "family": "orange",
+        "swatchHex": "#CC6B4F",
+        "centreOklab": [
+          0.6342952029477691,
+          0.10379866194739285,
+          0.07809861291227588
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 0,
+          "blue": 0,
+          "white": 1,
+          "black": 1
+        },
+        "provenResultHex": "#B46A61",
+        "bestDistance": 0.048734
+      },
+      {
+        "id": "target-mulberry-pink",
+        "name": "mulberry pink",
+        "slug": "mulberry-pink",
+        "family": "pink",
+        "swatchHex": "#A54C8E",
+        "centreOklab": [
+          0.5511959994746116,
+          0.1323387360144892,
+          -0.052619804584262575
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 0,
+          "blue": 1,
+          "white": 1,
+          "black": 1
+        },
+        "provenResultHex": "#985EA4",
+        "bestDistance": 0.050458
+      },
+      {
+        "id": "target-yellowish-orange",
+        "name": "yellowish orange",
+        "slug": "yellowish-orange",
+        "family": "orange",
+        "swatchHex": "#FFAB0F",
+        "centreOklab": [
+          0.80360111,
+          0.04844081,
+          0.16154658
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 1,
+          "blue": 0,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#FFA254",
+        "bestDistance": 0.051079,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "yellowish orange",
+          "surveyHex": "#FFAB0F",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-chartreuse-green",
+        "name": "chartreuse green",
+        "slug": "chartreuse-green",
+        "family": "green",
+        "swatchHex": "#A2C900",
+        "centreOklab": [
+          0.7791946604485707,
+          -0.10248507921617428,
+          0.160313482564927
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 2,
+          "blue": 1,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#96CC65",
+        "bestDistance": 0.052324
+      },
+      {
+        "id": "target-dark-chocolate",
+        "name": "dark chocolate",
+        "slug": "dark-chocolate",
+        "family": "brown",
+        "swatchHex": "#552505",
+        "centreOklab": [
+          0.3271766518308308,
+          0.05409340626381169,
+          0.06212958571110336
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 0,
+          "blue": 0,
+          "white": 0,
+          "black": 2
+        },
+        "provenResultHex": "#682720",
+        "bestDistance": 0.052807
+      },
+      {
+        "id": "target-sky-blue",
+        "name": "sky blue",
+        "slug": "sky-blue",
+        "family": "blue",
+        "swatchHex": "#43A4EC",
+        "centreOklab": [
+          0.6935078592418438,
+          -0.06006334026354854,
+          -0.1254195606217151
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 1,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#78A3F9",
+        "bestDistance": 0.053123
+      },
+      {
+        "id": "target-orange",
+        "name": "orange",
+        "slug": "orange",
+        "family": "orange",
+        "swatchHex": "#FF7700",
+        "centreOklab": [
+          0.72121005,
+          0.11807272,
+          0.17509943
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 2,
+          "yellow": 1,
+          "blue": 0,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#FF853C",
+        "bestDistance": 0.054219,
+        "source": {
+          "dataset": "Color Lab teaching anchors",
+          "note": "Plain child-facing word fixed to the audited equal-parts mixing-model result."
+        }
+      },
+      {
+        "id": "target-dark-purple",
+        "name": "dark purple",
+        "slug": "dark-purple",
+        "family": "purple",
+        "swatchHex": "#52365A",
+        "centreOklab": [
+          0.3804541672622534,
+          0.051790272781850416,
+          -0.04574194865015668
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 0,
+          "blue": 1,
+          "white": 0,
+          "black": 2
+        },
+        "provenResultHex": "#622B6E",
+        "bestDistance": 0.054636
+      },
+      {
+        "id": "target-emerald-green",
+        "name": "emerald green",
+        "slug": "emerald-green",
+        "family": "green",
+        "swatchHex": "#008B6D",
+        "centreOklab": [
+          0.5666237430783976,
+          -0.10995621311566645,
+          0.018198926953619132
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 1,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#337C47",
+        "bestDistance": 0.056036
+      },
+      {
+        "id": "target-powder-pink",
+        "name": "powder pink",
+        "slug": "powder-pink",
+        "family": "pink",
+        "swatchHex": "#FFB2D0",
+        "centreOklab": [
+          0.84478738,
+          0.09622422,
+          -0.00961641
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 0,
+          "blue": 0,
+          "white": 2,
+          "black": 0
+        },
+        "provenResultHex": "#FFB3A8",
+        "bestDistance": 0.056307,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "powder pink",
+          "surveyHex": "#FFB2D0",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-emerald",
+        "name": "emerald",
+        "slug": "emerald",
+        "family": "green",
+        "swatchHex": "#01A049",
+        "centreOklab": [
+          0.61691971,
+          -0.14692803,
+          0.08482015
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 2,
+          "blue": 1,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#61932A",
+        "bestDistance": 0.056576,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "emerald",
+          "surveyHex": "#01A049",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-golden-yellow",
+        "name": "golden yellow",
+        "slug": "golden-yellow",
+        "family": "yellow",
+        "swatchHex": "#D4AF2E",
+        "centreOklab": [
+          0.7659541926142736,
+          -0.004514916966919746,
+          0.14352715149195538
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 2,
+          "blue": 0,
+          "white": 1,
+          "black": 1
+        },
+        "provenResultHex": "#BFA55E",
+        "bestDistance": 0.06078
+      },
+      {
+        "id": "target-grape-purple",
+        "name": "grape purple",
+        "slug": "grape-purple",
+        "family": "purple",
+        "swatchHex": "#614296",
+        "centreOklab": [
+          0.4556383207968864,
+          0.06235767341155668,
+          -0.11755756017793828
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 0,
+          "blue": 1,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#772D86",
+        "bestDistance": 0.061333
+      },
+      {
+        "id": "target-goldenrod",
+        "name": "goldenrod",
+        "slug": "goldenrod",
+        "family": "yellow",
+        "swatchHex": "#FAC205",
+        "centreOklab": [
+          0.84086191,
+          0.00775961,
+          0.17113218
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 2,
+          "blue": 0,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#F9D777",
+        "bestDistance": 0.068919,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "goldenrod",
+          "surveyHex": "#FAC205",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-cerulean",
+        "name": "cerulean",
+        "slug": "cerulean",
+        "family": "blue",
+        "swatchHex": "#0485D1",
+        "centreOklab": [
+          0.59598389,
+          -0.06289735,
+          -0.13527234
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 2,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#5486F2",
+        "bestDistance": 0.070379,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "cerulean",
+          "surveyHex": "#0485D1",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-fuchsia",
+        "name": "fuchsia",
+        "slug": "fuchsia",
+        "family": "pink",
+        "swatchHex": "#B20096",
+        "centreOklab": [
+          0.5194252128414223,
+          0.21083210876812913,
+          -0.08781858357835509
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 2,
+          "yellow": 0,
+          "blue": 1,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#96297B",
+        "bestDistance": 0.071839
+      },
+      {
+        "id": "target-green",
+        "name": "green",
+        "slug": "green",
+        "family": "green",
+        "swatchHex": "#3AAD5E",
+        "centreOklab": [
+          0.66320818,
+          -0.13353322,
+          0.0764507
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 1,
+          "white": 1,
+          "black": 1
+        },
+        "provenResultHex": "#639A6F",
+        "bestDistance": 0.072025,
+        "source": {
+          "dataset": "Color Lab teaching anchors",
+          "note": "Plain child-facing word fixed to the audited equal-parts mixing-model result."
+        }
+      },
+      {
+        "id": "target-cherry-red",
+        "name": "cherry red",
+        "slug": "cherry-red",
+        "family": "red",
+        "swatchHex": "#F7022A",
+        "centreOklab": [
+          0.61532674,
+          0.2255831,
+          0.10518671
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 4,
+          "yellow": 0,
+          "blue": 0,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#F6574A",
+        "bestDistance": 0.074809,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "cherry red",
+          "surveyHex": "#F7022A",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-blue",
+        "name": "blue",
+        "slug": "blue",
+        "family": "blue",
+        "swatchHex": "#0946DF",
+        "centreOklab": [
+          0.4774234,
+          -0.02689485,
+          -0.23571793
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 3,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#113FB1",
+        "bestDistance": 0.07495,
+        "source": {
+          "dataset": "Color Lab teaching anchors",
+          "note": "Plain child-facing word fixed to the audited equal-parts mixing-model result."
+        }
+      },
+      {
+        "id": "target-bottle-green",
+        "name": "bottle green",
+        "slug": "bottle-green",
+        "family": "green",
+        "swatchHex": "#044A05",
+        "centreOklab": [
+          0.35567929,
+          -0.09269182,
+          0.07041188
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 1,
+          "white": 0,
+          "black": 3
+        },
+        "provenResultHex": "#2C5737",
+        "bestDistance": 0.076643,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "bottle green",
+          "surveyHex": "#044A05",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-cyan-blue",
+        "name": "cyan blue",
+        "slug": "cyan-blue",
+        "family": "blue",
+        "swatchHex": "#00B8D5",
+        "centreOklab": [
+          0.7198020798020227,
+          -0.10467332739299579,
+          -0.07142116274447541
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 2,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#44B19D",
+        "bestDistance": 0.078685
+      },
+      {
+        "id": "target-shamrock-green",
+        "name": "shamrock green",
+        "slug": "shamrock-green",
+        "family": "green",
+        "swatchHex": "#02C14D",
+        "centreOklab": [
+          0.70725199,
+          -0.17364181,
+          0.10908793
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 2,
+          "blue": 2,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#64BC7A",
+        "bestDistance": 0.078884,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "shamrock green",
+          "surveyHex": "#02C14D",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-burgundy",
+        "name": "burgundy",
+        "slug": "burgundy",
+        "family": "red",
+        "swatchHex": "#500022",
+        "centreOklab": [
+          0.2777676503037769,
+          0.11152554706124768,
+          0.007627578145891295
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 0,
+          "blue": 0,
+          "white": 0,
+          "black": 3
+        },
+        "provenResultHex": "#582620",
+        "bestDistance": 0.080516
+      },
+      {
+        "id": "target-lime-green",
+        "name": "lime green",
+        "slug": "lime-green",
+        "family": "green",
+        "swatchHex": "#00C940",
+        "centreOklab": [
+          0.7272056931994604,
+          -0.18475356540713334,
+          0.12545749915466836
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 3,
+          "blue": 2,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#7AC262",
+        "bestDistance": 0.080661
+      },
+      {
+        "id": "target-gold",
+        "name": "gold",
+        "slug": "gold",
+        "family": "yellow",
+        "swatchHex": "#DBB40C",
+        "centreOklab": [
+          0.78185612,
+          -0.00801114,
+          0.15813382
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 2,
+          "blue": 0,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#FFAB40",
+        "bestDistance": 0.081107,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "gold",
+          "surveyHex": "#DBB40C",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-ultramarine",
+        "name": "ultramarine",
+        "slug": "ultramarine",
+        "family": "blue",
+        "swatchHex": "#2000B1",
+        "centreOklab": [
+          0.35459383,
+          0.00251365,
+          -0.23111263
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 2,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#133DA2",
+        "bestDistance": 0.081561,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "ultramarine",
+          "surveyHex": "#2000B1",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-robin-s-egg-blue",
+        "name": "robin's egg blue",
+        "slug": "robin-s-egg-blue",
+        "family": "blue",
+        "swatchHex": "#98EFF9",
+        "centreOklab": [
+          0.90049579,
+          -0.07687749,
+          -0.03593887
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 1,
+          "white": 4,
+          "black": 0
+        },
+        "provenResultHex": "#BED4FE",
+        "bestDistance": 0.081965,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "robin's egg blue",
+          "surveyHex": "#98EFF9",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-deep-violet",
+        "name": "deep violet",
+        "slug": "deep-violet",
+        "family": "purple",
+        "swatchHex": "#490648",
+        "centreOklab": [
+          0.28862628,
+          0.10560749,
+          -0.06370275
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 1,
+          "yellow": 0,
+          "blue": 1,
+          "white": 0,
+          "black": 3
+        },
+        "provenResultHex": "#562A5F",
+        "bestDistance": 0.082392,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "deep violet",
+          "surveyHex": "#490648",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-pine-green",
+        "name": "pine green",
+        "slug": "pine-green",
+        "family": "green",
+        "swatchHex": "#064A37",
+        "centreOklab": [
+          0.3647101835741635,
+          -0.06941847732334286,
+          0.014847056696633887
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 0,
+          "white": 0,
+          "black": 3
+        },
+        "provenResultHex": "#544724",
+        "bestDistance": 0.088173
+      },
+      {
+        "id": "target-celadon",
+        "name": "celadon",
+        "slug": "celadon",
+        "family": "green",
+        "swatchHex": "#BEFDB7",
+        "centreOklab": [
+          0.93427426,
+          -0.08892134,
+          0.0691448
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 0,
+          "white": 2,
+          "black": 0
+        },
+        "provenResultHex": "#F8E5B3",
+        "bestDistance": 0.089254,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "celadon",
+          "surveyHex": "#BEFDB7",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-aubergine-purple",
+        "name": "aubergine purple",
+        "slug": "aubergine-purple",
+        "family": "purple",
+        "swatchHex": "#350C59",
+        "centreOklab": [
+          0.27529417936411454,
+          0.06792770958171954,
+          -0.10620969113101858
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 0,
+          "blue": 1,
+          "white": 0,
+          "black": 3
+        },
+        "provenResultHex": "#1B2E56",
+        "bestDistance": 0.089264
+      },
+      {
+        "id": "target-mint",
+        "name": "mint",
+        "slug": "mint",
+        "family": "green",
+        "swatchHex": "#9FFEB0",
+        "centreOklab": [
+          0.91828735,
+          -0.11945238,
+          0.07234017
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 2,
+          "blue": 1,
+          "white": 3,
+          "black": 0
+        },
+        "provenResultHex": "#B3DB93",
+        "bestDistance": 0.089274,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "mint",
+          "surveyHex": "#9FFEB0",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-fire-engine-red",
+        "name": "fire engine red",
+        "slug": "fire-engine-red",
+        "family": "red",
+        "swatchHex": "#FE0002",
+        "centreOklab": [
+          0.62613747,
+          0.22437315,
+          0.12499835
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 3,
+          "yellow": 0,
+          "blue": 0,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#F86254",
+        "bestDistance": 0.092403,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "fire engine red",
+          "surveyHex": "#FE0002",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-red",
+        "name": "red",
+        "slug": "red",
+        "family": "red",
+        "swatchHex": "#EA1317",
+        "centreOklab": [
+          0.59342714,
+          0.20831702,
+          0.11157953
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 2,
+          "yellow": 1,
+          "blue": 0,
+          "white": 0,
+          "black": 1
+        },
+        "provenResultHex": "#C74C00",
+        "bestDistance": 0.092422,
+        "source": {
+          "dataset": "Color Lab teaching anchors",
+          "note": "Plain child-facing word fixed to the audited equal-parts mixing-model result."
+        }
+      },
+      {
+        "id": "target-hunter-green",
+        "name": "hunter green",
+        "slug": "hunter-green",
+        "family": "green",
+        "swatchHex": "#0B4008",
+        "centreOklab": [
+          0.32535647,
+          -0.07903779,
+          0.06120208
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 0,
+          "yellow": 1,
+          "blue": 0,
+          "white": 0,
+          "black": 4
+        },
+        "provenResultHex": "#4A3F24",
+        "bestDistance": 0.093473,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "hunter green",
+          "surveyHex": "#0B4008",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      },
+      {
+        "id": "target-deep-berry-pink",
+        "name": "deep berry pink",
+        "slug": "deep-berry-pink",
+        "family": "pink",
+        "swatchHex": "#BA3E70",
+        "centreOklab": [
+          0.5535655791029678,
+          0.16503645522736904,
+          -0.002290072762180795
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 2,
+          "yellow": 0,
+          "blue": 0,
+          "white": 1,
+          "black": 1
+        },
+        "provenResultHex": "#C45D52",
+        "bestDistance": 0.093636
+      },
+      {
+        "id": "target-heliotrope",
+        "name": "heliotrope",
+        "slug": "heliotrope",
+        "family": "purple",
+        "swatchHex": "#D94FF5",
+        "centreOklab": [
+          0.6784931,
+          0.19558856,
+          -0.16184533
+        ],
+        "toleranceOklab": 0.095,
+        "provenRecipe": {
+          "red": 2,
+          "yellow": 0,
+          "blue": 2,
+          "white": 1,
+          "black": 0
+        },
+        "provenResultHex": "#B55CC8",
+        "bestDistance": 0.094206,
+        "source": {
+          "dataset": "xkcd-rgb.txt",
+          "url": "https://xkcd.com/color/rgb.txt",
+          "licence": "CC0",
+          "surveyName": "heliotrope",
+          "surveyHex": "#D94FF5",
+          "uwSelectionNote": "Curated for common-name agreement; UW c3 saliency method used as selection guidance, not as imported data."
+        }
+      }
+    ],
+    "unreachable": [
+      {
+        "name": "bright red",
+        "slug": "bright-red",
+        "family": "red",
+        "bestDistance": 0.055029,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "apple red",
+        "slug": "apple-red",
+        "family": "red",
+        "bestDistance": 0.078606,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "crimson",
+        "slug": "crimson",
+        "family": "red",
+        "bestDistance": 0.040067,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "brick red",
+        "slug": "brick-red",
+        "family": "red",
+        "bestDistance": 0.068705,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "maroon",
+        "slug": "maroon",
+        "family": "red",
+        "bestDistance": 0.049677,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "blood red",
+        "slug": "blood-red",
+        "family": "red",
+        "bestDistance": 0.041309,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "rose red",
+        "slug": "rose-red",
+        "family": "red",
+        "bestDistance": 0.059751,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "wine red",
+        "slug": "wine-red",
+        "family": "red",
+        "bestDistance": 0.060358,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "light red",
+        "slug": "light-red",
+        "family": "red",
+        "bestDistance": 0.072098,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "deep red",
+        "slug": "deep-red",
+        "family": "red",
+        "bestDistance": 0.043174,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "rusty red",
+        "slug": "rusty-red",
+        "family": "red",
+        "bestDistance": 0.086885,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "lipstick red",
+        "slug": "lipstick-red",
+        "family": "red",
+        "bestDistance": 0.053157,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "carmine",
+        "slug": "carmine",
+        "family": "red",
+        "bestDistance": 0.046597,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "raspberry",
+        "slug": "raspberry",
+        "family": "red",
+        "bestDistance": 0.067075,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "tomato orange",
+        "slug": "tomato-orange",
+        "family": "orange",
+        "bestDistance": 0.087083,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "vermilion",
+        "slug": "vermilion",
+        "family": "orange",
+        "bestDistance": 0.079254,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "chilli orange",
+        "slug": "chilli-orange",
+        "family": "orange",
+        "bestDistance": 0.087698,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "terracotta",
+        "slug": "terracotta",
+        "family": "orange",
+        "bestDistance": 0.080886,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "apricot",
+        "slug": "apricot",
+        "family": "orange",
+        "bestDistance": 0.08387,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "tangerine",
+        "slug": "tangerine",
+        "family": "orange",
+        "bestDistance": 0.081961,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "burnt orange",
+        "slug": "burnt-orange",
+        "family": "orange",
+        "bestDistance": 0.093665,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "peach orange",
+        "slug": "peach-orange",
+        "family": "orange",
+        "bestDistance": 0.088776,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "mango orange",
+        "slug": "mango-orange",
+        "family": "orange",
+        "bestDistance": 0.089215,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "pumpkin orange",
+        "slug": "pumpkin-orange",
+        "family": "orange",
+        "bestDistance": 0.076118,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "amber",
+        "slug": "amber",
+        "family": "orange",
+        "bestDistance": 0.061779,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "golden peach",
+        "slug": "golden-peach",
+        "family": "orange",
+        "bestDistance": 0.04524,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "marigold orange",
+        "slug": "marigold-orange",
+        "family": "orange",
+        "bestDistance": 0.059133,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "dark amber",
+        "slug": "dark-amber",
+        "family": "orange",
+        "bestDistance": 0.047769,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "melon orange",
+        "slug": "melon-orange",
+        "family": "orange",
+        "bestDistance": 0.032701,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "grapefruit",
+        "slug": "grapefruit",
+        "family": "orange",
+        "bestDistance": 0.046643,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "deep orange",
+        "slug": "deep-orange",
+        "family": "orange",
+        "bestDistance": 0.075734,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "lemon yellow",
+        "slug": "lemon-yellow",
+        "family": "yellow",
+        "bestDistance": 0.084046,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "sunshine yellow",
+        "slug": "sunshine-yellow",
+        "family": "yellow",
+        "bestDistance": 0.050711,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "honey yellow",
+        "slug": "honey-yellow",
+        "family": "yellow",
+        "bestDistance": 0.086194,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "ochre yellow",
+        "slug": "ochre-yellow",
+        "family": "yellow",
+        "bestDistance": 0.021401,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "cream yellow",
+        "slug": "cream-yellow",
+        "family": "yellow",
+        "bestDistance": 0.090007,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "lime yellow",
+        "slug": "lime-yellow",
+        "family": "yellow",
+        "bestDistance": 0.078255,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "chartreuse yellow",
+        "slug": "chartreuse-yellow",
+        "family": "yellow",
+        "bestDistance": 0.076795,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "canary yellow",
+        "slug": "canary-yellow",
+        "family": "yellow",
+        "bestDistance": 0.041921,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "straw yellow",
+        "slug": "straw-yellow",
+        "family": "yellow",
+        "bestDistance": 0.025476,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "maize",
+        "slug": "maize",
+        "family": "yellow",
+        "bestDistance": 0.064463,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "sunflower yellow",
+        "slug": "sunflower-yellow",
+        "family": "yellow",
+        "bestDistance": 0.090381,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "pale yellow",
+        "slug": "pale-yellow",
+        "family": "yellow",
+        "bestDistance": 0.093428,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "light yellow",
+        "slug": "light-yellow",
+        "family": "yellow",
+        "bestDistance": null,
+        "reason": "outside acceptance range"
+      },
+      {
+        "name": "bright yellow",
+        "slug": "bright-yellow",
+        "family": "yellow",
+        "bestDistance": null,
+        "reason": "outside acceptance range"
+      },
+      {
+        "name": "dark yellow",
+        "slug": "dark-yellow",
+        "family": "yellow",
+        "bestDistance": 0.082803,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "dandelion",
+        "slug": "dandelion",
+        "family": "yellow",
+        "bestDistance": 0.092968,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "banana yellow",
+        "slug": "banana-yellow",
+        "family": "yellow",
+        "bestDistance": null,
+        "reason": "outside acceptance range"
+      },
+      {
+        "name": "sand yellow",
+        "slug": "sand-yellow",
+        "family": "yellow",
+        "bestDistance": 0.050971,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "yellow",
+        "slug": "yellow",
+        "family": "yellow",
+        "bestDistance": 0.093088,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "spring green",
+        "slug": "spring-green",
+        "family": "green",
+        "bestDistance": 0.086559,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "grass green",
+        "slug": "grass-green",
+        "family": "green",
+        "bestDistance": 0.08151,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "moss green",
+        "slug": "moss-green",
+        "family": "green",
+        "bestDistance": 0.068376,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "pistachio green",
+        "slug": "pistachio-green",
+        "family": "green",
+        "bestDistance": 0.05642,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "avocado green",
+        "slug": "avocado-green",
+        "family": "green",
+        "bestDistance": 0.057445,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "olive green",
+        "slug": "olive-green",
+        "family": "green",
+        "bestDistance": 0.076179,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "mint green",
+        "slug": "mint-green",
+        "family": "green",
+        "bestDistance": 0.068142,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "leaf green",
+        "slug": "leaf-green",
+        "family": "green",
+        "bestDistance": 0.089652,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "forest green",
+        "slug": "forest-green",
+        "family": "green",
+        "bestDistance": 0.043425,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "seafoam green",
+        "slug": "seafoam-green",
+        "family": "green",
+        "bestDistance": 0.08332,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "jade green",
+        "slug": "jade-green",
+        "family": "green",
+        "bestDistance": 0.044661,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "eucalyptus green",
+        "slug": "eucalyptus-green",
+        "family": "green",
+        "bestDistance": 0.075586,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "sea green",
+        "slug": "sea-green",
+        "family": "green",
+        "bestDistance": 0.083448,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "olive",
+        "slug": "olive",
+        "family": "green",
+        "bestDistance": 0.049916,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "sage",
+        "slug": "sage",
+        "family": "green",
+        "bestDistance": 0.064534,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "kelly green",
+        "slug": "kelly-green",
+        "family": "green",
+        "bestDistance": 0.078848,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "army green",
+        "slug": "army-green",
+        "family": "green",
+        "bestDistance": 0.054122,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "wintergreen",
+        "slug": "wintergreen",
+        "family": "green",
+        "bestDistance": null,
+        "reason": "outside acceptance range"
+      },
+      {
+        "name": "asparagus",
+        "slug": "asparagus",
+        "family": "green",
+        "bestDistance": 0.08712,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "turquoise",
+        "slug": "turquoise",
+        "family": "blue",
+        "bestDistance": 0.084743,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "aqua",
+        "slug": "aqua",
+        "family": "blue",
+        "bestDistance": 0.076218,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "teal",
+        "slug": "teal",
+        "family": "blue",
+        "bestDistance": 0.069523,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "peacock blue",
+        "slug": "peacock-blue",
+        "family": "blue",
+        "bestDistance": 0.084226,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "lagoon blue",
+        "slug": "lagoon-blue",
+        "family": "blue",
+        "bestDistance": 0.088073,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "ice blue",
+        "slug": "ice-blue",
+        "family": "blue",
+        "bestDistance": 0.086372,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "ocean blue",
+        "slug": "ocean-blue",
+        "family": "blue",
+        "bestDistance": 0.080756,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "cobalt blue",
+        "slug": "cobalt-blue",
+        "family": "blue",
+        "bestDistance": 0.077506,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "midnight blue",
+        "slug": "midnight-blue",
+        "family": "blue",
+        "bestDistance": 0.087594,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "baby blue",
+        "slug": "baby-blue",
+        "family": "blue",
+        "bestDistance": 0.05456,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "cornflower blue",
+        "slug": "cornflower-blue",
+        "family": "blue",
+        "bestDistance": 0.061096,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "soft blue",
+        "slug": "soft-blue",
+        "family": "blue",
+        "bestDistance": 0.06544,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "navy blue",
+        "slug": "navy-blue",
+        "family": "blue",
+        "bestDistance": 0.07761,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "cobalt",
+        "slug": "cobalt",
+        "family": "blue",
+        "bestDistance": 0.04965,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "royal blue",
+        "slug": "royal-blue",
+        "family": "blue",
+        "bestDistance": 0.087991,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "azure",
+        "slug": "azure",
+        "family": "blue",
+        "bestDistance": 0.080665,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "sapphire",
+        "slug": "sapphire",
+        "family": "blue",
+        "bestDistance": 0.066021,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "denim blue",
+        "slug": "denim-blue",
+        "family": "blue",
+        "bestDistance": 0.091905,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "steel blue",
+        "slug": "steel-blue",
+        "family": "blue",
+        "bestDistance": 0.069058,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "slate blue",
+        "slug": "slate-blue",
+        "family": "blue",
+        "bestDistance": 0.069053,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "dusty blue",
+        "slug": "dusty-blue",
+        "family": "blue",
+        "bestDistance": 0.077085,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "powder blue",
+        "slug": "powder-blue",
+        "family": "blue",
+        "bestDistance": 0.057816,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "pastel blue",
+        "slug": "pastel-blue",
+        "family": "blue",
+        "bestDistance": 0.094024,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "marine blue",
+        "slug": "marine-blue",
+        "family": "blue",
+        "bestDistance": 0.047663,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "cadet blue",
+        "slug": "cadet-blue",
+        "family": "blue",
+        "bestDistance": 0.09402,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "indigo",
+        "slug": "indigo",
+        "family": "purple",
+        "bestDistance": 0.089311,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "periwinkle",
+        "slug": "periwinkle",
+        "family": "purple",
+        "bestDistance": 0.061036,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "iris purple",
+        "slug": "iris-purple",
+        "family": "purple",
+        "bestDistance": 0.072714,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "midnight purple",
+        "slug": "midnight-purple",
+        "family": "purple",
+        "bestDistance": 0.089786,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "bluebell purple",
+        "slug": "bluebell-purple",
+        "family": "purple",
+        "bestDistance": 0.084855,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "violet",
+        "slug": "violet",
+        "family": "purple",
+        "bestDistance": 0.088349,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "lavender",
+        "slug": "lavender",
+        "family": "purple",
+        "bestDistance": 0.088762,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "lilac",
+        "slug": "lilac",
+        "family": "purple",
+        "bestDistance": 0.054666,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "wisteria",
+        "slug": "wisteria",
+        "family": "purple",
+        "bestDistance": 0.094169,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "bright purple",
+        "slug": "bright-purple",
+        "family": "purple",
+        "bestDistance": 0.079871,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "orchid purple",
+        "slug": "orchid-purple",
+        "family": "purple",
+        "bestDistance": 0.065699,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "soft purple",
+        "slug": "soft-purple",
+        "family": "purple",
+        "bestDistance": 0.087639,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "plum",
+        "slug": "plum",
+        "family": "purple",
+        "bestDistance": 0.084686,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "eggplant",
+        "slug": "eggplant",
+        "family": "purple",
+        "bestDistance": null,
+        "reason": "outside acceptance range"
+      },
+      {
+        "name": "grape",
+        "slug": "grape",
+        "family": "purple",
+        "bestDistance": 0.067953,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "amethyst",
+        "slug": "amethyst",
+        "family": "purple",
+        "bestDistance": 0.090002,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "mauve",
+        "slug": "mauve",
+        "family": "purple",
+        "bestDistance": 0.074948,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "royal purple",
+        "slug": "royal-purple",
+        "family": "purple",
+        "bestDistance": 0.089153,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "pastel purple",
+        "slug": "pastel-purple",
+        "family": "purple",
+        "bestDistance": 0.092573,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "dusty purple",
+        "slug": "dusty-purple",
+        "family": "purple",
+        "bestDistance": 0.086809,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "pale violet",
+        "slug": "pale-violet",
+        "family": "purple",
+        "bestDistance": 0.071614,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "rich purple",
+        "slug": "rich-purple",
+        "family": "purple",
+        "bestDistance": 0.090577,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "lavender blue",
+        "slug": "lavender-blue",
+        "family": "purple",
+        "bestDistance": 0.069237,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "bright pink",
+        "slug": "bright-pink",
+        "family": "pink",
+        "bestDistance": 0.033495,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "bubblegum pink",
+        "slug": "bubblegum-pink",
+        "family": "pink",
+        "bestDistance": 0.043144,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "raspberry pink",
+        "slug": "raspberry-pink",
+        "family": "pink",
+        "bestDistance": 0.056143,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "candy pink",
+        "slug": "candy-pink",
+        "family": "pink",
+        "bestDistance": 0.058538,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "hot pink",
+        "slug": "hot-pink",
+        "family": "pink",
+        "bestDistance": 0.093316,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "berry pink",
+        "slug": "berry-pink",
+        "family": "pink",
+        "bestDistance": 0.081744,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "baby pink",
+        "slug": "baby-pink",
+        "family": "pink",
+        "bestDistance": 0.060282,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "rose pink",
+        "slug": "rose-pink",
+        "family": "pink",
+        "bestDistance": 0.084161,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "dusky pink",
+        "slug": "dusky-pink",
+        "family": "pink",
+        "bestDistance": 0.085349,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "magenta pink",
+        "slug": "magenta-pink",
+        "family": "pink",
+        "bestDistance": 0.081272,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "mauve pink",
+        "slug": "mauve-pink",
+        "family": "pink",
+        "bestDistance": 0.079763,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "dusty pink",
+        "slug": "dusty-pink",
+        "family": "pink",
+        "bestDistance": 0.084941,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "blush pink",
+        "slug": "blush-pink",
+        "family": "pink",
+        "bestDistance": 0.045291,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "pale pink",
+        "slug": "pale-pink",
+        "family": "pink",
+        "bestDistance": 0.085854,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "light pink",
+        "slug": "light-pink",
+        "family": "pink",
+        "bestDistance": 0.081237,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "salmon pink",
+        "slug": "salmon-pink",
+        "family": "pink",
+        "bestDistance": 0.053963,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "carnation pink",
+        "slug": "carnation-pink",
+        "family": "pink",
+        "bestDistance": 0.076169,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "old rose",
+        "slug": "old-rose",
+        "family": "pink",
+        "bestDistance": 0.077029,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "rose",
+        "slug": "rose",
+        "family": "pink",
+        "bestDistance": 0.062001,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "watermelon",
+        "slug": "watermelon",
+        "family": "pink",
+        "bestDistance": 0.076072,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "ruby",
+        "slug": "ruby",
+        "family": "pink",
+        "bestDistance": 0.084823,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "Pink",
+        "slug": "pink",
+        "family": "pink",
+        "bestDistance": 0.066194,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "acorn brown",
+        "slug": "acorn-brown",
+        "family": "brown",
+        "bestDistance": 0.065732,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "teddy brown",
+        "slug": "teddy-brown",
+        "family": "brown",
+        "bestDistance": 0.072243,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "walnut brown",
+        "slug": "walnut-brown",
+        "family": "brown",
+        "bestDistance": 0.085485,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "chocolate brown",
+        "slug": "chocolate-brown",
+        "family": "brown",
+        "bestDistance": 0.068087,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "taupe brown",
+        "slug": "taupe-brown",
+        "family": "brown",
+        "bestDistance": 0.039494,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "clay brown",
+        "slug": "clay-brown",
+        "family": "brown",
+        "bestDistance": 0.090806,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "espresso brown",
+        "slug": "espresso-brown",
+        "family": "brown",
+        "bestDistance": 0.061897,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "coffee brown",
+        "slug": "coffee-brown",
+        "family": "brown",
+        "bestDistance": 0.064712,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "sand brown",
+        "slug": "sand-brown",
+        "family": "brown",
+        "bestDistance": 0.038453,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "cinnamon brown",
+        "slug": "cinnamon-brown",
+        "family": "brown",
+        "bestDistance": 0.043931,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "dark oak",
+        "slug": "dark-oak",
+        "family": "brown",
+        "bestDistance": 0.071365,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "chestnut",
+        "slug": "chestnut",
+        "family": "brown",
+        "bestDistance": 0.050789,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "sepia",
+        "slug": "sepia",
+        "family": "brown",
+        "bestDistance": 0.054235,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "taupe",
+        "slug": "taupe",
+        "family": "brown",
+        "bestDistance": 0.040864,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "rust",
+        "slug": "rust",
+        "family": "brown",
+        "bestDistance": 0.087366,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "fawn",
+        "slug": "fawn",
+        "family": "brown",
+        "bestDistance": 0.082786,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "tan",
+        "slug": "tan",
+        "family": "brown",
+        "bestDistance": 0.088086,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "beige",
+        "slug": "beige",
+        "family": "brown",
+        "bestDistance": 0.035253,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "raw sienna",
+        "slug": "raw-sienna",
+        "family": "brown",
+        "bestDistance": 0.042096,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "brown",
+        "slug": "brown",
+        "family": "brown",
+        "bestDistance": 0.048767,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "rose grey",
+        "slug": "rose-grey",
+        "family": "grey",
+        "bestDistance": 0.065044,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "silver grey",
+        "slug": "silver-grey",
+        "family": "grey",
+        "bestDistance": 0.063676,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "blue-grey",
+        "slug": "blue-grey",
+        "family": "grey",
+        "bestDistance": 0.016796,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "pearl grey",
+        "slug": "pearl-grey",
+        "family": "grey",
+        "bestDistance": 0.064148,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "mauve grey",
+        "slug": "mauve-grey",
+        "family": "grey",
+        "bestDistance": 0.016462,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "light grey",
+        "slug": "light-grey",
+        "family": "grey",
+        "bestDistance": 0.064442,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "pebble grey",
+        "slug": "pebble-grey",
+        "family": "grey",
+        "bestDistance": 0.027855,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "dark grey",
+        "slug": "dark-grey",
+        "family": "grey",
+        "bestDistance": 0.084602,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "charcoal",
+        "slug": "charcoal",
+        "family": "grey",
+        "bestDistance": 0.083107,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "steel grey",
+        "slug": "steel-grey",
+        "family": "grey",
+        "bestDistance": 0.029313,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "warm grey",
+        "slug": "warm-grey",
+        "family": "grey",
+        "bestDistance": 0.038696,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "cement",
+        "slug": "cement",
+        "family": "grey",
+        "bestDistance": 0.029763,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "ruby black",
+        "slug": "ruby-black",
+        "family": "black",
+        "bestDistance": 0.036085,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "forest black",
+        "slug": "forest-black",
+        "family": "black",
+        "bestDistance": 0.037842,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "ink black",
+        "slug": "ink-black",
+        "family": "black",
+        "bestDistance": 0.027074,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "plum black",
+        "slug": "plum-black",
+        "family": "black",
+        "bestDistance": 0.026472,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "almost black",
+        "slug": "almost-black",
+        "family": "black",
+        "bestDistance": null,
+        "reason": "outside acceptance range"
+      },
+      {
+        "name": "midnight",
+        "slug": "midnight",
+        "family": "black",
+        "bestDistance": null,
+        "reason": "outside acceptance range"
+      },
+      {
+        "name": "dark",
+        "slug": "dark",
+        "family": "black",
+        "bestDistance": 0.028155,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "pink-white",
+        "slug": "pink-white",
+        "family": "white",
+        "bestDistance": 0.031901,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "cream",
+        "slug": "cream",
+        "family": "white",
+        "bestDistance": 0.039692,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "mint-white",
+        "slug": "mint-white",
+        "family": "white",
+        "bestDistance": 0.036452,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "ice white",
+        "slug": "ice-white",
+        "family": "white",
+        "bestDistance": 0.041628,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "off white",
+        "slug": "off-white",
+        "family": "white",
+        "bestDistance": 0.045371,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "ivory",
+        "slug": "ivory",
+        "family": "white",
+        "bestDistance": 0.07052,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "eggshell",
+        "slug": "eggshell",
+        "family": "white",
+        "bestDistance": 0.060818,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      },
+      {
+        "name": "ecru",
+        "slug": "ecru",
+        "family": "white",
+        "bestDistance": 0.071424,
+        "reason": "all matching recipes are already assigned to a closer or simpler target"
+      }
+    ],
+    "countsByFamily": {
+      "black": 1,
+      "blue": 8,
+      "brown": 5,
+      "green": 13,
+      "grey": 4,
+      "orange": 4,
+      "pink": 6,
+      "purple": 7,
+      "red": 5,
+      "white": 1,
+      "yellow": 5
+    }
+  },
+  "eightDrops": {
+    "maxDrops": 8,
+    "recipesTested": 1286,
+    "modifierRecipesTested": 1122,
+    "reachableNewTargets": 60
+  }
+}

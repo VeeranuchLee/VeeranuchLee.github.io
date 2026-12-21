@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-26",
+  "tool": "Codex built-in image generation",
+  "model": "OpenAI built-in image generation model (identifier not exposed)",
+  "styleReferences": [
+    "assets/blank-stamps/princess-teacup.webp",
+    "assets/blank-stamps/castle-rainbow-castle.webp",
+    "assets/blank-stamps/ocean-dolphin.webp",
+    "assets/blank-stamps/animals-turtle.webp",
+    "assets/blank-stamps/space-comet.webp",
+    "assets/blank-stamps/ocean-jellyfish.webp"
+  ],
+  "promptFamilies": {
+    "home": "Exactly ten named Home & Tea Party objects in strict 5x2 row-major cells; polished glossy rounded Little Color Garden art, fine dark-purple outline, thin white rim; complete isolated subjects; transparent/native-alpha result or flat #00ff00 fallback; no text, extra objects, unsafe item or cut-off edge.",
+    "dinosaurs": "Exactly twelve named dinosaur subjects in strict 4x3 row-major cells; each identifying anatomical feature explicit; friendly and calm, closed mouth/no visible teeth, no scary pose; established glossy rounded sticker style; transparent/native-alpha result or flat #ff00ff fallback.",
+    "effects": "Exactly fifteen named standalone multipurpose overlays in strict 5x3 row-major cells; flames without wood/candle/wick/rocks/fireplace; soft semitransparent edges for smoke, steam, wind and water; real transparent alpha, no scene, source object or opaque box."
+  },
+  "packs": {
+    "home": ["teapot", "teacup-saucer", "tea-table", "sofa", "armchair", "pink-princess-castle", "cupcake-stand", "lamp", "cushion", "bookshelf"],
+    "dinosaurs": ["t-rex", "triceratops", "stegosaurus", "brachiosaurus", "diplodocus", "ankylosaurus", "pteranodon", "parasaurolophus", "spinosaurus", "velociraptor", "egg", "baby-hatching"],
+    "effects": ["campfire-flames", "candle-flame", "ice-block", "icicles", "snowflakes", "water-splash", "rain-drops", "waves", "bubbles", "smoke-puff", "steam-swirl", "sparkles", "lightning-bolt", "rainbow", "wind-swirl"]
+  },
+  "review": {
+    "attemptForEveryListedFile": "1, except home-pink-princess-castle.webp which passed attempt 2",
+    "verdictForEveryListedFile": "PASS at full runtime size and at 154 px on alternating light, dark and saturated backgrounds after the castle replacement",
+    "realAlpha": "PASS for every listed file",
+    "anatomyAndSafety": "PASS for every listed file",
+    "processingRejection": "Exact rectangular cell cuts were rejected because they clipped long silhouettes and imported neighbour particles; component-centre ownership was used before final review.",
+    "imageGenerationRetries": [
+      {
+        "file": "home-pink-princess-castle.webp",
+        "rejectedAttempt": 1,
+        "rejection": "REJECT: the castle read lavender/purple and used a rainbow door, so it did not meet the owner's explicit pink princess castle request.",
+        "acceptedAttempt": 2,
+        "prompt": "One isolated clearly pink princess castle matching the Home & Tea Party sticker style: saturated bubblegum/blush-pink walls and towers, rose-pink roofs with bright gold trim, small pink flags, a distinct heart centered above a simple pink-and-gold door, no rainbow, no lavender/purple/blue/white-dominant walls, fully visible on a flat #00ff00 chroma-key background with real alpha preferred.",
+        "verdict": "PASS at full runtime size and 154 px: unmistakably pink walls and towers, pink roofs with gold trim, small flags, heart above the door, no rainbow, complete silhouette, clean real alpha."
+      }
+    ]
+  }
+}

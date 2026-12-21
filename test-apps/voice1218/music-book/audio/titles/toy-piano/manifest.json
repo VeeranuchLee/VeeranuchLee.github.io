@@ -1,0 +1,478 @@
+{
+ "app": "music-book",
+ "mode": "Toy Piano song names",
+ "format": {
+  "container": "m4a",
+  "codec": "aac",
+  "channels": 1,
+  "sampleRateHz": 24000,
+  "targetPeakDbfs": -3.0,
+  "why": "AUDIO-DIRECTION.md decision 5: AAC in .m4a plays in Safari on iOS, Chrome, Edge and Firefox on all three target platforms. Mono 24 kHz is plenty for speech. Decision 7 allows .m4a under music-book/audio/titles/ and nowhere else, and scripts/preflight.sh enforces exactly that."
+ },
+ "provenance": {
+  "REQUIRED_BEFORE_SHIPPING": "AUDIO-DIRECTION.md: every asset records the tool and model that generated it, the date, and the prompt or voice it came from. render-titles.py refuses to run while any of tool/model/voiceId/voiceName/designedOn/renderedOn is null.",
+  "policy": "AUDIO-DIRECTION.md decisions 7 (pre-rendered titles) and 8 (its own designed voice)",
+  "tool": "ElevenLabs Voice Design",
+  "model": "eleven_multilingual_v2",
+  "voiceId": "5KZlmCsS3xs5UrEZIZGy",
+  "voiceName": "Music Book Narrator",
+  "voiceOrigin": "Designed from the text prompt below on 2026-08-21, not cloned from any person and not taken from the Voice Library. Candidate 2 of 3 from a single generation that billed 186 characters, chosen by the owner by ear against the audition text. The two candidates heard and passed over were u9VR0ANnoMrPMMmBw4hz and U9USfN4M8ir7x0b79jZJ.",
+  "voicePrompt": "A calm adult man with a low, warm, unhurried voice - the register of a history documentary narrator. Measured and quietly authoritative, confident rather than grand. Speaks as though he has known these pieces for years and is glad to name them for you. Crisp diction with authentic pronunciation of European names and titles - German, French, Italian and Russian - spoken naturally rather than anglicised. Neutral English accent. Perfect studio audio quality, completely clean, no background noise or music.",
+  "voiceBrief": "Owner, 2026-08-21: 'calm male voice, kind of voice we hear narrating history.' A deliberate contrast with the maths app's bright primary-school teacher, because these clips are naming rather than encouraging or instructing.",
+  "rejectIf": "Solemn rather than calm - this is a man who finds the music delightful, not a man narrating a war. Or portentous: the register carries a slow weighted delivery that reads as gravitas across a paragraph and as an announcement across two words, and every clip here is two or three words. Reject a candidate that makes 'Ode to Joy' sound like a verdict. And reject any candidate that anglicises the names, however lovely it sounds - that is the whole reason speechSynthesis was refused.",
+  "auditionText": "Für Elise. Moonlight Sonata. Eine kleine Nachtmusik. Ah! vous dirai-je, maman. Pyotr Ilyich Tchaikovsky. Ludwig van Beethoven. Wolfgang Amadeus Mozart. Symphony Number Five, the opening.",
+  "auditionRationale": "Every hard case in the catalogue is in the audition on purpose, exactly as the maths voice put 13/30 and 14/40 in on purpose. speechSynthesis was rejected on pronunciation, so an audition that only proves the voice is pleasant tests nothing. A candidate that says 'fur ee-lyse' is rejected however lovely it sounds.",
+  "cloningForbidden": "Decision 1: designed from a text prompt via Voice Design, never cloned from any person, and never taken from the Voice Library, so no third-party voice-owner terms travel into this repository.",
+  "designedOn": "2026-08-21",
+  "renderedOn": "2026-10-19",
+  "termsCheckedForPublicRedistribution": true,
+  "modelNote": "Voice Design created the voice; this TTS model rendered each clip, at 1 credit/char. Flash is half the price and flatter, and this catalogue is foreign names - see tools/render-titles.py."
+ },
+ "counts": {
+  "clips": 63,
+  "characters": 1233
+ },
+ "clips": [
+  {
+   "id": "minuet-in-g",
+   "kind": "piece",
+   "file": "minuet-in-g.m4a",
+   "printed": "Minuet in G",
+   "text": "Minuet in G"
+  },
+  {
+   "id": "can-can",
+   "kind": "piece",
+   "file": "can-can.m4a",
+   "printed": "Can-Can",
+   "text": "Can-Can"
+  },
+  {
+   "id": "hickory-dickory-dock",
+   "kind": "piece",
+   "file": "hickory-dickory-dock.m4a",
+   "printed": "Hickory Dickory Dock",
+   "text": "Hickory Dickory Dock"
+  },
+  {
+   "id": "humpty-dumpty",
+   "kind": "piece",
+   "file": "humpty-dumpty.m4a",
+   "printed": "Humpty Dumpty",
+   "text": "Humpty Dumpty"
+  },
+  {
+   "id": "little-miss-muffet",
+   "kind": "piece",
+   "file": "little-miss-muffet.m4a",
+   "printed": "Little Miss Muffet",
+   "text": "Little Miss Muffet"
+  },
+  {
+   "id": "polly-put-the-kettle-on",
+   "kind": "piece",
+   "file": "polly-put-the-kettle-on.m4a",
+   "printed": "Polly Put the Kettle On",
+   "text": "Polly Put the Kettle On"
+  },
+  {
+   "id": "hush-a-by-baby",
+   "kind": "piece",
+   "file": "hush-a-by-baby.m4a",
+   "printed": "Hush-a-by Baby",
+   "text": "Hush-a-by Baby"
+  },
+  {
+   "id": "yankee-doodle",
+   "kind": "piece",
+   "file": "yankee-doodle.m4a",
+   "printed": "Yankee Doodle",
+   "text": "Yankee Doodle"
+  },
+  {
+   "id": "i-saw-three-ships",
+   "kind": "piece",
+   "file": "i-saw-three-ships.m4a",
+   "printed": "I Saw Three Ships",
+   "text": "I Saw Three Ships"
+  },
+  {
+   "id": "lavenders-blue",
+   "kind": "piece",
+   "file": "lavenders-blue.m4a",
+   "printed": "Lavender's Blue",
+   "text": "Lavender's Blue"
+  },
+  {
+   "id": "sur-le-pont-d-avignon",
+   "kind": "piece",
+   "file": "sur-le-pont-d-avignon.m4a",
+   "printed": "Sur le Pont d'Avignon",
+   "text": "Sur le Pont d'Avignon"
+  },
+  {
+   "id": "schubert-lullaby",
+   "kind": "piece",
+   "file": "schubert-lullaby.m4a",
+   "printed": "Schubert's Lullaby",
+   "text": "Schubert's Lullaby"
+  },
+  {
+   "id": "little-bo-peep",
+   "kind": "piece",
+   "file": "little-bo-peep.m4a",
+   "printed": "Little Bo-Peep",
+   "text": "Little Bo-Peep"
+  },
+  {
+   "id": "jack-and-jill",
+   "kind": "piece",
+   "file": "jack-and-jill.m4a",
+   "printed": "Jack and Jill",
+   "text": "Jack and Jill"
+  },
+  {
+   "id": "mary-mary-quite-contrary",
+   "kind": "piece",
+   "file": "mary-mary-quite-contrary.m4a",
+   "printed": "Mary, Mary, Quite Contrary",
+   "text": "Mary, Mary, Quite Contrary"
+  },
+  {
+   "id": "pat-a-cake",
+   "kind": "piece",
+   "file": "pat-a-cake.m4a",
+   "printed": "Pat-a-Cake",
+   "text": "Pat-a-Cake"
+  },
+  {
+   "id": "pussy-cat-pussy-cat",
+   "kind": "piece",
+   "file": "pussy-cat-pussy-cat.m4a",
+   "printed": "Pussy Cat, Pussy Cat",
+   "text": "Pussy Cat, Pussy Cat"
+  },
+  {
+   "id": "sleep-baby-sleep",
+   "kind": "piece",
+   "file": "sleep-baby-sleep.m4a",
+   "printed": "Sleep, Baby, Sleep",
+   "text": "Sleep, Baby, Sleep"
+  },
+  {
+   "id": "il-etait-une-bergere",
+   "kind": "piece",
+   "file": "il-etait-une-bergere.m4a",
+   "printed": "Il était une bergère",
+   "text": "Il était une bergère"
+  },
+  {
+   "id": "der-mond-ist-aufgegangen",
+   "kind": "piece",
+   "file": "der-mond-ist-aufgegangen.m4a",
+   "printed": "Der Mond ist aufgegangen",
+   "text": "Der Mond ist aufgegangen"
+  },
+  {
+   "id": "good-king-wenceslas",
+   "kind": "piece",
+   "file": "good-king-wenceslas.m4a",
+   "printed": "Good King Wenceslas",
+   "text": "Good King Wenceslas"
+  },
+  {
+   "id": "o-come-all-ye-faithful",
+   "kind": "piece",
+   "file": "o-come-all-ye-faithful.m4a",
+   "printed": "O Come, All Ye Faithful",
+   "text": "O Come, All Ye Faithful"
+  },
+  {
+   "id": "hark-the-herald",
+   "kind": "piece",
+   "file": "hark-the-herald.m4a",
+   "printed": "Hark! The Herald Angels Sing",
+   "text": "Hark! The Herald Angels Sing"
+  },
+  {
+   "id": "away-in-a-manger",
+   "kind": "piece",
+   "file": "away-in-a-manger.m4a",
+   "printed": "Away in a Manger",
+   "text": "Away in a Manger"
+  },
+  {
+   "id": "over-the-hills-and-far-away",
+   "kind": "piece",
+   "file": "over-the-hills-and-far-away.m4a",
+   "printed": "Over the Hills and Far Away",
+   "text": "Over the Hills and Far Away"
+  },
+  {
+   "id": "old-french-song",
+   "kind": "piece",
+   "file": "old-french-song.m4a",
+   "printed": "Old French Song",
+   "text": "Old French Song"
+  },
+  {
+   "id": "little-jack-horner",
+   "kind": "piece",
+   "file": "little-jack-horner.m4a",
+   "printed": "Little Jack Horner",
+   "text": "Little Jack Horner"
+  },
+  {
+   "id": "ride-a-cock-horse",
+   "kind": "piece",
+   "file": "ride-a-cock-horse.m4a",
+   "printed": "Ride a Cock-Horse",
+   "text": "Ride a Cock-Horse"
+  },
+  {
+   "id": "georgie-porgie",
+   "kind": "piece",
+   "file": "georgie-porgie.m4a",
+   "printed": "Georgie Porgie",
+   "text": "Georgie Porgie"
+  },
+  {
+   "id": "au-clair-de-la-lune",
+   "kind": "piece",
+   "file": "au-clair-de-la-lune.m4a",
+   "printed": "Au clair de la lune",
+   "text": "Au clair de la lune"
+  },
+  {
+   "id": "dodo-lenfant-do",
+   "kind": "piece",
+   "file": "dodo-lenfant-do.m4a",
+   "printed": "Fais dodo, Colas",
+   "text": "Fais dodo, Colas"
+  },
+  {
+   "id": "cadet-rousselle",
+   "kind": "piece",
+   "file": "cadet-rousselle.m4a",
+   "printed": "Cadet Rousselle",
+   "text": "Cadet Rousselle"
+  },
+  {
+   "id": "once-in-royal-davids-city",
+   "kind": "piece",
+   "file": "once-in-royal-davids-city.m4a",
+   "printed": "Once in Royal David's City",
+   "text": "Once in Royal David's City"
+  },
+  {
+   "id": "oats-and-beans",
+   "kind": "piece",
+   "file": "oats-and-beans.m4a",
+   "printed": "Oats and Beans and Barley Grow",
+   "text": "Oats and Beans and Barley Grow"
+  },
+  {
+   "id": "oh-where-has-my-little-dog-gone",
+   "kind": "piece",
+   "file": "oh-where-has-my-little-dog-gone.m4a",
+   "printed": "Oh Where, Oh Where Has My Little Dog Gone",
+   "text": "Oh Where, Oh Where Has My Little Dog Gone"
+  },
+  {
+   "id": "in-the-bleak-midwinter",
+   "kind": "piece",
+   "file": "in-the-bleak-midwinter.m4a",
+   "printed": "In the Bleak Midwinter",
+   "text": "In the Bleak Midwinter"
+  },
+  {
+   "id": "the-holly-and-the-ivy",
+   "kind": "piece",
+   "file": "the-holly-and-the-ivy.m4a",
+   "printed": "The Holly and the Ivy",
+   "text": "The Holly and the Ivy"
+  },
+  {
+   "id": "girls-and-boys-come-out-to-play",
+   "kind": "piece",
+   "file": "girls-and-boys-come-out-to-play.m4a",
+   "printed": "Girls and Boys Come Out to Play",
+   "text": "Girls and Boys Come Out to Play"
+  },
+  {
+   "id": "little-boy-blue",
+   "kind": "piece",
+   "file": "little-boy-blue.m4a",
+   "printed": "Little Boy Blue",
+   "text": "Little Boy Blue"
+  },
+  {
+   "id": "what-are-little-boys-made-of",
+   "kind": "piece",
+   "file": "what-are-little-boys-made-of.m4a",
+   "printed": "What Are Little Boys Made Of?",
+   "text": "What Are Little Boys Made Of?"
+  },
+  {
+   "id": "i-love-little-pussy",
+   "kind": "piece",
+   "file": "i-love-little-pussy.m4a",
+   "printed": "I Love Little Kitty",
+   "text": "I Love Little Kitty"
+  },
+  {
+   "id": "tom-tom-the-pipers-son",
+   "kind": "piece",
+   "file": "tom-tom-the-pipers-son.m4a",
+   "printed": "Tom, Tom, the Piper's Son",
+   "text": "Tom, Tom, the Piper's Son"
+  },
+  {
+   "id": "curly-locks",
+   "kind": "piece",
+   "file": "curly-locks.m4a",
+   "printed": "Curly Locks",
+   "text": "Curly Locks"
+  },
+  {
+   "id": "simple-simon",
+   "kind": "piece",
+   "file": "simple-simon.m4a",
+   "printed": "Simple Simon",
+   "text": "Simple Simon"
+  },
+  {
+   "id": "see-saw-margery-daw",
+   "kind": "piece",
+   "file": "see-saw-margery-daw.m4a",
+   "printed": "See-Saw Margery Daw",
+   "text": "See-Saw Margery Daw"
+  },
+  {
+   "id": "little-tom-tucker",
+   "kind": "piece",
+   "file": "little-tom-tucker.m4a",
+   "printed": "Little Tom Tucker",
+   "text": "Little Tom Tucker"
+  },
+  {
+   "id": "little-polly-flinders",
+   "kind": "piece",
+   "file": "little-polly-flinders.m4a",
+   "printed": "Little Polly Flinders",
+   "text": "Little Polly Flinders"
+  },
+  {
+   "id": "there-was-a-crooked-man",
+   "kind": "piece",
+   "file": "there-was-a-crooked-man.m4a",
+   "printed": "There Was a Crooked Man",
+   "text": "There Was a Crooked Man"
+  },
+  {
+   "id": "aiken-drum",
+   "kind": "piece",
+   "file": "aiken-drum.m4a",
+   "printed": "Aiken Drum",
+   "text": "Aiken Drum"
+  },
+  {
+   "id": "le-bon-roi-dagobert",
+   "kind": "piece",
+   "file": "le-bon-roi-dagobert.m4a",
+   "printed": "Le bon roi Dagobert",
+   "text": "Le bon roi Dagobert"
+  },
+  {
+   "id": "j-ai-du-bon-tabac",
+   "kind": "piece",
+   "file": "j-ai-du-bon-tabac.m4a",
+   "printed": "J'ai du bon tabac",
+   "text": "J'ai du bon tabac"
+  },
+  {
+   "id": "savez-vous-planter-les-choux",
+   "kind": "piece",
+   "file": "savez-vous-planter-les-choux.m4a",
+   "printed": "Savez-vous planter les choux?",
+   "text": "Savez-vous planter les choux?"
+  },
+  {
+   "id": "compere-guilleri",
+   "kind": "piece",
+   "file": "compere-guilleri.m4a",
+   "printed": "Compère Guilleri",
+   "text": "Compère Guilleri"
+  },
+  {
+   "id": "the-north-wind-doth-blow",
+   "kind": "piece",
+   "file": "the-north-wind-doth-blow.m4a",
+   "printed": "The North Wind Doth Blow",
+   "text": "The North Wind Doth Blow"
+  },
+  {
+   "id": "young-lambs-to-sell",
+   "kind": "piece",
+   "file": "young-lambs-to-sell.m4a",
+   "printed": "Young Lambs to Sell",
+   "text": "Young Lambs to Sell"
+  },
+  {
+   "id": "four-and-twenty-tailors",
+   "kind": "piece",
+   "file": "four-and-twenty-tailors.m4a",
+   "printed": "Four-and-Twenty Tailors",
+   "text": "Four-and-Twenty Tailors"
+  },
+  {
+   "id": "ye-jolly-miller",
+   "kind": "piece",
+   "file": "ye-jolly-miller.m4a",
+   "printed": "The Jolly Miller",
+   "text": "The Jolly Miller"
+  },
+  {
+   "id": "dance-a-baby-diddy",
+   "kind": "piece",
+   "file": "dance-a-baby-diddy.m4a",
+   "printed": "Dance a Baby Diddy",
+   "text": "Dance a Baby Diddy"
+  },
+  {
+   "id": "a-little-cock-sparrow",
+   "kind": "piece",
+   "file": "a-little-cock-sparrow.m4a",
+   "printed": "A Little Cock-Sparrow",
+   "text": "A Little Cock-Sparrow"
+  },
+  {
+   "id": "there-came-to-my-window",
+   "kind": "piece",
+   "file": "there-came-to-my-window.m4a",
+   "printed": "There Came to My Window",
+   "text": "There Came to My Window"
+  },
+  {
+   "id": "lazy-sheep-pray-tell-me-why",
+   "kind": "piece",
+   "file": "lazy-sheep-pray-tell-me-why.m4a",
+   "printed": "Lazy Sheep, Pray Tell Me Why",
+   "text": "Lazy Sheep, Pray Tell Me Why"
+  },
+  {
+   "id": "a-frog-he-would-a-wooing-go",
+   "kind": "piece",
+   "file": "a-frog-he-would-a-wooing-go.m4a",
+   "printed": "A Frog He Would A-Wooing Go",
+   "text": "A Frog He Would A-Wooing Go"
+  },
+  {
+   "id": "little-jumping-joan",
+   "kind": "piece",
+   "file": "little-jumping-joan.m4a",
+   "printed": "Little Jumping Joan",
+   "text": "Little Jumping Joan"
+  }
+ ]
+}

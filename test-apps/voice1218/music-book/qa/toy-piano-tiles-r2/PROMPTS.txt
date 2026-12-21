@@ -1,0 +1,41 @@
+# Toy Piano batch-2 song tiles — prompts and provenance
+
+- Date: 2026-10-19
+- Tool: Codex built-in image generation (`image_gen`)
+- Use: Toy Piano song-selection tiles
+- Runtime encode: accepted full-resolution PNG resized to 640×640 with Lanczos and saved as lossy WebP, quality 88, method 6
+- Style references: `music-book/assets/songs/twinkle.webp`, `hickory-dickory-dock.webp`, `silent-night.webp`
+
+## Shared prompt
+
+Square Toy Piano song-selection tile for pre-readers, matching the supplied approved references: soft hand-painted children's storybook watercolor, warm translucent washes, fine watercolor-paper texture, rounded friendly forms, delicate edges, rich gentle color, polished classic picture-book finish. One immediately readable central scene, uncluttered, generous safe margins, no border. No text, letters, numbers, captions, logos, signatures, watermarks, music notation, staffs, clefs, or note symbols. Child-safe and gentle; nothing scary; no injury. Every visible human hand must have exactly five natural fingers.
+
+## Per-tile prompt and review
+
+- `little-bo-peep` — Little Bo Peep happily reunited with two gentle fluffy sheep in a sunny flower meadow, holding a simple shepherd's crook. Attempt 1: **PASS**.
+- `jack-and-jill` — Jack and Jill cheerfully climbing a green hill toward a stone well, carefully carrying a small wooden pail; upright, steady, happy, and unhurt. Attempt 1: **PASS**.
+- `mary-mary-quite-contrary` — Cheerful child gardener tending a blooming cottage garden with silver-toned bells and white shell-like edging using a tiny watering can. Attempt 1: **PASS**.
+- `pat-a-cake` — Cheerful child and friendly baker patting round bread dough together on a flour-dusted table. Attempt 1: **PASS**.
+- `pussy-cat-pussy-cat` — Sweet fluffy cat wearing a tiny golden crown on a velvet cushion near a palace window; friendly mouse at a safe distance. Attempt 1: **PASS**.
+- `little-jack-horner` — Cheerful boy seated safely on a cushion in a cozy corner, holding a festive pie and finding one purple plum with a spoon. Attempt 1: **PASS**.
+- `georgie-porgie` — Small group of cheerful children playing a gentle ring game in a sunny garden; no kissing, crying, teasing, or distress. Attempt 1: **PASS**.
+- `ride-a-cock-horse` — Cheerful child riding calmly on a gentle hobby horse along a sunny old village lane, with bracelet and ribbon accents. Attempt 1: **PASS**.
+- `lavenders-blue` — Child in a straw hat gathering lavender into a wicker basket in a lavender field at golden sunset. Attempt 1: **PASS**.
+- `sleep-baby-sleep` — Peaceful sleeping baby safely tucked into a sturdy wooden cradle in a cozy moonlit nursery with a plush sheep. Attempt 1: **PASS**.
+- `der-mond-ist-aufgegangen` — Large full moon rising over a quiet woodland, peaceful meadow, stream, and glowing cottage. Attempt 1: **PASS**.
+- `dodo-lenfant-do` — Sleeping child tucked safely in bed under a patchwork quilt with a plush rabbit and crescent moon. Attempt 1: **PASS**.
+- `il-etait-une-bergere` — Cheerful young shepherdess offering a bowl of milk to a friendly cat while two sheep graze nearby. Attempt 1: **PASS**.
+- `au-clair-de-la-lune` — Moonlit old French village doorway, one child holding a glass-enclosed candle lantern while a friend opens a blue door. Attempt 1: **PASS**.
+- `cadet-rousselle` — Whimsical French village gentleman in a blue old-fashioned coat walking with three cheerful small dogs. Attempt 1: **PASS**.
+- `good-king-wenceslas` — Winter kindness scene with travelers carrying food and firewood toward a glowing cottage. Attempt 1: **REJECT** — child-and-dog composition read as Little Red Riding Hood and omitted the companion. Attempt 2 specified two adult travelers, a covered food basket, and firewood: **PASS**.
+- `o-come-all-ye-faithful` — Diverse group of cheerful carolers walking through snow toward a glowing village square beneath one bright star. Attempt 1: **PASS**.
+- `hark-the-herald` — Three cheerful children singing beneath golden bells in a snowy evergreen arch with a bright star. Attempt 1: **PASS**.
+- `away-in-a-manger` — Empty straw-filled manger in a warm stable with a friendly donkey, lamb, cow, and bright star; no people. Attempt 1: **PASS**.
+- `once-in-royal-davids-city` — Child and adult companion walking through snow toward a glowing stable doorway and friendly donkey under a bright star. Attempt 1: **PASS**.
+- `greensleeves` — Lady in a historical garden dress with distinctive long green sleeves, strolling with a small bouquet. Attempt 1: **PASS**.
+- `over-the-hills-and-far-away` — Two cheerful children hiking safely over green hills toward distant blue hills. Attempt 1: **PASS**.
+- `oats-and-beans` — Cheerful children holding hands in a field circle game among golden oats and green bean plants. Attempt 1: **PASS**.
+- `oh-where-has-my-little-dog-gone` — Cheerful child happily finding a playful puppy behind a flowering garden bench. Attempt 1: **PASS**.
+- `old-french-song` — Wistful old French village street at blue hour with blue shutters, flower boxes, lanterns, and a small empty cart. Attempt 1: **PASS**.
+
+All accepted full-resolution masters are under the protected external source folder `music-book/raw-downloads/2026-10-19-toy-piano-tiles-r2/`. The first `good-king-wenceslas` attempt is retained there with its rejected status in the filename. The final contact sheet places three approved existing references first, followed by all 25 accepted batch-2 tiles.

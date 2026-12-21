@@ -1,0 +1,10 @@
+# Score files are kept byte for byte as downloaded: song-sources/manifest.json pins each
+# file's sha256 (the file a person compared with the printed page), and tools/check-scores.mjs
+# re-checks it. Line-ending normalisation would change those bytes on the next checkout.
+*.xml binary
+*.mxl binary
+*.musicxml binary
+*.mid binary
+*.midi binary
+*.abc binary
+*.ly binary

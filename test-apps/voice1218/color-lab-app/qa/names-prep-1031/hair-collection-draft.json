@@ -1,0 +1,455 @@
+{
+ "intro": "These are the words stories use for hair colour, and how each one is different.",
+ "depth_tone_intro": "Hair has depth — light like straw, medium like cocoa, or dark like night. Hair also has tone, the colour hiding inside: ash looks cool and smoky, golden looks warm and sunny, and copper looks red.",
+ "groups": [
+  {
+   "group": "Black",
+   "shades": [
+    {
+     "name": "soft black",
+     "line": "Soft black is black that looks a little gentle and not shiny.",
+     "depth": "dark",
+     "tone": "neutral",
+     "story_example": "Her soft black plaits swung as she skipped.",
+     "swatch_note": "very dark grey-black, matte with no gloss; softer-edged than true black",
+     "needs_texture": false
+    },
+    {
+     "name": "natural black",
+     "line": "Natural black is true black hair, with no other colour mixed in.",
+     "depth": "dark",
+     "tone": "neutral",
+     "story_example": "His natural black hair shone without any dye.",
+     "swatch_note": "solid deep black, neither blue nor brown",
+     "needs_texture": false
+    },
+    {
+     "name": "jet black",
+     "line": "Jet black is the deepest, shiniest black of all.",
+     "depth": "dark",
+     "tone": "neutral",
+     "story_example": "Jet black hair poked out under his helmet.",
+     "swatch_note": "the deepest black with a mirror-like gloss, darker than everyday black",
+     "needs_texture": false
+    },
+    {
+     "name": "blue-black",
+     "line": "Blue-black is black that shows a hint of blue in bright light.",
+     "depth": "dark",
+     "tone": "cool",
+     "story_example": "Her blue-black hair gleamed like a crow's wing.",
+     "swatch_note": "black that tips toward midnight blue where the light catches it",
+     "needs_texture": false
+    },
+    {
+     "name": "raven",
+     "line": "Raven means shiny black hair, named after the shiny black bird.",
+     "depth": "dark",
+     "tone": "neutral",
+     "story_example": "Her raven hair shone like the bird's feathers.",
+     "swatch_note": "black so glossy it flashes blue-white highlights, like a raven's wing",
+     "needs_texture": true
+    }
+   ]
+  },
+  {
+   "group": "Brown and brunette",
+   "shades": [
+    {
+     "name": "light brown",
+     "line": "Light brown is a pale, gentle brown, like milky tea or toast.",
+     "depth": "light",
+     "tone": "neutral",
+     "story_example": "Light brown pigtails stuck out on either side.",
+     "swatch_note": "pale milky brown, like weak tea or a toast crust",
+     "needs_texture": false
+    },
+    {
+     "name": "medium brown",
+     "line": "Medium brown is the everyday brown in the middle, not light, not dark.",
+     "depth": "medium",
+     "tone": "neutral",
+     "story_example": "He tucked his pencil behind medium brown curls.",
+     "swatch_note": "everyday cocoa brown, midway between tan and chocolate",
+     "needs_texture": false
+    },
+    {
+     "name": "dark brown",
+     "line": "Dark brown is a deep brown, darker than chocolate but not black.",
+     "depth": "dark",
+     "tone": "neutral",
+     "story_example": "Her dark brown hair looked black in the shade.",
+     "swatch_note": "deep brown, close to black but warming in sunlight",
+     "needs_texture": false,
+     "edited_by": "claude"
+    },
+    {
+     "name": "ash brown",
+     "line": "Ash brown is brown turned cool and muted, with a smoky grey mix.",
+     "depth": "medium",
+     "tone": "cool",
+     "story_example": "Ash brown braids looked cool and smoky in moonlight.",
+     "swatch_note": "brown dulled with grey smoke; no yellow or red in it",
+     "needs_texture": false
+    },
+    {
+     "name": "golden brown",
+     "line": "Golden brown is warm brown with sunshine-gold light inside it.",
+     "depth": "medium",
+     "tone": "warm",
+     "story_example": "Sunset lit up her golden brown curls.",
+     "swatch_note": "warm brown with clear yellow-gold light running through it",
+     "needs_texture": false
+    },
+    {
+     "name": "chestnut",
+     "line": "Chestnut is brown with warm red in it, like the shiny nut.",
+     "depth": "medium",
+     "tone": "red",
+     "story_example": "Chestnut hair shone warm red-brown in the firelight.",
+     "swatch_note": "smooth warm brown with a red glow, like a chestnut's shell",
+     "needs_texture": false
+    },
+    {
+     "name": "chocolate",
+     "line": "Chocolate brown is a rich, sweet, even brown like melted chocolate.",
+     "depth": "dark",
+     "tone": "neutral",
+     "story_example": "Chocolate brown hair curled around her collar.",
+     "swatch_note": "rich melted-chocolate brown, even and sweet",
+     "needs_texture": false
+    },
+    {
+     "name": "espresso",
+     "line": "Espresso is almost-black brown, named after very strong coffee.",
+     "depth": "dark",
+     "tone": "neutral",
+     "story_example": "His espresso hair was almost black at dusk.",
+     "swatch_note": "nearly black brown, like very strong coffee in a cup",
+     "needs_texture": false
+    },
+    {
+     "name": "mocha",
+     "line": "Mocha is a warm, milky coffee-brown, lighter than chocolate.",
+     "depth": "medium",
+     "tone": "warm",
+     "story_example": "Mocha brown waves tumbled out of her hat.",
+     "swatch_note": "milk-coffee brown, warm and soft",
+     "needs_texture": false
+    },
+    {
+     "name": "caramel",
+     "line": "Caramel is a warm golden-brown, like the sticky sauce on pudding.",
+     "depth": "medium",
+     "tone": "warm",
+     "story_example": "Caramel colour warmed her brown ponytail.",
+     "swatch_note": "glowing amber golden-brown, like the syrup",
+     "needs_texture": false
+    },
+    {
+     "name": "hazelnut",
+     "line": "Hazelnut is a soft golden-brown, named after the little nut.",
+     "depth": "light",
+     "tone": "warm",
+     "story_example": "Hazelnut hair curled softly round her ears.",
+     "swatch_note": "rounded, softly golden nut brown, warmer than plain brown",
+     "needs_texture": false,
+     "edited_by": "claude"
+    },
+    {
+     "name": "brunette",
+     "line": "Brunette is a big word for brown hair of any shade.",
+     "depth": "medium",
+     "tone": "neutral",
+     "story_example": "The brunette girl in the red wellies waved.",
+     "swatch_note": "a range, not one chip; draw a mid brown lock beside a paler one",
+     "needs_texture": true
+    }
+   ]
+  },
+  {
+   "group": "Blonde",
+   "shades": [
+    {
+     "name": "dark blonde",
+     "line": "Dark blonde is the deepest blonde, one step away from light brown.",
+     "depth": "medium",
+     "tone": "neutral",
+     "story_example": "His dark blonde fringe tickled his eyebrows.",
+     "swatch_note": "the deepest blonde, a shade away from light brown",
+     "needs_texture": false
+    },
+    {
+     "name": "dirty blonde",
+     "line": "Dirty blonde means a darker, muted blonde — the hair is still clean.",
+     "depth": "medium",
+     "tone": "neutral",
+     "story_example": "Maya's dirty blonde ponytail bounced on the bus.",
+     "swatch_note": "muted wheat-brown blonde; no bright yellow in it",
+     "needs_texture": false
+    },
+    {
+     "name": "sandy blonde",
+     "line": "Sandy blonde is pale, dry-looking blonde, like beach sand.",
+     "depth": "light",
+     "tone": "neutral",
+     "story_example": "The sandy blonde boy shook sand from his hair.",
+     "swatch_note": "dry pale blonde like beach sand, just slightly warm",
+     "needs_texture": false
+    },
+    {
+     "name": "golden blonde",
+     "line": "Golden blonde is warm and sunny, with gold light in it.",
+     "depth": "light",
+     "tone": "warm",
+     "story_example": "Her golden blonde curls caught the morning light.",
+     "swatch_note": "buttery, sun-warmed yellow-blonde",
+     "needs_texture": false
+    },
+    {
+     "name": "honey blonde",
+     "line": "Honey blonde is warm blonde the colour of runny honey.",
+     "depth": "light",
+     "tone": "warm",
+     "story_example": "His honey blonde hair smelled of warm biscuits.",
+     "swatch_note": "warm amber-gold blonde, like runny honey off the spoon",
+     "needs_texture": false
+    },
+    {
+     "name": "beige blonde",
+     "line": "Beige blonde is a pale blonde softened with a whisper of brown.",
+     "depth": "light",
+     "tone": "neutral",
+     "story_example": "Her beige blonde bob swung as she danced.",
+     "swatch_note": "pale blonde softened with a whisper of brown; not yellow",
+     "needs_texture": false
+    },
+    {
+     "name": "ash blonde",
+     "line": "Ash blonde is a cool, soft blonde with a hint of grey.",
+     "depth": "light",
+     "tone": "cool",
+     "story_example": "The ash blonde plait looked cool and silvery.",
+     "swatch_note": "pale blonde chilled with grey; pearly, with no warmth",
+     "needs_texture": false,
+     "edited_by": "claude"
+    },
+    {
+     "name": "platinum blonde",
+     "line": "Platinum blonde is the palest blonde, almost white and very light.",
+     "depth": "light",
+     "tone": "neutral",
+     "story_example": "His platinum blonde hair was almost white.",
+     "swatch_note": "the whitest blonde, like bright straw or white gold",
+     "needs_texture": false
+    },
+    {
+     "name": "icy blonde",
+     "line": "Icy blonde is very pale and cool, like frost on a window.",
+     "depth": "light",
+     "tone": "cool",
+     "story_example": "Her icy blonde hair gleamed like snow.",
+     "swatch_note": "near-white blonde with a cold blue-white sheen, like frost",
+     "needs_texture": false
+    },
+    {
+     "name": "flaxen",
+     "line": "Flaxen means pale yellow hair, named after the pale flax plant.",
+     "depth": "light",
+     "tone": "neutral",
+     "story_example": "Her flaxen pigtails blew across the wheat field.",
+     "swatch_note": "pale yellow like straw or dried flax stalks",
+     "needs_texture": false
+    }
+   ]
+  },
+  {
+   "group": "Red",
+   "shades": [
+    {
+     "name": "ginger",
+     "line": "Ginger hair is warm orange-red, like the ginger root or a fox.",
+     "depth": "medium",
+     "tone": "red",
+     "story_example": "His ginger curls stuck out under his cap.",
+     "swatch_note": "warm orange-red like the spice root or a fox's coat",
+     "needs_texture": false
+    },
+    {
+     "name": "copper",
+     "line": "Copper hair is bright reddish-orange that gleams, like the shiny metal.",
+     "depth": "medium",
+     "tone": "red",
+     "story_example": "Copper hair flashed like a new penny when she ran.",
+     "swatch_note": "bright metallic orange-red that gleams, like a new penny",
+     "needs_texture": true
+    },
+    {
+     "name": "auburn",
+     "line": "Auburn is reddish brown; it overlaps with chestnut but leans more red.",
+     "depth": "dark",
+     "tone": "red",
+     "story_example": "Her auburn plait glowed like autumn leaves.",
+     "swatch_note": "brown deeply stained with red, like autumn leaves in low sun",
+     "needs_texture": false
+    },
+    {
+     "name": "strawberry blonde",
+     "line": "Strawberry blonde is blonde with just a little red in it, not strawberry-red.",
+     "depth": "light",
+     "tone": "red",
+     "story_example": "Her strawberry blonde curls smelled of summer.",
+     "swatch_note": "golden blonde blushed with soft red; not fire-red",
+     "needs_texture": false
+    },
+    {
+     "name": "mahogany",
+     "line": "Mahogany is a deep reddish brown, named after the dark red wood.",
+     "depth": "dark",
+     "tone": "red",
+     "story_example": "Mahogany hair looked deep red-brown by candlelight.",
+     "swatch_note": "dark red-brown like the polished wood",
+     "needs_texture": false
+    },
+    {
+     "name": "burgundy",
+     "line": "Burgundy is a deep red with purple in it, like a ripe plum.",
+     "depth": "dark",
+     "tone": "red",
+     "story_example": "His burgundy scarf matched his dark red hair.",
+     "swatch_note": "deep wine red with purple in it, like plum skins",
+     "needs_texture": false
+    }
+   ]
+  },
+  {
+   "group": "Grey and white",
+   "shades": [
+    {
+     "name": "silver",
+     "line": "Silver hair is shiny grey — anyone of any age can have it.",
+     "depth": "medium",
+     "tone": "grey",
+     "story_example": "Her silver bun gleamed under the kitchen light.",
+     "swatch_note": "shiny pale grey with a soft metallic glint",
+     "needs_texture": false
+    },
+    {
+     "name": "steel grey",
+     "line": "Steel grey is a firm, cool medium grey, like the metal.",
+     "depth": "medium",
+     "tone": "grey",
+     "story_example": "Steel grey hair poked out from his hat.",
+     "swatch_note": "firm medium grey, cool and even like the metal",
+     "needs_texture": false
+    },
+    {
+     "name": "charcoal grey",
+     "line": "Charcoal grey is very dark grey, one step up from black.",
+     "depth": "dark",
+     "tone": "grey",
+     "story_example": "Charcoal grey hair edged his dark jumper.",
+     "swatch_note": "very dark grey, one step up from black",
+     "needs_texture": false
+    },
+    {
+     "name": "white",
+     "line": "White hair is pure white; many grandparents have it, and anyone can.",
+     "depth": "light",
+     "tone": "grey",
+     "story_example": "Grandpa's white beard tickled the baby's cheek.",
+     "swatch_note": "pure white with no grey or yellow, like fresh snow",
+     "needs_texture": false
+    },
+    {
+     "name": "salt-and-pepper",
+     "line": "Salt-and-pepper hair mixes dark hairs with grey or white ones, not one flat grey.",
+     "depth": "medium",
+     "tone": "grey",
+     "story_example": "His salt-and-pepper stubble scratched when he laughed.",
+     "swatch_note": "dark hairs scattered with grey and white ones, mixed like the seasoning",
+     "needs_texture": true
+    }
+   ]
+  },
+  {
+   "group": "Creative dyed colours",
+   "shades": [
+    {
+     "name": "rose gold",
+     "line": "Rose gold is pink with gold in it; people choose this colour.",
+     "depth": "light",
+     "tone": "dyed",
+     "story_example": "Her rose gold hair matched her glittery boots.",
+     "swatch_note": "soft pink warmed with gold, like blushed champagne metal",
+     "needs_texture": false
+    },
+    {
+     "name": "pastel pink",
+     "line": "Pastel pink is a soft pale pink, like sugar icing.",
+     "depth": "light",
+     "tone": "dyed",
+     "story_example": "Pastel pink hair peeked out from her hood.",
+     "swatch_note": "milky pale pink, sugary and light",
+     "needs_texture": false
+    },
+    {
+     "name": "lavender",
+     "line": "Lavender hair is a soft pale purple, named after the flower.",
+     "depth": "light",
+     "tone": "dyed",
+     "story_example": "Lavender hair curled softly around her headphones.",
+     "swatch_note": "pale grey-purple, soft like the flower",
+     "needs_texture": false
+    },
+    {
+     "name": "violet",
+     "line": "Violet hair is a strong purple-blue, named after the violet flower.",
+     "depth": "medium",
+     "tone": "dyed",
+     "story_example": "Violet hair flashed under the disco lights.",
+     "swatch_note": "rich clear purple-blue, like the flower's petals",
+     "needs_texture": false
+    },
+    {
+     "name": "blue",
+     "line": "Blue hair is a chosen colour, from sky blue to deep midnight blue.",
+     "depth": "medium",
+     "tone": "dyed",
+     "story_example": "His blue hair stood up like a peacock's crest.",
+     "swatch_note": "a clear chosen blue, from sky blue to deep midnight blue",
+     "needs_texture": false
+    },
+    {
+     "name": "teal",
+     "line": "Teal hair is blue mixed with green, like deep sea water.",
+     "depth": "medium",
+     "tone": "dyed",
+     "story_example": "Teal hair rippled like the deep sea.",
+     "swatch_note": "blue-green like deep pool water",
+     "needs_texture": false
+    }
+   ]
+  }
+ ],
+ "techniques": [
+  {
+   "name": "highlights",
+   "line": "Highlights are lighter streaks brushed through the hair, like little sunbeams."
+  },
+  {
+   "name": "lowlights",
+   "line": "Lowlights add darker streaks to make the hair look deeper and fuller."
+  },
+  {
+   "name": "balayage",
+   "line": "Balayage sweeps lighter colour softly onto the ends, like the sun did it."
+  },
+  {
+   "name": "ombré",
+   "line": "Ombré means one colour fading into another, often dark at the top and light at the ends.",
+   "edited_by": "claude"
+  }
+ ],
+ "status": "DRAFT 2026-10-31: GLM text, Claude-edited; nothing built; needs owner yes on question 5 and drawn hair locks"
+}

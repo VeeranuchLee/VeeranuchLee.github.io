@@ -1,0 +1,253 @@
+{
+ "app": "music-book",
+ "mode": "Toy Piano song facts",
+ "format": {
+  "container": "m4a",
+  "codec": "aac",
+  "channels": 1,
+  "sampleRateHz": 24000,
+  "targetPeakDbfs": -3.0,
+  "why": "AUDIO-DIRECTION.md decision 5: AAC in .m4a plays in Safari on iOS, Chrome, Edge and Firefox on all three target platforms. Mono 24 kHz is plenty for speech. Decision 7 allows .m4a under music-book/audio/titles/ and nowhere else, and scripts/preflight.sh enforces exactly that."
+ },
+ "provenance": {
+  "REQUIRED_BEFORE_SHIPPING": "AUDIO-DIRECTION.md: every asset records the tool and model that generated it, the date, and the prompt or voice it came from. render-titles.py refuses to run while any of tool/model/voiceId/voiceName/designedOn/renderedOn is null.",
+  "policy": "AUDIO-DIRECTION.md decisions 7 (pre-rendered titles) and 8 (its own designed voice)",
+  "tool": "ElevenLabs Voice Design",
+  "model": "eleven_multilingual_v2",
+  "voiceId": "5KZlmCsS3xs5UrEZIZGy",
+  "voiceName": "Music Book Narrator",
+  "voiceOrigin": "Designed from the text prompt below on 2026-08-21, not cloned from any person and not taken from the Voice Library. Candidate 2 of 3 from a single generation that billed 186 characters, chosen by the owner by ear against the audition text. The two candidates heard and passed over were u9VR0ANnoMrPMMmBw4hz and U9USfN4M8ir7x0b79jZJ.",
+  "voicePrompt": "A calm adult man with a low, warm, unhurried voice - the register of a history documentary narrator. Measured and quietly authoritative, confident rather than grand. Speaks as though he has known these pieces for years and is glad to name them for you. Crisp diction with authentic pronunciation of European names and titles - German, French, Italian and Russian - spoken naturally rather than anglicised. Neutral English accent. Perfect studio audio quality, completely clean, no background noise or music.",
+  "voiceBrief": "Owner, 2026-08-21: 'calm male voice, kind of voice we hear narrating history.' A deliberate contrast with the maths app's bright primary-school teacher, because these clips are naming rather than encouraging or instructing.",
+  "rejectIf": "Solemn rather than calm - this is a man who finds the music delightful, not a man narrating a war. Or portentous: the register carries a slow weighted delivery that reads as gravitas across a paragraph and as an announcement across two words, and every clip here is two or three words. Reject a candidate that makes 'Ode to Joy' sound like a verdict. And reject any candidate that anglicises the names, however lovely it sounds - that is the whole reason speechSynthesis was refused.",
+  "auditionText": "Für Elise. Moonlight Sonata. Eine kleine Nachtmusik. Ah! vous dirai-je, maman. Pyotr Ilyich Tchaikovsky. Ludwig van Beethoven. Wolfgang Amadeus Mozart. Symphony Number Five, the opening.",
+  "auditionRationale": "Every hard case in the catalogue is in the audition on purpose, exactly as the maths voice put 13/30 and 14/40 in on purpose. speechSynthesis was rejected on pronunciation, so an audition that only proves the voice is pleasant tests nothing. A candidate that says 'fur ee-lyse' is rejected however lovely it sounds.",
+  "cloningForbidden": "Decision 1: designed from a text prompt via Voice Design, never cloned from any person, and never taken from the Voice Library, so no third-party voice-owner terms travel into this repository.",
+  "designedOn": "2026-08-21",
+  "renderedOn": "2026-10-20",
+  "termsCheckedForPublicRedistribution": true,
+  "modelNote": "Voice Design created the voice; this TTS model rendered each clip, at 1 credit/char. Flash is half the price and flatter, and this catalogue is foreign names - see tools/render-titles.py."
+ },
+ "counts": {
+  "clips": 36,
+  "characters": 3591
+ },
+ "clips": [
+  {
+   "id": "yankee-doodle-facts",
+   "kind": "facts",
+   "file": "yankee-doodle-facts.m4a",
+   "text": "British officers first sang this tune to tease the American colonists. The Americans liked it so much that they sang it too."
+  },
+  {
+   "id": "humpty-dumpty-facts",
+   "kind": "facts",
+   "file": "humpty-dumpty-facts.m4a",
+   "text": "Humpty Dumpty was first printed in 1797, probably as a riddle. The answer is an egg, though the rhyme never says so."
+  },
+  {
+   "id": "hickory-dickory-dock-facts",
+   "kind": "facts",
+   "file": "hickory-dickory-dock-facts.m4a",
+   "text": "This rhyme was first printed in 1744. Back then it was spelled ‘Hickere, Dickere Dock.’"
+  },
+  {
+   "id": "jack-and-jill-facts",
+   "kind": "facts",
+   "file": "jack-and-jill-facts.m4a",
+   "text": "Jack and Jill was first printed around 1765, and back then the girl’s name was spelled ‘Gill.’"
+  },
+  {
+   "id": "good-king-wenceslas-facts",
+   "kind": "facts",
+   "file": "good-king-wenceslas-facts.m4a",
+   "text": "Wenceslas was a real duke of Bohemia, more than a thousand years ago. John Mason Neale wrote this carol about him in 1853."
+  },
+  {
+   "id": "away-in-a-manger-facts-v2",
+   "kind": "facts",
+   "file": "away-in-a-manger-facts-v2.m4a",
+   "text": "This carol was first printed in America in the 1880s. People used to say Martin Luther wrote it, but he did not."
+  },
+  {
+   "id": "au-clair-de-la-lune-facts",
+   "kind": "facts",
+   "file": "au-clair-de-la-lune-facts.m4a",
+   "text": "In 1860, a machine recorded someone singing this song. It is the earliest recognizable recording of a human voice."
+  },
+  {
+   "id": "sur-le-pont-d-avignon-facts",
+   "kind": "facts",
+   "file": "sur-le-pont-d-avignon-facts.m4a",
+   "text": "Floods broke much of the Avignon bridge long ago. Only four of its twenty-two arches are left standing."
+  },
+  {
+   "id": "pat-a-cake-facts",
+   "kind": "facts",
+   "file": "pat-a-cake-facts.m4a",
+   "text": "Pat-a-Cake is more than three hundred years old. It was first written down in a play in 1698."
+  },
+  {
+   "id": "o-come-all-ye-faithful-facts",
+   "kind": "facts",
+   "file": "o-come-all-ye-faithful-facts.m4a",
+   "text": "This carol was first printed in Latin in 1751, as ‘Adeste Fideles.’ Frederick Oakeley made the English words in 1841."
+  },
+  {
+   "id": "hark-the-herald-facts",
+   "kind": "facts",
+   "file": "hark-the-herald-facts.m4a",
+   "text": "Charles Wesley wrote these words in 1739. A tune adapted from Mendelssohn’s music was added in 1855."
+  },
+  {
+   "id": "in-the-bleak-midwinter-facts",
+   "kind": "facts",
+   "file": "in-the-bleak-midwinter-facts.m4a",
+   "text": "Christina Rossetti’s poem was printed in 1872. Gustav Holst’s tune for it came in 1906."
+  },
+  {
+   "id": "the-holly-and-the-ivy-facts",
+   "kind": "facts",
+   "file": "the-holly-and-the-ivy-facts.m4a",
+   "text": "Cecil Sharp wrote this carol down in 1909, after hearing Mary Clayton sing it in an English town."
+  },
+  {
+   "id": "can-can-facts",
+   "kind": "facts",
+   "file": "can-can-facts.m4a",
+   "text": "Jacques Offenbach wrote this tune for a comic opera in 1858. Later it became the music for the can-can dance."
+  },
+  {
+   "id": "minuet-in-g-facts",
+   "kind": "facts",
+   "file": "minuet-in-g-facts.m4a",
+   "text": "People once thought Bach wrote this, but it was by Christian Petzold. It was in Anna Magdalena Bach’s notebook in 1725."
+  },
+  {
+   "id": "once-in-royal-davids-city-facts",
+   "kind": "facts",
+   "file": "once-in-royal-davids-city-facts.m4a",
+   "text": "Cecil Frances Alexander wrote these words in 1848, in a book of hymns for little children."
+  },
+  {
+   "id": "der-mond-ist-aufgegangen-facts",
+   "kind": "facts",
+   "file": "der-mond-ist-aufgegangen-facts.m4a",
+   "text": "Matthias Claudius wrote this poem in 1779. Johann Schulz wrote a tune for it in 1790."
+  },
+  {
+   "id": "mary-had-a-little-lamb-facts-v2",
+   "kind": "facts",
+   "file": "mary-had-a-little-lamb-facts-v2.m4a",
+   "text": "Mary Had a Little Lamb was printed in 1830, and Sarah Josepha Hale is usually named as its author. In 1877, Thomas Edison used it to test his new phonograph."
+  },
+  {
+   "id": "three-blind-mice-facts",
+   "kind": "facts",
+   "file": "three-blind-mice-facts.m4a",
+   "text": "Three Blind Mice was printed in 1609, over four hundred years ago, as a round for three voices."
+  },
+  {
+   "id": "deck-the-hall-facts",
+   "kind": "facts",
+   "file": "deck-the-hall-facts.m4a",
+   "text": "This tune is from an old Welsh New Year’s Eve carol. Thomas Oliphant wrote the English words in 1862."
+  },
+  {
+   "id": "canon-in-d-facts",
+   "kind": "facts",
+   "file": "canon-in-d-facts.m4a",
+   "text": "Pachelbel wrote this canon more than three hundred years ago, but it became famous only after a 1968 recording."
+  },
+  {
+   "id": "fur-elise-facts",
+   "kind": "facts",
+   "file": "fur-elise-facts.m4a",
+   "text": "Für Elise was not printed until 1867, forty years after Beethoven died."
+  },
+  {
+   "id": "brahms-lullaby-facts",
+   "kind": "facts",
+   "file": "brahms-lullaby-facts.m4a",
+   "text": "Brahms wrote this lullaby in 1868 for his friend Bertha Faber, to celebrate the birth of her baby."
+  },
+  {
+   "id": "eine-kleine-nachtmusik-facts",
+   "kind": "facts",
+   "file": "eine-kleine-nachtmusik-facts.m4a",
+   "text": "Mozart finished this piece in Vienna in 1787. Its name means ‘a little night music.’"
+  },
+  {
+   "id": "morning-mood-facts",
+   "kind": "facts",
+   "file": "morning-mood-facts.m4a",
+   "text": "Grieg wrote this music for a play in 1875. It paints a sunrise over the desert in Morocco."
+  },
+  {
+   "id": "entertainer-facts",
+   "kind": "facts",
+   "file": "entertainer-facts.m4a",
+   "text": "Scott Joplin published this piano rag in 1902. It became famous again in 1973 in a film called The Sting."
+  },
+  {
+   "id": "swan-lake-facts",
+   "kind": "facts",
+   "file": "swan-lake-facts.m4a",
+   "text": "Tchaikovsky’s ballet Swan Lake was first performed in Moscow in 1877."
+  },
+  {
+   "id": "london-bridge-facts",
+   "kind": "facts",
+   "file": "london-bridge-facts.m4a",
+   "text": "London Bridge is Falling Down was first printed with its words around 1744, in a book of songs."
+  },
+  {
+   "id": "rock-a-bye-baby-facts",
+   "kind": "facts",
+   "file": "rock-a-bye-baby-facts.m4a",
+   "text": "Rock-a-bye Baby was in a book called Mother Goose’s Melody, printed in London around 1765."
+  },
+  {
+   "id": "jolly-good-fellow-facts",
+   "kind": "facts",
+   "file": "jolly-good-fellow-facts.m4a",
+   "text": "The tune of this song comes from an old French song, ‘Marlborough Has Left for the War.’"
+  },
+  {
+   "id": "nkosi-sikelel-iafrika-facts",
+   "kind": "facts",
+   "file": "nkosi-sikelel-iafrika-facts.m4a",
+   "text": "Enoch Sontonga, a teacher, wrote this hymn in 1897. Part of it is in South Africa’s national anthem today."
+  },
+  {
+   "id": "joy-to-world-facts-v2",
+   "kind": "facts",
+   "file": "joy-to-world-facts-v2.m4a",
+   "text": "Isaac Watts wrote the words to Joy to the World in 1719. Lowell Mason arranged the tune in the 1830s."
+  },
+  {
+   "id": "first-noel-facts-v2",
+   "kind": "facts",
+   "file": "first-noel-facts-v2.m4a",
+   "text": "The First Noel probably comes from Cornwall in England. Its words were first printed in 1823."
+  },
+  {
+   "id": "when-saints-go-marching-facts",
+   "kind": "facts",
+   "file": "when-saints-go-marching-facts.m4a",
+   "text": "When the Saints Go Marching In is a spiritual that is traditionally played at jazz funerals in New Orleans."
+  },
+  {
+   "id": "old-macdonald-facts-v2",
+   "kind": "facts",
+   "file": "old-macdonald-facts-v2.m4a",
+   "text": "An early version of this song was printed in 1706, in a show by Thomas d'Urfey."
+  },
+  {
+   "id": "oh-where-has-my-little-dog-gone-facts",
+   "kind": "facts",
+   "file": "oh-where-has-my-little-dog-gone-facts.m4a",
+   "text": "Septimus Winner wrote this song in 1864, and he set it to an old German folk tune."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+  "generated_on": "2026-11-05",
+  "tool": "Codex built-in image generation; final WebP encoded with Pillow 11.3.0 at quality 90",
+  "assets": [
+    {
+      "file": "main-room.webp",
+      "dimensions": [2048, 1536],
+      "sha256": "15b433f2a9da9357272d271a9cb596549f545ae785be1d19f55d555e1fa5e3b3",
+      "reference": "biology-app/concept/main-room.png",
+      "prompt": "Create the final Living Things Lab main classroom as a 4:3 softly dimensional digital-gouache painting in warm morning light, with exactly eight complete, clearly separated landmarks: microscope, potted plant with root-view window, skeleton teaching model, picture-only body poster, fish tank, butterfly display case, one open flower in a clear vase, and a terrarium. Keep calm live-label space by every landmark; make microscope and flower vase especially prominent. No people, text, pseudo-writing, letters, numbers, labels, arrows, watermark, edge fringe, dark artefacts, duplicated landmarks, or clutter touching the targets.",
+      "review": "PASS — inspected at full 2048×1536: eight landmarks complete and separated; no text or pseudo-writing; no dark edge artefacts; microscope and flower vase are clear shaped targets."
+    },
+    {
+      "file": "plant-cell.webp",
+      "dimensions": [2048, 1536],
+      "sha256": "5f4e7abcfb01e955b0fe5a65d747aab1078113a1ab393f793494c43f335bb2a0",
+      "reference": "biology-app/concept/plant-cell.png plus rejected first production candidate",
+      "prompt": "Preserve the warm clean digital-gouache plant-cell design and correct the framing: zoom the whole cell out about 12 percent, leave a generous cream margin around the complete orange wall, move the lower-right mitochondrion inward, and keep all three mitochondria, all three chloroplasts, nucleus, central vacuole, cytoplasm, thin magenta membrane and thick orange wall complete and separate. No text, labels, arrows, pseudo-writing, extra organelle type, cropped part, merged boundary, fringe or dark artefact.",
+      "review": "PASS — inspected at full 2048×1536: wall and membrane are visibly separate continuous layers; all seven target types are distinct; every organelle is complete and inside the cell; no text or edge artefacts. The first candidate was REJECTED because its lower-right mitochondrion touched the canvas edge."
+    },
+    {
+      "file": "flower.webp",
+      "dimensions": [2048, 1536],
+      "sha256": "9e5f265a3f838644de7396fb1318c33c4224fea7b42e8197c34ce1bcbff72074",
+      "reference": "biology-app/concept/plant-cell.png (style only)",
+      "prompt": "Create one large lily-like flower in a clean botanical cutaway, 4:3, in the warm polished digital-gouache style. Make petal, sepal, anther, filament, stigma, style, one cut-open ovary and multiple distinct ovules large and scientifically connected: anthers on filaments, one central stigma and style continuing into the ovary, ovules inside. No vase, leaves, insect, extra flower, text, pseudo-writing, letters, numbers, labels, arrows, watermark, fused anatomy, hidden sepals, dark edge fringe or artefact.",
+      "review": "PASS — inspected at full 2048×1536: all eight structures are large, distinct and correctly connected; ovary cutaway and ovules are clear; no text, pseudo-writing, fringe or dark artefact."
+    }
+  ]
+}

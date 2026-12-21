@@ -1,0 +1,535 @@
+{
+  "$comment": [
+    "One source of truth for the dollhouse: what is on each sheet, in what order the",
+    "",
+    "PILOT v2 SPLIT THIS FILE'S FAMILIES IN TWO. A family carries either:",
+    "",
+    "  slot:     it is part of a CHARACTER, assembled in Make a Doll. body, outfit,",
+    "            shoes, accessory. It never appears in the room catalogue, and the",
+    "            child never positions it -- the character renderer does, from the",
+    "            measured `fit` below.",
+    "  category: it is a ROOM OBJECT the child places. dolls, furniture, toys, decor.",
+    "",
+    "That boundary is the whole point of the refactor: the room stopped being a",
+    "dress-up editor, so nothing in it needs wearable alignment any more.",
+    "cutter finds it (rows first, then left to right), and what each object can do.",
+    "`tools/build-runtime-assets.py` merges the measured pixel size of the registered",
+    "sprites into this and writes `assets/kit.js`, which is what the page loads.",
+    "",
+    "CATALOGUE ITEM vs VARIANT. A `family` is one catalogue item -- one chip in the",
+    "tray, one thing a child places. Its `variants` are the same object wearing a",
+    "different colour, pattern or picture. Change cycles WITHIN a family and never",
+    "between families: a floral dress becomes a blue floral dress, never a pyjama.",
+    "Putting a different garment on the doll is a Move, not a Change.",
+    "",
+    "ALIGNMENT. Every variant of a family is registered against the first one and",
+    "written onto a shared canvas, so switching a variant cannot move, resize or",
+    "shift the object -- see tools/cut-sheet.py. Transparent padding is preferred to",
+    "anything jumping.",
+    "",
+    "`pieces` is how many connected components ONE variant is drawn as. It is 1 for",
+    "everything except shoes, which are a pair and are two. The cutter cannot infer",
+    "this and does not try; the measurements ruling out every distance rule on these",
+    "sheets are in tools/cut-sheet.py.",
+    "",
+    "`retired` marks art that is still on a sheet but no longer in the catalogue,",
+    "because a variant family supersedes it. It is still cut, so nothing is lost and",
+    "the sheet's component count still adds up."
+  ],
+  "rooms": {
+    "$comment": [
+      "The room and its variants, in the order the child sees them. Switching one for",
+      "another must not disturb a single sticker (CONCEPT.md 9).",
+      "",
+      "`dim` and `drain` are how much the stickers themselves darken and lose colour in",
+      "this room -- brightness and saturation. A toy that is switched on lights itself",
+      "and ignores both, which is the whole reward for the Battery verb after dark."
+    ],
+    "order": [
+      {
+        "id": "bedroom-day",
+        "label": "Day",
+        "dim": 1.0,
+        "drain": 1.0
+      },
+      {
+        "id": "bedroom-night",
+        "label": "Night",
+        "dim": 0.82,
+        "drain": 0.88
+      }
+    ]
+  },
+  "wearFit": {
+    "$comment": [
+      "The DEFAULT fit for anything the doll wears. A family may override it with",
+      "its own `fit`; the shoes, the bow and the handbag all do, because they",
+      "attach to her feet, her crown and her hand rather than to her torso.",
+      "",
+      "How a garment sits on the doll: scaled to 0.95 of its drawn size, its top at",
+      "0.36 of the doll's height, centred. Measured against the art, not guessed --",
+      "at these numbers the collar lands on her neck and the puff sleeves on her",
+      "shoulders, with hems at 74% for the skirt, 78% for the dresses and 84% for the",
+      "cropped pyjama trousers.",
+      "",
+      "It was 0.72/0.40 for the first kit and had to be re-measured, which is worth",
+      "recording: the variant sheet draws its garments SMALLER than the original kit",
+      "sheet did (a dress is 244px wide there against 287px here), so the old numbers",
+      "left the dress sitting on her chest like a bib. A fit calibrated against one",
+      "sheet does not survive a new sheet; re-measure whenever the art arrives.",
+      "",
+      "Because every garment in a family shares a registered canvas, one fit serves",
+      "all four colourways and a Change cannot move a hem."
+    ],
+    "scale": 0.95,
+    "top": 0.36,
+    "cx": 50
+  },
+  "sheets": [
+    {
+      "name": "bedroom-kit",
+      "families": [
+        {
+          "id": "doll-girl",
+          "label": "Girl",
+          "role": "doll",
+          "slot": "body",
+          "pieces": 1,
+          "$slot": [
+            "The character's BODY layer. Its variants are skin tones, and there is",
+            "exactly one until the art exists -- skin, eyes and hair are all baked",
+            "into this single flat drawing. Adding tone-2..tone-5 as variants here",
+            "is all the creator needs to offer the choice; no code changes."
+          ],
+          "variants": [
+            "tone-1"
+          ]
+        },
+        {
+          "id": "old-dress-pink",
+          "retired": "superseded by floral-dress",
+          "pieces": 1,
+          "variants": [
+            "pink"
+          ]
+        },
+        {
+          "id": "old-dress-blue",
+          "retired": "superseded by floral-dress",
+          "pieces": 1,
+          "variants": [
+            "blue"
+          ]
+        },
+        {
+          "id": "old-pyjamas",
+          "retired": "superseded by pyjamas",
+          "pieces": 1,
+          "variants": [
+            "yellow"
+          ]
+        },
+        {
+          "id": "old-skirt-set",
+          "retired": "superseded by skirt-outfit",
+          "pieces": 1,
+          "variants": [
+            "purple"
+          ]
+        },
+        {
+          "id": "old-shoes",
+          "retired": "superseded by shoes",
+          "pieces": 2,
+          "variants": [
+            "pink"
+          ]
+        },
+        {
+          "id": "old-bow",
+          "retired": "superseded by bow",
+          "pieces": 1,
+          "variants": [
+            "pink"
+          ]
+        },
+        {
+          "id": "old-handbag",
+          "retired": "superseded by handbag",
+          "pieces": 1,
+          "variants": [
+            "pink"
+          ]
+        },
+        {
+          "id": "old-bed",
+          "retired": "superseded by bed",
+          "pieces": 1,
+          "variants": [
+            "hearts"
+          ]
+        },
+        {
+          "id": "old-lamp",
+          "retired": "superseded by lamp",
+          "pieces": 1,
+          "variants": [
+            "pink"
+          ]
+        },
+        {
+          "id": "old-window",
+          "retired": "superseded by window",
+          "pieces": 1,
+          "variants": [
+            "day"
+          ]
+        },
+        {
+          "id": "old-tv",
+          "retired": "superseded by tv",
+          "pieces": 1,
+          "variants": [
+            "bunny"
+          ]
+        },
+        {
+          "id": "teddy",
+          "category": "toys",
+          "label": "Teddy bear",
+          "pieces": 1,
+          "variants": [
+            "brown"
+          ]
+        },
+        {
+          "id": "old-rug",
+          "retired": "superseded by rug",
+          "pieces": 1,
+          "variants": [
+            "heart"
+          ]
+        },
+        {
+          "id": "side-table",
+          "category": "furniture",
+          "label": "Side table",
+          "pieces": 1,
+          "variants": [
+            "cream"
+          ]
+        },
+        {
+          "id": "fan",
+          "category": "toys",
+          "label": "Fan",
+          "pieces": 1,
+          "variants": [
+            "blue"
+          ],
+          "battery": {
+            "behaviour": "spin",
+            "pivot": [
+              50,
+              34
+            ],
+            "radius": 49
+          }
+        }
+      ]
+    },
+    {
+      "name": "variants-clothing",
+      "families": [
+        {
+          "id": "floral-dress",
+          "slot": "outfit",
+          "label": "Floral dress",
+          "wear": "outfit",
+          "pieces": 1,
+          "variants": [
+            "pink",
+            "blue",
+            "yellow",
+            "mint"
+          ]
+        },
+        {
+          "id": "pyjamas",
+          "slot": "outfit",
+          "label": "Pyjamas",
+          "wear": "outfit",
+          "pieces": 1,
+          "variants": [
+            "yellow",
+            "pink",
+            "blue",
+            "lavender"
+          ]
+        },
+        {
+          "id": "skirt-outfit",
+          "slot": "outfit",
+          "label": "Skirt outfit",
+          "wear": "outfit",
+          "pieces": 1,
+          "variants": [
+            "purple",
+            "pink",
+            "blue",
+            "green"
+          ]
+        },
+        {
+          "id": "flat-shoes",
+          "retired": "superseded by variants-shoes/shoes, which is drawn ON the feet",
+          "pieces": 2,
+          "variants": [
+            "pink",
+            "blue",
+            "yellow",
+            "purple"
+          ]
+        },
+        {
+          "id": "handbag",
+          "slot": "accessory",
+          "label": "Handbag",
+          "pieces": 1,
+          "wear": "hand",
+          "variants": [
+            "pink",
+            "blue",
+            "yellow",
+            "purple"
+          ],
+          "$fit": [
+            "Hanging from her hand. Her hands sit at 58-68% of her height and about",
+            "11% and 88% across, read off the art; the bag's top meets the right one.",
+            "That is the handle anchor the alignment brief names."
+          ],
+          "fit": {
+            "scale": 0.44,
+            "cx": 87,
+            "top": 0.6
+          }
+        },
+        {
+          "id": "bow",
+          "slot": "accessory",
+          "label": "Hair bow",
+          "pieces": 1,
+          "wear": "hair",
+          "$fit": [
+            "On the crown. The top of her hair is at 3% of her height, so the bow's own",
+            "top sits there and it perches rather than floats. One centre attachment",
+            "point for all four colourways, as the alignment brief asks."
+          ],
+          "fit": {
+            "scale": 0.42,
+            "cx": 50,
+            "top": 0.03
+          },
+          "variants": [
+            "pink",
+            "blue",
+            "yellow",
+            "purple"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "variants-shoes",
+      "$comment": [
+        "Eight pairs, and unlike the first shoe art these are drawn ON THE FEET --",
+        "ankle, sock and all. That is the paper-doll convention and it is why they",
+        "supersede variants-clothing's flat pairs: a shoe that includes the ankle",
+        "reads as worn rather than as a sticker parked at her toes.",
+        "",
+        "Each pair is ONE connected component, not two: the white keyline joins them.",
+        "",
+        "Row 2 mixes designs -- sneakers, slippers and a pearl mary-jane alongside the",
+        "bow mary-janes. Whether that is one family or several is not a matter of",
+        "taste: tools/check-variant-alignment.py measures it, and the numbers are in",
+        "the discussion log."
+      ],
+      "families": [
+        {
+          "id": "shoes",
+          "slot": "shoes",
+          "label": "Shoes",
+          "pieces": 1,
+          "wear": "feet",
+          "$fit": [
+            "DERIVED, not eyeballed. The third shoe sheet is cropped tight to the",
+            "shoe with only a sock frill above it -- no leg -- which is why it sits",
+            "under a skirt where the previous art covered her calves.",
+            "",
+            "  scale 0.435  her two feet span 123px at 96% of her height; the shoe",
+            "               pair's art is 317px wide, and 123 * 1.12 / 317 puts the",
+            "               pair a shoe's-width wider than her bare feet.",
+            "  top 0.794    (her feet end at y=571) - (the art ends at y=250 * 0.435),",
+            "               over 582, so the sole lands on her sole.",
+            "  cx 50        her feet are centred on x=161 of 322, which is 50.0%.",
+            "",
+            "Anchored by the TOP because the sole line is what the fit already pins;",
+            "the anchor moves at most 1.2 rendered pixels across all eight variants,",
+            "and the fluffy slipper's 23px of extra width is 5.2 rendered pixels of",
+            "fluff. tools/check-variant-alignment.py measures both separately."
+          ],
+          "fit": {
+            "scale": 0.435,
+            "cx": 50,
+            "top": 0.794
+          },
+          "variants": [
+            "pink",
+            "blue",
+            "yellow",
+            "purple",
+            "mint",
+            "sneakers",
+            "slippers",
+            "red"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "variants-furniture",
+      "families": [
+        {
+          "id": "bed",
+          "category": "furniture",
+          "label": "Bed",
+          "pieces": 1,
+          "variants": [
+            "hearts",
+            "stars",
+            "flowers",
+            "moons"
+          ]
+        },
+        {
+          "id": "window",
+          "category": "decor",
+          "label": "Window",
+          "pieces": 1,
+          "variants": [
+            "day",
+            "sunset",
+            "night",
+            "rain"
+          ]
+        },
+        {
+          "id": "tv",
+          "category": "toys",
+          "label": "Television",
+          "pieces": 1,
+          "variants": [
+            "bunny",
+            "rocket",
+            "fish",
+            "rainbow"
+          ],
+          "battery": {
+            "behaviour": "screenGlow",
+            "at": [
+              48,
+              44
+            ],
+            "colour": "#bfe6ff"
+          },
+          "screen": {
+            "$comment": [
+              "The picture area, in percent of the registered sprite, with its corner",
+              "radius. Measured once off the bunny variant; because all four TVs are",
+              "registered onto one canvas, one rectangle serves every channel. It is",
+              "what lets the screen go dark when the battery is out WITHOUT losing which",
+              "channel was on -- the channel is the variant, the power is separate."
+            ],
+            "rect": [
+              13.3,
+              34.8,
+              56.2,
+              46.2
+            ],
+            "radius": 12
+          }
+        },
+        {
+          "id": "rug",
+          "category": "decor",
+          "label": "Rug",
+          "pieces": 1,
+          "variants": [
+            "heart",
+            "star",
+            "flower",
+            "moon"
+          ]
+        },
+        {
+          "id": "lamp",
+          "category": "furniture",
+          "label": "Lamp",
+          "pieces": 1,
+          "variants": [
+            "pink",
+            "blue",
+            "yellow"
+          ],
+          "battery": {
+            "behaviour": "glow",
+            "at": [
+              50,
+              32
+            ],
+            "colour": "#ffd98a"
+          }
+        },
+        {
+          "$comment": [
+            "Three separate catalogue items, not one family with three variants, and",
+            "the alignment check is why. Their centres register fine (0.55px and",
+            "0.61px) but their silhouettes overlap only 83.6% -- an oval frame and",
+            "two rectangles of different heights. Cycling them would move the top",
+            "edge 13px on a 167px sprite, which is the geometric jumping the",
+            "alignment brief rules out. If wall pictures should Change, the art",
+            "needed is ONE frame with three inserts, the way the television is one",
+            "body with four screens."
+          ]
+        },
+        {
+          "id": "picture-tulip",
+          "category": "decor",
+          "label": "Tulip",
+          "pieces": 1,
+          "variants": [
+            "tulip"
+          ]
+        },
+        {
+          "id": "picture-heart",
+          "category": "decor",
+          "label": "Heart",
+          "pieces": 1,
+          "variants": [
+            "heart"
+          ]
+        },
+        {
+          "id": "picture-bunny",
+          "category": "decor",
+          "label": "Bunny",
+          "pieces": 1,
+          "variants": [
+            "bunny"
+          ]
+        }
+      ]
+    }
+  ]
+}

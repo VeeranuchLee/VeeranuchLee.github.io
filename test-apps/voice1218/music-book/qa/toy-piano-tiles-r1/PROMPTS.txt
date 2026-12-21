@@ -1,0 +1,26 @@
+# Toy Piano pilot song tiles — prompts and provenance
+
+- Date: 2026-10-19
+- Tool: Codex built-in image generation (`image_gen`)
+- Use: Toy Piano song-selection tiles
+- Runtime encode: accepted full-resolution PNG resized to 640×640 with Lanczos and saved as lossy WebP, quality 88, method 6
+- Style references: `music-book/assets/songs/twinkle.webp`, `hot-cross-buns.webp`, `frere-jacques.webp`
+
+## Shared prompt
+
+Square children's song-selection tile matching the supplied references: soft hand-painted storybook watercolor, warm translucent washes, subtle watercolor-paper texture, rounded friendly forms, delicate edges, simple uncluttered scene, one immediately readable central subject, generous safe margins. No text, letters, numbers, captions, logos, signatures, watermarks, music notation, staffs, clefs, or note symbols. Child-safe and gentle; nothing scary; no knives. Visible human hands must have five natural fingers.
+
+## Per-tile prompt and review
+
+- `hickory-dickory-dock` — Tiny cheerful brown mouse running upward along a tall cozy wooden grandfather clock toward the clock face. Attempt 1: **PASS**.
+- `humpty-dumpty` — Cheerful intact egg character sitting safely on a low sunny brick garden wall with flowers; no fall, cracks, breakage, injury, or distress. Attempt 1: **PASS**.
+- `little-miss-muffet` — Cheerful girl, bowl of pale porridge, and one tiny friendly spider on a thread. Attempt 1: **REJECT** — girl sat directly on grass, so the tuffet was not readable. Attempt 2 specified a distinct small round upholstered footstool: **PASS**.
+- `polly-put-the-kettle-on` — Cheerful girl in a simple apron placing a round kettle safely on an enclosed old-fashioned stove; hands away from heat, no open flame. Attempt 1: **PASS**.
+- `hush-a-by-baby` — Sleeping baby tucked securely in a sturdy level wooden cradle nestled among broad treetop branches at twilight; calm and safe, no falling or distress. Attempt 1: **PASS**.
+- `yankee-doodle` — Cheerful boy riding calmly on a small gentle pony, wearing an old-fashioned cap with one feather; peaceful countryside, no military imagery. Attempt 1: **PASS**.
+- `i-saw-three-ships` — Exactly three small wooden sailing ships with plain cream sails on calm blue sea at a winter sunrise. Attempt 1: **REJECT** — red pennants appeared despite the no-flags constraint. Attempt 2 explicitly required bare masts and no pennants: **PASS**.
+- `sur-le-pont-d-avignon` — Cheerful children holding hands and dancing in a circle on the broad stone Pont d'Avignon bridge above a calm river. Attempt 1: **PASS**.
+- `silent-night` — Calm snowy night village with warm windows, gentle snow, and one large bright star; secular-friendly, no people or nativity figures. Attempt 1: **PASS**.
+- `schubert-lullaby` — Sleeping child tucked safely in bed by a moonlit window, hugging a teddy bear; crescent moon, stars, and warm bedside glow. Attempt 1: **PASS**.
+
+All accepted masters are under the protected external source folder `music-book/raw-downloads/2026-10-19-toy-piano-tiles/`. `contact-sheet.png` places the three reference tiles first, followed by the ten accepted tiles.

@@ -1,0 +1,227 @@
+{
+  "_meta": {
+    "process": "Independent review pass, CG-315. Re-read only qa/explanations/RUBRIC.md, qa/explanations/features.json and the ten pieces' final text in data/explanations.js — not the drafting reasoning above them. Scored feel and facts separately per RUBRIC.md.",
+    "scale": "pass | fail per rubric item; the reviewer's top verdict is 'reviewed' — 'owner-ok' is set only by the owner, and no item may fail and no teaching-judgement note may block it",
+    "date": "2026-09-24"
+  },
+  "twinkle": {
+    "feel": {
+      "expressive_not_factual": "pass",
+      "matches_features": "pass",
+      "child_vocabulary": "pass",
+      "no_hedging": "pass",
+      "one_idea": "pass",
+      "feels_something": "pass",
+      "verdict": "reviewed",
+      "notes": "Clean. Grounded in tempoBand=medium, contour=wave, repeatedNoteShare=0.439."
+    },
+    "facts": {
+      "checkable": "pass",
+      "verified": "pass",
+      "not_biography_recap": "pass (traditional piece, no composer card)",
+      "surprising_true_thing": "pass",
+      "child_vocabulary_no_hedging": "pass",
+      "age_appropriate": "pass",
+      "verdict": "reviewed",
+      "notes": "Both claims checked against Britannica and Wikipedia during this task; both hold up. Genuinely surprising to a child that 'Twinkle Twinkle' isn't one song but a French tune plus an English poem stitched together decades apart."
+    }
+  },
+  "jingle-bells": {
+    "feel": {
+      "expressive_not_factual": "pass",
+      "matches_features": "pass",
+      "child_vocabulary": "pass",
+      "no_hedging": "pass",
+      "one_idea": "pass",
+      "feels_something": "pass",
+      "verdict": "reviewed",
+      "notes": "Grounded in tempoBand=fast, pitchRangeBand=narrow, repeatedNoteShare=0.58."
+    },
+    "facts": {
+      "checkable": "pass",
+      "verified": "pass",
+      "not_biography_recap": "pass (traditional-catalogue piece; no composer card for Pierpont)",
+      "surprising_true_thing": "pass",
+      "child_vocabulary_no_hedging": "pass",
+      "age_appropriate": "pass",
+      "verdict": "reviewed",
+      "notes": "Checked against Wikipedia. The renaming detail (it wasn't always called 'Jingle Bells') is the surprising hook."
+    }
+  },
+  "frere-jacques": {
+    "feel": {
+      "expressive_not_factual": "pass",
+      "matches_features": "pass",
+      "child_vocabulary": "pass",
+      "no_hedging": "pass",
+      "one_idea": "pass",
+      "feels_something": "pass",
+      "verdict": "reviewed",
+      "notes": "Grounded in tempoBand=medium, contour=arch."
+    },
+    "facts": {
+      "checkable": "pass",
+      "verified": "pass",
+      "not_biography_recap": "pass (traditional)",
+      "surprising_true_thing": "pass",
+      "child_vocabulary_no_hedging": "pass",
+      "age_appropriate": "pass",
+      "verdict": "reviewed",
+      "notes": "Checked against Wikipedia. Kept 'at least two hundred years old' rather than a specific disputed year, since sources disagree on exact origin decade but agree it predates 1780."
+    }
+  },
+  "ode-to-joy": {
+    "feel": {
+      "expressive_not_factual": "pass",
+      "matches_features": "pass",
+      "child_vocabulary": "pass",
+      "no_hedging": "pass",
+      "one_idea": "pass",
+      "feels_something": "pass",
+      "verdict": "reviewed",
+      "notes": "Grounded in tempoBand=fast, pitchRangeBand=narrow, contour=wave."
+    },
+    "facts": {
+      "checkable": "pass",
+      "verified": "pass",
+      "not_biography_recap": "note",
+      "surprising_true_thing": "pass",
+      "child_vocabulary_no_hedging": "pass",
+      "age_appropriate": "pass",
+      "verdict": "reviewed, with a note",
+      "notes": "Shares the deafness THEME with Beethoven's composer-card summary ('kept writing music after he went deaf... felt them'), but the specific anecdote (turned around to see the audience clapping) is new information, not a repeat, so this passes the letter of the rubric. Flagged as a teaching note: two of the ten pilot pieces are Beethoven, and both facts touch on his deafness (this one and moonlight-sonata's, which is about the nickname instead). Worth watching in future batches so a child doesn't hear 'Beethoven was deaf' as the only thing this book ever says about him — see 'Still open' in the discussion-log entry for this task."
+    }
+  },
+  "moonlight-sonata": {
+    "feel": {
+      "expressive_not_factual": "pass",
+      "matches_features": "pass",
+      "child_vocabulary": "pass",
+      "no_hedging": "pass",
+      "one_idea": "pass",
+      "feels_something": "pass",
+      "verdict": "reviewed",
+      "notes": "Grounded in tempoBand=slow, contour=arch, pitchRangeBand=wide. The Krumhansl-Schmuckler key finder now reads the excerpt's real key correctly (C-sharp minor), so the old engineering note here is resolved; the text still deliberately makes NO explicit major/minor claim, keeping with tempo/contour/range only."
+    },
+    "facts": {
+      "checkable": "pass",
+      "verified": "pass",
+      "not_biography_recap": "pass",
+      "surprising_true_thing": "pass",
+      "child_vocabulary_no_hedging": "pass",
+      "age_appropriate": "pass",
+      "verdict": "reviewed",
+      "notes": "Checked against Wikipedia. Deliberately vague on exactly how many years after composition the name appeared, since sources place Rellstab's remark at 1824 (three years before Beethoven's 1827 death) but the name's wide adoption in print at the late 1830s -- 'years later ... the name stayed ever since' is accurate under either reading and avoids asserting a specific year the reviewer could not fully pin down."
+    }
+  },
+  "vivaldi-summer-storm": {
+    "feel": {
+      "expressive_not_factual": "pass",
+      "matches_features": "pass",
+      "child_vocabulary": "pass",
+      "no_hedging": "pass",
+      "one_idea": "pass",
+      "feels_something": "pass",
+      "verdict": "reviewed",
+      "notes": "Grounded in tempoBand=fast, contour=wave, repeatedNoteShare=0.5. Note the underlying excerpt is very short (durationSeconds=4.1 in features.json) -- 'races along without pausing' is true of the excerpt as scored, worth the owner knowing the excerpt itself is brief."
+    },
+    "facts": {
+      "checkable": "pass",
+      "verified": "pass",
+      "not_biography_recap": "pass (does not repeat Vivaldi's info-square, which is about the orphanage orchestra -- this is about the sonnet)",
+      "surprising_true_thing": "pass",
+      "child_vocabulary_no_hedging": "pass",
+      "age_appropriate": "pass",
+      "verdict": "reviewed",
+      "notes": "Checked against Wikipedia. Deliberately says Vivaldi 'printed this music together with a poem' rather than 'Vivaldi wrote a poem' -- scholarship is genuinely unsettled on whether Vivaldi personally wrote the sonnets, so the claim is scoped to what is certain (they were published together)."
+    }
+  },
+  "silent-night": {
+    "feel": {
+      "expressive_not_factual": "pass",
+      "matches_features": "pass",
+      "child_vocabulary": "pass",
+      "no_hedging": "pass",
+      "one_idea": "pass",
+      "feels_something": "pass",
+      "verdict": "reviewed",
+      "notes": "Grounded in tempoBand=slow, contour=wave, pitchRangeBand=wide."
+    },
+    "facts": {
+      "checkable": "pass",
+      "verified": "pass",
+      "not_biography_recap": "pass (traditional/carol, no composer card)",
+      "surprising_true_thing": "pass",
+      "child_vocabulary_no_hedging": "pass",
+      "age_appropriate": "pass",
+      "verdict": "reviewed",
+      "notes": "Checked against Wikipedia. First performance 24 December 1818 at St Nicholas Church, Oberndorf, Austria — music by Franz Gruber, words by Joseph Mohr, accompanied by guitar. The widely told story that the church organ was broken is an unproven legend, so it is deliberately absent from the text and the claim."
+    }
+  },
+  "amazing-grace-new-britain": {
+    "feel": {
+      "expressive_not_factual": "pass",
+      "matches_features": "pass",
+      "child_vocabulary": "pass",
+      "no_hedging": "pass",
+      "one_idea": "pass",
+      "feels_something": "pass",
+      "verdict": "reviewed",
+      "notes": "Grounded in tempoBand=slow, contour=wave."
+    },
+    "facts": {
+      "checkable": "pass",
+      "verified": "pass",
+      "not_biography_recap": "pass (traditional/hymn, no composer card)",
+      "surprising_true_thing": "pass",
+      "child_vocabulary_no_hedging": "pass",
+      "age_appropriate": "pass",
+      "verdict": "reviewed",
+      "notes": "ORIGINAL REVIEWER NOTE (kept for the record): TEACHING JUDGEMENT, not a factual problem. The best-known, most 'surprising' true fact about this hymn is that John Newton wrote it after years captaining slave ships. Well-documented and checkable, but the reviewer judged its full context (the transatlantic slave trade) not something to introduce to a 5-8 audience without the owner deciding how to phrase it, so the first draft used a gentler fact (Newton as a country curate co-writing a hymnal). OWNER DECISION 2026-09-24 (verbatim): \"Amazing Grace: briefly and gently mention that John Newton once worked in the slave trade and later supported abolition. Do not imply Amazing Grace itself was written about slavery.\" The facts text was rewritten to exactly: \"John Newton wrote these words in 1772, when he was a church minister in the English town of Olney. As a young man he had worked in the slave trade, and later in life he spoke out to help end it.\" The LOC source is kept; a second source added (Wikipedia, John Newton — worked in the Atlantic slave trade as a young man, later supported abolition, publishing Thoughts upon the African Slave Trade (1788), verified: true). The teaching judgement is resolved by the owner, so both flagged rubric items now pass and the verdict is 'reviewed'. check-explanations.mjs now fails any Amazing Grace facts text claiming the hymn is \"about slavery\" or \"written about the slave\"."
+    }
+  },
+  "greensleeves": {
+    "feel": {
+      "expressive_not_factual": "pass",
+      "matches_features": "pass",
+      "child_vocabulary": "pass",
+      "no_hedging": "pass",
+      "one_idea": "pass",
+      "feels_something": "pass",
+      "verdict": "reviewed",
+      "notes": "Grounded in repeatedNoteShare=0.023 (very low -- 'rarely repeats a note' is precisely true here), contour=arch. mode=minor informed the choice of 'aching' but is not asserted as a music-theory claim in the text itself, so there is nothing here for the lint to check against mode and nothing to misstate."
+    },
+    "facts": {
+      "checkable": "pass",
+      "verified": "pass",
+      "not_biography_recap": "pass (traditional)",
+      "surprising_true_thing": "pass",
+      "child_vocabulary_no_hedging": "pass",
+      "age_appropriate": "pass",
+      "verdict": "reviewed",
+      "notes": "Checked against Classic FM and Wikipedia. Debunking a myth a child may already believe (Henry VIII wrote it) is a strong, age-appropriate hook."
+    }
+  },
+  "hava-nagila": {
+    "feel": {
+      "expressive_not_factual": "pass",
+      "matches_features": "pass",
+      "child_vocabulary": "pass",
+      "no_hedging": "pass",
+      "one_idea": "pass",
+      "feels_something": "pass",
+      "verdict": "reviewed",
+      "notes": "Grounded in tempoBand=fast, contour=arch. Same note as greensleeves: mode=minor informed tone but is not verbally asserted."
+    },
+    "facts": {
+      "checkable": "pass",
+      "verified": "pass",
+      "not_biography_recap": "pass (traditional)",
+      "surprising_true_thing": "pass",
+      "child_vocabulary_no_hedging": "pass",
+      "age_appropriate": "pass",
+      "verdict": "reviewed",
+      "notes": "Checked against Wikipedia. Kept 'a Jewish community in Eastern Europe' rather than naming the specific Sadigorer Hasidic group, judged appropriate specificity for the age band without oversimplifying to the point of inaccuracy."
+    }
+  }
+}

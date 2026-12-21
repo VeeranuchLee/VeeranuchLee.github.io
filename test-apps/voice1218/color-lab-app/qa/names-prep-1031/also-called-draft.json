@@ -1,0 +1,795 @@
+{
+ "words": [
+  {
+   "word": "golden",
+   "source": "book",
+   "also_called_on": "sand brown",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Reference hex #C19A6B is a golden tan practically identical to sand brown, so the maths is right; the gold card itself is a brighter metallic yellow."
+  },
+  {
+   "word": "mouse",
+   "source": "book",
+   "also_called_on": "charcoal grey",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Mouse means dull grey-brown and #57554C is almost exactly the charcoal grey card.",
+   "claude_review": "Claude: mouse/mousy usually means a light dull grey-brown; warm grey or taupe brown fits better than charcoal grey."
+  },
+  {
+   "word": "straw",
+   "source": "book",
+   "also_called_on": "desert",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Straw's hex #C9AE5D matches desert almost exactly; the straw yellow card is much paler than real straw, so the maths is right."
+  },
+  {
+   "word": "smoke",
+   "source": "book",
+   "also_called_on": "cool grey",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Smoke is a soft bluish grey and the hex matches cool grey closely."
+  },
+  {
+   "word": "wine",
+   "source": "book",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": "alcohol association",
+   "why": "The hex matches maroon and a wine red card exists, but wine is an alcohol word and should not face children."
+  },
+  {
+   "word": "lead",
+   "source": "book",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": "toxic metal",
+   "why": "Charcoal grey is the right shade, but lead is a poison, not an inviting colour name."
+  },
+  {
+   "word": "cherry",
+   "source": "book",
+   "also_called_on": "apple red",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "#BC3F4A is a soft ripe-cherry red almost identical to apple red; the cherry red card is a much brighter scarlet."
+  },
+  {
+   "word": "brass",
+   "source": "book",
+   "also_called_on": "ochre yellow",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Brass is a warm metallic yellow-brown, essentially the ochre yellow card."
+  },
+  {
+   "word": "clay",
+   "source": "book",
+   "also_called_on": "caramel brown",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Clay's earthy orange-brown hex is nearly identical to caramel brown (raw sienna is the same shade)."
+  },
+  {
+   "word": "slate",
+   "source": "book",
+   "also_called_on": "blue-grey",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Slate is bluish rock grey and the hex matches blue-grey almost exactly."
+  },
+  {
+   "word": "pearl",
+   "source": "book",
+   "also_called_on": "cream",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Pearl is a soft warm off-white, practically the cream card; pearl grey is the grey relative."
+  },
+  {
+   "word": "flame",
+   "source": "book",
+   "also_called_on": "bright red",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Flame's #BE0032 is a strong fire red; the maths' lipstick red is the same shade, and bright red is the friendlier same-colour card."
+  },
+  {
+   "word": "steel",
+   "source": "book",
+   "also_called_on": "mauve grey",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Steel's neutral purple-tinged grey hex is identical to mauve grey; the steel grey card is darker and bluer."
+  },
+  {
+   "word": "bay",
+   "source": "book",
+   "also_called_on": "walnut brown",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Bay is the reddish-brown of horse coats, closest to walnut brown; the colour sense is mostly met in horse stories (bay also means an inlet)."
+  },
+  {
+   "word": "sorrel",
+   "source": "book",
+   "also_called_on": "pumpkin orange",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Sorrel is a coppery red-brown and the hex matches pumpkin orange almost exactly."
+  },
+  {
+   "word": "peacock",
+   "source": "book",
+   "also_called_on": "peacock blue",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "The maths' lagoon blue is the same shade, but the card literally named peacock blue is what a child needs."
+  },
+  {
+   "word": "ebony",
+   "source": "book",
+   "also_called_on": "black",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "The maths' dark oak is wrong and the reference hex #403D21 is oddly olive — ebony means deep black, the black card.",
+   "claude_review": "Claude agrees: ebony is deep black (wood); the reference hex was off."
+  },
+  {
+   "word": "mustard",
+   "source": "book",
+   "also_called_on": "mustard yellow",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Mustard belongs on mustard yellow (#B38F00, very close to the reference); the maths' ochre yellow is the greyer neighbour."
+  },
+  {
+   "word": "jet",
+   "source": "book",
+   "also_called_on": "black",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Jet is the black gemstone and #222222 is the black card; jet-black is the compound children will read."
+  },
+  {
+   "word": "alabaster",
+   "source": "book",
+   "also_called_on": "cream",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Alabaster is pale stone white; the hex sits between cream and pink-white, and cream is the closer card."
+  },
+  {
+   "word": "peach",
+   "source": "book",
+   "also_called_on": "salmon pink",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "The reference #F88379 is the pinkish Crayola peach, almost identical to salmon pink; the peach orange card is lighter."
+  },
+  {
+   "word": "sallow",
+   "source": "book",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": "unhealthy-complexion word",
+   "why": "Sallow describes unwell yellowish skin, not a colour to teach children."
+  },
+  {
+   "word": "opal",
+   "source": "book",
+   "also_called_on": "teal",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "The opal gem shimmers, but the reference hex is a green-teal that matches the teal card."
+  },
+  {
+   "word": "thistle",
+   "source": "book",
+   "also_called_on": "lilac",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Thistle is a pale purple flower and #D8BFD8 sits closest to lilac."
+  },
+  {
+   "word": "claret",
+   "source": "book",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": "alcohol (dark red wine)",
+   "why": "The maths' dusky pink is wrong — claret is a dark wine red like the wine red card — but as a wine word it should not face children."
+  },
+  {
+   "word": "roan",
+   "source": "book",
+   "also_called_on": "walnut brown",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Roan is a reddish horse-coat colour closest to walnut brown, though strictly it is white hairs mixed through the coat."
+  },
+  {
+   "word": "tawny",
+   "source": "book",
+   "also_called_on": "pumpkin orange",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Tawny (as in the tawny owl) is a warm orange-brown and the hex matches pumpkin orange; the tan card is much paler."
+  },
+  {
+   "word": "garnet",
+   "source": "book",
+   "also_called_on": "maroon",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Garnet is a deep red gemstone and the hex is almost exactly maroon."
+  },
+  {
+   "word": "lemon",
+   "source": "book",
+   "also_called_on": "lemon yellow",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Lemon is exactly the lemon yellow card; the maths' goldenrod is the same shade but lemon yellow is the name match."
+  },
+  {
+   "word": "ochre",
+   "source": "book",
+   "also_called_on": "burnt orange",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "The reference #BE6516 is orange ochre, closest to burnt orange; the ochre yellow card is the yellower kind."
+  },
+  {
+   "word": "flaxen",
+   "source": "book",
+   "also_called_on": "sandstone",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Flaxen is the pale straw yellow of flax, closest to sandstone.",
+   "claude_review": "Claude: flaxen is mainly a hair word; the hair collection carries it too."
+  },
+  {
+   "word": "livid",
+   "source": "book",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": "anger and bruising word",
+   "why": "Livid chiefly means furious or bruised, not a safe colour example."
+  },
+  {
+   "word": "sable",
+   "source": "book",
+   "also_called_on": "walnut brown",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Sable fur's dark brown hex is essentially walnut brown (the heraldic sense is black, but the hex says brown)."
+  },
+  {
+   "word": "anthracite",
+   "source": "dot",
+   "also_called_on": "charcoal",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Anthracite is hard-coal dark grey, the charcoal card's shade."
+  },
+  {
+   "word": "azure",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Azure is already a card in the deck, so no also-called line is needed."
+  },
+  {
+   "word": "biscuit",
+   "source": "dot",
+   "also_called_on": "sand brown",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Biscuit is a light baked brown, closest to sand brown."
+  },
+  {
+   "word": "black cherry",
+   "source": "dot",
+   "also_called_on": "burgundy",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Black cherry is a near-black red, essentially the burgundy card."
+  },
+  {
+   "word": "Blush",
+   "source": "dot",
+   "also_called_on": "blush pink",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Blush on its own is the blush pink card's colour."
+  },
+  {
+   "word": "bone",
+   "source": "dot",
+   "also_called_on": "cream",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Bone is a warm off-white, closest to cream."
+  },
+  {
+   "word": "Bordeaux",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": "alcohol (wine region)",
+   "why": "Bordeaux is burgundy's shade but it is a wine place-name."
+  },
+  {
+   "word": "Bright white",
+   "source": "dot",
+   "also_called_on": "white",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Bright white is just the white card at its brightest."
+  },
+  {
+   "word": "burgundy",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Burgundy is already a card in the deck."
+  },
+  {
+   "word": "carmine",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Carmine is already a card in the deck."
+  },
+  {
+   "word": "cerise",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Cerise is already a card in the deck."
+  },
+  {
+   "word": "cerulean",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Cerulean is already a card in the deck."
+  },
+  {
+   "word": "champagne",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": "alcohol (sparkling wine)",
+   "why": "Champagne is a pale gold-cream shade near cream yellow or light gold, but it is a wine word."
+  },
+  {
+   "word": "chartreuse",
+   "source": "dot",
+   "also_called_on": "chartreuse green",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Chartreuse alone is the yellow-green; put it on chartreuse green with chartreuse yellow as the paler neighbour."
+  },
+  {
+   "word": "Cream",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Cream is already a card in the deck."
+  },
+  {
+   "word": "Creme",
+   "source": "dot",
+   "also_called_on": "cream",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Creme is a spelling variant of the cream card."
+  },
+  {
+   "word": "dove",
+   "source": "dot",
+   "also_called_on": "light grey",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Dove is short for dove grey, a soft light grey."
+  },
+  {
+   "word": "dove grey",
+   "source": "dot",
+   "also_called_on": "light grey",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Dove grey is a gentle pale grey; light grey is the closest card and silver grey is the cooler neighbour."
+  },
+  {
+   "word": "drab",
+   "source": "dot",
+   "also_called_on": "army green",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Drab is a dull olive-brown — olive drab is literally the army green shade — though children mostly read 'drab' as dull."
+  },
+  {
+   "word": "dun",
+   "source": "dot",
+   "also_called_on": "taupe",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Dun is the dull greyish brown of horse coats, closest to taupe."
+  },
+  {
+   "word": "ecru",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Ecru is already a card in the deck."
+  },
+  {
+   "word": "Eggshell",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Eggshell is already a card in the deck."
+  },
+  {
+   "word": "electric blue",
+   "source": "dot",
+   "also_called_on": "bright cyan",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Electric blue is a vivid glowing blue and bright cyan is the closest bright card.",
+   "claude_review": "Claude: electric blue is a vivid pure blue; clear blue or primary blue fits better than bright cyan."
+  },
+  {
+   "word": "fawn",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Fawn is already a card in the deck."
+  },
+  {
+   "word": "graphite",
+   "source": "dot",
+   "also_called_on": "charcoal grey",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Graphite is pencil-lead dark grey, essentially charcoal grey."
+  },
+  {
+   "word": "greige",
+   "source": "dot",
+   "also_called_on": "taupe",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Greige sits between grey and beige, inside the taupe card's range."
+  },
+  {
+   "word": "hazel",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Hazel is already a card (in Yellow); its eye-colour sense is greenish brown but no new card is needed."
+  },
+  {
+   "word": "hazelnut",
+   "source": "dot",
+   "also_called_on": "teddy brown",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Hazelnut is a warm mid nut-brown, closest to teddy brown."
+  },
+  {
+   "word": "heather",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Heather is already a card (in Pink); heather grey is a fabric sense, not this hue."
+  },
+  {
+   "word": "Ivory",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Ivory is already a card in the deck."
+  },
+  {
+   "word": "jet black",
+   "source": "dot",
+   "also_called_on": "black",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Jet black is the deepest black and the black card already shows it; jet is the black gemstone.",
+   "claude_review": "Owner asked for this by name (2026-10-31). Recommended: \"Also called jet black\" on the black card."
+  },
+  {
+   "word": "Light champagne",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": "alcohol (sparkling wine)",
+   "why": "It is a veil-guide name for the light gold shade, but champagne is a wine word."
+  },
+  {
+   "word": "magnolia",
+   "source": "dot",
+   "also_called_on": "cream",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Magnolia is a creamy warm white, essentially the cream card."
+  },
+  {
+   "word": "malachite",
+   "source": "dot",
+   "also_called_on": "emerald green",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Malachite is the emerald-like green mineral, matching emerald green."
+  },
+  {
+   "word": "mauve",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Mauve is already a card in the deck."
+  },
+  {
+   "word": "nut-brown",
+   "source": "dot",
+   "also_called_on": "walnut brown",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Nut-brown is the classic brown of nut shells, the walnut brown card."
+  },
+  {
+   "word": "oatmeal",
+   "source": "dot",
+   "also_called_on": "beige",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Oatmeal is a pale grey-cream grain brown, closest to beige."
+  },
+  {
+   "word": "Off-white",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Off white is already a card in the deck."
+  },
+  {
+   "word": "olive drab",
+   "source": "dot",
+   "also_called_on": "army green",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Olive drab is the military dull olive, exactly the army green card."
+  },
+  {
+   "word": "oxblood",
+   "source": "dot",
+   "also_called_on": "maroon",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Oxblood is the dark red-brown of leather, closest to maroon."
+  },
+  {
+   "word": "Oyster",
+   "source": "dot",
+   "also_called_on": "cream",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Oyster is a very pale sand-toned off-white, closest to cream."
+  },
+  {
+   "word": "oyster white",
+   "source": "dot",
+   "also_called_on": "off white",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Oyster white is a greyed off-white and the off white card is its nearest."
+  },
+  {
+   "word": "periwinkle",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Periwinkle is already a card in the deck."
+  },
+  {
+   "word": "pewter",
+   "source": "dot",
+   "also_called_on": "silver grey",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Pewter is the dull grey of the metal, closest to silver grey."
+  },
+  {
+   "word": "poppy",
+   "source": "dot",
+   "also_called_on": "scarlet",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Poppy is the vivid field-poppy red, essentially scarlet."
+  },
+  {
+   "word": "primrose",
+   "source": "dot",
+   "also_called_on": "butter yellow",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Primrose is the soft pale yellow of the spring flower, closest to butter yellow."
+  },
+  {
+   "word": "puce",
+   "source": "dot",
+   "also_called_on": "light plum",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Puce is a brownish red-purple (flea colour); light plum is the closest card and the catalogue's mauve tip is too pale."
+  },
+  {
+   "word": "Pure white",
+   "source": "dot",
+   "also_called_on": "white",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Pure white is just the white card."
+  },
+  {
+   "word": "rose gold",
+   "source": "dot",
+   "also_called_on": "rose",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Rose gold's coppery pink is essentially the rose card.",
+   "claude_review": "Claude: rose gold is a pinkish metallic gold; peachy pink is nearer than rose, and one flat card cannot show the metal shine."
+  },
+  {
+   "word": "rosewood",
+   "source": "dot",
+   "also_called_on": "chestnut",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Rosewood is the deep red-brown timber; chestnut is the closest card and the catalogue's mahogany brown is more orange."
+  },
+  {
+   "word": "ruby",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Ruby is already a card in the deck (its darker sense is covered by ruby black)."
+  },
+  {
+   "word": "russet",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Russet is already a card in the deck."
+  },
+  {
+   "word": "sepia",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Sepia is already a card in the deck."
+  },
+  {
+   "word": "shell pink",
+   "source": "dot",
+   "also_called_on": "light rose",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Shell pink is the warm blush inside a seashell, closest to light rose."
+  },
+  {
+   "word": "snow white",
+   "source": "dot",
+   "also_called_on": "white",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Snow white is fairy-tale pure white, the white card (ice white is the cooler variant)."
+  },
+  {
+   "word": "Stark white",
+   "source": "dot",
+   "also_called_on": "white",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Stark white is the brightest white, the white card."
+  },
+  {
+   "word": "taupe",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Taupe is already a card in the deck (with taupe brown beside it)."
+  },
+  {
+   "word": "toffee",
+   "source": "dot",
+   "also_called_on": "leather",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Toffee brown's hex is almost identical to leather, with caramel brown as its more orange neighbour."
+  },
+  {
+   "word": "topaz",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Topaz is already a card (shown blue-green); the gem's yellow-brown sense could be noted on the card, not added."
+  },
+  {
+   "word": "umber",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Umber is already a card in the deck."
+  },
+  {
+   "word": "Vanilla",
+   "source": "dot",
+   "also_called_on": "cream",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Vanilla is the warm creamy white of ice cream, the cream card."
+  },
+  {
+   "word": "velvet",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Velvet is already a card, though as a word it names a fabric, not a colour — a sense-review flag rather than an alias."
+  },
+  {
+   "word": "verdigris",
+   "source": "dot",
+   "also_called_on": "sea green",
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Verdigris is the greeny-blue patina on old copper; its classic teal-green hex sits closest to sea green."
+  },
+  {
+   "word": "viridian",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "Viridian is already a card in the deck."
+  },
+  {
+   "word": "White",
+   "source": "dot",
+   "also_called_on": null,
+   "new_card": false,
+   "skip_reason": null,
+   "why": "White is already a card in the deck."
+  }
+ ],
+ "status": "DRAFT 2026-10-31: GLM mapping with Claude review notes; applies only if the owner says yes to question 1"
+}

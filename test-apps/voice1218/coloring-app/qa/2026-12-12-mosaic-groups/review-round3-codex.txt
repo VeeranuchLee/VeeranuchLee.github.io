@@ -1,0 +1,39 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0-alpha.4.1
+--------
+workdir: /private/tmp/claude-501/s/969015275144/scratchpad/review
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2693b-991c-74b3-850f-19a0f4b9cdd1
+--------
+user
+You are an independent art reviewer for a children's iPad colouring app (ages 3-6). You did NOT make these pictures. Do not run commands or edit files; just look at the attached images and answer.
+
+Attached, in order: 2 new "Mosaic" sheets, named animal-kitten and princess-gown; then existing-style.png showing four sheets already in the app (the style to match).
+
+A child picks a colour and taps a closed shape to fill it. Rules for each sheet:
+1. PRETTY and appealing to a young child; the subject is clear at a glance and matches its name.
+2. Any face is friendly: real eyes with pupils (and a shine), a gentle smile. No creepy, sad, distorted or malformed faces, hands, limbs or anatomy.
+3. Pure black lines on white, bold even line weight, rounded frame; same style family as existing-style.png.
+4. No stray black blobs that look like mistakes, broken lines, odd filled-black areas, text, logos, or a famous franchise character. (Small solid black accents such as pupils, a dark wand head, shoe tips, or seaweed shadows are deliberate.)
+5. Shapes big enough for a small finger; not a crowd of tiny slivers.
+
+Answer exactly one line per sheet, in this form:
+SHEET <name>: PASS
+or
+SHEET <name>: REJECT — <rule number> — <where in the picture and what is wrong>
+Then one line: CONSISTENCY: <does the set look like one family with the existing style? any sheet that sticks out?>
+Be strict: the app owner has rejected pictures before as "not pretty" and for bad eyes.
+codex
+SHEET animal-kitten: PASS
+SHEET princess-gown: PASS
+CONSISTENCY: Both fit the existing style. The kitten stands out slightly for its heavier outlines and wider side margins, while the princess is a closer match.
+tokens used
+15,441
+SHEET animal-kitten: PASS
+SHEET princess-gown: PASS
+CONSISTENCY: Both fit the existing style. The kitten stands out slightly for its heavier outlines and wider side margins, while the princess is a closer match.

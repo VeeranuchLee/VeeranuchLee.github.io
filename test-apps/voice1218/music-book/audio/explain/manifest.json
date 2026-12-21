@@ -1,0 +1,187 @@
+{
+  "app": "music-book",
+  "mode": "Song-info narration: facts + knowledge glossary",
+  "format": {
+    "container": "m4a",
+    "codec": "aac",
+    "channels": 1,
+    "sampleRateHz": 24000,
+    "targetPeakDbfs": -3,
+    "why": "AUDIO-DIRECTION.md decision 5: AAC in .m4a plays in Safari on iOS, Chrome, Edge and Firefox on all three target platforms. Mono 24 kHz is plenty for speech. The song-info narration (facts + knowledge glossary) is pre-rendered speech, the same pipeline as the title sentences."
+  },
+  "provenance": {
+    "policy": "AUDIO-DIRECTION.md decision 7 (widened 2026-09-25 to audio/explain/) and decision 8 (Music Book Narrator)",
+    "tool": "ElevenLabs text-to-speech",
+    "model": "eleven_multilingual_v2",
+    "voiceId": "5KZlmCsS3xs5UrEZIZGy",
+    "voiceName": "Music Book Narrator",
+    "voiceOrigin": "Designed from the text prompt below on 2026-08-21, not cloned from any person and not taken from the Voice Library. Candidate 2 of 3 from a single generation that billed 186 characters, chosen by the owner by ear against the audition text. The two candidates heard and passed over were u9VR0ANnoMrPMMmBw4hz and U9USfN4M8ir7x0b79jZJ.",
+    "designedOn": "2026-08-21",
+    "renderedOn": "2026-09-25",
+    "termsCheckedForPublicRedistribution": true,
+    "sentencePolicy": "A clip is the exact facts.text or MUSIC_KNOWLEDGE[id].text string, no wrapper sentence — the popup already shows the text on screen, so narration repeats it verbatim.",
+    "termsNote": "Speech redistribution checked 2026-08-20 (AUDIO-DIRECTION.md); same voice and terms as audio/titles/."
+  },
+  "counts": {
+    "clips": 22,
+    "piecesWithFacts": 10,
+    "knowledgeCards": 12,
+    "characters": 3334
+  },
+  "clips": [
+    {
+      "id": "twinkle-facts",
+      "kind": "facts",
+      "file": "twinkle-facts.m4a",
+      "text": "The tune began as a French song called ‘Ah, vous dirai-je, Maman,’ printed in 1761 with no known composer. English poet Jane Taylor wrote the ‘Twinkle, Twinkle’ words in 1806, and the two were paired together later.",
+      "characters": 215
+    },
+    {
+      "id": "jingle-bells-facts",
+      "kind": "facts",
+      "file": "jingle-bells-facts.m4a",
+      "text": "James Lord Pierpont wrote this song in 1857. He first called it ‘The One Horse Open Sleigh,’ and it only got its now-familiar name when it was published again two years later.",
+      "characters": 175
+    },
+    {
+      "id": "frere-jacques-facts",
+      "kind": "facts",
+      "file": "frere-jacques-facts.m4a",
+      "text": "This French round is at least two hundred years old, and nobody knows for certain who wrote it. It is about a sleepy friar who needs waking to ring the morning bells.",
+      "characters": 166
+    },
+    {
+      "id": "ode-to-joy-facts",
+      "kind": "facts",
+      "file": "ode-to-joy-facts.m4a",
+      "text": "Beethoven finished this symphony after he had gone completely deaf. At its first performance he could not hear the audience cheering, so someone turned him around to see them clapping.",
+      "characters": 184
+    },
+    {
+      "id": "moonlight-sonata-facts",
+      "kind": "facts",
+      "file": "moonlight-sonata-facts.m4a",
+      "text": "Beethoven did not name this piece ‘Moonlight’ himself. Years later, a poet said it reminded him of moonlight on a lake, and the name stayed ever since.",
+      "characters": 151
+    },
+    {
+      "id": "vivaldi-summer-storm-facts",
+      "kind": "facts",
+      "file": "vivaldi-summer-storm-facts.m4a",
+      "text": "Vivaldi printed this music together with a poem describing thunder and lightning in a summer storm. It was published in 1725 as part of a set called The Four Seasons.",
+      "characters": 166
+    },
+    {
+      "id": "silent-night-facts",
+      "kind": "facts",
+      "file": "silent-night-facts.m4a",
+      "text": "This carol was first sung on Christmas Eve in 1818, in a small Austrian village called Oberndorf. Franz Gruber wrote the tune, and it was played on just a guitar.",
+      "characters": 162
+    },
+    {
+      "id": "amazing-grace-new-britain-facts",
+      "kind": "facts",
+      "file": "amazing-grace-new-britain-facts.m4a",
+      "text": "John Newton wrote these words in 1772, when he was a church minister in the English town of Olney. As a young man he had worked in the slave trade, and later in life he spoke out to help end it.",
+      "characters": 194
+    },
+    {
+      "id": "greensleeves-facts",
+      "kind": "facts",
+      "file": "greensleeves-facts.m4a",
+      "text": "Many people say King Henry VIII wrote this song for a woman he loved. That story cannot be true — the song was not printed until decades after he died.",
+      "characters": 151
+    },
+    {
+      "id": "hava-nagila-facts",
+      "kind": "facts",
+      "file": "hava-nagila-facts.m4a",
+      "text": "This tune began as a wordless melody sung in a Jewish community in Eastern Europe. A researcher named Abraham Idelsohn wrote it down in Jerusalem in 1918, and it became a song sung at celebrations everywhere.",
+      "characters": 208
+    },
+    {
+      "id": "knowledge-nursery-rhyme",
+      "kind": "knowledge",
+      "file": "knowledge-nursery-rhyme.m4a",
+      "text": "A nursery rhyme is a short, simple song or poem for young children. Many are so old that nobody remembers who made them up first.",
+      "characters": 129
+    },
+    {
+      "id": "knowledge-round",
+      "kind": "knowledge",
+      "file": "knowledge-round.m4a",
+      "text": "A round is a song where two or more singers start the same tune at different times. They each keep going, and the parts fit together as one.",
+      "characters": 140
+    },
+    {
+      "id": "knowledge-carol",
+      "kind": "knowledge",
+      "file": "knowledge-carol.m4a",
+      "text": "A carol is a song sung at Christmas. This one was written in a small village church, far from any famous stage.",
+      "characters": 111
+    },
+    {
+      "id": "knowledge-hymn",
+      "kind": "knowledge",
+      "file": "knowledge-hymn.m4a",
+      "text": "A hymn is a song of praise sung in church. Many hymns are sung by the whole congregation together, not by one singer alone.",
+      "characters": 123
+    },
+    {
+      "id": "knowledge-symphony",
+      "kind": "knowledge",
+      "file": "knowledge-symphony.m4a",
+      "text": "A symphony is a long piece of music written for a whole orchestra, in several big sections called movements. This tune is part of one.",
+      "characters": 134
+    },
+    {
+      "id": "knowledge-sonata",
+      "kind": "knowledge",
+      "file": "knowledge-sonata.m4a",
+      "text": "A sonata is a piece of music written for one instrument, or for one instrument with a piano. This tune opens a sonata for solo piano.",
+      "characters": 133
+    },
+    {
+      "id": "knowledge-concerto",
+      "kind": "knowledge",
+      "file": "knowledge-concerto.m4a",
+      "text": "A concerto is a piece where one solo instrument, such as a violin or a piano, plays against a whole orchestra. This tune is part of a violin concerto.",
+      "characters": 150
+    },
+    {
+      "id": "knowledge-folk-song",
+      "kind": "knowledge",
+      "file": "knowledge-folk-song.m4a",
+      "text": "A folk song is a song that ordinary people pass on by ear, from one family or village to the next. Many are so old that nobody remembers who wrote them.",
+      "characters": 152
+    },
+    {
+      "id": "knowledge-folk-dance",
+      "kind": "knowledge",
+      "file": "knowledge-folk-dance.m4a",
+      "text": "A folk dance is a dance from the everyday life of a place or people, danced at celebrations. This tune began as a dance song.",
+      "characters": 125
+    },
+    {
+      "id": "knowledge-baroque-era",
+      "kind": "knowledge",
+      "file": "knowledge-baroque-era.m4a",
+      "text": "The Baroque era is the time in music history from about 1600 to about 1750. Vivaldi wrote in this era.",
+      "characters": 102
+    },
+    {
+      "id": "knowledge-classical-era",
+      "kind": "knowledge",
+      "file": "knowledge-classical-era.m4a",
+      "text": "The Classical era is the time in music history from about 1750 to about 1820. Beethoven wrote this piece in 1801, near the end of that era.",
+      "characters": 139
+    },
+    {
+      "id": "knowledge-romantic-era",
+      "kind": "knowledge",
+      "file": "knowledge-romantic-era.m4a",
+      "text": "The Romantic era is the time in music history from about 1800 to about 1910. Beethoven’s final symphony belongs to this era.",
+      "characters": 124
+    }
+  ]
+}
