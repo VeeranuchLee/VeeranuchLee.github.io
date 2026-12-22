@@ -1,0 +1,41 @@
+/* Ari & Dot story pages 3-19: one floor for every tap target (owner review,
+   2026-12-22: "you need to check on the UI and UX"). Sound, Calm, Replay, Full
+   screen and the sticker book were about 25px tall in 8-12px type; the story
+   buttons 32-39px. Each page styles its own controls, so this sheet only raises
+   them to 44px and to type a child can read on a 9.7-inch iPad -- it does not
+   restyle them. `.stage` in front of every rule so it outranks the page's own
+   one-class rules without !important.
+
+   tools/audit-tap-targets.mjs checks the result at 1024x768 and 768x1024. */
+
+/* The page's settings row and its sticker book. */
+.stage .page-controls{gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.stage .page-controls button,
+.stage .page-controls .sf-book,
+.stage .toolbar button,
+.stage .tools .sf-book{
+  min-height:44px;min-width:44px;padding:0 14px;
+  font-size:clamp(13px,1.3vw,15px);line-height:1.1;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px}
+
+/* The page's activity buttons beside the picture. */
+.stage .tools .tool,
+.stage .lesson-open,
+.stage .lessons .lesson,
+.stage .jump,
+.stage .water-open,
+.stage .orbit-action{
+  min-height:44px;min-width:44px;line-height:1.15;
+  font-size:max(13px,1em)}
+
+/* The story card's buttons. */
+.stage .story-actions button,
+.stage .story-actions a,
+.stage .story-actions .pill,
+.stage .actions button,
+.stage .actions a{
+  min-height:44px;min-width:44px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px}
+
+/* The feature chips on the Sun, Mercury and Venus pages. */
+.stage .feature{min-height:44px;min-width:44px}
