@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-06",
+  "tool": "Codex built-in image generation/editing",
+  "mode": "reference-based precise-object edit",
+  "outputs": [
+    {
+      "sense": "globe.earth-model",
+      "attempt": 1,
+      "master": "shared-data/dictionary/art/incoming/globe-1006/_filed/globe.earth-model.png",
+      "master_sha256": "e3d22d5a0562d0101776c3b273b0a833e70b085fb071ca37290f44214786a4da",
+      "runtime": "word-book/assets/words/globe.earth-model.webp",
+      "runtime_sha256": "ee15b79a29cee224da08dedb9672f6f2f3208368382c2f6ef7b0ed85640747cb",
+      "prompt_summary": "Preserve the existing girl, side/back-left view, purple sweater, chair, globe, plant, room, composition and picture-book style. Show exactly one visible arm, attached to the near shoulder, with one correctly chiral five-fingered hand pointing its index finger at visible, correctly placed Thailand. Hide the other arm and hand completely behind her body; no second hand, sleeve or limb anywhere; no text or symbols.",
+      "qa": "PASS without caveat at the 1448x1086 master size and the 480x360 runtime card size: exactly one shoulder-attached arm and one correctly chiral five-fingered pointing hand; other arm and hand fully hidden; index points at visible mainland Thailand; no text, watermark or extra anatomy.",
+      "supersedes_runtime_sha256": "3060060f51d57ef1205b93d2105ccb043399057b571cebf1d64027b996089884",
+      "supersession_reason": "Owner rejected the prior two-hand result because the lower arm emerged from the near side and read as a second right arm/hand."
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 // Crew Rooms — screen flow and rendering. The rules live in js/crew-logic.js, sound in
 // js/audio.js, drawn SVG in js/art.js. One tap answers; every tap is seen and heard.
-import { CREW, CREW_ORDER, LEVELS, RoomGame, ProgressStore, introducedCount } from "./js/crew-logic.js?v=fb8af44d5-20261222055029";
-import { AudioEngine } from "./js/audio.js?v=fb8af44d5-20261222055029";
-import { UI_ICONS, JOB_ICONS, BOOT_ARTS, SLEEP_ART, blobSVG } from "./js/art.js?v=fb8af44d5-20261222055029";
+import { CREW, CREW_ORDER, LEVELS, RoomGame, ProgressStore, introducedCount } from "./js/crew-logic.js?v=7bdb5f481-20261222100936";
+import { AudioEngine } from "./js/audio.js?v=7bdb5f481-20261222100936";
+import { UI_ICONS, JOB_ICONS, BOOT_ARTS, SLEEP_ART, blobSVG } from "./js/art.js?v=7bdb5f481-20261222100936";
 
 const $ = (selector) => document.querySelector(selector);
 const SCREENS = ["menu", "card", "room", "party"];

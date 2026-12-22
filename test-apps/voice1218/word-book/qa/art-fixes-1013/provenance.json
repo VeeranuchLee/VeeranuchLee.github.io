@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-13",
+  "task": "coordination/tasks/2026-10-13-0953-codex-wordbook-oz-picture-fixes.md",
+  "base_commit": "5fd4a0bd4d68ecb1f39ba07450966b928a8225f7",
+  "sense": "puzzle.thinking-game",
+  "tool": "Codex built-in image generation",
+  "round_1": {
+    "mode": "reference-based precise object edit",
+    "result": "REJECT",
+    "runtime_changed": false,
+    "attempts": [
+      {
+        "attempt": 1,
+        "master": "shared-data/dictionary/art/incoming/art-fixes-1013/_rejected/puzzle.thinking-game.attempt-1.png",
+        "master_sha256": "7afc71d91fc8e8c57e77c7f946a55b1e410ef1970c91f70cb0e2107797d81ee5",
+        "dimensions": "1448x1086",
+        "verdict": "REJECT",
+        "reason": "Whole-scene redraw changed the child, puppy, puzzle layout, framing and hands."
+      },
+      {
+        "attempt": 2,
+        "master": "shared-data/dictionary/art/incoming/art-fixes-1013/_rejected/puzzle.thinking-game.attempt-2.png",
+        "master_sha256": "810e66009d5b7d1698ac507e79b5fc0ea2f4712bec5fd19b150256ffc70548e7",
+        "dimensions": "1448x1086",
+        "verdict": "REJECT",
+        "reason": "Whole-scene redraw; held piece had a top blank while the gap required a top tab."
+      },
+      {
+        "attempt": 3,
+        "master": "shared-data/dictionary/art/incoming/art-fixes-1013/_rejected/puzzle.thinking-game.attempt-3.png",
+        "master_sha256": "78661213e0722ace3b1dca8a7dcf5fe4285597878d38ecd9c0d2c841108f1164",
+        "dimensions": "1448x1086",
+        "verdict": "REJECT",
+        "reason": "Held object remained essentially rectangular and did not match the gap's four-sided tabs and blanks."
+      }
+    ]
+  },
+  "round_2": {
+    "mode": "fresh illustration constrained to the current card's character, palette and line",
+    "approach": "Show the completion moment with the last piece already seated under the boy's fingertips; no loose piece and no hole.",
+    "result": "PASS",
+    "accepted_attempt": 1,
+    "accepted_master": "shared-data/dictionary/art/incoming/art-fixes-1013/round-2/_filed/puzzle.thinking-game.png",
+    "master_sha256": "18604c1e5f08412a6979cf865663d838856aabb8678abd1704bcee2f7eef6e0c",
+    "dimensions": "1448x1086",
+    "runtime": "word-book/assets/words/puzzle.thinking-game.webp",
+    "runtime_sha256": "37b879b17dc256ade3901067a24221a9b4d7b99b44d4f5f27e768f2b48388afe",
+    "runtime_dimensions": "480x360",
+    "supersedes_runtime_sha256": "de77d2680af3cd08e231b23166bb2bf7115d63f13396a59ade5409b6cf1af15a",
+    "qa": "PASS without caveat at master size and exact 480x360 runtime size: complete continuous puppy/meadow puzzle, final piece seated flush beneath fingertips, no hole or loose piece, and two natural five-fingered hands with correct chirality."
+  },
+  "sentence_changed": false,
+  "audio_changed": false
+}

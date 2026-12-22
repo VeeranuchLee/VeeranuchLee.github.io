@@ -1,0 +1,2168 @@
+{
+  "schema": 1,
+  "asset_set": "shadow-matching-tricky-pilot",
+  "derivation_rule": "Each shadow copies the final normalized picture alpha channel byte-for-byte; the shadow is never independently rendered.",
+  "built": "2026-09-24",
+  "assets": [
+    {
+      "id": "tricky-teapot",
+      "label": "Teapot",
+      "family": "top-handle-pots",
+      "picture": "assets/tricky/tricky-teapot/picture.png",
+      "shadow": "assets/tricky/tricky-teapot/shadow.png",
+      "source": "art-source/tricky-pilot/a1-teapot.png",
+      "source_sha256": "e9d9faa6b6d3f880f96bd30672c3dc625343cd309e9a8ba989680700a8192fe2",
+      "picture_sha256": "f95ac7cae615092ec2682cfbb2143b1e8d4695945a6fbc37f668c784ccb6bdc5",
+      "shadow_sha256": "1cb67aaf846db557a37cf996142f2cc155170fc7fdbf313c4e6266058960ae46",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          209,
+          74,
+          1245,
+          1171
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 903156,
+        "detached_pixels_removed": 43,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          100,
+          77,
+          924,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          100,
+          77,
+          100,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "242d861c2311d69dedef497b0d84e2c336fd29b22787abe599554120e0419ffa",
+        "shadow_alpha_sha256": "242d861c2311d69dedef497b0d84e2c336fd29b22787abe599554120e0419ffa",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#a1-teapot"
+      }
+    },
+    {
+      "id": "tricky-kettle",
+      "label": "Kettle",
+      "family": "top-handle-pots",
+      "picture": "assets/tricky/tricky-kettle/picture.png",
+      "shadow": "assets/tricky/tricky-kettle/shadow.png",
+      "source": "art-source/tricky-pilot/a2-kettle.png",
+      "source_sha256": "26e411c0b259f6d5e444f50c1e6b0267389c163b1a7bcf2ce7c1a2f0b198db1c",
+      "picture_sha256": "95a4b14d32892fbf03bf1b456feeeb22e9d09b67b6dd4c3f75108d35781791c4",
+      "shadow_sha256": "c57111b301ae37849e39f4e508be2de97b34f99f7baf9392843187973558189c",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          210,
+          77,
+          1217,
+          1169
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 922321,
+        "detached_pixels_removed": 119,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          111,
+          76,
+          914,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          111,
+          76,
+          110,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "43b821869b705fca1d87247cf70916f606df4b7f7ad77252a98c7f181315756f",
+        "shadow_alpha_sha256": "43b821869b705fca1d87247cf70916f606df4b7f7ad77252a98c7f181315756f",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#a2-kettle"
+      }
+    },
+    {
+      "id": "tricky-watering-can",
+      "label": "Watering can",
+      "family": "top-handle-pots",
+      "picture": "assets/tricky/tricky-watering-can/picture.png",
+      "shadow": "assets/tricky/tricky-watering-can/shadow.png",
+      "source": "art-source/tricky-pilot/a3-watering-can.png",
+      "source_sha256": "dc87233a6cb63d721ca821fe513c1b2c4b39860d76867fd9dcbcdd06e3f973c5",
+      "picture_sha256": "c496af05bc2fa331e62e7eac5baeb2f4c39989c169e1e0109cbd59ec0f2cafc9",
+      "shadow_sha256": "0b87ffbb419dace8f939a9a3beb2d402eb46c024a7697ecee0e1bfdc3dd20f0f",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          202,
+          153,
+          1241,
+          1073
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1079666,
+        "detached_pixels_removed": 36,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          77,
+          125,
+          948,
+          897
+        ],
+        "transparent_margins_ltrb": [
+          77,
+          125,
+          76,
+          127
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "e491b0abc90ca642d2c790b6cc3397d6c2a8be4b16129309a441ab99382bf0c6",
+        "shadow_alpha_sha256": "e491b0abc90ca642d2c790b6cc3397d6c2a8be4b16129309a441ab99382bf0c6",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#a3-watering-can"
+      }
+    },
+    {
+      "id": "tricky-bucket",
+      "label": "Bucket",
+      "family": "top-handle-pots",
+      "picture": "assets/tricky/tricky-bucket/picture.png",
+      "shadow": "assets/tricky/tricky-bucket/shadow.png",
+      "source": "art-source/tricky-pilot/a4-bucket.png",
+      "source_sha256": "7259166ab441df2f144556b337ed96def2512d78898d3f0ef60e38ff53c17129",
+      "picture_sha256": "1f59169cbebe302be3414fe1c0a72d3867e4a307ad7fe522e50ab755d65c15ca",
+      "shadow_sha256": "856b6dff102e5e341ff6eae4c8bcd88956b4e9e6cb0e53bcee7f042caab5d6d5",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          235,
+          73,
+          1018,
+          1171
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1085006,
+        "detached_pixels_removed": 71,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          200,
+          76,
+          823,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          200,
+          76,
+          201,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "f5c118892160d4311abe7e6583c51f4b93b90b0bb5e6160e5e33d5bd7d3f066a",
+        "shadow_alpha_sha256": "f5c118892160d4311abe7e6583c51f4b93b90b0bb5e6160e5e33d5bd7d3f066a",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#a4-bucket"
+      }
+    },
+    {
+      "id": "tricky-cat",
+      "label": "Cat",
+      "family": "sitting-animals",
+      "picture": "assets/tricky/tricky-cat/picture.png",
+      "shadow": "assets/tricky/tricky-cat/shadow.png",
+      "source": "art-source/tricky-pilot/b1-cat.png",
+      "source_sha256": "30c878df215a0f1f8f59e155ac1581cbea10d1f23186a7441a916356df4f428a",
+      "picture_sha256": "1cfc170fc0dfbd215bf1dc75e6cf1d6a050b0cd73a4e1583d0d8ae7f59a48b09",
+      "shadow_sha256": "a70479f7538a66707407a875d4ee588f7e2afd1de274c6d0e22ea1ba9beee127",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          215,
+          65,
+          994,
+          1092
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1096179,
+        "detached_pixels_removed": 66,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          181,
+          78,
+          841,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          181,
+          78,
+          183,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "9f5c4e30bc90edd7d00bd40b39a77810b61f69e586e629056536abdfa7f9f37a",
+        "shadow_alpha_sha256": "9f5c4e30bc90edd7d00bd40b39a77810b61f69e586e629056536abdfa7f9f37a",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#b1-cat"
+      }
+    },
+    {
+      "id": "tricky-fox",
+      "label": "Fox",
+      "family": "sitting-animals",
+      "picture": "assets/tricky/tricky-fox/picture.png",
+      "shadow": "assets/tricky/tricky-fox/shadow.png",
+      "source": "art-source/tricky-pilot/b2-fox.png",
+      "source_sha256": "6ebf1d5f9baf8581f437581d85fb426669b8daf0f6895b0c417b3c9eab95fa33",
+      "picture_sha256": "4264d01efd0058714f5fa39d1940de19e9682e0d06d4f2e750aa697a2c11a4bb",
+      "shadow_sha256": "4e9865baa93b38ebd139e90f76c490dfddbf3f50248a70d517924cc23b6c01a5",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          101,
+          56,
+          1101,
+          1149
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1070992,
+        "detached_pixels_removed": 45,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          115,
+          77,
+          911,
+          946
+        ],
+        "transparent_margins_ltrb": [
+          115,
+          77,
+          113,
+          78
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "3752258e4b245dee1aa2f954e45e46310346f6b6e656422de4881c1628a68333",
+        "shadow_alpha_sha256": "3752258e4b245dee1aa2f954e45e46310346f6b6e656422de4881c1628a68333",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#b2-fox"
+      }
+    },
+    {
+      "id": "tricky-dog",
+      "label": "Dog",
+      "family": "sitting-animals",
+      "picture": "assets/tricky/tricky-dog/picture.png",
+      "shadow": "assets/tricky/tricky-dog/shadow.png",
+      "source": "art-source/tricky-pilot/b3-dog.png",
+      "source_sha256": "bb88623a1a29edec19550a34e1ec6d864348f3553b8b2ac6812633b72113403e",
+      "picture_sha256": "97f6d36fe1156756f6a37d2f8f658ce4c59dedf3e9e55013c9e9257169c31991",
+      "shadow_sha256": "de11f5515868907c84bd3010c8ca0376e8107e324acfec1f0aec69c8a884bbac",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          243,
+          127,
+          1059,
+          1105
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1125786,
+        "detached_pixels_removed": 8,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          150,
+          79,
+          874,
+          945
+        ],
+        "transparent_margins_ltrb": [
+          150,
+          79,
+          150,
+          79
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "8213f965bfce9121225ffbba6170fa6ca6f109285819248f56cab1f9ddd2075d",
+        "shadow_alpha_sha256": "8213f965bfce9121225ffbba6170fa6ca6f109285819248f56cab1f9ddd2075d",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#b3-dog"
+      }
+    },
+    {
+      "id": "tricky-rabbit",
+      "label": "Rabbit",
+      "family": "sitting-animals",
+      "picture": "assets/tricky/tricky-rabbit/picture.png",
+      "shadow": "assets/tricky/tricky-rabbit/shadow.png",
+      "source": "art-source/tricky-pilot/b4-rabbit.png",
+      "source_sha256": "61b2da3e88be2b0a3fcc5f0e0f4d845235b071e3e023632e933c09e76cf79223",
+      "picture_sha256": "9f9201cef3ce61b89406a30f29a58b3262a6d9bf032abdf34abc412465d9ecb5",
+      "shadow_sha256": "712bba36c9251fa6f6cbc146af3d1eaa84701f3bf34ee4904cc5ed389a64251f",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          267,
+          15,
+          1055,
+          1188
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1107235,
+        "detached_pixels_removed": 90,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          219,
+          76,
+          804,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          219,
+          76,
+          220,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "3b9a0fd0390607061fc34c9612d08ba2b95d220f1ca3d0bce2b438e81ca51acd",
+        "shadow_alpha_sha256": "3b9a0fd0390607061fc34c9612d08ba2b95d220f1ca3d0bce2b438e81ca51acd",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#b4-rabbit"
+      }
+    },
+    {
+      "id": "tricky-mug",
+      "label": "Mug",
+      "family": "cups-with-a-side-handle",
+      "picture": "assets/tricky/tricky-mug/picture.png",
+      "shadow": "assets/tricky/tricky-mug/shadow.png",
+      "source": "art-source/tricky-pilot/c1-mug.png",
+      "source_sha256": "012980302a92000ed6afe1ba363cb95ab7d066a8ff4f94b19ef85d3ea8ef728d",
+      "picture_sha256": "0a1265d32c9b101da5a81e6378743d73b43a748399d1f331a4132981c09b6d01",
+      "shadow_sha256": "206850c998538aa66cc26bd998ce002b41f6d964f6618e0c81db3f497969d158",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          108,
+          231,
+          1052,
+          1027
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1001250,
+        "detached_pixels_removed": 33,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          77,
+          147,
+          946,
+          877
+        ],
+        "transparent_margins_ltrb": [
+          77,
+          147,
+          78,
+          147
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "8d3c9578a011bd205a44e2cde0fc2073067a77041c2fb514f8d68948a172cd0d",
+        "shadow_alpha_sha256": "8d3c9578a011bd205a44e2cde0fc2073067a77041c2fb514f8d68948a172cd0d",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#c1-mug"
+      }
+    },
+    {
+      "id": "tricky-jug",
+      "label": "Jug",
+      "family": "cups-with-a-side-handle",
+      "picture": "assets/tricky/tricky-jug/picture.png",
+      "shadow": "assets/tricky/tricky-jug/shadow.png",
+      "source": "art-source/tricky-pilot/c2-jug.png",
+      "source_sha256": "dfadb143f627482caed41ef3b23de5c16a6c161a3b5859c865ff1251987bd6ac",
+      "picture_sha256": "bcf9f5814457b0cbc4152b0378e78e0faa8e01cb37ceff311951ce6f6066e47a",
+      "shadow_sha256": "14ffbdd78beceac1c908f2297a53213cd9c9ae90e1970a5223d5c23c7e58bb11",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          107,
+          232,
+          1118,
+          1025
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 996118,
+        "detached_pixels_removed": 10,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          77,
+          170,
+          947,
+          853
+        ],
+        "transparent_margins_ltrb": [
+          77,
+          170,
+          77,
+          171
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "b3e1bceac70c628e1e757ed98f6c11f9e814003d58465fd3a2e001bd85e6beff",
+        "shadow_alpha_sha256": "b3e1bceac70c628e1e757ed98f6c11f9e814003d58465fd3a2e001bd85e6beff",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#c2-jug"
+      }
+    },
+    {
+      "id": "tricky-teacup",
+      "label": "Teacup",
+      "family": "cups-with-a-side-handle",
+      "picture": "assets/tricky/tricky-teacup/picture.png",
+      "shadow": "assets/tricky/tricky-teacup/shadow.png",
+      "source": "art-source/tricky-pilot/c3-teacup.png",
+      "source_sha256": "67775ed8e84718965a01e56872a2a9aa5b6c9b02648f75531e9143250f9bdb6b",
+      "picture_sha256": "53f5fc12b762035fad5623340df820afa53b55679134e43de1a66846b34db959",
+      "shadow_sha256": "39582ae46c2062bb9b6e0cdeb7ed78844514243645bfcd5258de6e69a93b1b86",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          67,
+          238,
+          1195,
+          1027
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1001265,
+        "detached_pixels_removed": 51,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          206,
+          948,
+          817
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          206,
+          76,
+          207
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "75b9645368b6ce56cd66e036cff698834a413ad937c4b2f118b6333e4c14cc91",
+        "shadow_alpha_sha256": "75b9645368b6ce56cd66e036cff698834a413ad937c4b2f118b6333e4c14cc91",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#c3-teacup"
+      }
+    },
+    {
+      "id": "tricky-honey-pot",
+      "label": "Honey pot",
+      "family": "cups-with-a-side-handle",
+      "picture": "assets/tricky/tricky-honey-pot/picture.png",
+      "shadow": "assets/tricky/tricky-honey-pot/shadow.png",
+      "source": "art-source/tricky-pilot/c4-honey-pot.png",
+      "source_sha256": "e5fb6b162f8e621ce941f5f25f51f98149a72e0082c7f749508891155bf33a6c",
+      "picture_sha256": "85a93ebb4e8a759ed7fb19f4f05505fb2bcf16d5018815fe0616ff5598a8300d",
+      "shadow_sha256": "91aa484be401e2f9c322fdf370fa0d22405a3952a82e424695af15e0f320ee66",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          132,
+          134,
+          1119,
+          1061
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 975398,
+        "detached_pixels_removed": 23,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          78,
+          104,
+          946,
+          919
+        ],
+        "transparent_margins_ltrb": [
+          78,
+          104,
+          78,
+          105
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "7c1174f9be4ab2f66fd7528717949b7eef896a0f86d138ccae718662912295d1",
+        "shadow_alpha_sha256": "7c1174f9be4ab2f66fd7528717949b7eef896a0f86d138ccae718662912295d1",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#c4-honey-pot"
+      }
+    },
+    {
+      "id": "tricky-spoon",
+      "label": "Spoon",
+      "family": "table-tools",
+      "picture": "assets/tricky/tricky-spoon/picture.png",
+      "shadow": "assets/tricky/tricky-spoon/shadow.png",
+      "source": "art-source/tricky-pilot/d1-spoon.png",
+      "source_sha256": "f36c8cd5127c1a66ed2dc868a5bb4401c6170f5fabb32859bc5e0ea577f0a562",
+      "picture_sha256": "5c55fd3dbec55e54a6bd8504a73fd886a3c1446292bcc7fbeb0bc5c512c9d928",
+      "shadow_sha256": "e6c8e2c17c5f9dcc7f273e6fb8088964380a4ca928f9f77fb7ff5f765989b19c",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          489,
+          63,
+          763,
+          1190
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1430973,
+        "detached_pixels_removed": 66,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          404,
+          76,
+          619,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          404,
+          76,
+          405,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "56bc21285da1e2cbdd68108fdf40f2e126e1db2eed795ec35b48f2d661b99e95",
+        "shadow_alpha_sha256": "56bc21285da1e2cbdd68108fdf40f2e126e1db2eed795ec35b48f2d661b99e95",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#d1-spoon"
+      }
+    },
+    {
+      "id": "tricky-fork",
+      "label": "Fork",
+      "family": "table-tools",
+      "picture": "assets/tricky/tricky-fork/picture.png",
+      "shadow": "assets/tricky/tricky-fork/shadow.png",
+      "source": "art-source/tricky-pilot/d2-fork.png",
+      "source_sha256": "50d4e4ca2486809d3ea8bf4621b7afb8534264fde655ebb02d266ac24fd1c3fb",
+      "picture_sha256": "c29b30f8eb53921665de1e405054130852481dd2ea9ccf42f3811895d16a549e",
+      "shadow_sha256": "4df7be1e7385f779b49f64faf4d1c38a278f45318cff967beba9fcef9f5f0993",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          519,
+          66,
+          735,
+          1191
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1461027,
+        "detached_pixels_removed": 41,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          426,
+          76,
+          597,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          426,
+          76,
+          427,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "46e97a9c00b8502d6d4979bfdc51e5efaf92b16f2d8398297f40d67b509d68b5",
+        "shadow_alpha_sha256": "46e97a9c00b8502d6d4979bfdc51e5efaf92b16f2d8398297f40d67b509d68b5",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#d2-fork"
+      }
+    },
+    {
+      "id": "tricky-butter-knife",
+      "label": "Butter knife",
+      "family": "table-tools",
+      "picture": "assets/tricky/tricky-butter-knife/picture.png",
+      "shadow": "assets/tricky/tricky-butter-knife/shadow.png",
+      "source": "art-source/tricky-pilot/d3-butter-knife.png",
+      "source_sha256": "9a1bcabb06d32a72676af2ae55d6f34becdcac8114cd9508bbb1a1f7b4aacb04",
+      "picture_sha256": "881cfc35ff26b06de07a6eb2e016312f2ea9550af2049fedcfb8a8fed399dacc",
+      "shadow_sha256": "652f80e3e2c49b7b14b6cef4760dadbd78951ca542acc38657b788100a4125fe",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          550,
+          54,
+          736,
+          1190
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1451824,
+        "detached_pixels_removed": 7,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          439,
+          76,
+          585,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          439,
+          76,
+          439,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "d333d2cb973aa6c06cbe6d8af572c2785f000d45c7fd3b39204f27042ddb5518",
+        "shadow_alpha_sha256": "d333d2cb973aa6c06cbe6d8af572c2785f000d45c7fd3b39204f27042ddb5518",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#d3-butter-knife"
+      }
+    },
+    {
+      "id": "tricky-spatula",
+      "label": "Spatula",
+      "family": "table-tools",
+      "picture": "assets/tricky/tricky-spatula/picture.png",
+      "shadow": "assets/tricky/tricky-spatula/shadow.png",
+      "source": "art-source/tricky-pilot/d4-spatula.png",
+      "source_sha256": "872fe843d8d20674d8b65d8811fa707a4cbb36c91d9bd7bb4b7fcb8cd99ce4aa",
+      "picture_sha256": "af867ff1ec34905b191ad480556b15e3029fa0a9bec75fe53fb22f8d97af6da4",
+      "shadow_sha256": "8dcb5f3719be0319c0b147d7c32f61c14c4c1354c4509cdda00556e768891efc",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          486,
+          71,
+          769,
+          1189
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1433808,
+        "detached_pixels_removed": 134,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          400,
+          76,
+          623,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          400,
+          76,
+          401,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "24b8316da95643f5e3ef9bc4c509c1d95abb6f02c72955455030b5802725575f",
+        "shadow_alpha_sha256": "24b8316da95643f5e3ef9bc4c509c1d95abb6f02c72955455030b5802725575f",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#d4-spatula"
+      }
+    },
+    {
+      "id": "tricky-shovel",
+      "label": "Shovel",
+      "family": "garden-tools",
+      "picture": "assets/tricky/tricky-shovel/picture.png",
+      "shadow": "assets/tricky/tricky-shovel/shadow.png",
+      "source": "art-source/tricky-pilot/e1-shovel.png",
+      "source_sha256": "e8713b87b0d2eba67d8492259b3a5558898feaa18d3a3488874b2938350bf4d3",
+      "picture_sha256": "6216dcee68d61c29e3526d074044caf26ef2ab2bfee6e2da0ed447067c7de27e",
+      "shadow_sha256": "7e34dce00401812cbeee7a8e27f1e656bace868ee03d265178f6e222f5e2e64d",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          492,
+          69,
+          762,
+          1184
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1444117,
+        "detached_pixels_removed": 75,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          404,
+          77,
+          619,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          404,
+          77,
+          405,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "1e97b23ad518d3b5b56083ecf66c47f2a5852ce356aefb9353a97e4129bc49ed",
+        "shadow_alpha_sha256": "1e97b23ad518d3b5b56083ecf66c47f2a5852ce356aefb9353a97e4129bc49ed",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#e1-shovel"
+      }
+    },
+    {
+      "id": "tricky-rake",
+      "label": "Rake",
+      "family": "garden-tools",
+      "picture": "assets/tricky/tricky-rake/picture.png",
+      "shadow": "assets/tricky/tricky-rake/shadow.png",
+      "source": "art-source/tricky-pilot/e2-rake.png",
+      "source_sha256": "f22ba456468b27e78dd5da94e09c50cbad582f526d1f6229dc7fa70179e32196",
+      "picture_sha256": "c238e6b4351001f0f94b56a98b2ca91c13ae688b4f741f6352915fcbbcfdcd18",
+      "shadow_sha256": "7633d70bb028ce45efe283fbcfc6fc8ff68735515873ca3a7ee0418e3e828e1a",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          408,
+          65,
+          848,
+          1146
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1474653,
+        "detached_pixels_removed": 88,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          333,
+          76,
+          690,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          333,
+          76,
+          334,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "1dde6a40767acdabfe227dba607d1441ed474442f3cf588ffd03c033d68cf525",
+        "shadow_alpha_sha256": "1dde6a40767acdabfe227dba607d1441ed474442f3cf588ffd03c033d68cf525",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#e2-rake"
+      }
+    },
+    {
+      "id": "tricky-garden-fork",
+      "label": "Garden fork",
+      "family": "garden-tools",
+      "picture": "assets/tricky/tricky-garden-fork/picture.png",
+      "shadow": "assets/tricky/tricky-garden-fork/shadow.png",
+      "source": "art-source/tricky-pilot/e3-garden-fork.png",
+      "source_sha256": "d4d44e2df3c5a7ce17459f7001bd0f1846e5a82d558708345bad3dc9edbc8298",
+      "picture_sha256": "6a70c3e727da117c5b561f87ec7a3cab9d3e31e77d02628b92563a0185d80968",
+      "shadow_sha256": "978b7a98b82248708aedee1d2b0521477f557eff7dd1a3dfd48be574ab2e2fa7",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          490,
+          66,
+          764,
+          1170
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1471633,
+        "detached_pixels_removed": 176,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          402,
+          77,
+          622,
+          947
+        ],
+        "transparent_margins_ltrb": [
+          402,
+          77,
+          402,
+          77
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "91cb43c5f63af23f11c925c6ff065f790696f15251ec7fcfb8cec381d63acdb2",
+        "shadow_alpha_sha256": "91cb43c5f63af23f11c925c6ff065f790696f15251ec7fcfb8cec381d63acdb2",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#e3-garden-fork"
+      }
+    },
+    {
+      "id": "tricky-broom",
+      "label": "Broom",
+      "family": "garden-tools",
+      "picture": "assets/tricky/tricky-broom/picture.png",
+      "shadow": "assets/tricky/tricky-broom/shadow.png",
+      "source": "art-source/tricky-pilot/e4-broom.png",
+      "source_sha256": "7c55b52543ab3098cffed11d4b23b5c845f1de1e71105de71ea9b0911e3982f1",
+      "picture_sha256": "8fcc399f381667b1790ca56a31b020037466dee0b8089d79eef2dcf159f4633c",
+      "shadow_sha256": "869595e73734d3364e754fbe3d3651a61b926271e636d8fb85f68454771f6baa",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          484,
+          50,
+          770,
+          1203
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1447517,
+        "detached_pixels_removed": 39,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          402,
+          76,
+          621,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          402,
+          76,
+          403,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "6f393a3c5b13f633d6d8db557524bfe3d1516ead48c0096cd0c4d1072de7642a",
+        "shadow_alpha_sha256": "6f393a3c5b13f633d6d8db557524bfe3d1516ead48c0096cd0c4d1072de7642a",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#e4-broom"
+      }
+    },
+    {
+      "id": "tricky-horse",
+      "label": "Horse",
+      "family": "farm-animals",
+      "picture": "assets/tricky/tricky-horse/picture.png",
+      "shadow": "assets/tricky/tricky-horse/shadow.png",
+      "source": "art-source/tricky-pilot/f1-horse.png",
+      "source_sha256": "d9d406d35e7ae47de9e65d529a4d2c15b8154e380647ad9236d60ea0d193dc07",
+      "picture_sha256": "5f8c059715ab17aaa68d6969fe0705697727e36d3e68f281e0e94e6e2b4f53af",
+      "shadow_sha256": "946684d17cad6e9baf34683edd727af6f38a109481dabf11af61b2cd0b9cd12e",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          146,
+          202,
+          1150,
+          1041
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1234687,
+        "detached_pixels_removed": 87,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          78,
+          148,
+          947,
+          876
+        ],
+        "transparent_margins_ltrb": [
+          78,
+          148,
+          77,
+          148
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "9704932dc05c3f871656fb3c31b6a21c60f4e13d17600f5cb322199934129745",
+        "shadow_alpha_sha256": "9704932dc05c3f871656fb3c31b6a21c60f4e13d17600f5cb322199934129745",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#f1-horse"
+      }
+    },
+    {
+      "id": "tricky-donkey",
+      "label": "Donkey",
+      "family": "farm-animals",
+      "picture": "assets/tricky/tricky-donkey/picture.png",
+      "shadow": "assets/tricky/tricky-donkey/shadow.png",
+      "source": "art-source/tricky-pilot/f2-donkey.png",
+      "source_sha256": "f2385b32d2e456f7e2e04ccb15e545d7a25c921d117f8fd8cce31ae48b1f5f00",
+      "picture_sha256": "12ef3d722c49aae1668d0f52027545d7a920445bceae781e7ed0350fe4b21231",
+      "shadow_sha256": "b4f0258c1e4c157dbe8845a6eaecdc91d31c8772fe1012be37c646bdaabd3129",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          201,
+          166,
+          1163,
+          1084
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1250283,
+        "detached_pixels_removed": 75,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          79,
+          97,
+          947,
+          927
+        ],
+        "transparent_margins_ltrb": [
+          79,
+          97,
+          77,
+          97
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "3bf5988bf18da6ed2b777518188d66f878b917467c0a0628a1b98d704ec7f285",
+        "shadow_alpha_sha256": "3bf5988bf18da6ed2b777518188d66f878b917467c0a0628a1b98d704ec7f285",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#f2-donkey"
+      }
+    },
+    {
+      "id": "tricky-cow",
+      "label": "Cow",
+      "family": "farm-animals",
+      "picture": "assets/tricky/tricky-cow/picture.png",
+      "shadow": "assets/tricky/tricky-cow/shadow.png",
+      "source": "art-source/tricky-pilot/f3-cow.png",
+      "source_sha256": "29a3570966ea9710a48bb8ad08d4bc059705c8a6e136e98f254408ba6b8eba08",
+      "picture_sha256": "4f81cdeae05fff7bb792f1b9710d088296a6d26f07d05f2d46d47f18fc8e47d7",
+      "shadow_sha256": "13e6f05ce0e60f13ca703813a873e23f7eea5677a750ed9d2a97fa5d8ce87605",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          190,
+          204,
+          1194,
+          1059
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1243578,
+        "detached_pixels_removed": 96,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          77,
+          143,
+          947,
+          882
+        ],
+        "transparent_margins_ltrb": [
+          77,
+          143,
+          77,
+          142
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "5704993609113717b18b9e9ebfd6b1660061ecfbb30708143d92f13e8c7d5029",
+        "shadow_alpha_sha256": "5704993609113717b18b9e9ebfd6b1660061ecfbb30708143d92f13e8c7d5029",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#f3-cow"
+      }
+    },
+    {
+      "id": "tricky-goat",
+      "label": "Goat",
+      "family": "farm-animals",
+      "picture": "assets/tricky/tricky-goat/picture.png",
+      "shadow": "assets/tricky/tricky-goat/shadow.png",
+      "source": "art-source/tricky-pilot/f4-goat.png",
+      "source_sha256": "38f84acc23053a9900e0f4c94ab2b3a31cea5e79b64e5d74ceb31b9bd856d3d6",
+      "picture_sha256": "fa535ecf06cbafa3019a44d4fd9d61690e9c712ece863ce8f9d97b2bc8e6763c",
+      "shadow_sha256": "ce527a08237a83f72c5e13aff0f51fe787e439028cb39332605986fe0adb10c8",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          204,
+          189,
+          1155,
+          1052
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1245637,
+        "detached_pixels_removed": 10,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          78,
+          118,
+          947,
+          907
+        ],
+        "transparent_margins_ltrb": [
+          78,
+          118,
+          77,
+          117
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "2c667a202101b9bd9dee2599752c90eb167b81d322e782acb200a2e3ac51e658",
+        "shadow_alpha_sha256": "2c667a202101b9bd9dee2599752c90eb167b81d322e782acb200a2e3ac51e658",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#f4-goat"
+      }
+    },
+    {
+      "id": "tricky-hen",
+      "label": "Hen",
+      "family": "standing-birds",
+      "picture": "assets/tricky/tricky-hen/picture.png",
+      "shadow": "assets/tricky/tricky-hen/shadow.png",
+      "source": "art-source/tricky-pilot/g1-hen.png",
+      "source_sha256": "9f9c0253f28364929921dba41b42e2dc78f0a5eb15853c7c482a33d9f048ac5f",
+      "picture_sha256": "27e7eab45d7fd1bda5d3bc087b3c5ce9707ceb77c9bdd1f6d6b135148f90a9dd",
+      "shadow_sha256": "586c0da83be6684c75f5adb10ab96bfd592e58261af50dcbdda3a483e0e9bb90",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          137,
+          59,
+          1137,
+          1208
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1015403,
+        "detached_pixels_removed": 93,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          132,
+          76,
+          891,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          132,
+          76,
+          133,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "be54d333414d0f1730b22f1c2cb904dddfb7ef407da2c009286e7865185bae93",
+        "shadow_alpha_sha256": "be54d333414d0f1730b22f1c2cb904dddfb7ef407da2c009286e7865185bae93",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#g1-hen"
+      }
+    },
+    {
+      "id": "tricky-duck",
+      "label": "Duck",
+      "family": "standing-birds",
+      "picture": "assets/tricky/tricky-duck/picture.png",
+      "shadow": "assets/tricky/tricky-duck/shadow.png",
+      "source": "art-source/tricky-pilot/g2-duck.png",
+      "source_sha256": "59fc7625293d46b48ae42488f0c97b995b8f8beb424ad567ae4fe2aaad5e38fd",
+      "picture_sha256": "03ed9eab42f2f5eb65d20c43472ffc218609999f183155618e17eec7541b942c",
+      "shadow_sha256": "5136914baaa9d072d251711ce48ae4721a76cf95509879512fd73eb3da6b23ff",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          155,
+          123,
+          1200,
+          1210
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1078804,
+        "detached_pixels_removed": 52,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          94,
+          76,
+          931,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          94,
+          76,
+          93,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "2531c39ae0256acd2fe497ad1f46334dbd531991be4e3924272b74a6c202787f",
+        "shadow_alpha_sha256": "2531c39ae0256acd2fe497ad1f46334dbd531991be4e3924272b74a6c202787f",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#g2-duck"
+      }
+    },
+    {
+      "id": "tricky-pigeon",
+      "label": "Pigeon",
+      "family": "standing-birds",
+      "picture": "assets/tricky/tricky-pigeon/picture.png",
+      "shadow": "assets/tricky/tricky-pigeon/shadow.png",
+      "source": "art-source/tricky-pilot/g3-pigeon.png",
+      "source_sha256": "8c513c36f1cfd095e3ed2bda9fe4923dd04984b55cbfc65dbac2a658a28bd61e",
+      "picture_sha256": "613697a8d2994b67edb2663b552142f44b1290878226276ed96a86d968c3be5a",
+      "shadow_sha256": "8a4f4f9d5b63e7ccd1986466c4c88fb59cf9ef39c7ee135bb606c26e2f22ba68",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          74,
+          139,
+          1146,
+          1201
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1110140,
+        "detached_pixels_removed": 43,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          80,
+          948,
+          944
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          80,
+          76,
+          80
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "469520f0100d21191c879d7408589e426ab29fd2006b533e01775e8b1a449c53",
+        "shadow_alpha_sha256": "469520f0100d21191c879d7408589e426ab29fd2006b533e01775e8b1a449c53",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#g3-pigeon"
+      }
+    },
+    {
+      "id": "tricky-turkey",
+      "label": "Turkey",
+      "family": "standing-birds",
+      "picture": "assets/tricky/tricky-turkey/picture.png",
+      "shadow": "assets/tricky/tricky-turkey/shadow.png",
+      "source": "art-source/tricky-pilot/g4-turkey.png",
+      "source_sha256": "8f909ed5f4300fa826bb4d13c1e164f7ea21ed9ce978e39d427686048a0047f6",
+      "picture_sha256": "c40bbe1748ccfccbf331dc255838c19c0e47e4c2944da0eef9dfcbaf9d5969b2",
+      "shadow_sha256": "56673a40a2153c187879e8c1144d474431969f4aa25a081386cd670f58795e73",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          106,
+          84,
+          1134,
+          1210
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 881762,
+        "detached_pixels_removed": 32,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          115,
+          77,
+          910,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          115,
+          77,
+          114,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "e1e53d8ee9d41b0293be5279676ed8858d681a8d4bf9d4836246d7d41807757e",
+        "shadow_alpha_sha256": "e1e53d8ee9d41b0293be5279676ed8858d681a8d4bf9d4836246d7d41807757e",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#g4-turkey"
+      }
+    },
+    {
+      "id": "tricky-car",
+      "label": "Car",
+      "family": "road-vehicles",
+      "picture": "assets/tricky/tricky-car/picture.png",
+      "shadow": "assets/tricky/tricky-car/shadow.png",
+      "source": "art-source/tricky-pilot/i1-car.png",
+      "source_sha256": "8ad22fd7d690c4be3747e9892efad07470966ea473baa88af9388286cfb89996",
+      "picture_sha256": "d8a2dba494b5bbe213c9c7530e02d1f1e488f61bb90cd0ce0f568b1933f7a7b9",
+      "shadow_sha256": "e7630ab0de4e232333ca3b2d94d4d557d3c5231ccf0a619f2444a79cd1cd7ba6",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          49,
+          415,
+          1205,
+          879
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1189611,
+        "detached_pixels_removed": 19,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          336,
+          948,
+          688
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          336,
+          76,
+          336
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "57a2a4b407fb16553580b2aeb06b86d1340cea25b5e2541d9fa77401ef629326",
+        "shadow_alpha_sha256": "57a2a4b407fb16553580b2aeb06b86d1340cea25b5e2541d9fa77401ef629326",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#i1-car"
+      }
+    },
+    {
+      "id": "tricky-van",
+      "label": "Van",
+      "family": "road-vehicles",
+      "picture": "assets/tricky/tricky-van/picture.png",
+      "shadow": "assets/tricky/tricky-van/shadow.png",
+      "source": "art-source/tricky-pilot/i2-van.png",
+      "source_sha256": "a62b3d4950524da7fd621ede6048f7a95996370bb48b48a67370be4ec3678f07",
+      "picture_sha256": "30fe73f94eac6a9c6e006c1c0819c738048999eccedb610a6f1c4d411c89516a",
+      "shadow_sha256": "a518c34717f1f8f8a3c0b71230fd85e69b9b28352c41c7b2296b7fee02eca116",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          50,
+          397,
+          1208,
+          886
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1145427,
+        "detached_pixels_removed": 46,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          326,
+          948,
+          697
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          326,
+          76,
+          327
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "17dda43995fab6f78bd0cca4beac7a114f90f2f58b5ed389fef3bb22dd2a6993",
+        "shadow_alpha_sha256": "17dda43995fab6f78bd0cca4beac7a114f90f2f58b5ed389fef3bb22dd2a6993",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#i2-van"
+      }
+    },
+    {
+      "id": "tricky-pickup-truck",
+      "label": "Pickup truck",
+      "family": "road-vehicles",
+      "picture": "assets/tricky/tricky-pickup-truck/picture.png",
+      "shadow": "assets/tricky/tricky-pickup-truck/shadow.png",
+      "source": "art-source/tricky-pilot/i3-pickup-truck.png",
+      "source_sha256": "dd34a0e3579e8238448f8909d197857b3e23f0c2420385467cc64d62c4ff0735",
+      "picture_sha256": "5aefec6b58b767272b9d4cdfa266922ba759a7475cf69f17ca5f1ccaa90bb3e3",
+      "shadow_sha256": "c3745eed9273bd9ae923a2a65119b1ef2811251933fd06737414cdf130999bf1",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          39,
+          420,
+          1231,
+          880
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1214075,
+        "detached_pixels_removed": 131,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          342,
+          948,
+          681
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          342,
+          76,
+          343
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "5cbad4e6aed2e20e2180f5075eeb8acbaac4c2809d45f758f81d3fe9490341ff",
+        "shadow_alpha_sha256": "5cbad4e6aed2e20e2180f5075eeb8acbaac4c2809d45f758f81d3fe9490341ff",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#i3-pickup-truck"
+      }
+    },
+    {
+      "id": "tricky-taxi",
+      "label": "Taxi",
+      "family": "road-vehicles",
+      "picture": "assets/tricky/tricky-taxi/picture.png",
+      "shadow": "assets/tricky/tricky-taxi/shadow.png",
+      "source": "art-source/tricky-pilot/i4-taxi.png",
+      "source_sha256": "f04e27db68e92dfa7fbdb5f16d8c279a9ddcc425515200d05692e560b4dcb6a6",
+      "picture_sha256": "0fdbe960d2a9e3d44209a28eb58ef31a2b40bd20a3e4dedd52d9dabcae426be9",
+      "shadow_sha256": "48b19a99d92100e94c3c534e3a70a26983677b29f0fa2c9b69af73a5bf8ff8b5",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          49,
+          385,
+          1206,
+          880
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1187458,
+        "detached_pixels_removed": 44,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          324,
+          948,
+          699
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          324,
+          76,
+          325
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "16129a0de9830861fbe1fbf612753aea0adf7c8924fd1aad6b3cb4aebe402306",
+        "shadow_alpha_sha256": "16129a0de9830861fbe1fbf612753aea0adf7c8924fd1aad6b3cb4aebe402306",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#i4-taxi"
+      }
+    },
+    {
+      "id": "tricky-apple",
+      "label": "Apple",
+      "family": "round-fruit",
+      "picture": "assets/tricky/tricky-apple/picture.png",
+      "shadow": "assets/tricky/tricky-apple/shadow.png",
+      "source": "art-source/tricky-pilot/j1-apple.png",
+      "source_sha256": "6e771123fafcf2f77dd9ac6ed1b937ab1f48827a9711f6dd1cb5f0313d1fbaa3",
+      "picture_sha256": "aa94b9ae99385156d766c538e9cb965206900a70b53bccd0f7fc64bdcd56af96",
+      "shadow_sha256": "2a58ac28385cda0641153228d83a60bcfc4c7cfe3ebfbe4ddfc2ed3a36ff7f2f",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          243,
+          154,
+          1051,
+          1066
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1072375,
+        "detached_pixels_removed": 44,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          126,
+          78,
+          896,
+          946
+        ],
+        "transparent_margins_ltrb": [
+          126,
+          78,
+          128,
+          78
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "cd6fbcd36c4f83d2663eda0e90583021ad698ea98bb53f13d0754fc3b483c84f",
+        "shadow_alpha_sha256": "cd6fbcd36c4f83d2663eda0e90583021ad698ea98bb53f13d0754fc3b483c84f",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#j1-apple"
+      }
+    },
+    {
+      "id": "tricky-pear",
+      "label": "Pear",
+      "family": "round-fruit",
+      "picture": "assets/tricky/tricky-pear/picture.png",
+      "shadow": "assets/tricky/tricky-pear/shadow.png",
+      "source": "art-source/tricky-pilot/j2-pear.png",
+      "source_sha256": "f2f6ca544b3f2c52df7853308300fe250ca56f96312241a08cd84f90727ba33d",
+      "picture_sha256": "dce9a72abbaeaf22e6fc27c336ab311528d4ce44dd07613b2918a9d61ce1c9a6",
+      "shadow_sha256": "5395736bf5c4c8b5021ee59410b51ac45cca37292d607cbde7911b20af1638b2",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          256,
+          164,
+          996,
+          1133
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1108124,
+        "detached_pixels_removed": 89,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          181,
+          79,
+          844,
+          947
+        ],
+        "transparent_margins_ltrb": [
+          181,
+          79,
+          180,
+          77
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "900a6f7394bfa0138a49079b3647f41d5cd6a5a237fb5c18fb46a1322fb4c352",
+        "shadow_alpha_sha256": "900a6f7394bfa0138a49079b3647f41d5cd6a5a237fb5c18fb46a1322fb4c352",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#j2-pear"
+      }
+    },
+    {
+      "id": "tricky-lemon",
+      "label": "Lemon",
+      "family": "round-fruit",
+      "picture": "assets/tricky/tricky-lemon/picture.png",
+      "shadow": "assets/tricky/tricky-lemon/shadow.png",
+      "source": "art-source/tricky-pilot/j3-lemon.png",
+      "source_sha256": "88042ea6324bef008f6437a633938b54a54a9051498343bf9aa14f2937fac9a2",
+      "picture_sha256": "d1e278fbcc335b9fa93b951e43770b6284a7ff916a6f0996428a0f1943a915b4",
+      "shadow_sha256": "768000a12a5fd18247e1532f63cbd02de76570a2228c66cbfe566b61db1f4c82",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          308,
+          245,
+          946,
+          1065
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1198145,
+        "detached_pixels_removed": 33,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          174,
+          78,
+          850,
+          945
+        ],
+        "transparent_margins_ltrb": [
+          174,
+          78,
+          174,
+          79
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "813c1758a9cea9fdfb2248ed03835cb3302fc64e19390220df7705ac53927b2f",
+        "shadow_alpha_sha256": "813c1758a9cea9fdfb2248ed03835cb3302fc64e19390220df7705ac53927b2f",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#j3-lemon"
+      }
+    },
+    {
+      "id": "tricky-tomato",
+      "label": "Tomato",
+      "family": "round-fruit",
+      "picture": "assets/tricky/tricky-tomato/picture.png",
+      "shadow": "assets/tricky/tricky-tomato/shadow.png",
+      "source": "art-source/tricky-pilot/j4-tomato.png",
+      "source_sha256": "41bfdf42d19aa3c6e2e2c7fbf2330079c957955c2dd2b3cc9a34c616d34d9e7a",
+      "picture_sha256": "fdcbd7e84d8cea2808bbaddfe0ac3459541a278b50822777cf78f467ab284b80",
+      "shadow_sha256": "1574d53dcc6c59b379115743fef58a779f774f30b1c0cbefaffb34edf0ab5d44",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          201,
+          238,
+          1055,
+          1053
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1063237,
+        "detached_pixels_removed": 20,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          79,
+          98,
+          945,
+          926
+        ],
+        "transparent_margins_ltrb": [
+          79,
+          98,
+          79,
+          98
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "490b2d641e640f1548736a422afc9b01de3f41df4f4156ea0c882f8b80891e9a",
+        "shadow_alpha_sha256": "490b2d641e640f1548736a422afc9b01de3f41df4f4156ea0c882f8b80891e9a",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#j4-tomato"
+      }
+    },
+    {
+      "id": "tricky-sun-hat",
+      "label": "Sun hat",
+      "family": "hats",
+      "picture": "assets/tricky/tricky-sun-hat/picture.png",
+      "shadow": "assets/tricky/tricky-sun-hat/shadow.png",
+      "source": "art-source/tricky-pilot/h1-sun-hat.png",
+      "source_sha256": "0dc53668b6d7d4cebaa7d3b8991bd264d92e985f44adcf77c2baf218d988d928",
+      "picture_sha256": "b1b11af5c553e2b8d9dddf0d07aefcaadb198a07db1a5d3226a7abc6aafd015e",
+      "shadow_sha256": "6414a24de46d745035538008dd7844b84450734dde50eda1474875322cc80bd7",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          34,
+          520,
+          1220,
+          780
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1412903,
+        "detached_pixels_removed": 51,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          414,
+          949,
+          609
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          414,
+          75,
+          415
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "a5da63d60ab2827bd4b7ee5267da3402a65d0adc590124914018523ab8d32612",
+        "shadow_alpha_sha256": "a5da63d60ab2827bd4b7ee5267da3402a65d0adc590124914018523ab8d32612",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#h1-sun-hat"
+      }
+    },
+    {
+      "id": "tricky-cowboy-hat",
+      "label": "Cowboy hat",
+      "family": "hats",
+      "picture": "assets/tricky/tricky-cowboy-hat/picture.png",
+      "shadow": "assets/tricky/tricky-cowboy-hat/shadow.png",
+      "source": "art-source/tricky-pilot/h2-cowboy-hat.png",
+      "source_sha256": "925b89ce5f9ebb69756129817283fe30dbe70ff8cb2cdb46a0a6f66c338f6f02",
+      "picture_sha256": "4d0e872fb1ebf6075ee38841a250040fcbc3824fe398f5ca3c8760d645a6c854",
+      "shadow_sha256": "235f5f39e94cab560888066dd1b58b484290d19f495edeb7fd831aa8bbf5377d",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          33,
+          515,
+          1222,
+          787
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1393954,
+        "detached_pixels_removed": 49,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          410,
+          948,
+          613
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          410,
+          76,
+          411
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "bdc858cf1fa35aaff504e460d453ef6621c967b23b7fcc333f3460ca35745ca3",
+        "shadow_alpha_sha256": "bdc858cf1fa35aaff504e460d453ef6621c967b23b7fcc333f3460ca35745ca3",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#h2-cowboy-hat"
+      }
+    },
+    {
+      "id": "tricky-top-hat",
+      "label": "Top hat",
+      "family": "hats",
+      "picture": "assets/tricky/tricky-top-hat/picture.png",
+      "shadow": "assets/tricky/tricky-top-hat/shadow.png",
+      "source": "art-source/tricky-pilot/h3-top-hat.png",
+      "source_sha256": "f9dc78e510db92be4e011281978fed8e0981a955a9ff0589c6487287cd3dbd50",
+      "picture_sha256": "7414b368a1cddd2f7aff935b87942775defd2a2e18ae37c9e63feff85945e83e",
+      "shadow_sha256": "e36dcec5908ea82f40aa6d6e69ff1566dc3dcdef2735dfad42e7f018fa3d7814",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          34,
+          530,
+          1220,
+          783
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1406207,
+        "detached_pixels_removed": 77,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          417,
+          949,
+          606
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          417,
+          75,
+          418
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "14bd9bd358119740aacff7b1c708ca7e8a3c5d69467efd8b12366b6c95b8860d",
+        "shadow_alpha_sha256": "14bd9bd358119740aacff7b1c708ca7e8a3c5d69467efd8b12366b6c95b8860d",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#h3-top-hat"
+      }
+    },
+    {
+      "id": "tricky-baseball-cap",
+      "label": "Baseball cap",
+      "family": "hats",
+      "picture": "assets/tricky/tricky-baseball-cap/picture.png",
+      "shadow": "assets/tricky/tricky-baseball-cap/shadow.png",
+      "source": "art-source/tricky-pilot/h4-baseball-cap.png",
+      "source_sha256": "a4793a295182664cf1743b9d470cec3d8f8f0ef6cdfa1c8fdf4b7c0750bae389",
+      "picture_sha256": "000976a9b7c5a5849e7b7b4b1ef7b087951940ecaf7244e6703126419a0e9071",
+      "shadow_sha256": "748abf1b0a2ebef410b9d9cb3fdd4a634261d33c5b69e8d6633089e9dd363ac4",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          186,
+          526,
+          1210,
+          825
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1387251,
+        "detached_pixels_removed": 3,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          77,
+          382,
+          947,
+          640
+        ],
+        "transparent_margins_ltrb": [
+          77,
+          382,
+          77,
+          384
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "c966fc67587c0e7c0045a479e21ee36f752117b2deb1cf2bda374429eaf23607",
+        "shadow_alpha_sha256": "c966fc67587c0e7c0045a479e21ee36f752117b2deb1cf2bda374429eaf23607",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-09-24",
+        "prompt_record": "art-source/tricky-pilot/PROVENANCE.md#h4-baseball-cap"
+      }
+    }
+  ]
+}

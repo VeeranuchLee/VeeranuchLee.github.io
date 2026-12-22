@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "batch": "gowns-b",
+  "generator": {
+    "tool": "OpenAI built-in image generation",
+    "model": "built-in image generator (model identifier not exposed by the tool)",
+    "date": "2026-11-05"
+  },
+  "fixedStyleWording": "Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.",
+  "promptTemplates": {
+    "outfit": "Use case: identity-preserve\nAsset type: registered Plate A outfit plate — {name}\nInput images: Image 1 is the accepted Plate A edit target. Image 2 is style and finish reference only. Preserve Image 1's exact 1200x1800 canvas, identity, face, eyes, head, pink hair, skin, arms, open hands, exactly five fingers per hand, legs, feet, pose, scale, and pixel registration.\nPrimary request: Replace only the plain white slip and plain shoes with {request}\nScene/backdrop: perfectly flat uniform solid #00FF00 chroma-key background edge to edge. Do not create transparency, an aura, rim-glow cloud, halo, vignette, shadow, gradient, texture, floor, reflection, or stray marks.\nStyle/medium: {fixedStyleWording}\nComposition/framing: preserve Image 1 exactly; front-facing full body; outfit, hands, fingers, and both shoes fully inside the 2:3 portrait canvas.\nMaterials/textures: all recolourable main fabric is WHITE or SILVER with neutral-grey shading and preserved shine; only trims, gems, sequins, bows, ribbons, and small accents use final colours.\nConstraints: change only clothing and shoes; preserve every exposed body pixel, face, hair, hands, fingers, leg alignment, and registration; keep both open hands completely visible outside the garment; one girl only; modest opaque coverage.\nAvoid: {avoid}; changing the girl, hair, face, body width, pose, hands, feet, scale, registration, or background; colored main fabric; handheld prop; crown; bonnet; earrings; necklace; wings; bare shoulders; exposed midriff; high slit; transparent bodice; adult body-hugging cut; thin waist; high heels; extra limbs; extra or missing fingers; text; letters; numbers; logo; watermark; signature; franchise costume."
+  },
+  "processing": {
+    "source": "Generated source normalized to the accepted Plate A 1200x1800 frame by the shared hair-top/shoe-bottom registration anchors.",
+    "cut": "Background flood from the frame and through every enclosed arm-body gap, one-pixel matte erosion, Gaussian 0.6 edge feather, green de-fringe, largest connected subject retained.",
+    "runtime": "Trimmed to alpha bounds with a two-pixel pad, resized to at most 800x1200 effective pixels, WebP quality 88 with alpha."
+  },
+  "assets": {
+    "runtime/idol-frill-heart.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "name": "Idol Frill Heart", "request": "a child-appropriate Japanese idol coordinate: a frilly heart-trim party dress with a modest high round neckline, short puff sleeves, fitted-but-not-tight bodice, layered knee-length WHITE and SILVER skirt, many crisp heart-edge frills, and a large back bow whose side loops and ribbon tails are visible behind the waist without covering the open hands. Add final-colour rose-pink heart trim, sky-blue ribbon accents, tiny gold heart gems, white knee socks, and matching silver-white low idol shoes.", "avoid": "bonnet, crown, jewellery, wand, microphone, wings, bare shoulders, bare midriff, mini skirt, high slit, transparent bodice, adult body-hugging cut, thin waist, high heels" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "styleReference": "art-source/raw/dress-starlight-idol.png",
+      "verdict": "PASS",
+      "reason": "Heart-edge frills, large visible back bow, modest knee coverage, matching shoes, hands, face, and cut edges all pass."
+    },
+    "runtime/idol-sailor-sweet.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "name": "Idol Sailor Sweet", "request": "a child-appropriate Japanese idol sailor coordinate: a modest sailor collar over an opaque high-neck inset, short puff sleeves, WHITE and SILVER knee-length flared dress with layered pleats and ribbon bands, final-colour sky-blue sailor stripes, rose-pink bows, tiny gold heart buttons, opaque white knee socks, and matching silver-white low idol shoes.", "avoid": "naval military uniform, exposed chest, bare legs above knee socks, dark main fabric" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "styleReference": "art-source/raw/dress-starlight-idol.png",
+      "verdict": "PASS",
+      "reason": "Sailor collar, ribbons, layered knee skirt, socks and matching shoes read clearly; anatomy and edges pass."
+    },
+    "runtime/idol-ribbon-tiers.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "name": "Idol Ribbon Tiers", "request": "a child-appropriate Japanese idol dress with a modest high round neckline, short puff sleeves, structured WHITE and SILVER bodice, a very full knee-length skirt built from several distinct airy tulle tiers, abundant final-colour lilac, sky-blue, and rose ribbon bows distributed elegantly across the waist and tier edges, tiny crystal glints, white ankle socks, and matching silver-white low shoes.", "avoid": "messy ribbon clutter, floor-length train, dark main fabric" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "styleReference": "art-source/raw/dress-starlight-idol.png",
+      "verdict": "PASS",
+      "reason": "Distinct tulle tiers and many balanced ribbons remain pretty and readable; hands, shoes, coverage, and edges pass."
+    },
+    "runtime/idol-star-twinkle.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "name": "Idol Star Twinkle", "request": "a child-appropriate Japanese idol dress with a modest high round neckline, short sparkle sleeves, structured WHITE and SILVER bodice, a knee-length flared skirt whose lower edge forms a clear rhythmic STAR-POINT silhouette, one final-colour gold star brooch at the chest, midnight-violet piping, sky-blue ribbons, tiny gold star glints, white ankle socks, and matching silver-white low stage shoes.", "avoid": "jagged dangerous points, star wand, star crown, dark main fabric" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "styleReference": "art-source/raw/dress-starlight-idol.png",
+      "verdict": "PASS",
+      "reason": "The star-point hem and chest brooch are unmistakable without looking sharp; anatomy, shoes, coverage, and edges pass."
+    },
+    "runtime/idol-sweet-lolita.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "name": "Idol Sweet Lolita", "request": "a cute child-appropriate sweet Lolita coordinate: modest high round neckline, short puff sleeves, structured WHITE and SILVER bodice, a very full knee-length bell skirt with layered lace borders and delicate pintucks, final-colour rose-pink waist bow, sky-blue ribbon threading, tiny gold heart gems, opaque white knee socks, and matching silver-white low strap shoes. Keep the head completely free with no bonnet or head bow.", "avoid": "bonnet, headwear, gothic black, corset, platform heels" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "styleReference": "art-source/raw/dress-starlight-idol.png",
+      "round2Correction": { "date": "2026-11-05", "method": "Regenerated as a reference edit of the accepted Plate A base after full-size inspection proved the rejected dark wedges were painted into the master.", "promptAddendum": "Preserve the flat pure #00FF00 background through both narrow enclosed spaces between the arms and the waist/skirt; no black or dark skirt-side outline, shadow, bridge, or painted pocket in either gap.", "verdict": "PASS" },
+      "verdict": "PASS",
+      "reason": "Bell skirt, lace and ribbon threading read as sweet Lolita while the head stays free; both arm-skirt gaps are cleanly transparent at full size, with no dark pocket or green fringe."
+    },
+    "runtime/kpop-sequin-jacket-skirt.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "name": "K-pop Sequin Jacket Skirt", "request": "a child-appropriate K-pop stage coordinate: a SILVER sequin cropped-looking jacket that fully covers the waist over an opaque WHITE high-neck shirt, a knee-length WHITE pleated skirt with SILVER panels, final-colour electric rose piping, sky-blue crystal buttons and violet light accents, white ankle socks, and matching silver-white low sneakers.", "avoid": "skin between jacket and skirt, mini skirt, shorts, dark leather, microphone, thigh boots" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "styleReference": "art-source/raw/look-kpop-stage.png",
+      "verdict": "PASS",
+      "reason": "Sparkly jacket, pleated skirt and sneakers read as K-pop; waist remains fully covered and anatomy passes."
+    },
+    "runtime/kpop-matching-set.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "name": "K-pop Matching Set", "request": "a child-appropriate coordinated K-pop matching set: a SILVER sparkle vest over an opaque WHITE collared shirt with modest sleeves, a knee-length WHITE and SILVER skirt with tailored shorts invisibly layered underneath for coverage, final-colour rose-pink piping, sky-blue crystal details and lilac accents, plus matching silver-white knee boots with low flat soles.", "avoid": "visible underwear, short shorts, micro skirt, exposed midriff, thigh-high boots, dark leather, microphone" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "styleReference": "art-source/raw/look-kpop-stage.png",
+      "verdict": "PASS",
+      "reason": "Vest, collared shirt, coordinated knee skirt and low knee boots form a smart matching set with full coverage."
+    },
+    "runtime/kpop-concert-dress.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "name": "K-pop Concert Dress", "request": "a child-appropriate structured K-pop concert dress: modest high neckline, sculpted WHITE and SILVER bodice, short architectural shoulder details that stay below the hair and leave the open hands visible, a knee-length flared skirt with sequin panels, final-colour rose-violet piping, sky-blue crystal accents and small gold light glints, plus matching silver-white low ankle boots.", "avoid": "military epaulettes, spikes, micro skirt, exposed midriff, dark leather, microphone, high heels" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "styleReference": "art-source/raw/look-kpop-stage.png",
+      "verdict": "PASS",
+      "reason": "Structured shoulder details, sequin panels and ankle boots read as a polished concert look; anatomy and modesty pass."
+    },
+    "runtime/kpop-pastel-suit.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "name": "K-pop Pastel Suit", "request": "a smart child-appropriate girl-group suit: a tailored WHITE and SILVER jacket with final-colour powder-blue lapel piping and rose-pink crystal buttons, a fully opaque sparkly WHITE high-neck top, elegant WHITE wide-leg trousers with SILVER side panels and small lilac light accents, and matching silver-white low platform sneakers. The trousers must fall cleanly to the shoes while both shoes remain visible.", "avoid": "skirt, shorts, exposed midriff, business-adult severity, dark suit, microphone, high heels" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "styleReference": "art-source/raw/look-kpop-stage.png",
+      "verdict": "PASS",
+      "reason": "Tailored jacket, sparkle top and wide trousers make a youthful smart suit; both shoes and hands remain fully visible."
+    },
+    "runtime/magical-heart-wand-dress.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "name": "Magical Heart Dress", "request": "a child-appropriate magical-girl dress with a modest high round neckline, full puffy short sleeves, structured WHITE and SILVER bodice, one final-colour rose-pink HEART BROOCH at the chest, a layered knee-length tulle skirt, sky-blue bows, tiny gold heart-light glints, opaque white knee socks, and matching silver-white low magical shoes. Both hands remain completely empty and open.", "avoid": "wand, staff, handheld heart, gloves, wings, crown, micro skirt" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "styleReference": "art-source/raw/gown-flower-fairy.png",
+      "round2Correction": { "date": "2026-11-05", "method": "Regenerated as a reference edit of the accepted Plate A base after full-size inspection proved the rejected dark wedges were painted into the master.", "promptAddendum": "Preserve the flat pure #00FF00 background through both narrow enclosed spaces between the arms and the waist/skirt; no black or dark skirt-side outline, shadow, bridge, or painted pocket in either gap.", "verdict": "PASS" },
+      "verdict": "PASS",
+      "reason": "Heart brooch, puffy sleeves and layered skirt read immediately; both hands remain empty and anatomically correct, and both arm-skirt gaps are cleanly transparent at full size with no dark pocket or green fringe."
+    },
+    "runtime/magical-star-guardian.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "name": "Magical Star Guardian", "request": "a child-appropriate star guardian dress: modest high neckline, ribbon-trimmed short sleeves, structured WHITE and SILVER bodice, one final-colour gold STAR BROOCH at the chest, knee-length layered skirt, midnight-violet and sky-blue ribbons, and a SHORT WHITE CAPE attached visibly at both shoulders and falling behind the arms no lower than the waist, plus white ankle socks and matching silver-white low shoes.", "avoid": "long cape, detached floating cape, wand, staff, wings, crown, military armour, micro skirt" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "styleReference": "art-source/raw/gown-flower-fairy.png",
+      "verdict": "PASS",
+      "reason": "Gold star brooch and shoulder-attached short cape are clear; ribbons, coverage, hands, shoes, and edges pass."
+    },
+    "runtime/magical-moon-princess.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "name": "Magical Moon Princess", "request": "a child-appropriate moon-princess magical dress: modest high neckline, elegant WHITE and SILVER bodice, one final-colour pale-gold CRESCENT MOON BROOCH at the chest, flowing sky-blue and lilac ribbon streamers attached at the waist but clear of the open hands, a graceful knee-length layered skirt, opaque elbow-length WHITE gloves that preserve the exact fingers and open-hand pose, and matching silver-white low shoes.", "avoid": "wand, staff, wings, crown, bare arms above gloves, floor-length train, micro skirt" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "styleReference": "art-source/raw/gown-flower-fairy.png",
+      "verdict": "PASS",
+      "reason": "Crescent brooch, flowing waist ribbons and long gloves are distinct; all ten gloved fingers remain correct and visible."
+    },
+    "qa/gowns-b/sheet.webp": {
+      "tool": "Pillow deterministic contact-sheet compositor",
+      "model": "none",
+      "date": "2026-11-05",
+      "exactPrompt": "Arrange all twelve accepted gowns-b runtime outfits on Hana in a labelled three-column contact sheet no wider than 1600 pixels, marking the two round-2 replacements.",
+      "referenceImage": "accepted gowns-b runtime WebPs",
+      "verdict": "PASS",
+      "reason": "All twelve accepted outfits are shown at a consistent scale with readable labels; the regenerated sweet-Lolita and magical-heart looks are marked ROUND 2."
+    }
+  },
+  "rejectedAttempts": {
+    "art-source/raw/idol-sweet-lolita.attempt1.png": { "verdict": "REJECT", "reason": "Near-black painted wedges occupied both enclosed arm-skirt gaps at waist-to-hip height; the viewer-left wedge was controller-visible in the runtime cut-out." },
+    "art-source/raw/idol-sweet-lolita.attempt2.source.png": { "verdict": "REJECT", "reason": "The outfit was preserved, but the generator replaced the required flat chroma with a black-to-pink glow background, so it could not be accepted as a registered master." },
+    "art-source/raw/magical-heart-wand-dress.attempt1.png": { "verdict": "REJECT", "reason": "Large near-black painted wedges occupied both enclosed arm-skirt gaps at waist-to-hip height and remained conspicuous in the runtime cut-out." }
+  }
+}

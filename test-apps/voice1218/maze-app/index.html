@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Our Maze</title>
+<meta name="apple-mobile-web-app-title" content="Our Maze"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#f6ead4"/>
+<link rel="icon" href="./icon-192.png?v=7bdb5f481-20261222100936"/>
+<link rel="manifest" href="./manifest.webmanifest?v=7bdb5f481-20261222100936"/>
+<link rel="stylesheet" href="./css/maze.css?v=7bdb5f481-20261222100936"/>
+  <link rel="stylesheet" href="./cg-back.css?v=7bdb5f481-20261222100936" />
+    <script src="./cg-update.js?v=7bdb5f481-20261222100936" defer></script>
+</head>
+<body>
+<main id="app" aria-live="polite"><p class="loading">Building the maze…</p></main>
+<script src="./js/tap-zoom-guard.js?v=7bdb5f481-20261222100936"></script>
+<script src="./assets/sprites/sprites.js?v=7bdb5f481-20261222100936"></script>
+<script src="./js/maze-core.js?v=7bdb5f481-20261222100936"></script>
+<script src="./js/maze-movement.js?v=7bdb5f481-20261222100936"></script>
+<script src="./js/maze-plan.js?v=7bdb5f481-20261222100936"></script>
+<script src="./js/maze-robot.js?v=7bdb5f481-20261222100936"></script>
+<script src="./audio-wake.js?v=7bdb5f481-20261222100936"></script>
+<script src="./js/maze-sound.js?v=7bdb5f481-20261222100936"></script>
+<script src="./js/maze-app.js?v=7bdb5f481-20261222100936"></script>
+<script>
+  /* Registered only when served over http(s): a file:// preview has no service worker
+     scope and throws. */
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    addEventListener('load', function () { Promise.resolve() /* Test Hub staging: no service worker */; });
+  }
+</script>
+</body>
+</html>

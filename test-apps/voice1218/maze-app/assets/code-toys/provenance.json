@@ -1,0 +1,69 @@
+{
+  "providedBy": "owner",
+  "date": "2026-10-08",
+  "sources": {
+    "Cute Toy Vehicle Asset Grid.png": {
+      "sha256": "d6c93e619f378f47b51def65e0a27e5434bed012c55bff08b165b83c9f2e9766"
+    },
+    "Cute Toy Vehicle Collection.png": {
+      "sha256": "ee770a142b1817da8f1d15df162923b1a108d1c9b91f6d6751615388d97fcccb"
+    },
+    "Cute Toy Vehicle Asset Grid.alpha.png": {
+      "sha256": "35fc03b9e176801ca6b7c093429e848a9889fb9a27b8d002dff314e6c9d5efe5",
+      "edit": "Codex image edit: background/shadow removal only"
+    },
+    "Cute Toy Vehicle Collection.alpha.png": {
+      "sha256": "58507c78e68a6dee18690261f6f4cde24adbd4b292a928f59586f0759d07d830",
+      "edit": "Codex image edit: background/shadow removal only"
+    }
+  },
+  "viewMapping": {
+    "up": "asset-grid column 3 (rear)",
+    "right": "column 2",
+    "down": "column 1 (front)",
+    "left": "column 4"
+  },
+  "rows": {
+    "car": 1,
+    "bus": 2,
+    "train": 3,
+    "airplane": 5,
+    "robot-rover": 6,
+    "boat": 7,
+    "fire-truck": 8
+  },
+  "tiles": {
+    "car": {
+      "row": 1,
+      "column": 1
+    },
+    "bus": {
+      "row": 1,
+      "column": 2
+    },
+    "train": {
+      "row": 1,
+      "column": 3
+    },
+    "airplane": {
+      "row": 2,
+      "column": 1
+    },
+    "robot-rover": {
+      "row": 2,
+      "column": 2
+    },
+    "boat": {
+      "row": 2,
+      "column": 3
+    },
+    "fire-truck": {
+      "row": 2,
+      "column": 4
+    }
+  },
+  "retired": {
+    "rocket": "owner decision 2026-10-08: not used"
+  },
+  "outputs": 35
+}

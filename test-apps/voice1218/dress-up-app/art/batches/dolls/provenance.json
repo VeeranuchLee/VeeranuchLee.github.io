@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "tool": "OpenAI built-in image generation",
+    "model": "built-in image generator (model identifier not exposed by the tool)",
+    "date": "2026-11-05"
+  },
+  "fixedStyleWording": "Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.",
+  "promptTemplates": {
+    "headHair": "Use case: identity-preserve\nAsset type: registered Plate A doll head-and-hair plate — {name}\nInput images: Image 1 is the accepted Plate A edit target. Preserve its 1200x1800 canvas, face shape, nose, mouth, ears, jaw, neck, shoulders, skin tone, healthy childlike body, opaque white slip, arms, open hands with exactly five anatomically correct fingers each, legs, feet, white shoes, front-facing pose, scale, and exact pixel position.\nStyle/medium: {fixedStyleWording}\nPrimary request: Change ONLY the hair, hairstyle, and iris colour: {request}\nScene/backdrop: perfectly flat uniform solid #00FF00 chroma-key background, edge to edge.\nComposition/framing: preserve Image 1 exactly; one full-body doll centered and fully inside the portrait canvas.\nConstraints: identity is hair plus eyes only; retain the same face family, expression, skin, body, slip and registration; long hair and ponytails fall behind shoulders; only bangs or explicitly requested short side locks may sit in front; both hands and both shoes fully visible; no accessory.\nAvoid: changing face shape, nose, mouth, ears, jaw, neck, shoulders, skin, body width, waist, pose, hands, fingers, feet, slip, shoes, scale, registration, or background; hair crossing hands or hiding shoulders; extra limbs or fingers; crown; bow accessory; earrings; necklace; makeup; text; letters; numbers; logo; watermark; signature; franchise costume; cast shadow; floor; reflection; background gradient or texture.",
+    "lockedVariant": "Use case: identity-preserve\nAsset type: {assetType}\nInput images: {inputImages}\nStyle/medium: {fixedStyleWording}\nPrimary request: {request}\nScene/backdrop: perfectly flat uniform solid #00FF00 chroma-key background, edge to edge.\nConstraints: Preserve the accepted Plate A 1200x1800 canvas, face shape, nose, mouth, ears, jaw, neck, shoulders, light warm skin tone, healthy childlike body, opaque white slip, arms, open hands with exactly five anatomically correct fingers each, legs, feet, white shoes, front-facing pose, scale, and exact pixel position. Change only hair, hairstyle as specified, and iris colour. Keep one full-body doll fully inside the canvas. Keep both hands and both shoes visible. No accessory. Never change the body, slip, face family, expression, pose, scale, registration, or background; no text, logo, watermark, extra limb or finger, shadow, floor, reflection, gradient, or texture. {extraConstraint}"
+  },
+  "files": {
+    "runtime/yuna-head-hair.webp": {
+      "tool": "OpenAI built-in image generation plus Pillow alpha cleanup",
+      "model": "built-in image generator (model identifier not exposed by the tool)",
+      "date": "2026-11-05",
+      "promptTemplate": "headHair",
+      "promptValues": {
+        "name": "yuna-head-hair",
+        "request": "YUNA has symmetrical twin tails, two-tone lavender at the roots and upper lengths fading cleanly to princess pink at the ends, with tidy lavender-pink bangs in front; both twin tails fall entirely BEHIND the shoulders and never cover the arms. Her irises are clear sparkling pink. Her signature impression is lilac. Do not add ribbons, clips, bows, or ornaments."
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Twin tails stay behind the shoulders; lavender-to-pink colour and pink eyes read clearly; face family, five-finger hands, feet, slip, pose, registration, canvas fit and cleaned edges pass full-size review."
+    },
+    "runtime/rina-head-hair.webp": {
+      "tool": "OpenAI built-in image generation plus Pillow alpha cleanup",
+      "model": "built-in image generator (model identifier not exposed by the tool)",
+      "date": "2026-11-05",
+      "promptTemplate": "headHair",
+      "promptValues": {
+        "name": "rina-head-hair",
+        "request": "RINA has a polished high ponytail in natural glossy black with distinct cherry-pink tips; the ponytail falls BEHIND the head and shoulders. Keep only two short neat side locks in front, ending above the shoulders. Her irises are warm natural brown. Her signature impression is cherry. Do not add a hair tie ornament, bow, clip, or jewellery."
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "High black ponytail, cherry tips, short front side locks and brown eyes read clearly; anatomy, slip, registration, canvas fit and cleaned edges pass full-size review."
+    },
+    "runtime/sora-head-hair.webp": {
+      "tool": "OpenAI built-in image generation plus Pillow alpha cleanup",
+      "model": "built-in image generator (model identifier not exposed by the tool)",
+      "date": "2026-11-05",
+      "promptTemplate": "headHair",
+      "promptValues": {
+        "name": "sora-head-hair",
+        "request": "SORA has a precise chin-length mint bob with straight full bangs, clean rounded ends, and no hair extending below the chin or behind the shoulders. Her irises are clear teal. Her signature impression is mint. Do not add clips, bows, ornaments, long locks, ponytail, or braid."
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Chin-length mint bob, straight bangs and teal eyes read clearly; anatomy, slip, registration, canvas fit and cleaned edges pass full-size review."
+    },
+    "runtime/lily-head-hair.webp": {
+      "tool": "OpenAI built-in image generation plus Pillow alpha cleanup",
+      "model": "built-in image generator (model identifier not exposed by the tool)",
+      "date": "2026-11-05",
+      "promptTemplate": "lockedVariant",
+      "promptValues": {
+        "assetType": "registered Plate A doll head-and-hair plate — LILY",
+        "inputImages": "Image 1 is the accepted Plate A edit target.",
+        "request": "Change ONLY hair and iris colour. LILY has a delicate braided crown integrated across the top of her head, with long straight-to-gently-wavy silver-white hair falling entirely BEHIND her shoulders. Keep tidy soft bangs in front but no long front locks. Her irises are rich amethyst. Her signature impression is luminous pearl. The braid is made only from her own hair, with no ribbon, flower, pearl, crown, clip, or ornament.",
+        "extraConstraint": ""
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Integrated braided crown, silver-white lengths behind the shoulders and amethyst eyes read clearly; anatomy, slip, registration, canvas fit and cleaned edges pass full-size review."
+    },
+    "runtime/hana-head-hair-twotone.webp": {
+      "tool": "OpenAI built-in image generation plus Pillow alpha cleanup",
+      "model": "built-in image generator (model identifier not exposed by the tool)",
+      "date": "2026-11-05",
+      "promptTemplate": "lockedVariant",
+      "promptValues": {
+        "assetType": "registered Plate A doll head-and-hair colour variant — HANA HALF PINK / HALF PURPLE",
+        "inputImages": "Image 1 is the accepted Plate A edit target. Image 2 is the accepted Hana hairstyle reference and is absolute authority for the hairstyle geometry.",
+        "request": "Reproduce Hana's exact long straight hairstyle from Image 2, including tidy bangs and connected front side locks in front of both shoulders to upper-chest height. Change ONLY its colour into a crisp vertical split exactly down the centre parting: the viewer's left half princess pink and the viewer's right half rich lavender-purple, including bangs, crown hair, front locks, and back lengths consistently on their respective sides. Keep Hana's violet irises unchanged.",
+        "extraConstraint": "The division is half pink, half purple, not an ombré, alternating streaks, or blended gradient."
+      },
+      "referenceImages": [
+        "art-source/raw/plate-a-base.png",
+        "art-source/raw/hana-head-hair.png"
+      ],
+      "verdict": "PASS",
+      "reason": "Crisp centre-parted pink/purple split covers bangs, front locks and long lengths consistently; violet eyes, anatomy, registration, canvas fit and cleaned edges pass full-size review."
+    },
+    "runtime/mina-head-hair-black.webp": {
+      "tool": "OpenAI built-in image generation plus Pillow alpha cleanup",
+      "model": "built-in image generator (model identifier not exposed by the tool)",
+      "date": "2026-11-05",
+      "promptTemplate": "lockedVariant",
+      "promptValues": {
+        "assetType": "registered Plate A doll head-and-hair colour variant — MINA NATURAL BLACK",
+        "inputImages": "Image 1 is the accepted Plate A edit target. Image 2 is the accepted Mina hairstyle reference and is absolute authority for hairstyle geometry.",
+        "request": "Reproduce Mina's exact long soft polished waves from Image 2, mostly behind the shoulders, but recolour all hair to a natural glossy soft black with charcoal highlights. Keep Mina's honey-amber irises and tiny sky-blue reflected eye highlight unchanged. No brown or coloured tips.",
+        "extraConstraint": ""
+      },
+      "referenceImages": [
+        "art-source/raw/plate-a-base.png",
+        "art-source/raw/mina-head-hair.png"
+      ],
+      "verdict": "PASS",
+      "reason": "Mina's long soft waves read in natural glossy black with honey eyes preserved; anatomy, registration, canvas fit and cleaned edges pass full-size review."
+    },
+    "qa/dolls/sheet.webp": {
+      "tool": "Pillow deterministic contact-sheet compositor",
+      "model": "none",
+      "date": "2026-11-05",
+      "exactPrompt": "Arrange the accepted pilot Hana and Mina plus Yuna, Rina, Sora, Lily, two-tone Hana and black-haired Mina side by side in their registered white slips on one labelled comparison sheet no wider than 1600 px.",
+      "referenceImage": "accepted runtime head-and-hair files",
+      "verdict": "PASS",
+      "reason": "All eight registered dolls are labelled, shown at the same canvas scale, and readable side by side in one 1600 px-wide sheet."
+    }
+  },
+  "rejectedAttempts": {
+    "yuna-head-hair.attempt1.png": "REJECT as delivered — requested design and anatomy passed, but the built-in generator returned native-alpha glow rather than a flat chroma field; accepted master uses the pilot's one-pixel contracted cleanup.",
+    "rina-head-hair.attempt1.png": "REJECT as delivered — requested design and anatomy passed, but the built-in generator returned native-alpha glow rather than a flat chroma field; accepted master uses the pilot's one-pixel contracted cleanup.",
+    "sora-head-hair.attempt1.png": "REJECT as delivered — requested design and anatomy passed, but the built-in generator returned native-alpha glow rather than a flat chroma field; accepted master uses the pilot's one-pixel contracted cleanup.",
+    "lily-head-hair.attempt1.png": "REJECT as delivered — requested design and anatomy passed, but the built-in generator returned native-alpha glow rather than a flat chroma field; accepted master uses the pilot's one-pixel contracted cleanup.",
+    "hana-head-hair-twotone.attempt1.png": "REJECT as delivered — requested design and anatomy passed, but the built-in generator returned native-alpha glow rather than a flat chroma field; accepted master uses the pilot's one-pixel contracted cleanup.",
+    "mina-head-hair-black.attempt1.png": "REJECT as delivered — requested design and anatomy passed, but the built-in generator returned native-alpha glow rather than a flat chroma field; accepted master uses the pilot's one-pixel contracted cleanup."
+  }
+}

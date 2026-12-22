@@ -1,0 +1,5510 @@
+{
+  "schema": 1,
+  "asset_set": "shadow-matching-set-01-v1",
+  "derivation_rule": "Each shadow copies the final normalized picture alpha channel byte-for-byte; the shadow is never independently rendered.",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "alpha_floor": 8,
+  "shadow_rgb": "#1b1720",
+  "assets": [
+    {
+      "id": "blue-morpho",
+      "label": "Blue morpho butterfly",
+      "picture": "assets/objects/blue-morpho/picture.png",
+      "shadow": "assets/objects/blue-morpho/shadow.png",
+      "source": "art-source/blue-morpho-extracted.png",
+      "source_reference": "animal-book/rooms/rainforest/source-crops/blue-morpho.png",
+      "source_sha256": "e19f0abf4eaba910625f3ff97a8eadf058b3b8777c4dbd223800a528211f4237",
+      "picture_sha256": "bff1ec300dcf2b357a8538831ef466cf9ed3b12ae20c484f50ae4895f0c85556",
+      "shadow_sha256": "36d150d961e602958483d4bbb4cf5f3d6447be2170144c07fc21563f920739b9",
+      "normalization": {
+        "source_dimensions": [
+          1374,
+          1145
+        ],
+        "source_threshold_bbox": [
+          173,
+          31,
+          1262,
+          1096
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 903499,
+        "detached_pixels_removed": 27,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          85,
+          948,
+          938
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          85,
+          76,
+          86
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "18206b360a4387df53454f11bc90397c53d87b86960dc5d77a461dba3b592324",
+        "shadow_alpha_sha256": "18206b360a4387df53454f11bc90397c53d87b86960dc5d77a461dba3b592324",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation, reference-based background extraction",
+        "date": "2026-08-31",
+        "prompt": "Use case: background-extraction\nAsset type: children's shadow-matching game picture tile\nInput images: Image 1: edit target, a rainforest crop containing one central blue morpho butterfly plus unrelated surrounding scenery and partial animals\nPrimary request: isolate only the complete central blue morpho butterfly as a clean cutout on a genuinely transparent background\nConstraints: preserve the butterfly's exact visible pose, proportions, wing shape, antennae, colors, pattern, and edge detail; remove all rainforest background, water, leaves, rocks, and every partial surrounding animal; do not crop any part of the butterfly; center it with generous transparent padding; one subject only; no floor shadow; no text; no border; no watermark\nAvoid: redrawing or redesigning the butterfly; extra legs or antennae; clipped wing tips; halos; opaque or checkerboard background"
+      }
+    },
+    {
+      "id": "electric-eel",
+      "label": "Electric eel",
+      "picture": "assets/objects/electric-eel/picture.png",
+      "shadow": "assets/objects/electric-eel/shadow.png",
+      "source": "art-source/electric-eel-extracted.png",
+      "source_reference": "animal-book/rooms/rainforest/source-crops/electric-eel.png",
+      "source_sha256": "b8f915dbce97026818f25270e34d85487c9793b738ef055578dee998de94e144",
+      "picture_sha256": "61de16c43ef0ebe86b7f776b0fca23214acd077e8a0e8c549e2a63710ac101cd",
+      "shadow_sha256": "55edaf4c49e1ecdba901e782fcce72f678f6d2f7a25ee3a9d6118f9e6ee39bcf",
+      "normalization": {
+        "source_dimensions": [
+          2172,
+          724
+        ],
+        "source_threshold_bbox": [
+          41,
+          185,
+          2131,
+          517
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1164540,
+        "detached_pixels_removed": 35,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          73,
+          440,
+          951,
+          583
+        ],
+        "transparent_margins_ltrb": [
+          73,
+          440,
+          73,
+          441
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "6fd6fc54575abce303f0f8de12ad3dc9a29ffdb0b46aad27473251894cb508ee",
+        "shadow_alpha_sha256": "6fd6fc54575abce303f0f8de12ad3dc9a29ffdb0b46aad27473251894cb508ee",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation, reference-based background extraction",
+        "date": "2026-08-31",
+        "prompt": "Use case: background-extraction\nAsset type: children's shadow-matching game picture tile\nInput images: Image 1: edit target, a painted electric eel in shallow rainforest water\nPrimary request: isolate only the complete electric eel as a clean cutout on a genuinely transparent background\nConstraints: preserve the eel's exact visible pose, long body curve, proportions, head, fins, colors, markings, and edge detail; remove all water, stones, reflections, plants, and background; do not crop any part of the eel; center it with generous transparent padding; one subject only; no floor shadow; no text; no border; no watermark\nAvoid: redrawing or redesigning the eel; shortening or thickening the body; adding limbs; clipped snout or tail; halos; opaque or checkerboard background"
+      }
+    },
+    {
+      "id": "tapir",
+      "label": "Tapir",
+      "picture": "assets/objects/tapir/picture.png",
+      "shadow": "assets/objects/tapir/shadow.png",
+      "source": "art-source/tapir-extracted.png",
+      "source_reference": "animal-book/rooms/rainforest/source-crops/tapir.png",
+      "source_sha256": "a5d78b8bce0349b4c366a7a63f0bea398e498ac68f7f38fb0a7fcf49f74b6080",
+      "picture_sha256": "2f09dbd82e6823db1671a4290b0268891378222d1a6b939eb0d8aeed80b2f1e7",
+      "shadow_sha256": "9f936fb9edefc041ffdcbda706d87c9a4ba70b7df0e5c7706cc84b361ef75ddd",
+      "normalization": {
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_threshold_bbox": [
+          147,
+          84,
+          1431,
+          978
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 835037,
+        "detached_pixels_removed": 15,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          208,
+          949,
+          816
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          208,
+          75,
+          208
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "f3d2b8993268333be4190af8fd3e17fa077ed6e3d20c3063d8dc4fa4400f742d",
+        "shadow_alpha_sha256": "f3d2b8993268333be4190af8fd3e17fa077ed6e3d20c3063d8dc4fa4400f742d",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation, reference-based background extraction",
+        "date": "2026-08-31",
+        "prompt": "Use case: background-extraction\nAsset type: children's shadow-matching game picture tile\nInput images: Image 1: edit target, a painted tapir standing in a rainforest clearing with small partial animals at crop edges\nPrimary request: isolate only the complete central tapir as a clean cutout on a genuinely transparent background\nConstraints: preserve the tapir's exact visible pose, proportions, snout, ears, four legs, body shape, colors, and edge detail; remove all rainforest background and every partial surrounding animal; do not crop any part of the tapir; center it with generous transparent padding; one subject only; no floor shadow; no text; no border; no watermark\nAvoid: redrawing or redesigning the tapir; extra or missing legs; changed pose; clipped hooves or ears; halos; opaque or checkerboard background"
+      }
+    },
+    {
+      "id": "apple",
+      "label": "Apple",
+      "picture": "assets/objects/apple/picture.png",
+      "shadow": "assets/objects/apple/shadow.png",
+      "source": "art-source/batch-01/004-apple.png",
+      "source_reference": null,
+      "source_sha256": "04dd1010661e4ae6756343d73cad92f6fc9a45958fc415a099135b8e9058183e",
+      "picture_sha256": "db4f646ec312a1f74a3f608ff578ace44a4a99ea8764d5db38e4f86ab07fef08",
+      "shadow_sha256": "bea734ce45390b61b1a031e01acc8268ccd6f4d59bd79180ce82f5c2fc025c6f",
+      "normalization": {
+        "source_dimensions": [
+          1295,
+          1214
+        ],
+        "source_threshold_bbox": [
+          139,
+          26,
+          1239,
+          1161
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 781154,
+        "detached_pixels_removed": 34,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          89,
+          76,
+          934,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          89,
+          76,
+          90,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "2e959c77dfa283f0be0008af44c4d883df9565e8bede843216e3f9d0c60d1d79",
+        "shadow_alpha_sha256": "2e959c77dfa283f0be0008af44c4d883df9565e8bede843216e3f9d0c60d1d79",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One ripe red apple in front three-quarter view, broadly round with a slightly indented top, exactly one short brown stem and one attached green leaf; polished painted children's educational cutout on genuine transparency; one complete centered subject; no scene, cast shadow, text, face, prop, crop, or watermark.",
+        "prompt_record": "art-source/batch-01/PROVENANCE.md#004-apple"
+      }
+    },
+    {
+      "id": "banana",
+      "label": "Banana",
+      "picture": "assets/objects/banana/picture.png",
+      "shadow": "assets/objects/banana/shadow.png",
+      "source": "art-source/batch-01/005-banana.png",
+      "source_reference": null,
+      "source_sha256": "6388023d51eb7bc282767ed69f246205aff9e9504fd291cb906a683b5b7f4424",
+      "picture_sha256": "54816fc155880c0b77d7bcde6a9875820884ec5381edf7a704791a08e672828e",
+      "shadow_sha256": "d11461b7fbcefe30a3b03694bbcba5e465899fed9b298564c24750df4ca61d63",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          52,
+          52,
+          1203,
+          1158
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1163651,
+        "detached_pixels_removed": 70,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          93,
+          947,
+          931
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          93,
+          77,
+          93
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "6a07e6b8494c1f5e5ea6053b0018a0ea202f87b32e00fee50a493fc8a7ccfcad",
+        "shadow_alpha_sha256": "6a07e6b8494c1f5e5ea6053b0018a0ea202f87b32e00fee50a493fc8a7ccfcad",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One whole ripe yellow banana, not a bunch, in clean side view with a strong curve, closed peel and both tips visible; polished painted children's educational cutout on genuine transparency; no scene, cast shadow, sticker, slice, face, crop, or watermark.",
+        "prompt_record": "art-source/batch-01/PROVENANCE.md#005-banana"
+      }
+    },
+    {
+      "id": "pineapple",
+      "label": "Pineapple",
+      "picture": "assets/objects/pineapple/picture.png",
+      "shadow": "assets/objects/pineapple/shadow.png",
+      "source": "art-source/batch-01/006-pineapple.png",
+      "source_reference": null,
+      "source_sha256": "b38ea4ef923665df9a7694f54920971901f880c8a0633e24028dfa84dfb2a9f9",
+      "picture_sha256": "b84a7b5adb3f910badc1644f9d08bdf8919465e486128a201e3538028155c79e",
+      "shadow_sha256": "30cca447ae813d0aab31df6f2ac388190be8fe180dc8fa3a01830fe9ac0d4b84",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          389,
+          190,
+          853,
+          1069
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1311427,
+        "detached_pixels_removed": 54,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          284,
+          79,
+          741,
+          944
+        ],
+        "transparent_margins_ltrb": [
+          284,
+          79,
+          283,
+          80
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "8927ddf3e5b4830d628b398149cab87c471a157fa265135dd1328f9894f831a2",
+        "shadow_alpha_sha256": "8927ddf3e5b4830d628b398149cab87c471a157fa265135dd1328f9894f831a2",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One compact upright golden pineapple with subtle diamond texture and a modest attached green spiky crown; square transparent game sprite with wide empty margins, even lighting and a unified silhouette; no backdrop, glow, floor, shadow, slice, detached leaf, crop, or watermark.",
+        "prompt_record": "art-source/batch-01/PROVENANCE.md#006-pineapple"
+      }
+    },
+    {
+      "id": "umbrella",
+      "label": "Umbrella",
+      "picture": "assets/objects/umbrella/picture.png",
+      "shadow": "assets/objects/umbrella/shadow.png",
+      "source": "art-source/batch-01/007-umbrella.png",
+      "source_reference": null,
+      "source_sha256": "41f8b979baa9c22dd9ff391f194df1ad259e280d456a20e5f665e8eb41ba5d81",
+      "picture_sha256": "bbca66e750fc56c9b4c2694e451da49a1864b49851eb9d47caf01fe4d41cd56c",
+      "shadow_sha256": "ada5d0f4f7ceddd0d1459e6439e49649efa5a2fdd53e1eac6f520225ab5e97da",
+      "normalization": {
+        "source_dimensions": [
+          1230,
+          1278
+        ],
+        "source_threshold_bbox": [
+          55,
+          121,
+          1186,
+          1167
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1101944,
+        "detached_pixels_removed": 75,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          108,
+          948,
+          915
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          108,
+          76,
+          109
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "f3ab9b027d8e68803d6d2fed6cf51a3bb2a4750b9997af707c5794c5fc02ce52",
+        "shadow_alpha_sha256": "f3ab9b027d8e68803d6d2fed6cf51a3bb2a4750b9997af707c5794c5fc02ce52",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One open teal umbrella in three-quarter side view with a broad scalloped canopy, slender central shaft and one fully visible J-shaped hooked handle; polished painted educational cutout on genuine transparency; no rain, person, scene, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-01/PROVENANCE.md#007-umbrella"
+      }
+    },
+    {
+      "id": "sailboat",
+      "label": "Sailboat",
+      "picture": "assets/objects/sailboat/picture.png",
+      "shadow": "assets/objects/sailboat/shadow.png",
+      "source": "art-source/batch-01/008-sailboat.png",
+      "source_reference": null,
+      "source_sha256": "02e7d9e934c086ac8e28e75f9d009ea347c00074bd176139f5b75e8b94a5a789",
+      "picture_sha256": "36b81cafc4ebe23110d2486ca392e96823bb520970b1bf56c9c6eb79115c4836",
+      "shadow_sha256": "4fdaa049a53b373bf39d49940e19eb5e8bf9e674523f8e18383a9255bf3e27d6",
+      "normalization": {
+        "source_dimensions": [
+          1237,
+          1272
+        ],
+        "source_threshold_bbox": [
+          27,
+          23,
+          1209,
+          1237
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 958524,
+        "detached_pixels_removed": 493,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          87,
+          76,
+          937,
+          947
+        ],
+        "transparent_margins_ltrb": [
+          87,
+          76,
+          87,
+          77
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "825133fa862257ca742738dedc8375b94219c529a2ac025a1509e30b132f9fa5",
+        "shadow_alpha_sha256": "825133fa862257ca742738dedc8375b94219c529a2ac025a1509e30b132f9fa5",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One small sailboat in clean side view with a compact painted wooden hull, exactly one mast and exactly two attached triangular sails; polished painted educational cutout on genuine transparency; no water, waves, flag, person, bird, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-01/PROVENANCE.md#008-sailboat"
+      }
+    },
+    {
+      "id": "airplane",
+      "label": "Airplane",
+      "picture": "assets/objects/airplane/picture.png",
+      "shadow": "assets/objects/airplane/shadow.png",
+      "source": "art-source/batch-01/009-airplane.png",
+      "source_reference": null,
+      "source_sha256": "68001b7dc9601a2fd9abe31b252c1fb1276bf08302d4b119dc77d0fdd9d1f269",
+      "picture_sha256": "098e2172823c1f2909e571ffd25fafd53a6ab1310ead8f49bd63afba9c0301be",
+      "shadow_sha256": "3fa403dde00d6e6a3b41a3f5e8387cba5463f17049771aad22ee61c2821f8abc",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          19,
+          144,
+          1237,
+          995
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1191295,
+        "detached_pixels_removed": 135,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          207,
+          948,
+          818
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          207,
+          76,
+          206
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "8f3d851f4af1e8610ff3a6c397838df00cdd466e9e5e9962218d660d0c3b9599",
+        "shadow_alpha_sha256": "8f3d851f4af1e8610ff3a6c397838df00cdd466e9e5e9962218d660d0c3b9599",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One unbranded modern passenger airplane in three-quarter top-side view with nose, fuselage, both wings, two engines and full tail visible; polished painted educational cutout on genuine transparency; no airline identity, sky, runway, contrail, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-01/PROVENANCE.md#009-airplane"
+      }
+    },
+    {
+      "id": "acoustic-guitar",
+      "label": "Acoustic guitar",
+      "picture": "assets/objects/acoustic-guitar/picture.png",
+      "shadow": "assets/objects/acoustic-guitar/shadow.png",
+      "source": "art-source/batch-01/010-acoustic-guitar.png",
+      "source_reference": null,
+      "source_sha256": "92131a1bc27d02b15d67209439a2ea7c67b682c37e6c2f0000dd54dc9fcb4098",
+      "picture_sha256": "11f72c5e9240ffdc1141f9077cfeb099f843946a06471364fc79f010486042e1",
+      "shadow_sha256": "f471c47c0dee62fe2912b6ee51c7bd77075d942dde161a0d1f09694330474839",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          45,
+          28,
+          1219,
+          1229
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1158482,
+        "detached_pixels_removed": 105,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          85,
+          76,
+          938,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          85,
+          76,
+          86,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "968cbde9a345d3ee56fd2383c7bd6560082e6df085f6d6dc62ad996bd73e3d45",
+        "shadow_alpha_sha256": "968cbde9a345d3ee56fd2383c7bd6560082e6df085f6d6dc62ad996bd73e3d45",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One complete six-string acoustic guitar in warm natural wood, diagonal in a square transparent canvas, with rounded body, waist, sound hole, straight neck, headstock and six tuning pegs visible; no stand, strap, person, notes, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-01/PROVENANCE.md#010-acoustic-guitar"
+      }
+    },
+    {
+      "id": "pear",
+      "label": "Pear",
+      "picture": "assets/objects/pear/picture.png",
+      "shadow": "assets/objects/pear/shadow.png",
+      "source": "art-source/batch-02/011-pear.png",
+      "source_reference": null,
+      "source_sha256": "97f1ba6adc0432c851a9e5d6d3a8c2d46c82f5f88dc50111437cfd049b305362",
+      "picture_sha256": "41a738e2f348993bebcd74af544aacd47f8622e7b877ede55c625088622d8aa8",
+      "shadow_sha256": "96159042bd9c9567992a10736ecc405f509a0ea6e22f97dd012e836311b5dcbb",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          269,
+          24,
+          1053,
+          1227
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 993137,
+        "detached_pixels_removed": 135,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          227,
+          76,
+          797,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          227,
+          76,
+          227,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "057247a13390fa501ae5c44a484286308437a064df837230b67340a6e1c1f66f",
+        "shadow_alpha_sha256": "057247a13390fa501ae5c44a484286308437a064df837230b67340a6e1c1f66f",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One upright ripe green pear with broad bottom, narrow neck, one bent stem and one attached leaf; polished painted children's educational sprite on genuine square transparency; no scene, prop, duplicate, face, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-02/PROVENANCE.md#011-pear"
+      }
+    },
+    {
+      "id": "orange",
+      "label": "Orange",
+      "picture": "assets/objects/orange/picture.png",
+      "shadow": "assets/objects/orange/shadow.png",
+      "source": "art-source/batch-02/012-orange.png",
+      "source_reference": null,
+      "source_sha256": "8cced7c7c3e1336f4361f41e3c9c043c6b613203bca837ca6803cc02c4c7fffd",
+      "picture_sha256": "413c9b1471886d949b66a9487efb6a23c38781d1f118220ff6aa5675ffeaffdc",
+      "shadow_sha256": "c57283dc7a7847469b60efabe3557c314f57d10c4d9f9943a2ec2be612cd5269",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          51,
+          42,
+          1188,
+          1166
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 940825,
+        "detached_pixels_removed": 70,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          81,
+          948,
+          943
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          81,
+          76,
+          81
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "fed58165eb58691b0fa16dc8424cd2d8d0c54082eb052613732b012125f34386",
+        "shadow_alpha_sha256": "fed58165eb58691b0fa16dc8424cd2d8d0c54082eb052613732b012125f34386",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One round ripe orange with dimpled peel, one short stem and exactly two attached leaves spreading in different directions; polished painted children's educational sprite on genuine square transparency; no scene, slice, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-02/PROVENANCE.md#012-orange"
+      }
+    },
+    {
+      "id": "strawberry",
+      "label": "Strawberry",
+      "picture": "assets/objects/strawberry/picture.png",
+      "shadow": "assets/objects/strawberry/shadow.png",
+      "source": "art-source/batch-02/013-strawberry.png",
+      "source_reference": null,
+      "source_sha256": "ab83c342258872509a65b1a8aefad7002750e06dc86cb1d52b0fcfa14b524d8e",
+      "picture_sha256": "c2cee3943a16e1c9b482185097ef0eb92fb30b6107033966adb23969072750e6",
+      "shadow_sha256": "c2cabd58c87e96f814186016d384d35cc379402cd8f65a18ca04453820492b28",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          164,
+          17,
+          1117,
+          1237
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 886571,
+        "detached_pixels_removed": 60,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          171,
+          75,
+          854,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          171,
+          75,
+          170,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "8ad245fae2611c3a40d6848287f44dcd4bc72a8c1bc1dcd8d556d75c1f594788",
+        "shadow_alpha_sha256": "8ad245fae2611c3a40d6848287f44dcd4bc72a8c1bc1dcd8d556d75c1f594788",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One red front-view strawberry with a broad heart-shaped berry, rounded bottom point, small yellow seeds and one attached pointed green leafy cap; polished painted children's educational sprite on genuine transparency; no scene, duplicate, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-02/PROVENANCE.md#013-strawberry"
+      }
+    },
+    {
+      "id": "grapes",
+      "label": "Grapes",
+      "picture": "assets/objects/grapes/picture.png",
+      "shadow": "assets/objects/grapes/shadow.png",
+      "source": "art-source/batch-02/014-grapes.png",
+      "source_reference": null,
+      "source_sha256": "ec39f28f07858265f5f5aa7bd5cff6e04f872c6894aafb680e15796753d03595",
+      "picture_sha256": "8f11ccc134c15a21c8677f389f21b1f45cfbb9d39c16e0bae8fc7a496e1f1230",
+      "shadow_sha256": "4297f63da4dee4c9a5b8592e2d7fbec864e15d2a787e0fb47928477f2c36875d",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          256,
+          19,
+          1112,
+          1221
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1071410,
+        "detached_pixels_removed": 148,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          201,
+          75,
+          823,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          201,
+          75,
+          201,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "ca74a317403df8538340b4cfb562c7554632b086402a6f1bca30df79cd650c74",
+        "shadow_alpha_sha256": "ca74a317403df8538340b4cfb562c7554632b086402a6f1bca30df79cd650c74",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One cohesive tapered bunch of attached purple grapes with one attached top stem, one broad green grape leaf and one short curling tendril; polished painted children's educational sprite on genuine transparency; no second bunch, loose grape, scene, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-02/PROVENANCE.md#014-grapes"
+      }
+    },
+    {
+      "id": "watermelon-slice",
+      "label": "Watermelon slice",
+      "picture": "assets/objects/watermelon-slice/picture.png",
+      "shadow": "assets/objects/watermelon-slice/shadow.png",
+      "source": "art-source/batch-02/015-watermelon-slice.png",
+      "source_reference": null,
+      "source_sha256": "2b6fd071253c8581a8748f072e032c20f5bd2ce4791907deb1aa0e3ddcac3967",
+      "picture_sha256": "526a1af4159ff8030ee25fa538fa560c7492f9a41f293780ac7f6dad7d0b92f5",
+      "shadow_sha256": "ab6876b6203a1482b832a79d2d11406468a1ca51e8ac7a1e078ea2470cba22c2",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          71,
+          58,
+          1186,
+          1173
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 858143,
+        "detached_pixels_removed": 66,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          76,
+          948,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          76,
+          76,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "e64c6daa17236962996709452069519b265ec31a44a68785a491a22cfef99cc1",
+        "shadow_alpha_sha256": "e64c6daa17236962996709452069519b265ec31a44a68785a491a22cfef99cc1",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One thick triangular watermelon wedge in three-quarter front view with red flesh, a few dark seeds, pale inner rind and continuous curved green outer rind; polished painted children's educational sprite on genuine transparency; no second slice, plate, bite, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-02/PROVENANCE.md#015-watermelon-slice"
+      }
+    },
+    {
+      "id": "carrot",
+      "label": "Carrot",
+      "picture": "assets/objects/carrot/picture.png",
+      "shadow": "assets/objects/carrot/shadow.png",
+      "source": "art-source/batch-02/016-carrot.png",
+      "source_reference": null,
+      "source_sha256": "78d6eb928cad63b81ec8690cc43c477bea705c54cddfdf514c2e427f3a1c7bb4",
+      "picture_sha256": "d62d005c21bb1a8fda837b17b5dbc1d3cfee45f814daeca888caac8a4d1d17b0",
+      "shadow_sha256": "ea537736dc4f3fa9a99e4039f70b5acfcc6fd27f4001d4a0849ca60e32c92a0a",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          14,
+          12,
+          1239,
+          1239
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1251656,
+        "detached_pixels_removed": 227,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          76,
+          948,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          76,
+          76,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "06c994f14b5f14cb8405c58962b4482715fd48aee42f62d7507c5f7d16744b5c",
+        "shadow_alpha_sha256": "06c994f14b5f14cb8405c58962b4482715fd48aee42f62d7507c5f7d16744b5c",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One whole orange carrot with broad shoulder, smooth taper, one pointed root tip and one compact attached green leafy tuft, placed diagonally in a square; polished painted children's educational sprite on genuine transparency; no soil, duplicate, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-02/PROVENANCE.md#016-carrot"
+      }
+    },
+    {
+      "id": "corn-cob",
+      "label": "Corn cob",
+      "picture": "assets/objects/corn-cob/picture.png",
+      "shadow": "assets/objects/corn-cob/shadow.png",
+      "source": "art-source/batch-02/017-corn-cob.png",
+      "source_reference": null,
+      "source_sha256": "4f2d9b81c40a8203da2319e8bcfabfd264d4dbbdf26e089e1e74839fec825728",
+      "picture_sha256": "96521e8d5ed0c1a658a9687085c32dddc36eaa9fbe242e8674445f68191b105d",
+      "shadow_sha256": "c7090e0999b917a79f64f48ed588dd2c66194df46b2a56ce59da84764044b533",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          136,
+          9,
+          1119,
+          1241
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1056590,
+        "detached_pixels_removed": 202,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          164,
+          77,
+          860,
+          947
+        ],
+        "transparent_margins_ltrb": [
+          164,
+          77,
+          164,
+          77
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "a0c5efddd8e386adec0aedc3842501caeff6ab8a766f48102c80fd1b92ee8f9d",
+        "shadow_alpha_sha256": "a0c5efddd8e386adec0aedc3842501caeff6ab8a766f48102c80fd1b92ee8f9d",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One upright golden corn cob with visible kernels, exactly two attached green husk leaves peeled outward and a small pale silk tuft; polished painted children's educational sprite on genuine transparency; no second cob, stalk, loose kernels, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-02/PROVENANCE.md#017-corn-cob"
+      }
+    },
+    {
+      "id": "pumpkin",
+      "label": "Pumpkin",
+      "picture": "assets/objects/pumpkin/picture.png",
+      "shadow": "assets/objects/pumpkin/shadow.png",
+      "source": "art-source/batch-02/018-pumpkin.png",
+      "source_reference": null,
+      "source_sha256": "1b2d2d29b7c052e4a01b65832f07a4c0647e89b4f0ac185fecf7f673559e4acf",
+      "picture_sha256": "40c5933aa442c4f9eae02b1595edd4448bf5b622fa0a2881813e103753307cbc",
+      "shadow_sha256": "5a1c0737dd6af9aa425c7fa8a64dcfc0cf086c56d42b1da996653542dfdc3179",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          40,
+          107,
+          1218,
+          1134
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 753071,
+        "detached_pixels_removed": 28,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          131,
+          948,
+          893
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          131,
+          76,
+          131
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "35ee94078631aa5c072a1979ae969fa4d55ca39f741aef90557ba0918bbf22ea",
+        "shadow_alpha_sha256": "35ee94078631aa5c072a1979ae969fa4d55ca39f741aef90557ba0918bbf22ea",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One squat round orange pumpkin in front three-quarter view with broad natural ribs and one short thick curved green-brown stem; polished painted children's educational sprite on genuine transparency; no vine, leaf, carved face, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-02/PROVENANCE.md#018-pumpkin"
+      }
+    },
+    {
+      "id": "tomato",
+      "label": "Tomato",
+      "picture": "assets/objects/tomato/picture.png",
+      "shadow": "assets/objects/tomato/shadow.png",
+      "source": "art-source/batch-02/019-tomato.png",
+      "source_reference": null,
+      "source_sha256": "06271a1761ad1bcf365be1a3469762c35350f6f5fe586f7df5c98a455144c83b",
+      "picture_sha256": "0d77195838cc1ebde3e64c4f846faddcff51838ed6e7d4b948c783c817895529",
+      "shadow_sha256": "1d30797ffcca8626fa90d131a02d15e1fbefaae0a4878c6e607e3d215eb4b96e",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          82,
+          27,
+          1176,
+          1192
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 750390,
+        "detached_pixels_removed": 49,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          102,
+          76,
+          921,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          102,
+          76,
+          103,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "675eb4cce6a3352eb46fff2b361966dd96aa937271573b84b52b583a573ef975",
+        "shadow_alpha_sha256": "675eb4cce6a3352eb46fff2b361966dd96aa937271573b84b52b583a573ef975",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One glossy red tomato in front three-quarter view, round but flattened with gentle lobes and one attached pointed green leafy calyx crown; polished painted children's educational sprite on genuine transparency; no vine, extra tomato, slice, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-02/PROVENANCE.md#019-tomato"
+      }
+    },
+    {
+      "id": "mushroom",
+      "label": "Mushroom",
+      "picture": "assets/objects/mushroom/picture.png",
+      "shadow": "assets/objects/mushroom/shadow.png",
+      "source": "art-source/batch-02/020-mushroom.png",
+      "source_reference": null,
+      "source_sha256": "57134afada868c40c685e2bc89fabdfa7df459b4d5068e64093846c932a4ca45",
+      "picture_sha256": "d3856a5def671efef2530dc1983dd45a2a6552037a4e57fe7252758f1bfde9e7",
+      "shadow_sha256": "76ff373254fb6267c5facacaf1a66eb9f1407405ef916931997386d6b7a11a5b",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          86,
+          75,
+          1169,
+          1179
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 864592,
+        "detached_pixels_removed": 74,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          84,
+          76,
+          939,
+          947
+        ],
+        "transparent_margins_ltrb": [
+          84,
+          76,
+          85,
+          77
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "d0929000ce4b356f07c106af7b6dcef73dfa11d80c7d1c52b453a64f360dabcc",
+        "shadow_alpha_sha256": "d0929000ce4b356f07c106af7b6dcef73dfa11d80c7d1c52b453a64f360dabcc",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One familiar edible brown mushroom in front three-quarter view with one broad domed cap, a glimpse of pale gills and one sturdy pale central stem fully visible; polished painted children's educational sprite on genuine transparency; no soil, spots, second mushroom, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-02/PROVENANCE.md#020-mushroom"
+      }
+    },
+    {
+      "id": "cup",
+      "label": "Cup",
+      "picture": "assets/objects/cup/picture.png",
+      "shadow": "assets/objects/cup/shadow.png",
+      "source": "art-source/batch-03/021-cup.png",
+      "source_reference": null,
+      "source_sha256": "b0863d3bf8bc09295063b9acbc6b1efa98b4cadc1c6920882b08693ca111ec6d",
+      "picture_sha256": "ae250aa5a17b14897b5a89015c3346fb09586dc193bb9d4c631dd766f15a08d2",
+      "shadow_sha256": "d02fa2ff9c58ec4502b9f11856af280834f56684e821a5986321b06edcffc812",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          106,
+          173,
+          1192,
+          1089
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 856701,
+        "detached_pixels_removed": 2,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          77,
+          144,
+          948,
+          880
+        ],
+        "transparent_margins_ltrb": [
+          77,
+          144,
+          76,
+          144
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "02e9705a0c4f51195b8748640c586f1878ad64862e222627aa25dcc855b718a3",
+        "shadow_alpha_sha256": "02e9705a0c4f51195b8748640c586f1878ad64862e222627aa25dcc855b718a3",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One warm-turquoise ceramic drinking cup in side view, upright, with one large C-shaped handle fully visible; polished children's educational cutout on genuine transparency; no saucer, spoon, steam, drink, decoration, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-03/PROVENANCE.md#021-cup"
+      }
+    },
+    {
+      "id": "teapot",
+      "label": "Teapot",
+      "picture": "assets/objects/teapot/picture.png",
+      "shadow": "assets/objects/teapot/shadow.png",
+      "source": "art-source/batch-03/022-teapot.png",
+      "source_reference": null,
+      "source_sha256": "12d27ff9deb70c88500da751e610865b54e34330de87d72e49797aa7d4e2181a",
+      "picture_sha256": "9728518cfb2bceff404d93379e441b0b5c9e52deb60b6bc9c3b33a34d27f8bf8",
+      "shadow_sha256": "815afe71cb3b7b4f0cdf20384524e32d726303437a01935a84a1d54769c0ae59",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          30,
+          146,
+          1225,
+          1075
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 997145,
+        "detached_pixels_removed": 48,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          172,
+          948,
+          852
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          172,
+          76,
+          172
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "0f44353bc1cf623eee4266ea83bc6aa2865ed7bbf59cb0e5dce5f509d078359a",
+        "shadow_alpha_sha256": "0f44353bc1cf623eee4266ea83bc6aa2865ed7bbf59cb0e5dce5f509d078359a",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One cobalt-blue ceramic teapot in side view with fitted lid, broad arched handle and one long tapered spout; polished children's educational cutout on genuine transparency; no cup, steam, pattern, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-03/PROVENANCE.md#022-teapot"
+      }
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "picture": "assets/objects/spoon/picture.png",
+      "shadow": "assets/objects/spoon/shadow.png",
+      "source": "art-source/batch-03/023-spoon.png",
+      "source_reference": null,
+      "source_sha256": "12ecffc70b6433d5af9f598ba7b84e6306030e704975cc17fa042aed90f54e71",
+      "picture_sha256": "1dd185824cd34dbaa99cd3a3602c0f4416d26ce5d08537a136bbc58bc28d42a9",
+      "shadow_sha256": "f46655c55e143afd0ae226805d2797c8e4768820ff26219b94fc86dbe9fb4e8c",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          70,
+          88,
+          1211,
+          1206
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1356467,
+        "detached_pixels_removed": 19,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          84,
+          948,
+          939
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          84,
+          76,
+          85
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "4805591ce243e392d029a38f45b2d1fed1d5d42c2aee9ae84089688662c714c3",
+        "shadow_alpha_sha256": "4805591ce243e392d029a38f45b2d1fed1d5d42c2aee9ae84089688662c714c3",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One stainless-steel tablespoon in exact top view with the full oval bowl and long straight handle visible on a slight diagonal; genuine transparency; no food, utensil set, decoration, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-03/PROVENANCE.md#023-spoon"
+      }
+    },
+    {
+      "id": "fork",
+      "label": "Fork",
+      "picture": "assets/objects/fork/picture.png",
+      "shadow": "assets/objects/fork/shadow.png",
+      "source": "art-source/batch-03/024-fork.png",
+      "source_reference": null,
+      "source_sha256": "74f3a262d747df5d8bbfb0f125936eb9226fd1044685436db66cd8de1a32f986",
+      "picture_sha256": "aced1d3766c264ef3f665c7933112e756ac4a5838b3fa04b7ffe2ac69f4d7f66",
+      "shadow_sha256": "cf5aef633e5e5c666d623e8945eb738871f26a5e0f6e22cd279858aea4d7e965",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          85,
+          22,
+          1210,
+          1207
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1414972,
+        "detached_pixels_removed": 45,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          97,
+          75,
+          927,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          97,
+          75,
+          97,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "346dc49ea3b8facf84533263a1ba0900286eda9238bae61ae6b1c696cf81e94e",
+        "shadow_alpha_sha256": "346dc49ea3b8facf84533263a1ba0900286eda9238bae61ae6b1c696cf81e94e",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One stainless-steel dinner fork in exact top view with the full long handle and exactly four separated straight tines visible on a slight diagonal; genuine transparency; no food, utensil set, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-03/PROVENANCE.md#024-fork"
+      }
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "picture": "assets/objects/scissors/picture.png",
+      "shadow": "assets/objects/scissors/shadow.png",
+      "source": "art-source/batch-03/025-scissors.png",
+      "source_reference": null,
+      "source_sha256": "5721002a23252df5558d4c7921b2d602e6c430eda2c752141c1c1270ae0d57f4",
+      "picture_sha256": "4aac47c043ac7c0e7d1fe5b286041e141741ebaf8de8d7263b7d666ab9286265",
+      "shadow_sha256": "f5103910c1009c8a4b988593c7ff7c07ff05542695da43919f8f0684e8d39277",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          50,
+          115,
+          1219,
+          1108
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1236137,
+        "detached_pixels_removed": 133,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          141,
+          948,
+          882
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          141,
+          76,
+          142
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "ea4816cd53d0676395aa7abdf4f7e93deccb9ceeeba6a732c97e03dc43c292c9",
+        "shadow_alpha_sha256": "ea4816cd53d0676395aa7abdf4f7e93deccb9ceeeba6a732c97e03dc43c292c9",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One pair of child-safe red-handled craft scissors in top view, blades open in a clear V with two rounded finger loops fully visible; genuine transparency; no paper, hand, extra loop, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-03/PROVENANCE.md#025-scissors"
+      }
+    },
+    {
+      "id": "key",
+      "label": "Key",
+      "picture": "assets/objects/key/picture.png",
+      "shadow": "assets/objects/key/shadow.png",
+      "source": "art-source/batch-03/026-key.png",
+      "source_reference": null,
+      "source_sha256": "74871bda8a08e3cd7472bc83949deba99de203b750ec19e419db4a5534dd492d",
+      "picture_sha256": "f15825efa852d2e69121f6bd49247ac2db7b678fe0ae3a1eb1759f247d62dcad",
+      "shadow_sha256": "e163c56061bc3cf29d570b0af144b73bda2fad5742268d0e183075843170b25e",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          29,
+          218,
+          1227,
+          1012
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1262861,
+        "detached_pixels_removed": 30,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          221,
+          948,
+          802
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          221,
+          76,
+          222
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "3326909e77c8984669c80dd98db4398f7b41cd86a9a40498b0ffd4d1a5a3e557",
+        "shadow_alpha_sha256": "3326909e77c8984669c80dd98db4398f7b41cd86a9a40498b0ffd4d1a5a3e557",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One classic brass house key in profile with one large round bow hole, long straight shaft and two clear teeth, placed diagonally; genuine transparency; no keyring, lock, extra key, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-03/PROVENANCE.md#026-key"
+      }
+    },
+    {
+      "id": "table-lamp",
+      "label": "Table lamp",
+      "picture": "assets/objects/table-lamp/picture.png",
+      "shadow": "assets/objects/table-lamp/shadow.png",
+      "source": "art-source/batch-03/027-table-lamp.png",
+      "source_reference": null,
+      "source_sha256": "410a5c720768427d0a68e5136db0cfc4226d1ceadbbb1e951e3ca75fafde6be2",
+      "picture_sha256": "818ebbaa4e17c8dbe0cf6f2fd1098f5e7c6d84da68078b460d5cdd1c3318ec96",
+      "shadow_sha256": "7e9d4aaabb52100633323e17f75af9271b73c49a18b5a321d677b502a051f117",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          241,
+          16,
+          1013,
+          1235
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1143034,
+        "detached_pixels_removed": 33,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          234,
+          76,
+          789,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          234,
+          76,
+          235,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "31a957ddb20c2a56811dff2835054fc341d309c7752279a5cfcde4162ae40200",
+        "shadow_alpha_sha256": "31a957ddb20c2a56811dff2835054fc341d309c7752279a5cfcde4162ae40200",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One upright table lamp with broad tapered yellow shade, narrow teal stem and round weighted base; polished children's educational cutout on genuine transparency; no cord, table, glow, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-03/PROVENANCE.md#027-table-lamp"
+      }
+    },
+    {
+      "id": "alarm-clock",
+      "label": "Alarm clock",
+      "picture": "assets/objects/alarm-clock/picture.png",
+      "shadow": "assets/objects/alarm-clock/shadow.png",
+      "source": "art-source/batch-03/028-alarm-clock.png",
+      "source_reference": null,
+      "source_sha256": "6171fec90fd7c63725ae00c2549857458c18e0b4194aecd89fdc1ce7b5dacb63",
+      "picture_sha256": "1703cd349f07026e25cbec02f712936b9c7b7ad6216b8d7fdb101fab157aacde",
+      "shadow_sha256": "e4920743afd78e902a056b13539c5004d3d3de37f918732342b3efbe26c6a4e2",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          190,
+          11,
+          1068,
+          1210
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 832941,
+        "detached_pixels_removed": 34,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          191,
+          75,
+          833,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          191,
+          75,
+          191,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "85d89d3c7522e3a5879047e2a3f15e49f820b2693e603c06535a1fbff3644365",
+        "shadow_alpha_sha256": "85d89d3c7522e3a5879047e2a3f15e49f820b2693e603c06535a1fbff3644365",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One coral-red classic round twin-bell alarm clock in front three-quarter view with two bells, top hammer and two short feet; genuine transparency; no numerals, table, digital display, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-03/PROVENANCE.md#028-alarm-clock"
+      }
+    },
+    {
+      "id": "watering-can",
+      "label": "Watering can",
+      "picture": "assets/objects/watering-can/picture.png",
+      "shadow": "assets/objects/watering-can/shadow.png",
+      "source": "art-source/batch-03/029-watering-can.png",
+      "source_reference": null,
+      "source_sha256": "27993a049997c50a3244fcacddecba06c5554aed26bbb009543fc62609c52f3d",
+      "picture_sha256": "7854daa3f11b29402b3e3781a09cf62fb1daa90b54f563565a5261e10cf2a66e",
+      "shadow_sha256": "7127ac22220124b2ca3c71029a9e9f1ff58525acfd6553d1cec5201335214bce",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          77,
+          84,
+          1239,
+          1146
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1002156,
+        "detached_pixels_removed": 32,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          113,
+          948,
+          910
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          113,
+          76,
+          114
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "59fc2cdde02489be551737e549a5177a71bee1b18df5ea6f7beabb838246cc87",
+        "shadow_alpha_sha256": "59fc2cdde02489be551737e549a5177a71bee1b18df5ea6f7beabb838246cc87",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One classic green metal watering can in side view with high arched top handle, long spout and broad round perforated rose head; genuine transparency; no water, flowers, plant, ground, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-03/PROVENANCE.md#029-watering-can"
+      }
+    },
+    {
+      "id": "toothbrush",
+      "label": "Toothbrush",
+      "picture": "assets/objects/toothbrush/picture.png",
+      "shadow": "assets/objects/toothbrush/shadow.png",
+      "source": "art-source/batch-03/030-toothbrush.png",
+      "source_reference": null,
+      "source_sha256": "efd9cdd259503a9e903c1865b07b94497bd0c858cc8116af38a81a223f520d13",
+      "picture_sha256": "ad9c77a5acb959f3bcb0876bd6c62a0eb829b2aeedaf7a2faaf7f2366981da66",
+      "shadow_sha256": "8e3eff0f2d0b945268a036c27357511db6b7e309c1a70e3e974e0c6ea7fcce18",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          75,
+          41,
+          1196,
+          1211
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1389036,
+        "detached_pixels_removed": 34,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          93,
+          76,
+          930,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          93,
+          76,
+          94,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "93198228f15d82b5599616b4a9ba952d067b60a71333bd9be630d54e839a3211",
+        "shadow_alpha_sha256": "93198228f15d82b5599616b4a9ba952d067b60a71333bd9be630d54e839a3211",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One ordinary manual blue toothbrush in side-top view with full long handle and compact rectangular bristle head visible on a diagonal; genuine transparency; no toothpaste, cup, hand, text, cast shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-03/PROVENANCE.md#030-toothbrush"
+      }
+    },
+    {
+      "id": "bicycle",
+      "label": "Bicycle",
+      "picture": "assets/objects/bicycle/picture.png",
+      "shadow": "assets/objects/bicycle/shadow.png",
+      "source": "art-source/batch-04/031-bicycle.png",
+      "source_reference": null,
+      "source_sha256": "72f1ad0149c63e786387590016fff1dbbe108d81721fe9176226ec2df68801fd",
+      "picture_sha256": "e6f8a4441c890cf296918f648b160a9b7eecacd24c6e9c51b6d8d72979e77d05",
+      "shadow_sha256": "367ee4b175bedfbecb875bbacac03fcdd6f2c0d9336fac6b8f55b5be3f354285",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          7,
+          120,
+          1253,
+          1037
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1165037,
+        "detached_pixels_removed": 385,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          187,
+          952,
+          835
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          187,
+          72,
+          189
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "2e7f00ff009a445781e9fe40c829498b447d23d4efa113bffe76d57bb59edcc6",
+        "shadow_alpha_sha256": "2e7f00ff009a445781e9fe40c829498b447d23d4efa113bffe76d57bb59edcc6",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One turquoise child-sized bicycle in exact side view with two complete equal wheels, readable frame, saddle, pedals and handlebars; genuine transparency; no rider, scene, shadow, crop, text, logo, or watermark.",
+        "prompt_record": "art-source/batch-04/PROVENANCE.md#031-bicycle"
+      }
+    },
+    {
+      "id": "scooter",
+      "label": "Scooter",
+      "picture": "assets/objects/scooter/picture.png",
+      "shadow": "assets/objects/scooter/shadow.png",
+      "source": "art-source/batch-04/032-scooter.png",
+      "source_reference": null,
+      "source_sha256": "4874e7096fbf453b61cf13cbdbc131121158e199fbfb0a4d0f5abff87461c5ae",
+      "picture_sha256": "a71326a79294c0a058e6d93e21970a5226af9febf1ca90e065cf96cc3ab45d1d",
+      "shadow_sha256": "aa4c8083f41da2e22c03aab137630f1a2f6c9abe8c35bfa76bb80fa4c00b631a",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          37,
+          34,
+          1216,
+          1186
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1333839,
+        "detached_pixels_removed": 189,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          86,
+          949,
+          938
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          86,
+          75,
+          86
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "35fbc5e5e3b60b73090dca12202906cdad4f0567849619044fa303f8a5f97aa9",
+        "shadow_alpha_sha256": "35fbc5e5e3b60b73090dca12202906cdad4f0567849619044fa303f8a5f97aa9",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One yellow-and-teal kick scooter in exact side view with two complete wheels, low deck, upright stem and T-handlebar; genuine transparency; no rider, seat, scene, shadow, crop, logo, or watermark.",
+        "prompt_record": "art-source/batch-04/PROVENANCE.md#032-scooter"
+      }
+    },
+    {
+      "id": "car",
+      "label": "Car",
+      "picture": "assets/objects/car/picture.png",
+      "shadow": "assets/objects/car/shadow.png",
+      "source": "art-source/batch-04/033-car.png",
+      "source_reference": null,
+      "source_sha256": "c5fc47fa6e10a0777236ca5878ca81b6f4d10492243c5b7a6c83cf3e4f943fd8",
+      "picture_sha256": "5b36a605f1ed7fbef2f876515547cd2ee4598fc0bba7b50617ea9163c9df3bb5",
+      "shadow_sha256": "08d7f3b60e76b7f9c13bbddfd33381cdbc9917d8a1f2da844bee78674711dcc0",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          17,
+          329,
+          1239,
+          907
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1102264,
+        "detached_pixels_removed": 27,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          304,
+          949,
+          719
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          304,
+          75,
+          305
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "76aa6576ff0231779538d40002dbca55a48327334fdb25411a7d6455287cc2b4",
+        "shadow_alpha_sha256": "76aa6576ff0231779538d40002dbca55a48327334fdb25411a7d6455287cc2b4",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One compact red family car in exact side profile with two complete wheels, bonnet, cabin and short boot; genuine transparency; no driver, road, scene, shadow, crop, logo, or watermark.",
+        "prompt_record": "art-source/batch-04/PROVENANCE.md#033-car"
+      }
+    },
+    {
+      "id": "bus",
+      "label": "Bus",
+      "picture": "assets/objects/bus/picture.png",
+      "shadow": "assets/objects/bus/shadow.png",
+      "source": "art-source/batch-04/034-bus.png",
+      "source_reference": null,
+      "source_sha256": "55f84ca6344c46e2c613ee9d9a6302a3c20759b9efa62217b88b8e19a4873deb",
+      "picture_sha256": "83e58678a746f8183ba51b541eb6123033a1c64f713960fe822b4f143af8a1c4",
+      "shadow_sha256": "f3d27251533b0a1f7e987751014377016019b919eb107f9b37bf0ed0ee9995c1",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          10,
+          375,
+          1241,
+          852
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1080923,
+        "detached_pixels_removed": 24,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          341,
+          948,
+          682
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          341,
+          76,
+          342
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "99cc8e992e1e4401da74109aab6ab3e5255852a909c52836d959d053369263d2",
+        "shadow_alpha_sha256": "99cc8e992e1e4401da74109aab6ab3e5255852a909c52836d959d053369263d2",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One long blue city bus in exact side profile with boxy roof, windows, doors and two complete visible wheels; genuine transparency; no route text, passengers, road, shadow, crop, logo, or watermark.",
+        "prompt_record": "art-source/batch-04/PROVENANCE.md#034-bus"
+      }
+    },
+    {
+      "id": "train-engine",
+      "label": "Train engine",
+      "picture": "assets/objects/train-engine/picture.png",
+      "shadow": "assets/objects/train-engine/shadow.png",
+      "source": "art-source/batch-04/035-train-engine.png",
+      "source_reference": null,
+      "source_sha256": "5bd447e40fc8d57027e29a2d27f198a873a16dbbb9830ad21148cc052d7784de",
+      "picture_sha256": "fecb1760ed9cd43473bb8fa95036b20a2e7cd3217aa259fe558c9bc433855821",
+      "shadow_sha256": "578eceb0ebcb0368a8e99ac791689f7ab4065cd0d8d121c94e3f3ba0a4ce3f2d",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          17,
+          145,
+          1236,
+          1023
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 844459,
+        "detached_pixels_removed": 174,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          197,
+          949,
+          826
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          197,
+          75,
+          198
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "59968b350fd74ebcb128e04a3d476dfb11c4d34220e032d7c7b13bd41ead0ad0",
+        "shadow_alpha_sha256": "59968b350fd74ebcb128e04a3d476dfb11c4d34220e032d7c7b13bd41ead0ad0",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One green classic steam train engine in exact side view with chimney, boiler, cab, cowcatcher and exactly three visible wheels; genuine transparency; no carriage, track, steam, text, crop, logo, or watermark.",
+        "prompt_record": "art-source/batch-04/PROVENANCE.md#035-train-engine"
+      }
+    },
+    {
+      "id": "dump-truck",
+      "label": "Dump truck",
+      "picture": "assets/objects/dump-truck/picture.png",
+      "shadow": "assets/objects/dump-truck/shadow.png",
+      "source": "art-source/batch-04/036-dump-truck.png",
+      "source_reference": null,
+      "source_sha256": "f027112b11553a81ad48ca84084c59ecde05b538d1706afed1eec74ae88eb490",
+      "picture_sha256": "0e60dc5c0a114011fdef8b929a4af1ff8e4eb6a5cf7a3190a6b57a66dbeabd99",
+      "shadow_sha256": "6ba51508640a9f0f4ed85b96b63bb6a750b09b4d114cdebb2c00ed89464c409a",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          18,
+          77,
+          1231,
+          1123
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 875039,
+        "detached_pixels_removed": 75,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          135,
+          948,
+          888
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          135,
+          76,
+          136
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "784bedeb09395982606ac269671308ce2c5673f5517677c4a80cb959aac6547e",
+        "shadow_alpha_sha256": "784bedeb09395982606ac269671308ce2c5673f5517677c4a80cb959aac6547e",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One yellow dump truck in exact side view with enclosed cab, raised empty tip bed and two complete large wheels; genuine transparency; no cargo, worker, road, shadow, crop, logo, or watermark.",
+        "prompt_record": "art-source/batch-04/PROVENANCE.md#036-dump-truck"
+      }
+    },
+    {
+      "id": "tractor",
+      "label": "Tractor",
+      "picture": "assets/objects/tractor/picture.png",
+      "shadow": "assets/objects/tractor/shadow.png",
+      "source": "art-source/batch-04/037-tractor.png",
+      "source_reference": null,
+      "source_sha256": "ab4e6e5725322a8dd7a150ae1f5bd1b63be803d47515177b3cf0cc07674b23e8",
+      "picture_sha256": "5ef3b553d702e7f55588019ee538ea03cdb4a94282303c0e1d2d113072a6f6c3",
+      "shadow_sha256": "caabba4453bb7d859855d8b5df28e394fa5afcb7b61dbf3a4142f915fc20d720",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          10,
+          72,
+          1225,
+          1107
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 896350,
+        "detached_pixels_removed": 65,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          139,
+          948,
+          883
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          139,
+          76,
+          141
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "43ef3c69d71eb2c2a3c66dba035e534420ed37b41d8b5f9e226ee1df2bb7a395",
+        "shadow_alpha_sha256": "43ef3c69d71eb2c2a3c66dba035e534420ed37b41d8b5f9e226ee1df2bb7a395",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One green farm tractor in exact side view with one large rear wheel, one small front wheel, hood, seat, steering wheel and exhaust; genuine transparency; no trailer, farmer, field, crop, logo, or watermark.",
+        "prompt_record": "art-source/batch-04/PROVENANCE.md#037-tractor"
+      }
+    },
+    {
+      "id": "helicopter",
+      "label": "Helicopter",
+      "picture": "assets/objects/helicopter/picture.png",
+      "shadow": "assets/objects/helicopter/shadow.png",
+      "source": "art-source/batch-04/038-helicopter.png",
+      "source_reference": null,
+      "source_sha256": "4e241a14a5d03f0ed22fa7c432e72a2fea0cbe9d0ee085841bff85e63547099f",
+      "picture_sha256": "4ada6a1cffb38db35a95caf555eb4a91f8ec811f5e23c0a3a81199fd0701f2d0",
+      "shadow_sha256": "68a39ea569507c50809709b9cfc409ea4fe99c79d23cfcc1822497c4b936eefc",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          13,
+          290,
+          1239,
+          924
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1232859,
+        "detached_pixels_removed": 118,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          284,
+          949,
+          739
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          284,
+          75,
+          285
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "dd2b00bdd323801db083a0317100441ff0637027b9b42fc3378c031d85c7d8ec",
+        "shadow_alpha_sha256": "dd2b00bdd323801db083a0317100441ff0637027b9b42fc3378c031d85c7d8ec",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One red rescue helicopter in side view with cabin, skids, tail boom, complete horizontal main rotor and visible tail rotor; genuine transparency; no pilot, emblem, sky, blur, crop, logo, or watermark.",
+        "prompt_record": "art-source/batch-04/PROVENANCE.md#038-helicopter"
+      }
+    },
+    {
+      "id": "rocket",
+      "label": "Rocket",
+      "picture": "assets/objects/rocket/picture.png",
+      "shadow": "assets/objects/rocket/shadow.png",
+      "source": "art-source/batch-04/039-rocket.png",
+      "source_reference": null,
+      "source_sha256": "a74f266e25a4d2580bcace46465ceb5b4f28602ca2f1d1633443f5d3122f35b2",
+      "picture_sha256": "f2051980e75a7168c8db505b994092a369fac11d52a9a898e5eaa829908707e5",
+      "shadow_sha256": "4e31b5ec89da35710df957a225ce5395918c424ea67041b612b277d39316685c",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          367,
+          19,
+          887,
+          1221
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1270750,
+        "detached_pixels_removed": 39,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          322,
+          76,
+          701,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          322,
+          76,
+          323,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "98392008306e6ee16c2a8436324e439050b1c71357712aa11be8270ae2ea2266",
+        "shadow_alpha_sha256": "98392008306e6ee16c2a8436324e439050b1c71357712aa11be8270ae2ea2266",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One upright silver-and-orange rocket with pointed nose, cylindrical body, two symmetrical fins and one attached flame shape; genuine transparency; no smoke, stars, text, crop, logo, or watermark.",
+        "prompt_record": "art-source/batch-04/PROVENANCE.md#039-rocket"
+      }
+    },
+    {
+      "id": "hot-air-balloon",
+      "label": "Hot-air balloon",
+      "picture": "assets/objects/hot-air-balloon/picture.png",
+      "shadow": "assets/objects/hot-air-balloon/shadow.png",
+      "source": "art-source/batch-04/040-hot-air-balloon.png",
+      "source_reference": null,
+      "source_sha256": "1d1b1a07d8432a3cc36ef93f32875d13782f0883bc8f227b64af73814263ea9f",
+      "picture_sha256": "14a25c33fefb97db2c00d99b917e2a8fc47c183ccddb47b795de96bed10624d5",
+      "shadow_sha256": "f3d1f63ebdf42a35a684514ade7cc885aaa1fecd4f935fdf78e8383b3cd5a38f",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          230,
+          28,
+          1023,
+          1224
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1039316,
+        "detached_pixels_removed": 151,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          222,
+          76,
+          801,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          222,
+          76,
+          223,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "f79fd689cc9827293859f69c9bd8f73edcb804e0a39e0366a3d2a032e1b727d1",
+        "shadow_alpha_sha256": "f79fd689cc9827293859f69c9bd8f73edcb804e0a39e0366a3d2a032e1b727d1",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One upright colorful hot-air balloon with striped oval envelope, narrow readable ropes and small woven basket; genuine transparency; no people, sky, clouds, text, crop, logo, or watermark.",
+        "prompt_record": "art-source/batch-04/PROVENANCE.md#040-hot-air-balloon"
+      }
+    },
+    {
+      "id": "t-shirt",
+      "label": "T-shirt",
+      "picture": "assets/objects/t-shirt/picture.png",
+      "shadow": "assets/objects/t-shirt/shadow.png",
+      "source": "art-source/batch-05/041-t-shirt.png",
+      "source_reference": null,
+      "source_sha256": "6450d7825be10e15b6f2ccd44ccc94b4a09b0c3eec6fbb0208ae494de67ce165",
+      "picture_sha256": "3e1411205ff8e6d8296f8bed2a30b6cb09a41158c708f742ed8539c2faecf4f4",
+      "shadow_sha256": "3982477f1a9dbd16f9e2fd5ccc7787c67acb300b4277e5aa175b65479568d67d",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          20,
+          79,
+          1234,
+          1166
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 664695,
+        "detached_pixels_removed": 226,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          120,
+          949,
+          903
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          120,
+          75,
+          121
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "ec6f7fc85e9af9d8d306d69a85d808401a4ba06770d2640a818ecc503a6fc7af",
+        "shadow_alpha_sha256": "ec6f7fc85e9af9d8d306d69a85d808401a4ba06770d2640a818ecc503a6fc7af",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One plain coral short-sleeved T-shirt flat in front view with round neck, two sleeves and straight hem; genuine transparency; no body, print, hanger, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-05/PROVENANCE.md#041-t-shirt"
+      }
+    },
+    {
+      "id": "dress",
+      "label": "Dress",
+      "picture": "assets/objects/dress/picture.png",
+      "shadow": "assets/objects/dress/shadow.png",
+      "source": "art-source/batch-05/042-dress.png",
+      "source_reference": null,
+      "source_sha256": "55c169e263125905bc9b7ee352644a5880537581a288115db5eccf9f1f28e513",
+      "picture_sha256": "1978a98effdf93d83e5bef182b81ba5f8fd921266d79deb8e12ee0b029b35fa7",
+      "shadow_sha256": "bbf8a09f319f8f92e49b4e185592946264911ad784275ae453a452e5b6abcba1",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          24,
+          18,
+          1231,
+          1228
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 708762,
+        "detached_pixels_removed": 69,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          75,
+          948,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          75,
+          76,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "f33b2e4964567e30642148fafe7e1135fa3b000e4a7e8d0b3678eb3f3c204c05",
+        "shadow_alpha_sha256": "f33b2e4964567e30642148fafe7e1135fa3b000e4a7e8d0b3678eb3f3c204c05",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One teal sleeveless child's dress flat in front view with fitted bodice, round neck and broad A-line skirt; genuine transparency; no body, hanger, pattern, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-05/PROVENANCE.md#042-dress"
+      }
+    },
+    {
+      "id": "trousers",
+      "label": "Trousers",
+      "picture": "assets/objects/trousers/picture.png",
+      "shadow": "assets/objects/trousers/shadow.png",
+      "source": "art-source/batch-05/043-trousers.png",
+      "source_reference": null,
+      "source_sha256": "49c084c794d5dda81390128c52c935179dd1b841b3855e7289da856a1bf9468e",
+      "picture_sha256": "d127f0dde5f93bfac32acbc6f5e71a33c30a40cdd3e5d0be1efd1e5e1dbafcb5",
+      "shadow_sha256": "c9e00cd08fcce7974c0448b512158f4cc726b5f60c209c7b1c0c35d2f97a13cd",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          264,
+          38,
+          993,
+          1217
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 926063,
+        "detached_pixels_removed": 231,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          240,
+          76,
+          783,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          240,
+          76,
+          241,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "2c6473a5ae94ad3d0ba0616fe1f7cb8083685b52119b54c6a64e4619778bacf4",
+        "shadow_alpha_sha256": "2c6473a5ae94ad3d0ba0616fe1f7cb8083685b52119b54c6a64e4619778bacf4",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One pair of mustard trousers flat in front view with waistband and two full separated legs; genuine transparency; no body, belt, shoes, hanger, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-05/PROVENANCE.md#043-trousers"
+      }
+    },
+    {
+      "id": "sock",
+      "label": "Sock",
+      "picture": "assets/objects/sock/picture.png",
+      "shadow": "assets/objects/sock/shadow.png",
+      "source": "art-source/batch-05/044-sock.png",
+      "source_reference": null,
+      "source_sha256": "b7042d7d7753513cbf19d5eb3f767e1bf1c2f6ac7dc2861c7ab3a556998b4e0a",
+      "picture_sha256": "dfa82b9fc3a013a492d9ad14c6330167483fbc44b60345794f2c7ae89eae8244",
+      "shadow_sha256": "e231d74d8e9937929c9cfeb775766bee6e7c73bcc95545a252df23dbdaad5258",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          80,
+          174,
+          1183,
+          1082
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1008023,
+        "detached_pixels_removed": 32,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          152,
+          948,
+          871
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          152,
+          76,
+          153
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "30a3354feebebf27ba433e9297d203fd43f07b7eeea8965b05ef1467d4c8853f",
+        "shadow_alpha_sha256": "30a3354feebebf27ba433e9297d203fd43f07b7eeea8965b05ef1467d4c8853f",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One purple ankle sock in side view with cuff, heel and rounded toe; genuine transparency; no foot, pair, pattern, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-05/PROVENANCE.md#044-sock"
+      }
+    },
+    {
+      "id": "shoe",
+      "label": "Shoe",
+      "picture": "assets/objects/shoe/picture.png",
+      "shadow": "assets/objects/shoe/shadow.png",
+      "source": "art-source/batch-05/045-shoe.png",
+      "source_reference": null,
+      "source_sha256": "e13c864171108f4ecb5fbc63411160f535e8611122b2a7bec9c22f9b12ec203e",
+      "picture_sha256": "1673de675cc73fa6a0662c163a7d47840aa681035c98cfea78da12477388fb4d",
+      "shadow_sha256": "79868e2c4e446e60feb75adaee89ef7a4788f981d2debaabb81f0010b9500ece",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          32,
+          255,
+          1224,
+          958
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1005263,
+        "detached_pixels_removed": 51,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          254,
+          949,
+          771
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          254,
+          75,
+          253
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "69e094a45e459684960145233e740749777053b57224a5a34e8f3c35e3342935",
+        "shadow_alpha_sha256": "69e094a45e459684960145233e740749777053b57224a5a34e8f3c35e3342935",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One hand-painted blue child's lace-up shoe in exact side profile with toe, heel, sole, tongue and compact tied laces; genuine transparency; no foot, pair, backdrop, glow, shadow, crop, logo, or watermark.",
+        "prompt_record": "art-source/batch-05/PROVENANCE.md#045-shoe"
+      }
+    },
+    {
+      "id": "sun-hat",
+      "label": "Sun hat",
+      "picture": "assets/objects/sun-hat/picture.png",
+      "shadow": "assets/objects/sun-hat/shadow.png",
+      "source": "art-source/batch-05/046-sun-hat.png",
+      "source_reference": null,
+      "source_sha256": "b261f1fef269c46158541bfbe9d05654aa15ade72dcd0f79327674ea59841889",
+      "picture_sha256": "097a545c76cd4d583bda35646393a7c057b764c5ba263ad0f18a1d7b36ea8f4b",
+      "shadow_sha256": "cc011a3e8fffc26449d46acc36c80cb0e79aab08d1ac7a59edd748630374b67e",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          17,
+          240,
+          1237,
+          969
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 976079,
+        "detached_pixels_removed": 41,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          250,
+          949,
+          774
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          250,
+          75,
+          250
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "3750e0d60d0c3877d9cd15d68754e5e5aa7e84fb50b25a698093da5bf55f5d8e",
+        "shadow_alpha_sha256": "3750e0d60d0c3877d9cd15d68754e5e5aa7e84fb50b25a698093da5bf55f5d8e",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One yellow woven sun hat in three-quarter view with domed crown and complete wide brim; genuine transparency; no head, ribbon, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-05/PROVENANCE.md#046-sun-hat"
+      }
+    },
+    {
+      "id": "crown",
+      "label": "Crown",
+      "picture": "assets/objects/crown/picture.png",
+      "shadow": "assets/objects/crown/shadow.png",
+      "source": "art-source/batch-05/047-crown.png",
+      "source_reference": null,
+      "source_sha256": "ae079a95afe2bc3d3064d2b3a1c55216f13a20e1803046a49f97a710cc53825d",
+      "picture_sha256": "bb995cb0ab24fab409d8374e56a589fdafebda01e1911b44b0aa199884fe5963",
+      "shadow_sha256": "4c2734738e7e60c7e91244c2b05df3179b4b5fa583d0c93b96a3626dbb14eefe",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          30,
+          107,
+          1224,
+          1036
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 953917,
+        "detached_pixels_removed": 88,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          172,
+          949,
+          851
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          172,
+          75,
+          173
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "2a93225a75f5e6258dbe08a7884757aa78fc9074cf7d01d44395e176ffbcc36c",
+        "shadow_alpha_sha256": "2a93225a75f5e6258dbe08a7884757aa78fc9074cf7d01d44395e176ffbcc36c",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One golden crown in front view with exactly five tall pointed tips and broad base band; genuine transparency; no head, text, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-05/PROVENANCE.md#047-crown"
+      }
+    },
+    {
+      "id": "mitten",
+      "label": "Mitten",
+      "picture": "assets/objects/mitten/picture.png",
+      "shadow": "assets/objects/mitten/shadow.png",
+      "source": "art-source/batch-05/048-mitten.png",
+      "source_reference": null,
+      "source_sha256": "55afce915dcf96f7cfecc8fa36988824b6d2d01d5c768d06ee27bd1c895d21ab",
+      "picture_sha256": "a404388465c81aeeccbe5f7018d3fa9226223c17b967773d547bb40fee3b3c18",
+      "shadow_sha256": "b4cc38c68caada7725d7543858a4d766c401661bacba4d45369733cfeddf8ed3",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          290,
+          26,
+          1063,
+          1206
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 933520,
+        "detached_pixels_removed": 43,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          225,
+          77,
+          798,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          225,
+          77,
+          226,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "8dd0b1c978e2b77d908b40f6308ff5beb8e4f5ea7816c0f658af6b53dadc63dd",
+        "shadow_alpha_sha256": "8dd0b1c978e2b77d908b40f6308ff5beb8e4f5ea7816c0f658af6b53dadc63dd",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One red knitted mitten flat in front view with rounded body, separated right thumb and ribbed cuff; genuine transparency; no hand, pair, string, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-05/PROVENANCE.md#048-mitten"
+      }
+    },
+    {
+      "id": "backpack",
+      "label": "Backpack",
+      "picture": "assets/objects/backpack/picture.png",
+      "shadow": "assets/objects/backpack/shadow.png",
+      "source": "art-source/batch-05/049-backpack.png",
+      "source_reference": null,
+      "source_sha256": "585483b287f5b64440b10a7610a18108017f77a48b4fd30da5eae9aabea665fb",
+      "picture_sha256": "f3c4be980e6fcd6b40aa80d84fc8b24fd90939c9ca908c26a53455a893aea50c",
+      "shadow_sha256": "814cb0f3f9678d36a09d346f740a6cd4de46e83203cf408fbdc3fcd2107b6473",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          159,
+          9,
+          1178,
+          1234
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 650114,
+        "detached_pixels_removed": 76,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          149,
+          75,
+          876,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          149,
+          75,
+          148,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "90e75a195dd77e598a738b62ea6f4b6650858cbbfbff4373ebf36a29e3400a79",
+        "shadow_alpha_sha256": "90e75a195dd77e598a738b62ea6f4b6650858cbbfbff4373ebf36a29e3400a79",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One purple child's backpack in front three-quarter view with top loop, front pocket and two visible shoulder straps; genuine transparency; no child, props, text, logo, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-05/PROVENANCE.md#049-backpack"
+      }
+    },
+    {
+      "id": "glasses",
+      "label": "Glasses",
+      "picture": "assets/objects/glasses/picture.png",
+      "shadow": "assets/objects/glasses/shadow.png",
+      "source": "art-source/batch-05/050-glasses.png",
+      "source_reference": null,
+      "source_sha256": "3c5fbaa18a8410fe54005a6ced1b5e8f9aa45193cca7c48acc70506e9aa32c3a",
+      "picture_sha256": "ed49753dd72555aee40cc917d78f6332c6a80c6e048a31363fee047007c6476b",
+      "shadow_sha256": "c62a7de5942fcf2ffbb29ddf336a59400fdfe1439b7423b5c83964d16dc7da95",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          68,
+          388,
+          1187,
+          833
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1440149,
+        "detached_pixels_removed": 272,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          77,
+          337,
+          947,
+          686
+        ],
+        "transparent_margins_ltrb": [
+          77,
+          337,
+          77,
+          338
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "cbaf667c65e21bb4e655a084d5d16347e0db150e0f209132a35be55d75708350",
+        "shadow_alpha_sha256": "cbaf667c65e21bb4e655a084d5d16347e0db150e0f209132a35be55d75708350",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One hand-painted pair of green round eyeglasses in front view with two rims, bridge and visible temple arms; genuine transparency; no face, case, backdrop, glow, shadow, crop, logo, or watermark.",
+        "prompt_record": "art-source/batch-05/PROVENANCE.md#050-glasses"
+      }
+    },
+    {
+      "id": "teddy-bear",
+      "label": "Teddy bear",
+      "picture": "assets/objects/teddy-bear/picture.png",
+      "shadow": "assets/objects/teddy-bear/shadow.png",
+      "source": "art-source/batch-06/051-teddy-bear.png",
+      "source_reference": null,
+      "source_sha256": "a06504592ed9a6d99a42810def93095c871e8d179baa8198eaac40a4fa253700",
+      "picture_sha256": "d8ec8627fc985ef826cdb95ec1662b2b9a01ac119334d9560312f26b2eb5a0c7",
+      "shadow_sha256": "dc7bc60bc5d619ecfc7dd7a5e74584d465c4acbb0b6662e19757a3980dd2c6ec",
+      "normalization": {
+        "source_dimensions": [
+          1224,
+          1285
+        ],
+        "source_threshold_bbox": [
+          137,
+          36,
+          1091,
+          1243
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 691490,
+        "detached_pixels_removed": 11,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          167,
+          77,
+          857,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          167,
+          77,
+          167,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "d6f88fa2ba37b43a19040bae0c8b05b4aef78b6e2133045dd12e7a770d6883f9",
+        "shadow_alpha_sha256": "d6f88fa2ba37b43a19040bae0c8b05b4aef78b6e2133045dd12e7a770d6883f9",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One honey-brown plush teddy bear seated in front view with round ears, separated arms and two separated feet; genuine transparency; no child, clothes, prop, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-06/PROVENANCE.md#051-teddy-bear"
+      }
+    },
+    {
+      "id": "rubber-duck",
+      "label": "Rubber duck",
+      "picture": "assets/objects/rubber-duck/picture.png",
+      "shadow": "assets/objects/rubber-duck/shadow.png",
+      "source": "art-source/batch-06/052-rubber-duck.png",
+      "source_reference": null,
+      "source_sha256": "7bffcfc69a3486a192dc42cdbf0dc4d6010a50c975a77f0acc89dfe9f4511e53",
+      "picture_sha256": "0c1f17b9ec60407ebb9e68e0d09de4657899bac8451ab71337099644decf2540",
+      "shadow_sha256": "06c9124043c94c79ae717ba48249c4bee2969aeef444e06ac022c3d07c250106",
+      "normalization": {
+        "source_dimensions": [
+          1312,
+          1199
+        ],
+        "source_threshold_bbox": [
+          72,
+          26,
+          1261,
+          1149
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 731457,
+        "detached_pixels_removed": 19,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          100,
+          949,
+          924
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          100,
+          75,
+          100
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "17c4c84176c2bc1b096fd214a14b98fa965dfc883a987645f7f496944b995e67",
+        "shadow_alpha_sha256": "17c4c84176c2bc1b096fd214a14b98fa965dfc883a987645f7f496944b995e67",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One yellow rubber duck toy in side profile facing right with orange beak, round shape and small upturned tail; genuine transparency; no water, backdrop, glow, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-06/PROVENANCE.md#052-rubber-duck"
+      }
+    },
+    {
+      "id": "stacking-rings",
+      "label": "Stacking rings",
+      "picture": "assets/objects/stacking-rings/picture.png",
+      "shadow": "assets/objects/stacking-rings/shadow.png",
+      "source": "art-source/batch-06/053-stacking-rings.png",
+      "source_reference": null,
+      "source_sha256": "5f35459ad0bba51b078decf43c069aca7accfb5e7f4d4acdc11a159fd4d6d508",
+      "picture_sha256": "76730077bb153a04e3b0824fd0e46e7a7ca05d368b73186f22a0c6f74adda092",
+      "shadow_sha256": "3c99a232e36a4d1f914d8bef856863a50445814066c25cdf035ed10716b0376f",
+      "normalization": {
+        "source_dimensions": [
+          1214,
+          1295
+        ],
+        "source_threshold_bbox": [
+          196,
+          32,
+          1018,
+          1247
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 970419,
+        "detached_pixels_removed": 28,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          216,
+          76,
+          807,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          216,
+          76,
+          217,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "59c39e1652a68158c1767974b8f799bf90b4aab895d22fad2671f92ab0291100",
+        "shadow_alpha_sha256": "59c39e1652a68158c1767974b8f799bf90b4aab895d22fad2671f92ab0291100",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One assembled wooden stacking-rings toy in front view with five descending colorful rings, base and visible rounded peg on a square genuine-alpha canvas; no loose ring, glow, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-06/PROVENANCE.md#053-stacking-rings"
+      }
+    },
+    {
+      "id": "spinning-top",
+      "label": "Spinning top",
+      "picture": "assets/objects/spinning-top/picture.png",
+      "shadow": "assets/objects/spinning-top/shadow.png",
+      "source": "art-source/batch-06/054-spinning-top.png",
+      "source_reference": null,
+      "source_sha256": "79364df6f67bca390cb0cea7d579e781f7dd599dc96485924bddb4b3d86fe3c7",
+      "picture_sha256": "e09abcbf5b5f8258f312b520038d73a681ae395fd341a687982238b8c3e930c5",
+      "shadow_sha256": "f44439e323318795826aecd13dc25cf8aacb9cae589c866418073f46731109a2",
+      "normalization": {
+        "source_dimensions": [
+          1243,
+          1266
+        ],
+        "source_threshold_bbox": [
+          143,
+          41,
+          1100,
+          1221
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 975078,
+        "detached_pixels_removed": 34,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          157,
+          76,
+          867,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          157,
+          76,
+          157,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "0b3969a43b4114f196dbd15a8193918812393e72426e6ec041e7cd618da61daf",
+        "shadow_alpha_sha256": "0b3969a43b4114f196dbd15a8193918812393e72426e6ec041e7cd618da61daf",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One symmetrical red-and-teal wooden spinning top with upper knob and one centered pointed base; genuine transparency; no string, hand, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-06/PROVENANCE.md#054-spinning-top"
+      }
+    },
+    {
+      "id": "kite",
+      "label": "Kite",
+      "picture": "assets/objects/kite/picture.png",
+      "shadow": "assets/objects/kite/shadow.png",
+      "source": "art-source/batch-06/055-kite.png",
+      "source_reference": null,
+      "source_sha256": "9ab0195dff14ec82bd7afff361b7ba01c01151005f13ebc8ef9e0b8e6edfbc27",
+      "picture_sha256": "921329528c318ab59c714f0ef6357aa5701ea619a5cd176b33a85f3b8f1bbe1b",
+      "shadow_sha256": "083b8da7404f551b1bc23a4db53005bf43d719e7bec2ea54ae15c6e63851737f",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          264,
+          23,
+          1014,
+          1232
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1296108,
+        "detached_pixels_removed": 143,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          240,
+          75,
+          784,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          240,
+          75,
+          240,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "83aa137c2421e6c4d21897bed1e5af6440068ecfa95295ba252e1d4c6bcafc56",
+        "shadow_alpha_sha256": "83aa137c2421e6c4d21897bed1e5af6440068ecfa95295ba252e1d4c6bcafc56",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One turquoise-and-orange diamond kite in front view with curved full tail and exactly two bows on a square genuine-alpha canvas; no sky, child, spool, glow, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-06/PROVENANCE.md#055-kite"
+      }
+    },
+    {
+      "id": "ball",
+      "label": "Ball",
+      "picture": "assets/objects/ball/picture.png",
+      "shadow": "assets/objects/ball/shadow.png",
+      "source": "art-source/batch-06/056-ball.png",
+      "source_reference": null,
+      "source_sha256": "44680e2a68018f1f409c300314bb8da6506df824cb52f091241eac69996813e7",
+      "picture_sha256": "eae00c3d0376cfb420385b9db180e2d12d3080f21e6d408a7453360e70c86747",
+      "shadow_sha256": "aa3cb7a650b58e36f31dccbd71823e700415416011b5380ba702ab4fcc1d9261",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          69,
+          60,
+          1185,
+          1172
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 601453,
+        "detached_pixels_removed": 73,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          77,
+          947,
+          946
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          77,
+          77,
+          78
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "ca5a661bbf1f724dec1628ec773a88f9795708834600ebca3eed0f8328b6ad98",
+        "shadow_alpha_sha256": "ca5a661bbf1f724dec1628ec773a88f9795708834600ebca3eed0f8328b6ad98",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One colorful round paneled play ball in front view with a clean circular outer silhouette; genuine transparency; no floor, shadow, crop, face, logo, or watermark.",
+        "prompt_record": "art-source/batch-06/PROVENANCE.md#056-ball"
+      }
+    },
+    {
+      "id": "drum",
+      "label": "Drum",
+      "picture": "assets/objects/drum/picture.png",
+      "shadow": "assets/objects/drum/shadow.png",
+      "source": "art-source/batch-06/057-drum.png",
+      "source_reference": null,
+      "source_sha256": "750dae058b9c9cb4720719a43df9eb81e3ba07ef129c824cdb44d9219b9a8eae",
+      "picture_sha256": "797ae1db51989aee5902fe6733db6c1a111f8f7b0acbbc6a7f5e6f79bf097328",
+      "shadow_sha256": "d96b2b2c3bebe0870375bf1ea95d725e8f11f525976a0e3a7deb10121734cade",
+      "normalization": {
+        "source_dimensions": [
+          1230,
+          1278
+        ],
+        "source_threshold_bbox": [
+          92,
+          35,
+          1138,
+          1211
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 783393,
+        "detached_pixels_removed": 24,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          124,
+          76,
+          900,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          124,
+          76,
+          124,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "71d299a59f33ab8638bd063078f3ae621833beec9abef1ee62211120deadbc79",
+        "shadow_alpha_sha256": "71d299a59f33ab8638bd063078f3ae621833beec9abef1ee62211120deadbc79",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One red-and-blue toy drum in three-quarter view with complete cylindrical body and exactly two crossed wooden drumsticks; genuine transparency; no musician, stand, notes, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-06/PROVENANCE.md#057-drum"
+      }
+    },
+    {
+      "id": "trumpet",
+      "label": "Trumpet",
+      "picture": "assets/objects/trumpet/picture.png",
+      "shadow": "assets/objects/trumpet/shadow.png",
+      "source": "art-source/batch-06/058-trumpet.png",
+      "source_reference": null,
+      "source_sha256": "adf4aa59877ec09300f2343e094e3d7ec1645c8741d2151ed625a5108275a99b",
+      "picture_sha256": "2be770016ee25cd4b460034ab58dd04ed8d8156d30f924a60db6d962d997071c",
+      "shadow_sha256": "3b054e5546d2afb57a6aed286b2fef432512f3c1fc835b566d57004b21028176",
+      "normalization": {
+        "source_dimensions": [
+          1774,
+          887
+        ],
+        "source_threshold_bbox": [
+          25,
+          84,
+          1749,
+          739
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1131155,
+        "detached_pixels_removed": 100,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          74,
+          344,
+          950,
+          679
+        ],
+        "transparent_margins_ltrb": [
+          74,
+          344,
+          74,
+          345
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "3e528271e3fd56f9c7e2d6d005c374f9eb9e2ec4c68b5c31f85b57f31be2243c",
+        "shadow_alpha_sha256": "3e528271e3fd56f9c7e2d6d005c374f9eb9e2ec4c68b5c31f85b57f31be2243c",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One golden brass trumpet in exact side view with flared bell, tubing, mouthpiece and exactly three valve buttons; genuine transparency; no musician, case, notes, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-06/PROVENANCE.md#058-trumpet"
+      }
+    },
+    {
+      "id": "violin",
+      "label": "Violin",
+      "picture": "assets/objects/violin/picture.png",
+      "shadow": "assets/objects/violin/shadow.png",
+      "source": "art-source/batch-06/059-violin.png",
+      "source_reference": null,
+      "source_sha256": "737e5358cceb5fd519e6cf85c75bff829913758b8fd55d297dd30662bfe82fd2",
+      "picture_sha256": "153e933d906676883ecfcb5cfb3e8afc3d83c00a29df7e496b102fb05cb45fde",
+      "shadow_sha256": "df8170fafc95cf2889cd9f787c53067dc7fa6fc0c519410ab7bb1e18c58a0413",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          434,
+          36,
+          819,
+          1157
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1349155,
+        "detached_pixels_removed": 83,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          361,
+          76,
+          663,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          361,
+          76,
+          361,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "ef52f0de38ca6784789184ad1ca9bbc7a396b3f8fa4cf0102b1d6f7b5a1039a2",
+        "shadow_alpha_sha256": "ef52f0de38ca6784789184ad1ca9bbc7a396b3f8fa4cf0102b1d6f7b5a1039a2",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One warm-brown violin upright in front view with scroll, four pegs, narrow waist and chin rest on a square genuine-alpha canvas; no bow, musician, stand, glow, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-06/PROVENANCE.md#059-violin"
+      }
+    },
+    {
+      "id": "xylophone",
+      "label": "Xylophone",
+      "picture": "assets/objects/xylophone/picture.png",
+      "shadow": "assets/objects/xylophone/shadow.png",
+      "source": "art-source/batch-06/060-xylophone.png",
+      "source_reference": null,
+      "source_sha256": "91da11797cf93471f743de65ff390bd9fed63229e83f724accc26f9ceeaabc0c",
+      "picture_sha256": "ae5426577c79936400d42cdbe266c35c690475ce3575276f8fa0a81fa31caebc",
+      "shadow_sha256": "df3cce554b5f9bf2673d7b80c9da93fcd2bc99156addefd70f972dc2cefb13a4",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          46,
+          155,
+          1226,
+          1099
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1016047,
+        "detached_pixels_removed": 100,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          163,
+          948,
+          861
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          163,
+          76,
+          163
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "db2750bc2c6559e0f4e28c872727d6be27fcebd4b91a34899e4b6d2b3e6638ce",
+        "shadow_alpha_sha256": "db2750bc2c6559e0f4e28c872727d6be27fcebd4b91a34899e4b6d2b3e6638ce",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One rainbow xylophone in three-quarter top view with eight stepped bars and exactly two crossed mallets on a square genuine-alpha canvas; no child, notes, glow, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-06/PROVENANCE.md#060-xylophone"
+      }
+    },
+    {
+      "id": "cat",
+      "label": "Cat",
+      "picture": "assets/objects/cat/picture.png",
+      "shadow": "assets/objects/cat/shadow.png",
+      "source": "art-source/batch-07/061-cat.png",
+      "source_reference": null,
+      "source_sha256": "3f3b740a15f22a0e0d3fe91b9e7fe18d54a677f76c6880c9d60226137c43e3b0",
+      "picture_sha256": "b045e9a7debe7cfc43b3322646265c37aba34e2a2a9e9a637fc9c11552111850",
+      "shadow_sha256": "50f2467fb34ebac6629485739cc508e28240e58c3c0bc42b716dec1f709d4596",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          130,
+          27,
+          1120,
+          1184
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 979299,
+        "detached_pixels_removed": 225,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          138,
+          78,
+          884,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          138,
+          78,
+          140,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "ad7488bff934684f32b720df48545eab4259d09479eced0a424ed346312b07d3",
+        "shadow_alpha_sha256": "ad7488bff934684f32b720df48545eab4259d09479eced0a424ed346312b07d3",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One orange tabby cat seated in side-three-quarter view facing right with pointed ears, four paws and curled tail; genuine transparency; no collar, prop, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-07/PROVENANCE.md#061-cat"
+      }
+    },
+    {
+      "id": "dog",
+      "label": "Dog",
+      "picture": "assets/objects/dog/picture.png",
+      "shadow": "assets/objects/dog/shadow.png",
+      "source": "art-source/batch-07/062-dog.png",
+      "source_reference": null,
+      "source_sha256": "ab0832e5d3ee53fccdde491ac89181545b8ce8ef9e3c4c04e3f728ce0a9cf139",
+      "picture_sha256": "33d6d41f06f392312527f7d53a1c278ff073d3eccc11160e3a3ed42d7429ea2a",
+      "shadow_sha256": "dd3e917ff3f845490017835e3ecf5bd7645fe529d12e4d9facd7d1fd379a8a53",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          44,
+          113,
+          1217,
+          1110
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1012015,
+        "detached_pixels_removed": 53,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          77,
+          142,
+          948,
+          883
+        ],
+        "transparent_margins_ltrb": [
+          77,
+          142,
+          76,
+          141
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "aa84c22ebcae23e5c54ba919691dc2a939a62ec2178bc63c7c5ff0aa09b6c619",
+        "shadow_alpha_sha256": "aa84c22ebcae23e5c54ba919691dc2a939a62ec2178bc63c7c5ff0aa09b6c619",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One golden dog standing in side view facing right with floppy ears, four complete legs and raised tail; genuine transparency; no collar, prop, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-07/PROVENANCE.md#062-dog"
+      }
+    },
+    {
+      "id": "rabbit",
+      "label": "Rabbit",
+      "picture": "assets/objects/rabbit/picture.png",
+      "shadow": "assets/objects/rabbit/shadow.png",
+      "source": "art-source/batch-07/063-rabbit.png",
+      "source_reference": null,
+      "source_sha256": "bc947fd2909c7be3c7418880efa4d39cb449384b8186d024cde72faecd2b0641",
+      "picture_sha256": "6af8357a5fe3183d4bb6975d3a9b395025dfa341682f963958c5ae03cb326b25",
+      "shadow_sha256": "876cdd80eeab661a58540c3350de083b2fc1e8702ac6c652b72aadc7b103e394",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          157,
+          16,
+          1143,
+          1204
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1002041,
+        "detached_pixels_removed": 118,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          151,
+          76,
+          873,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          151,
+          76,
+          151,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "4d847374f966623dc08b0fc0634aa59520faac978192fb4150ea650854014a22",
+        "shadow_alpha_sha256": "4d847374f966623dc08b0fc0634aa59520faac978192fb4150ea650854014a22",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One gray-and-white rabbit seated in side view facing right with two long upright ears, paws and small tail; genuine transparency; no prop, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-07/PROVENANCE.md#063-rabbit"
+      }
+    },
+    {
+      "id": "horse",
+      "label": "Horse",
+      "picture": "assets/objects/horse/picture.png",
+      "shadow": "assets/objects/horse/shadow.png",
+      "source": "art-source/batch-07/064-horse.png",
+      "source_reference": null,
+      "source_sha256": "dac0d29025130da016eba5e929e2c765000567672ed002f8aa3bbaec4eca52c6",
+      "picture_sha256": "5a5f2d83a74e5799c6cf1d909c072e54e0f97f9e9b6e294d3860d9684ead63e8",
+      "shadow_sha256": "7714073ddf6caee52d0532a5c23aa179ceccac5b16c78637aa5ab08264ecc547",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          28,
+          72,
+          1238,
+          1158
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1059277,
+        "detached_pixels_removed": 127,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          119,
+          948,
+          904
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          119,
+          76,
+          120
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "a09ef0e6e9ec210ddb826ad5f719bce5905c570c0089c57e402065c902588e4b",
+        "shadow_alpha_sha256": "a09ef0e6e9ec210ddb826ad5f719bce5905c570c0089c57e402065c902588e4b",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One chestnut horse standing in side view facing right with mane, four complete legs and long tail; genuine transparency; no tack, rider, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-07/PROVENANCE.md#064-horse"
+      }
+    },
+    {
+      "id": "cow",
+      "label": "Cow",
+      "picture": "assets/objects/cow/picture.png",
+      "shadow": "assets/objects/cow/shadow.png",
+      "source": "art-source/batch-07/065-cow.png",
+      "source_reference": null,
+      "source_sha256": "999494cb020da2d989cc2f2a192ced04af8ca6ccf2864514afd4a6e1bc233be9",
+      "picture_sha256": "8dde4778357e5eee3fa336335637c681f4c250137397c6c0ad4458e02468b35e",
+      "shadow_sha256": "96bb1a7f8fb115c798fcb1c31ce99301e1561cf34b04f7cde6d638457efaaa10",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          10,
+          123,
+          1248,
+          1092
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1032455,
+        "detached_pixels_removed": 198,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          169,
+          950,
+          855
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          169,
+          74,
+          169
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "dfdfd5cfd20080cdc4a596b2ee186d9cb0f3805e2838c4e42aa4ba5c8dfc091d",
+        "shadow_alpha_sha256": "dfdfd5cfd20080cdc4a596b2ee186d9cb0f3805e2838c4e42aa4ba5c8dfc091d",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One black-and-white dairy cow standing in side view facing right with horns, four complete legs, udder and tail; genuine transparency; no bell, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-07/PROVENANCE.md#065-cow"
+      }
+    },
+    {
+      "id": "sheep",
+      "label": "Sheep",
+      "picture": "assets/objects/sheep/picture.png",
+      "shadow": "assets/objects/sheep/shadow.png",
+      "source": "art-source/batch-07/066-sheep.png",
+      "source_reference": null,
+      "source_sha256": "6223ada33447972f543a9ce25ec80938778834074b90614b2a56d8c42a102d1b",
+      "picture_sha256": "9212778eda9b7c67aa75fe2fe59dd90c4b0b796e3acb8ff105d0d426ab2a108a",
+      "shadow_sha256": "6be665ae381966a31e13b376483f010f6e8f1a8abe0bcdfdea12beb67b6b5c5c",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          55,
+          85,
+          1220,
+          1160
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 955389,
+        "detached_pixels_removed": 150,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          109,
+          948,
+          914
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          109,
+          76,
+          110
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "96fb4727767f5f5c1e0c818ac795a455b0d4c62ceb57d504bf3e39b8f6cd7398",
+        "shadow_alpha_sha256": "96fb4727767f5f5c1e0c818ac795a455b0d4c62ceb57d504bf3e39b8f6cd7398",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One white woolly sheep standing in side view facing right with gray face, four complete short legs and small tail; genuine transparency; no scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-07/PROVENANCE.md#066-sheep"
+      }
+    },
+    {
+      "id": "pig",
+      "label": "Pig",
+      "picture": "assets/objects/pig/picture.png",
+      "shadow": "assets/objects/pig/shadow.png",
+      "source": "art-source/batch-07/067-pig.png",
+      "source_reference": null,
+      "source_sha256": "37fdafa0947d278de3b1991edeb84a4e9c24119f9af79e91c603de90ceb379eb",
+      "picture_sha256": "94cef7cee5b5c0958ddfb443c93c314570b0a9dcbf2028dbbdee3bc130cde2bc",
+      "shadow_sha256": "0048388b12e8f5a3253a2374ed1577d2a3da2fcf548b71c01b1388a38b8f31ec",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          41,
+          150,
+          1215,
+          1067
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1029991,
+        "detached_pixels_removed": 132,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          171,
+          947,
+          853
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          171,
+          77,
+          171
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "ba0f5bc901b2d89bf823e87ee1deb4276fe8090ba95c894588d359ad1f77b41a",
+        "shadow_alpha_sha256": "ba0f5bc901b2d89bf823e87ee1deb4276fe8090ba95c894588d359ad1f77b41a",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One pink pig standing in side view facing right with snout, four complete legs and curled tail; genuine transparency; no scene, mud, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-07/PROVENANCE.md#067-pig"
+      }
+    },
+    {
+      "id": "chicken",
+      "label": "Chicken",
+      "picture": "assets/objects/chicken/picture.png",
+      "shadow": "assets/objects/chicken/shadow.png",
+      "source": "art-source/batch-07/068-chicken.png",
+      "source_reference": null,
+      "source_sha256": "2c162879cddaa799c83b65e56041b3b258f330e41b558d0b2328a7c58b8607d0",
+      "picture_sha256": "b4a292800488c3a9dc54e4a957e678570adfe82818398cb5da793663ca554a44",
+      "shadow_sha256": "9d32caf7c14ff8a11f7080be9c5d1f4774d797b347d5aa883686c1934f20cca0",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          76,
+          28,
+          1167,
+          1231
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 963114,
+        "detached_pixels_removed": 96,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          115,
+          75,
+          907,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          115,
+          75,
+          117,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "472bd94e49c451eb16fc2811dd50e172825041b8b73276ae3c0f1935bd1c19e8",
+        "shadow_alpha_sha256": "472bd94e49c451eb16fc2811dd50e172825041b8b73276ae3c0f1935bd1c19e8",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One red-brown hen standing in side view facing right with comb, beak, two complete feet and readable tail feathers; genuine transparency; no nest, eggs, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-07/PROVENANCE.md#068-chicken"
+      }
+    },
+    {
+      "id": "duck",
+      "label": "Duck",
+      "picture": "assets/objects/duck/picture.png",
+      "shadow": "assets/objects/duck/shadow.png",
+      "source": "art-source/batch-07/069-duck.png",
+      "source_reference": null,
+      "source_sha256": "9c98027ce5430af67b33a88efa97742d2d17c6adb7c7dbfdc2969d3a3b879977",
+      "picture_sha256": "3d91d7d554174484b0d4f584e40a146c59b846a17ba511fcd54cc531e55de18e",
+      "shadow_sha256": "a2b9965b43fb89d870dabe4b99aac7c229721d839f7f933998e58dfbe9009946",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          41,
+          52,
+          1213,
+          1203
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1086703,
+        "detached_pixels_removed": 65,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          85,
+          948,
+          940
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          85,
+          76,
+          84
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "e81179a83db638f2dd814fdf6b0821d60d4171d125cbdc88ebc1cd14d4ebe50f",
+        "shadow_alpha_sha256": "e81179a83db638f2dd814fdf6b0821d60d4171d125cbdc88ebc1cd14d4ebe50f",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One real brown-and-white farm duck standing in side view facing right with flat bill, two orange legs, webbed feet and feathered tail; genuine transparency; no water, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-07/PROVENANCE.md#069-duck"
+      }
+    },
+    {
+      "id": "goat",
+      "label": "Goat",
+      "picture": "assets/objects/goat/picture.png",
+      "shadow": "assets/objects/goat/shadow.png",
+      "source": "art-source/batch-07/070-goat.png",
+      "source_reference": null,
+      "source_sha256": "8e3ce367a0849070dca9d761778531fb9a2c712b50817db35cbe70b966fda891",
+      "picture_sha256": "f70eb945a358adab34fffb9816cf21137059142d18e93444722fe1715a59621a",
+      "shadow_sha256": "35564a1bf3a48e171f8babd522448c1dc0d3bc48fd363c9253bed191a5cf7c24",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          86,
+          41,
+          1213,
+          1213
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1040177,
+        "detached_pixels_removed": 223,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          92,
+          76,
+          931,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          92,
+          76,
+          93,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "5d18086c9ab2bb1fdadb67912f8ab6d5d9391736099bded37a9a72d7df5b934a",
+        "shadow_alpha_sha256": "5d18086c9ab2bb1fdadb67912f8ab6d5d9391736099bded37a9a72d7df5b934a",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One tan-and-white goat standing in side view facing right with curved horns, beard, four complete legs and raised tail; genuine transparency; no scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-07/PROVENANCE.md#070-goat"
+      }
+    },
+    {
+      "id": "lion",
+      "label": "Lion",
+      "picture": "assets/objects/lion/picture.png",
+      "shadow": "assets/objects/lion/shadow.png",
+      "source": "art-source/batch-08/071-lion.png",
+      "source_reference": null,
+      "source_sha256": "906e1207b1f33cde4b4299b1360915616199df056b920b386577cf4b360ffba6",
+      "picture_sha256": "3956953ae798528ad9f069460ee0dd4f089348dc1e7283104702c2dabe83025e",
+      "shadow_sha256": "3ddc2efed384f18d64cb8dd2ac2db8c078f91c754e9a103f49442fa8fd83cc1a",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          28,
+          145,
+          1230,
+          1069
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1049811,
+        "detached_pixels_removed": 161,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          176,
+          947,
+          847
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          176,
+          77,
+          177
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "308911d41bacc159f1dce92cd06289589193acaab521f22dad1053b5604f3b02",
+        "shadow_alpha_sha256": "308911d41bacc159f1dce92cd06289589193acaab521f22dad1053b5604f3b02",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One adult male lion standing in exact side profile facing right with full mane, four complete legs and long tufted tail; genuine transparency; no scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-08/PROVENANCE.md#071-lion"
+      }
+    },
+    {
+      "id": "elephant",
+      "label": "Elephant",
+      "picture": "assets/objects/elephant/picture.png",
+      "shadow": "assets/objects/elephant/shadow.png",
+      "source": "art-source/batch-08/072-elephant.png",
+      "source_reference": null,
+      "source_sha256": "8ca7c51ffbcbbb66428706093ae4da0113ff2521567cfb7ec5a2f3fc1009fb2e",
+      "picture_sha256": "3382c6a6f452052b180ae2173848ab8162efceddaaae0bb6b1421034f38f8824",
+      "shadow_sha256": "53bf8ddfae63162761a2be31105937ac04fabe0efeea06fac1c5cb18658b9b14",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          14,
+          147,
+          1246,
+          1100
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 892817,
+        "detached_pixels_removed": 223,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          77,
+          174,
+          949,
+          850
+        ],
+        "transparent_margins_ltrb": [
+          77,
+          174,
+          75,
+          174
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "5307d159321be4e5d10ee24cc0e03da954c2e86dfa0aee9dc8fc219864b981c3",
+        "shadow_alpha_sha256": "5307d159321be4e5d10ee24cc0e03da954c2e86dfa0aee9dc8fc219864b981c3",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One African elephant standing in exact side profile facing right with large ear, long separated trunk, two tusks, four complete legs and tail; genuine transparency; no scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-08/PROVENANCE.md#072-elephant"
+      }
+    },
+    {
+      "id": "giraffe",
+      "label": "Giraffe",
+      "picture": "assets/objects/giraffe/picture.png",
+      "shadow": "assets/objects/giraffe/shadow.png",
+      "source": "art-source/batch-08/073-giraffe.png",
+      "source_reference": null,
+      "source_sha256": "b5d53b3e79e2e7d041484dea509547496bf17bf0bc346ddb9d751ff6643dcfed",
+      "picture_sha256": "4b3767b3b8c42b5b6a8a45a955e97cb80da9e76754263d92e0483368eae86c67",
+      "shadow_sha256": "a4a9724a538aae67d141daf2d1a3a7258e4ae83936a434429c846d3fadc93026",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          275,
+          12,
+          1099,
+          1235
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1317990,
+        "detached_pixels_removed": 144,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          217,
+          76,
+          806,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          217,
+          76,
+          218,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "c767a6c333cecdf828d771c9ed58f136d50e6c6901b813c7d5d49c58e08cec4b",
+        "shadow_alpha_sha256": "c767a6c333cecdf828d771c9ed58f136d50e6c6901b813c7d5d49c58e08cec4b",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One giraffe standing in exact side profile facing right with very long neck, two ossicones, four complete long legs and tufted tail; genuine transparency; no scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-08/PROVENANCE.md#073-giraffe"
+      }
+    },
+    {
+      "id": "zebra",
+      "label": "Zebra",
+      "picture": "assets/objects/zebra/picture.png",
+      "shadow": "assets/objects/zebra/shadow.png",
+      "source": "art-source/batch-08/074-zebra.png",
+      "source_reference": null,
+      "source_sha256": "ff932f03ee38a39ec692a6feac5c9664ff3159cb461733ceb0b62afc162c8b4d",
+      "picture_sha256": "9cba7dc23139ed25984d0c3beca1874879204178cd2d433bef33d7c4bce3989c",
+      "shadow_sha256": "149cb5778729b39b2a2de1e09d946364406ee3fa479120f3613696d253872092",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          46,
+          29,
+          1223,
+          1190
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1052063,
+        "detached_pixels_removed": 218,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          82,
+          948,
+          942
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          82,
+          76,
+          82
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "1586123e4f453dfc6ab8591e769612f50660de8e4c29c95e66e281bf15ce1100",
+        "shadow_alpha_sha256": "1586123e4f453dfc6ab8591e769612f50660de8e4c29c95e66e281bf15ce1100",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One zebra standing in exact side profile facing right with upright mane, stripes, four complete legs and tufted tail; genuine transparency; no scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-08/PROVENANCE.md#074-zebra"
+      }
+    },
+    {
+      "id": "rhinoceros",
+      "label": "Rhinoceros",
+      "picture": "assets/objects/rhinoceros/picture.png",
+      "shadow": "assets/objects/rhinoceros/shadow.png",
+      "source": "art-source/batch-08/075-rhinoceros.png",
+      "source_reference": null,
+      "source_sha256": "29bd6d76937a48490f950c6978781b11e52f38cc2b2dbf9de3e9a505222d0487",
+      "picture_sha256": "2966b9acdd84506da771460bff3c60cf2b81c132445197bcb200e1fcd9334397",
+      "shadow_sha256": "988787a1daa576dadd738e7fbe2351d74ee686122c16aa8118ecbd923642ea1c",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          14,
+          246,
+          1240,
+          981
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1064008,
+        "detached_pixels_removed": 138,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          77,
+          251,
+          949,
+          774
+        ],
+        "transparent_margins_ltrb": [
+          77,
+          251,
+          75,
+          250
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "b2b545dbb4e57c5a4f480a9e3e0761fc2869f55409a309137cd0107177a2d44c",
+        "shadow_alpha_sha256": "b2b545dbb4e57c5a4f480a9e3e0761fc2869f55409a309137cd0107177a2d44c",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One gray rhinoceros standing in exact side profile facing right with two nose horns, four complete heavy legs and short tail; genuine transparency; no scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-08/PROVENANCE.md#075-rhinoceros"
+      }
+    },
+    {
+      "id": "hippopotamus",
+      "label": "Hippopotamus",
+      "picture": "assets/objects/hippopotamus/picture.png",
+      "shadow": "assets/objects/hippopotamus/shadow.png",
+      "source": "art-source/batch-08/076-hippopotamus.png",
+      "source_reference": null,
+      "source_sha256": "0a22948d8e6fa0c42217ab62ed1a92b53e264de020b93beb22bfdc585dc28b08",
+      "picture_sha256": "3cde2cec5e65ceef734182b3b4ff3ab35a7e481245ba2facd6f64f4b3111c65c",
+      "shadow_sha256": "fd56aac831aa99d829d2b4aab4e488c96495fb6e0dc8bab8a8e40e3019de21bd",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          20,
+          252,
+          1243,
+          961
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1038526,
+        "detached_pixels_removed": 59,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          259,
+          949,
+          766
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          259,
+          75,
+          258
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "dcbfc9c9d527993ec15951e97ac5a029956b14db41c8005564358d1da0a10a58",
+        "shadow_alpha_sha256": "dcbfc9c9d527993ec15951e97ac5a029956b14db41c8005564358d1da0a10a58",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One hippopotamus standing in exact side profile facing right with rounded body, broad muzzle, tiny ears, four complete short legs and short tail; genuine transparency; no water, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-08/PROVENANCE.md#076-hippopotamus"
+      }
+    },
+    {
+      "id": "monkey",
+      "label": "Monkey",
+      "picture": "assets/objects/monkey/picture.png",
+      "shadow": "assets/objects/monkey/shadow.png",
+      "source": "art-source/batch-08/077-monkey.png",
+      "source_reference": null,
+      "source_sha256": "8bac99ce2d3f3d07a8cb4b63f0b5c5e0b8bfa9f021c6be3ab2e01fccf785c787",
+      "picture_sha256": "819167538824fabf3100d335c1c55a65fecd709c0ee5418e9d6bea71d88ae6fb",
+      "shadow_sha256": "b877a56be33d1f95f1e3aa96a464a2006c17e51ca675961eb0010c01aa62c5f5",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          180,
+          25,
+          1015,
+          1230
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1121799,
+        "detached_pixels_removed": 92,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          208,
+          76,
+          815,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          208,
+          76,
+          209,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "5267da90f8cc7f160631cd319e8249de69cd6602ab7bd4f59a6d49f205494d86",
+        "shadow_alpha_sha256": "5267da90f8cc7f160631cd319e8249de69cd6602ab7bd4f59a6d49f205494d86",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One brown capuchin-like monkey standing upright in three-quarter view facing right with separated long arms, two complete legs and long curled tail; genuine transparency; no branch, prop, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-08/PROVENANCE.md#077-monkey"
+      }
+    },
+    {
+      "id": "kangaroo",
+      "label": "Kangaroo",
+      "picture": "assets/objects/kangaroo/picture.png",
+      "shadow": "assets/objects/kangaroo/shadow.png",
+      "source": "art-source/batch-08/078-kangaroo.png",
+      "source_reference": null,
+      "source_sha256": "82d8ff4b89eb7c14bc4ec09210b40077fe101d9bdf0c42c8313c2b0b3b6db823",
+      "picture_sha256": "61551d8cdb2b3e3208d18a8219eb2c56af5518d314f90c22425300bd8a2da64b",
+      "shadow_sha256": "1f79ad6c3ba4943c21cb75f966814e2f49a753e20efb2c9f01f2a549ebd97cb6",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          17,
+          57,
+          1236,
+          1117
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1226668,
+        "detached_pixels_removed": 70,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          132,
+          948,
+          892
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          132,
+          76,
+          132
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "a299b7892ad5f9a5c4412e5efdf82f9e5c936577de557f749a7e94969a4158dc",
+        "shadow_alpha_sha256": "a299b7892ad5f9a5c4412e5efdf82f9e5c936577de557f749a7e94969a4158dc",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One adult red kangaroo standing in exact side profile facing right with tall ears, separated forearms, two powerful legs, long feet and massive balancing tail; genuine transparency; no joey, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-08/PROVENANCE.md#078-kangaroo"
+      }
+    },
+    {
+      "id": "camel",
+      "label": "Camel",
+      "picture": "assets/objects/camel/picture.png",
+      "shadow": "assets/objects/camel/shadow.png",
+      "source": "art-source/batch-08/079-camel.png",
+      "source_reference": null,
+      "source_sha256": "00a6e1eeb2bef728ecc3fc113d35f389a9b0dceceab090667b3bf53190b4c769",
+      "picture_sha256": "39d86f19b59ee54b594c14299841a8be5042aaa68306ab8abde52a0ba9ecf2ec",
+      "shadow_sha256": "25496591ec2c1713c38b6817dfd48069023883558f88ef9a313c36b2056849a2",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          27,
+          99,
+          1233,
+          1148
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1077784,
+        "detached_pixels_removed": 187,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          132,
+          948,
+          892
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          132,
+          76,
+          132
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "f8f1028c4138d5a28feba30857732c1bb66c9c63c1309aa3bd29dd0c28e8be8e",
+        "shadow_alpha_sha256": "f8f1028c4138d5a28feba30857732c1bb66c9c63c1309aa3bd29dd0c28e8be8e",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One dromedary camel standing in exact side profile facing right with exactly one hump, long neck, four complete legs and short tail; genuine transparency; no tack, rider, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-08/PROVENANCE.md#079-camel"
+      }
+    },
+    {
+      "id": "bear",
+      "label": "Bear",
+      "picture": "assets/objects/bear/picture.png",
+      "shadow": "assets/objects/bear/shadow.png",
+      "source": "art-source/batch-08/080-bear.png",
+      "source_reference": null,
+      "source_sha256": "938b0f4581055c63e12f592e576b459567ad24d6d0ff913036af045aa38b0eda",
+      "picture_sha256": "79db8ea60206f2a0f4be4388a9fa209a4b9724d90356b2f8c2a90a793017fc7a",
+      "shadow_sha256": "2c12749cc185e4dce0a8022b1cc42b66f61cbc25d6ddd4cfecf88393a1cf1f8e",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          23,
+          198,
+          1237,
+          1040
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 909312,
+        "detached_pixels_removed": 142,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          209,
+          949,
+          815
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          209,
+          75,
+          209
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "05c492335ca7b4c78c79613b4606bce62591bec7f2c3072e5bfe89c8cc38e4f6",
+        "shadow_alpha_sha256": "05c492335ca7b4c78c79613b4606bce62591bec7f2c3072e5bfe89c8cc38e4f6",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One brown bear standing naturally on all four feet in exact side profile facing right with round ears, heavy shoulders, four complete paws and short tail; genuine transparency; no scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-08/PROVENANCE.md#080-bear"
+      }
+    },
+    {
+      "id": "owl",
+      "label": "Owl",
+      "picture": "assets/objects/owl/picture.png",
+      "shadow": "assets/objects/owl/shadow.png",
+      "source": "art-source/batch-09/081-owl.png",
+      "source_reference": null,
+      "source_sha256": "bdca09f2e4b5fe2745d8ac33370bf4af92626dafb2e1c520f0a6c9ff35ed52c6",
+      "picture_sha256": "8d8cb208582282056912a0e62c0752345626e80dc6be39b251451a9309dcc2bd",
+      "shadow_sha256": "20c0958198907f541cdd27e77ef44893146a9d81ee8a83b9261af4b6856a1360",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          300,
+          10,
+          959,
+          1244
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1006259,
+        "detached_pixels_removed": 31,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          277,
+          77,
+          745,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          277,
+          77,
+          279,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "7adbe0a0623d53f24d5dd6a44c17ca3d8b32f001c3a1b6b1404e2caceef1793d",
+        "shadow_alpha_sha256": "7adbe0a0623d53f24d5dd6a44c17ca3d8b32f001c3a1b6b1404e2caceef1793d",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One horned owl upright in exact front view with two ear tufts, folded wings and two complete taloned feet; genuine transparency; no perch, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-09/PROVENANCE.md#081-owl"
+      }
+    },
+    {
+      "id": "parrot",
+      "label": "Parrot",
+      "picture": "assets/objects/parrot/picture.png",
+      "shadow": "assets/objects/parrot/shadow.png",
+      "source": "art-source/batch-09/082-parrot.png",
+      "source_reference": null,
+      "source_sha256": "bac5de386459b2a78034a21d28f5be96a4507e9032e1e0b294f3fae3a4c88769",
+      "picture_sha256": "9e91c533e3550e24b1ee94f1aadde6725557090be8e9661445317ae99ff1357d",
+      "shadow_sha256": "cd2dc6258b33df562853d0a62a68be345ccef516da7d5ce61f1e34cded658f9d",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          75,
+          33,
+          1170,
+          1215
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1238126,
+        "detached_pixels_removed": 142,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          108,
+          76,
+          917,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          108,
+          76,
+          107,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "cb88f0d7ed5b1e1501cf7bc83008143033468f9e3207152eaffdaf6f537ece44",
+        "shadow_alpha_sha256": "cb88f0d7ed5b1e1501cf7bc83008143033468f9e3207152eaffdaf6f537ece44",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One colorful macaw-like parrot in side profile facing right with hooked beak, folded wing, two complete feet and long tapered tail; genuine transparency; no perch, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-09/PROVENANCE.md#082-parrot"
+      }
+    },
+    {
+      "id": "flamingo",
+      "label": "Flamingo",
+      "picture": "assets/objects/flamingo/picture.png",
+      "shadow": "assets/objects/flamingo/shadow.png",
+      "source": "art-source/batch-09/083-flamingo.png",
+      "source_reference": null,
+      "source_sha256": "ee0e7f071ede770897904e25b5c11d980458f7f6f179490a479d62eeb6b32c1e",
+      "picture_sha256": "cc9d72a62869b9b81f15f6d14c0039473a4f28ecf64510cb5e7c1454fd72dd6e",
+      "shadow_sha256": "4d6d3175e84a60238fc1f33350688bde7c3a16736b86d174b09dbd12386466cb",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          244,
+          27,
+          1044,
+          1233
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1354553,
+        "detached_pixels_removed": 163,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          221,
+          75,
+          803,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          221,
+          75,
+          221,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "7abef5cb1ae13e91198df06a50b8d5116183d83d5a1ba5c991634ff2457d6973",
+        "shadow_alpha_sha256": "7abef5cb1ae13e91198df06a50b8d5116183d83d5a1ba5c991634ff2457d6973",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One pink flamingo in side profile facing right with S-curved neck, bent beak, one straight supporting leg and one raised bent leg; genuine transparency; no water, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-09/PROVENANCE.md#083-flamingo"
+      }
+    },
+    {
+      "id": "penguin",
+      "label": "Penguin",
+      "picture": "assets/objects/penguin/picture.png",
+      "shadow": "assets/objects/penguin/shadow.png",
+      "source": "art-source/batch-09/084-penguin.png",
+      "source_reference": null,
+      "source_sha256": "0fcd40ebf97f42a89f8b04245c10ad114b5511fee93a96569a48f20548955a26",
+      "picture_sha256": "ff65dc4ac2347a43201b9623610af17612689c45fabbd0ee970901d63932c87d",
+      "shadow_sha256": "2f36f25319b10b1b2b5250933631c75f9b4c3ec5d70b4a87564a7c8865c97a0a",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          339,
+          18,
+          950,
+          1228
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1129078,
+        "detached_pixels_removed": 76,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          291,
+          75,
+          734,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          291,
+          75,
+          290,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "729b9d9b2e012c7a904bf01b4d7adafa79668235a3cf82338b9ead64a2e4222c",
+        "shadow_alpha_sha256": "729b9d9b2e012c7a904bf01b4d7adafa79668235a3cf82338b9ead64a2e4222c",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One emperor penguin upright in side-three-quarter view facing right with pointed beak, two separated flippers and two complete webbed feet; genuine transparency; no ice, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-09/PROVENANCE.md#084-penguin"
+      }
+    },
+    {
+      "id": "swan",
+      "label": "Swan",
+      "picture": "assets/objects/swan/picture.png",
+      "shadow": "assets/objects/swan/shadow.png",
+      "source": "art-source/batch-09/085-swan.png",
+      "source_reference": null,
+      "source_sha256": "476347098bd0ec7f47eb46ec5333b2b88e9a44eb699e19c5bb2fa7f8d5d9cebc",
+      "picture_sha256": "6f146c8ec0f353da03e6c60c888cacf0f24d6ca918d442c526c9714891b139cd",
+      "shadow_sha256": "d5b9e55b37b7f4a51450d4bc0b6c0875d84c0d031ac6324b89de964d1d587530",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          30,
+          143,
+          1224,
+          1064
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1057994,
+        "detached_pixels_removed": 201,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          174,
+          949,
+          848
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          174,
+          75,
+          176
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "b531d6e38865081505ced4809462b386fa19f1bb2cfb357eabd7cab88fabc737",
+        "shadow_alpha_sha256": "b531d6e38865081505ced4809462b386fa19f1bb2cfb357eabd7cab88fabc737",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One white swan in side profile facing right as if swimming with S-curved neck, bill, folded wing and pointed feather tail; genuine transparency; no water, legs, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-09/PROVENANCE.md#085-swan"
+      }
+    },
+    {
+      "id": "turtle",
+      "label": "Turtle",
+      "picture": "assets/objects/turtle/picture.png",
+      "shadow": "assets/objects/turtle/shadow.png",
+      "source": "art-source/batch-09/086-turtle.png",
+      "source_reference": null,
+      "source_sha256": "dec1eaae7199a0864e31d9c77b0e4eee5a6062d07ee0a267e21156901b3b424e",
+      "picture_sha256": "3119c3e581d59adf8ce3ec3ea14ef00d562af098e7fb32389f01816740144b6b",
+      "shadow_sha256": "38d0bcb0c89aab6f4eddb5e97c6e6103dbf3bb26425170591b68ca92ded2265c",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          25,
+          237,
+          1231,
+          1053
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1095495,
+        "detached_pixels_removed": 14,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          216,
+          948,
+          808
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          216,
+          76,
+          216
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "248ca71b925850a1b6f8a8e8f08286b3dae393f043e63d3ea1dfb9939f356764",
+        "shadow_alpha_sha256": "248ca71b925850a1b6f8a8e8f08286b3dae393f043e63d3ea1dfb9939f356764",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One green sea turtle swimming in side-three-quarter view facing right with oval shell, head, exactly four complete separated flippers and pointed tail; genuine transparency; no water, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-09/PROVENANCE.md#086-turtle"
+      }
+    },
+    {
+      "id": "dolphin",
+      "label": "Dolphin",
+      "picture": "assets/objects/dolphin/picture.png",
+      "shadow": "assets/objects/dolphin/shadow.png",
+      "source": "art-source/batch-09/087-dolphin.png",
+      "source_reference": null,
+      "source_sha256": "b174888158b34a02f8946ecb581577b5bbea74442491881da5e9bf4f47996232",
+      "picture_sha256": "b294b04deebc610f2c83ca3b560704646426d4ed80d7fb65aae0a48827611e08",
+      "shadow_sha256": "c10ed812dcb82c0034c5369596f03bd2f77ad17018d3b6aefe7569078566ee4d",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          27,
+          123,
+          1228,
+          1084
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1204507,
+        "detached_pixels_removed": 87,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          162,
+          949,
+          861
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          162,
+          75,
+          163
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "96378d4503a3a39ba5c2b816437219342a9a81d10c7074777a09a131289a90ac",
+        "shadow_alpha_sha256": "96378d4503a3a39ba5c2b816437219342a9a81d10c7074777a09a131289a90ac",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One bottlenose dolphin in side profile facing right with arched body, beak, dorsal fin, two pectoral fins and two complete tail flukes; genuine transparency; no water, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-09/PROVENANCE.md#087-dolphin"
+      }
+    },
+    {
+      "id": "whale",
+      "label": "Whale",
+      "picture": "assets/objects/whale/picture.png",
+      "shadow": "assets/objects/whale/shadow.png",
+      "source": "art-source/batch-09/088-whale.png",
+      "source_reference": null,
+      "source_sha256": "65eaba379ce5a7d36c1fb07d7f455a0bcb335bf22a88cddf90b3a944a3cfd8d6",
+      "picture_sha256": "47288134c375aee3eea2596650172dbe82f9b5b06da400dffdad5f1f3cfa103e",
+      "shadow_sha256": "101b4b117283745e10201271e6f50ff58f2896c24890be0c8a1d69510397f985",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          21,
+          446,
+          1233,
+          797
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1383335,
+        "detached_pixels_removed": 68,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          75,
+          383,
+          949,
+          639
+        ],
+        "transparent_margins_ltrb": [
+          75,
+          383,
+          75,
+          385
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "f1f513532224445a3cd91e276914075bd69d774e6fb18bd12ffd167096991992",
+        "shadow_alpha_sha256": "f1f513532224445a3cd91e276914075bd69d774e6fb18bd12ffd167096991992",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One blue whale in side profile facing right with broad head, streamlined body, two small side fins and two large complete tail flukes; genuine transparency; no water, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-09/PROVENANCE.md#088-whale"
+      }
+    },
+    {
+      "id": "octopus",
+      "label": "Octopus",
+      "picture": "assets/objects/octopus/picture.png",
+      "shadow": "assets/objects/octopus/shadow.png",
+      "source": "art-source/batch-09/089-octopus.png",
+      "source_reference": null,
+      "source_sha256": "dbfb30d66202aebfd2d1dc9c9f699540001e5b8f1c2dae6425adbdad232c85a9",
+      "picture_sha256": "690c45a0134afd8bc2a8a777ad58dadb4fa0fd098fd8fe75041275ffbc8991c5",
+      "shadow_sha256": "05127e410d71948bc0bf81e92c54964d7e9b3bfe2aa25494f2a0ef36015799c2",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          34,
+          59,
+          1222,
+          1185
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 996486,
+        "detached_pixels_removed": 186,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          97,
+          948,
+          926
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          97,
+          76,
+          98
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "c8ffbe54fdeba3379750bb104c32354de5fb9f610ff6d5f64a7c1d83727d738c",
+        "shadow_alpha_sha256": "c8ffbe54fdeba3379750bb104c32354de5fb9f610ff6d5f64a7c1d83727d738c",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One real orange-red octopus in front view with rounded mantle, two eyes and exactly eight separately countable complete arms; genuine transparency; no water, rocks, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-09/PROVENANCE.md#089-octopus"
+      }
+    },
+    {
+      "id": "seahorse",
+      "label": "Seahorse",
+      "picture": "assets/objects/seahorse/picture.png",
+      "shadow": "assets/objects/seahorse/shadow.png",
+      "source": "art-source/batch-09/090-seahorse.png",
+      "source_reference": null,
+      "source_sha256": "5c2bd771c90c084644c95afdb21c7321e1b1e7351c1b28e7441bf58ea6cde7fc",
+      "picture_sha256": "6f6b13b7248ea9ed9578ab7b2c0cd30c05a0cffcaddf6064562b3922ef3e4c59",
+      "shadow_sha256": "1b48b7163bc9e8b83ac8e49a17ea9f7163f98dfd46c84663fdf87afa556e16d9",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          395,
+          26,
+          947,
+          1192
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1300150,
+        "detached_pixels_removed": 170,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          304,
+          76,
+          719,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          304,
+          76,
+          305,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "0fd90f54f7e9cd8744f4cab8f591cbb7a130c3617ee0ef4a0c7f4097d38565f8",
+        "shadow_alpha_sha256": "0fd90f54f7e9cd8744f4cab8f591cbb7a130c3617ee0ef4a0c7f4097d38565f8",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One golden seahorse upright in side profile facing right with long snout, coronet, ridged torso, dorsal fin and open spiral tail; genuine transparency; no water, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-09/PROVENANCE.md#090-seahorse"
+      }
+    },
+    {
+      "id": "flower",
+      "label": "Flower",
+      "picture": "assets/objects/flower/picture.png",
+      "shadow": "assets/objects/flower/shadow.png",
+      "source": "art-source/batch-10/091-flower.png",
+      "source_reference": null,
+      "source_sha256": "bd4ca808f0d5c00ca149927c6e856c8c27b46945985c408dca01ff8ebdfc9244",
+      "picture_sha256": "057c1a169d733b9d1240221fd6046106e5098ee5758cd39be46dd8d72d49ca68",
+      "shadow_sha256": "f0ef37fa36329fbc9da8bf94a5e46c42082e9888aca2e4e0f377f83e5e93133e",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          208,
+          15,
+          1049,
+          1241
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 926590,
+        "detached_pixels_removed": 206,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          211,
+          75,
+          812,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          211,
+          75,
+          212,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "db03751ca2dd802125d0a71f013803fe97f352d7b64f44b3db1a39ac30414761",
+        "shadow_alpha_sha256": "db03751ca2dd802125d0a71f013803fe97f352d7b64f44b3db1a39ac30414761",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One front-view pink flower with exactly six rounded petals, one center, one straight stem and exactly two attached leaves; genuine transparency; no scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-10/PROVENANCE.md#091-flower"
+      }
+    },
+    {
+      "id": "maple-leaf",
+      "label": "Maple leaf",
+      "picture": "assets/objects/maple-leaf/picture.png",
+      "shadow": "assets/objects/maple-leaf/shadow.png",
+      "source": "art-source/batch-10/092-maple-leaf.png",
+      "source_reference": null,
+      "source_sha256": "855a20d84f73632ade16b0a86470bb9a04526fdded90b08ae5e0f0f8aa17f6e5",
+      "picture_sha256": "9ece69d38ea45b7ebfd1c77939ae066e89cca455f0b1161f33f6226dd01fa7e2",
+      "shadow_sha256": "f44975d6707eb6f6340ad8a85e79a692f1ea1d9dbcfc976846cedb5ceb836316",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          65,
+          10,
+          1189,
+          1221
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 927987,
+        "detached_pixels_removed": 35,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          107,
+          75,
+          917,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          107,
+          75,
+          107,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "7266f7a5b134ae47772f16244ee384b5a5857cc33160a812bff41412e41677c9",
+        "shadow_alpha_sha256": "7266f7a5b134ae47772f16244ee384b5a5857cc33160a812bff41412e41677c9",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One flat front-view red-orange maple leaf with exactly five main pointed lobes and one short stem; genuine transparency; no branch, extra leaf, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-10/PROVENANCE.md#092-maple-leaf"
+      }
+    },
+    {
+      "id": "cactus",
+      "label": "Cactus",
+      "picture": "assets/objects/cactus/picture.png",
+      "shadow": "assets/objects/cactus/shadow.png",
+      "source": "art-source/batch-10/093-cactus.png",
+      "source_reference": null,
+      "source_sha256": "0e2d47c1d5185da3731d449e91b0d4d77d10bd5c7d816291db567a2fb1d9feab",
+      "picture_sha256": "12fb334f0d733e5aee2e220d4bf17f3736b3ec16b40067c3d9d308e19467350f",
+      "shadow_sha256": "efdb0ec52673630ccc7293b61f1cf9a3b19f50f3ad1e5f4021715eec82efa208",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          240,
+          14,
+          1020,
+          1242
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1070585,
+        "detached_pixels_removed": 274,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          233,
+          76,
+          790,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          233,
+          76,
+          234,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "844690de8d5fed07e14c5b64c24241b92249b19eb238a6e0ca16bac5f0ab2c09",
+        "shadow_alpha_sha256": "844690de8d5fed07e14c5b64c24241b92249b19eb238a6e0ca16bac5f0ab2c09",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One upright green saguaro cactus with exactly two raised side arms; genuine transparency; no pot, flower, ground, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-10/PROVENANCE.md#093-cactus"
+      }
+    },
+    {
+      "id": "tree",
+      "label": "Tree",
+      "picture": "assets/objects/tree/picture.png",
+      "shadow": "assets/objects/tree/shadow.png",
+      "source": "art-source/batch-10/094-tree.png",
+      "source_reference": null,
+      "source_sha256": "5d9bbf80240a14b61dbc515ca0d712ca23b8fd4b4c4bb3ec1def8ee1b5f5dbf7",
+      "picture_sha256": "5b60d1d885abdfa543f79ca97579cfe22212b2613f1e74a7aa529b4962122086",
+      "shadow_sha256": "996075b95837e018ed0d18e4829cf7b005724803524386348ab1350bbc123b91",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          74,
+          14,
+          1193,
+          1239
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 790347,
+        "detached_pixels_removed": 213,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          113,
+          76,
+          911,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          113,
+          76,
+          113,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "916b9cece7f8aab4c6f204c7609d751b47068504a23cd91bc3405d7d29c3eae2",
+        "shadow_alpha_sha256": "916b9cece7f8aab4c6f204c7609d751b47068504a23cd91bc3405d7d29c3eae2",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One front-view deciduous tree with one connected rounded canopy, visible trunk and connected roots; genuine transparency; no ground, fruit, loose leaves, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-10/PROVENANCE.md#094-tree"
+      }
+    },
+    {
+      "id": "acorn",
+      "label": "Acorn",
+      "picture": "assets/objects/acorn/picture.png",
+      "shadow": "assets/objects/acorn/shadow.png",
+      "source": "art-source/batch-10/095-acorn.png",
+      "source_reference": null,
+      "source_sha256": "1b9a684266e6440c43a295c79dc1ffaaff7f35a24f2a8d32f4878e853df6ec90",
+      "picture_sha256": "3ae60062faaf57ba142a438a69fb3287ff29f879e2e165e5e53b08bc3d8f3f87",
+      "shadow_sha256": "7ebc5b92787988c4c6ce5349f088f24fe844478df0165243ca7bcd1c62848bb3",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          276,
+          28,
+          978,
+          1186
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1065302,
+        "detached_pixels_removed": 35,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          247,
+          76,
+          777,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          247,
+          76,
+          247,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "c930a37aa3147bca478cb0ff3ae7e34c0a1ab6d45fe8bf97979d65469752c6a0",
+        "shadow_alpha_sha256": "c930a37aa3147bca478cb0ff3ae7e34c0a1ab6d45fe8bf97979d65469752c6a0",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One upright brown acorn with oval nut, textured cap and one short curved stem; genuine transparency; no leaf, branch, ground, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-10/PROVENANCE.md#095-acorn"
+      }
+    },
+    {
+      "id": "hammer",
+      "label": "Hammer",
+      "picture": "assets/objects/hammer/picture.png",
+      "shadow": "assets/objects/hammer/shadow.png",
+      "source": "art-source/batch-10/096-hammer.png",
+      "source_reference": null,
+      "source_sha256": "4f0a20e4ce3052ef7211c7c4e3b772d486f547f817f3e0eccc7a5f2641365568",
+      "picture_sha256": "23a4994c607c9bfe1d2a52adbd0fce0eaa5dc477bd425cf2e0c218588babc601",
+      "shadow_sha256": "14101634e7c7b319ed7b2f36123ac714e7b0852b82abf9935372245e36266818",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          23,
+          47,
+          1232,
+          1214
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1286036,
+        "detached_pixels_removed": 77,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          90,
+          949,
+          933
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          90,
+          75,
+          91
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "cd61e0f0d86db092d6b5234f464d79ea76903e824d1d77cbf4e2766cdc7ef0a4",
+        "shadow_alpha_sha256": "cd61e0f0d86db092d6b5234f464d79ea76903e824d1d77cbf4e2766cdc7ef0a4",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One diagonal side-profile claw hammer with rectangular steel striking head, curved claw and long wooden handle; genuine transparency; no nail, toolbox, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-10/PROVENANCE.md#096-hammer"
+      }
+    },
+    {
+      "id": "screwdriver",
+      "label": "Screwdriver",
+      "picture": "assets/objects/screwdriver/picture.png",
+      "shadow": "assets/objects/screwdriver/shadow.png",
+      "source": "art-source/batch-10/097-screwdriver.png",
+      "source_reference": null,
+      "source_sha256": "ba6b95db7b807765bf97076d6e216fd928dd72332b9676ba749b89c66f5fd3c3",
+      "picture_sha256": "c3d7c585908cc07b9c8b189d9d76c87b35bbf8eee0809e68a03ba1b231b40d75",
+      "shadow_sha256": "f39945ff41047dd8d732c3020484bc3796ab78c47f662991611e25f20c9d0119",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          53,
+          51,
+          1211,
+          1193
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1360609,
+        "detached_pixels_removed": 16,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          76,
+          82,
+          948,
+          942
+        ],
+        "transparent_margins_ltrb": [
+          76,
+          82,
+          76,
+          82
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "368d441137dc2ece1db3a9217ca0be05c722415feaed0350dcc45c8e45c9d8b8",
+        "shadow_alpha_sha256": "368d441137dc2ece1db3a9217ca0be05c722415feaed0350dcc45c8e45c9d8b8",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One diagonal side-profile screwdriver with rounded red-yellow handle, long straight steel shaft and flat tip; genuine transparency; no screw, toolbox, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-10/PROVENANCE.md#097-screwdriver"
+      }
+    },
+    {
+      "id": "shovel",
+      "label": "Shovel",
+      "picture": "assets/objects/shovel/picture.png",
+      "shadow": "assets/objects/shovel/shadow.png",
+      "source": "art-source/batch-10/098-shovel.png",
+      "source_reference": null,
+      "source_sha256": "afca08d637b05922d276a5742cfc314dbb5ec1be5037b25054cf44b4d182fe9d",
+      "picture_sha256": "3d7328bf4e669521000064d93cb6020428b88708b972023955f8b91dbd726738",
+      "shadow_sha256": "36790e090f7c480adb124e3723ea019eb87b194ac22942c119dec4fd2733822c",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          90,
+          15,
+          1166,
+          1237
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1318795,
+        "detached_pixels_removed": 91,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          127,
+          76,
+          897,
+          949
+        ],
+        "transparent_margins_ltrb": [
+          127,
+          76,
+          127,
+          75
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "968736b839d4b64125bfe888ee6f04808c01f66365749ce9fa9308477c3f7d31",
+        "shadow_alpha_sha256": "968736b839d4b64125bfe888ee6f04808c01f66365749ce9fa9308477c3f7d31",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One complete diagonal side-view shovel with D-grip, long straight wooden shaft and broad pointed steel blade; genuine transparency; no dirt, ground, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-10/PROVENANCE.md#098-shovel"
+      }
+    },
+    {
+      "id": "broom",
+      "label": "Broom",
+      "picture": "assets/objects/broom/picture.png",
+      "shadow": "assets/objects/broom/shadow.png",
+      "source": "art-source/batch-10/099-broom.png",
+      "source_reference": null,
+      "source_sha256": "88286cb956cceb94ab92edc71ffccdcbf28ebc6ea1724200da735ae808c3ea3a",
+      "picture_sha256": "92ddc876495c84768ef62497abb657e50dcf8d6140013286e52f0b021cd0cc91",
+      "shadow_sha256": "91cabe2ac130a4ad53c489a08e5d4bd98255e02e52e796a771463f0b1d646f2d",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          91,
+          24,
+          1214,
+          1234
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1369755,
+        "detached_pixels_removed": 55,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          107,
+          75,
+          918,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          107,
+          75,
+          106,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "0479b7be07f2788e0676677423950b2eb08cc3539a342b357e7d4d7e80890ade",
+        "shadow_alpha_sha256": "0479b7be07f2788e0676677423950b2eb08cc3539a342b357e7d4d7e80890ade",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One complete diagonal side-view broom with long straight wooden handle and wide golden bristle head; genuine transparency; no dust, floor, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-10/PROVENANCE.md#099-broom"
+      }
+    },
+    {
+      "id": "magnifying-glass",
+      "label": "Magnifying glass",
+      "picture": "assets/objects/magnifying-glass/picture.png",
+      "shadow": "assets/objects/magnifying-glass/shadow.png",
+      "source": "art-source/batch-10/100-magnifying-glass.png",
+      "source_reference": null,
+      "source_sha256": "f5b6f6096611b15d9f66e87db687e951ba3b41330bdf0df4c00d8c757ad44fba",
+      "picture_sha256": "0568cd0c020a2fbd1d01e5f72ca0a30db3941236dc27c7f6fdb1f4a9f8e666ec",
+      "shadow_sha256": "3c5da4a0f54591048ad05819f8e1f5218cfac9179cffed3c0a6f1312a23b9bf1",
+      "normalization": {
+        "source_dimensions": [
+          1254,
+          1254
+        ],
+        "source_threshold_bbox": [
+          64,
+          36,
+          1206,
+          1199
+        ],
+        "alpha_floor": 8,
+        "sub_floor_pixels_removed": 1092713,
+        "detached_pixels_removed": 78,
+        "normalized_dimensions": [
+          1024,
+          1024
+        ],
+        "normalized_bbox": [
+          84,
+          77,
+          940,
+          948
+        ],
+        "transparent_margins_ltrb": [
+          84,
+          77,
+          84,
+          76
+        ]
+      },
+      "verification": {
+        "alpha_mismatch_pixels": 0,
+        "max_alpha_delta": 0,
+        "picture_alpha_sha256": "57ae24bb816bd45c827eb2f78a7e02e9841653cf01b3f59742cb5263dd29a38b",
+        "shadow_alpha_sha256": "57ae24bb816bd45c827eb2f78a7e02e9841653cf01b3f59742cb5263dd29a38b",
+        "shadow_rgb": "#1b1720"
+      },
+      "provenance": {
+        "tool": "Codex built-in image generation",
+        "date": "2026-08-31",
+        "prompt": "One diagonal three-quarter front-view magnifying glass with large round pale-clear lens, thick brass rim and straight brown handle; genuine outer transparency; no text, scene, shadow, crop, or watermark.",
+        "prompt_record": "art-source/batch-10/PROVENANCE.md#100-magnifying-glass"
+      }
+    }
+  ]
+}

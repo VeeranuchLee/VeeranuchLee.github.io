@@ -1,6 +1,6 @@
-import { COLS, ROWS, COLORS, LEVELS, LABEL_TEXT, CrewDropGame, GenerationScheduler, loadProgress, saveProgress, calculateBoardGeometry } from "./js/game-logic.js?v=fb8af44d5-20261222055029";
-import { AudioEngine } from "./js/audio-engine.js?v=fb8af44d5-20261222055029";
-import { crewSlot } from "./js/crew.js?v=fb8af44d5-20261222055029";
+import { COLS, ROWS, COLORS, LEVELS, LABEL_TEXT, CrewDropGame, GenerationScheduler, loadProgress, saveProgress, calculateBoardGeometry } from "./js/game-logic.js?v=7bdb5f481-20261222100936";
+import { AudioEngine } from "./js/audio-engine.js?v=7bdb5f481-20261222100936";
+import { crewSlot } from "./js/crew.js?v=7bdb5f481-20261222100936";
 
 // Drawn inline SVG icons only — no emoji, no Unicode glyph icons (owner rule 2026-10-20).
 const ICONS = {

@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-06",
+  "sense": "hundred.number",
+  "tool": "Codex built-in reference editing plus Pillow deterministic raster compositing",
+  "mode": "frame-edge hand correction followed by coded 10x10 chart replacement",
+  "source": {
+    "git_blob": "710aa69ab0d8fad39e6b1965f161e05b9258ee3f:word-book/assets/words/hundred.number.webp",
+    "sha256": "052108f507f168f1de744ead6fc7a08cb705ddb9549751f3fd5c17da36a88768",
+    "size": "480x360"
+  },
+  "hand_edit": {
+    "attempts": 2,
+    "accepted_attempt": 2,
+    "source": "shared-data/dictionary/art/incoming/hundred-hand-1006/hand-corrected-source.png",
+    "source_sha256": "84e4cd9dbfffaf46856ef0b38f7d11671164aba7bc50d99b567a4f2982145563",
+    "source_size": "1448x1086",
+    "prompt_summary": "Preserve the two children, room, blank pastel board, wood frame, composition and storybook style. Repose only the raised hands so each index fingertip touches the outer wooden side frame and never enters the grid; show one visible thumb and three individually distinguishable curled fingers behind the extended index, with clean shoulder-to-wrist anatomy and no extra or fused digits.",
+    "rejected": "Attempt 1 kept the hands off the chart but compressed the curled fingers too tightly for a confident native-size count.",
+    "qa_crops": [
+      "word-book/qa/hundred-chart-1006/boy-hand-fullsize.png",
+      "word-book/qa/hundred-chart-1006/girl-hand-fullsize.png"
+    ]
+  },
+  "build": {
+    "script": "word-book/qa/hundred-chart-1006/build_hundred_chart.py",
+    "font": "/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf",
+    "seed": 100,
+    "geometry": "10 columns x 10 rows = 100 squares",
+    "sequence": "1..100 left-to-right, top-to-bottom",
+    "master": "shared-data/dictionary/art/incoming/hundred-1006/_filed/hundred.number.png",
+    "master_sha256": "84a25cab2a5af4bd71a0a1e4b211dab035fa7ed28b6e8830a466a5f85f3c762c",
+    "master_size": "1440x1080"
+  },
+  "runtime": {
+    "path": "word-book/assets/words/hundred.number.webp",
+    "sha256": "dd06bda79376471b8723bd5c6c6cb9f08bd766e9459efb6ec3b1744e9167def3",
+    "size": "480x360",
+    "qa_crop": "word-book/qa/hundred-chart-1006/chart-crop.webp",
+    "verification_script": "word-book/qa/hundred-chart-1006/verify_hundred_chart.py",
+    "qa": "PASS: exact 10x10 grid; final filed WebP crop read row-by-row as 1 through 100 with no missing, duplicated, out-of-order or hand-obscured labels; both complete five-digit pointing hands stay outside the chart face and touch only the outer wooden frame"
+  }
+}

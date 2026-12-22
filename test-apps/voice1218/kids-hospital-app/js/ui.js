@@ -6,7 +6,7 @@ import {
   problemById,
   quizById,
   roomById,
-} from "./data.js?v=fb8af44d5-20261222055029";
+} from "./data.js?v=7bdb5f481-20261222100936";
 import {
   CAFE_PRICE,
   PLAYROOM_PRICE,
@@ -37,7 +37,7 @@ import {
   shouldWalkMaze,
   startNextDay,
   submitPayment,
-} from "./game.js?v=fb8af44d5-20261222055029";
+} from "./game.js?v=7bdb5f481-20261222100936";
 import {
   RING_C,
   animalSvg,
@@ -84,7 +84,7 @@ import {
   sunsetSvg,
   toothSvg,
   toySvg,
-} from "./art.js?v=fb8af44d5-20261222055029";
+} from "./art.js?v=7bdb5f481-20261222100936";
 
 const IDLE = "Tap a friend, then tap a room.";
 const FULL_WAIT = "Every chair is full. New friends will wait outside.";

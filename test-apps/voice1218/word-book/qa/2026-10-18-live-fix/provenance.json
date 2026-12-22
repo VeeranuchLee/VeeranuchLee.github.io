@@ -1,0 +1,902 @@
+{
+ "what": "Provenance for the 7 live word fixes page (not shipped)",
+ "shipped": false,
+ "spec": "word-book/tools/word-candidates-2026-10-18-live-fix/spec.json",
+ "senses": {
+  "fasten.close-securely": {
+   "Now": {
+    "source": "word-book/audio/words/fasten.m4a",
+    "sha256": "08584b454df5571fe39e4b889bb2379f0cafd878627224db9db91cc47bb05b84"
+   },
+   "Cut": {
+    "file": "audio/fasten.close-securely.v1018-cut.m4a",
+    "label": "Cut",
+    "sha256": "f40f4d899b78b9e5320d0a660bb0f7ede3afba2c0bde457faacec5511aefe253",
+    "source": "word-book/audio/sentences/fasten.close-securely.m4a",
+    "master": "word-book/audio-source/sentences/fasten.close-securely.mp3",
+    "master_sha256": "c1694e361f69a2f63a42b87495ef2a3597992887b31b891a8da8374b45d70c34",
+    "alignment": "word-book/audio-alignment/sentences/fasten.close-securely.json",
+    "tool": "word-book/tools/extract-sentence-word.py --soft (free cut from the card's own sentence master, AI-generated speech rendered 2026-09-23)",
+    "sentence_sha256": "e6190e9c7dbead8f9d4d5a6f2c44e1c5ab0d7c385cacf96ac460def7c62bab41",
+    "cut_report": {
+     "sense": "fasten.close-securely",
+     "word": "fasten",
+     "sentence": "I fasten my seat belt before we leave.",
+     "char_span": [
+      2,
+      8
+     ],
+     "word_index": 1,
+     "words_in_sentence": 8,
+     "sentence_final": false,
+     "raw_alignment_span_s": [
+      0.209,
+      0.534
+     ],
+     "neighbours_s": {
+      "previous_char_end": 0.093,
+      "next_char_start": 0.592
+     },
+     "energy_dbfs_at_raw_edges": [
+      -35.0,
+      -21.5
+     ],
+     "quietest_near_start": {
+      "t": 0.229,
+      "dbfs": -41.9
+     },
+     "quietest_near_end": {
+      "t": 0.514,
+      "dbfs": -26.1
+     },
+     "refined": true,
+     "edge_rule": [
+      "dip",
+      "raw+soft-valley"
+     ],
+     "cut_s": [
+      0.229,
+      0.5191
+     ],
+     "edge_shift_ms_vs_raw": [
+      20.0,
+      -14.9
+     ],
+     "energy_dbfs_at_cut": [
+      -41.9,
+      -24.8
+     ],
+     "word_audio_s": 0.2901,
+     "lead_tail_silence_s": [
+      0.05,
+      0.046
+     ],
+     "gain_db": 0.9,
+     "peak_dbfs_after": -4.07,
+     "level_to": "word-book/audio/words/fasten.m4a",
+     "out": "site/test-apps/word-book-live-fix/audio/fasten.close-securely.v1018-cut.m4a",
+     "master": "word-book/audio-source/sentences/fasten.close-securely.mp3",
+     "fade_ms": 6.0,
+     "pad_ms": 10.0,
+     "soft": true,
+     "fades_ms": [
+      6.0,
+      40.0
+     ],
+     "soft_move_ms": [
+      -0.0,
+      -15.0
+     ],
+     "flags": [
+      {
+       "flag": "edge-in-speech",
+       "why": "the end cut sits at -24.8 dBFS, above -35: inside speech, so clipped or smeared"
+      }
+     ]
+    }
+   },
+   "Plain": {
+    "file": "audio/fasten.close-securely.v1018-plain.m4a",
+    "label": "Plain",
+    "sha256": "fcf8413d41116e14bb10c0aee353e60a00b97ce6cfd9396e29594e1fd54a4741",
+    "master": "word-book/audio-source/word-candidates/fasten.close-securely.v1018-plain.mp3",
+    "master_sha256": "566e10448c12c0cfb4871f95c0fdc437b9485e2be377d398a08a46a485a2c0cf",
+    "alignment": "word-book/audio-alignment/word-candidates/fasten.close-securely.v1018-plain.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "text": "fasten.",
+    "request": {
+     "text": "fasten.",
+     "model_id": "eleven_v4"
+    },
+    "rendered_at": "2026-10-18T10:38:26Z",
+    "shared_take_of": null
+   }
+  },
+  "fin.fish-body-part": {
+   "Now": {
+    "source": "word-book/audio/words/fin.m4a",
+    "sha256": "4ee38b3731cacb529d648bf08c58598bdf166c62e64e736f24178873b116ad0e"
+   },
+   "Cut": {
+    "file": "audio/fin.fish-body-part.v1018-cut.m4a",
+    "label": "Cut",
+    "sha256": "7017378e3eff5aa6f6e933bf660b2e9b74dee6e00c267c61b32d9e2daf4c5ec2",
+    "source": "word-book/audio/sentences/fin.fish-body-part.m4a",
+    "master": "word-book/audio-source/sentences/fin.fish-body-part.mp3",
+    "master_sha256": "aaccef39a38c1e4c01bcda83d368bdc13231516b864c2312eb7ec26b2ce56eb1",
+    "alignment": "word-book/audio-alignment/sentences/fin.fish-body-part.json",
+    "tool": "word-book/tools/extract-sentence-word.py --soft (free cut from the card's own sentence master, AI-generated speech rendered 2026-09-23)",
+    "sentence_sha256": "0f3e6209be2e055364f34cabc64d8bc694c50024f3c3d757a9817801356dbcb9",
+    "cut_report": {
+     "sense": "fin.fish-body-part",
+     "word": "fin",
+     "sentence": "The mermaid watches a fish move its little fin.",
+     "char_span": [
+      43,
+      46
+     ],
+     "word_index": 8,
+     "words_in_sentence": 9,
+     "sentence_final": true,
+     "raw_alignment_span_s": [
+      2.229,
+      2.566
+     ],
+     "neighbours_s": {
+      "previous_char_end": 2.194,
+      "next_char_start": 2.566
+     },
+     "energy_dbfs_at_raw_edges": [
+      -36.4,
+      -38.9
+     ],
+     "quietest_near_start": {
+      "t": 2.1715,
+      "dbfs": -37.8
+     },
+     "quietest_near_end": {
+      "t": 2.571,
+      "dbfs": -46.6
+     },
+     "refined": true,
+     "edge_rule": [
+      "raw",
+      "decay+soft-reach"
+     ],
+     "cut_s": [
+      2.229,
+      2.6773
+     ],
+     "edge_shift_ms_vs_raw": [
+      -0.0,
+      111.3
+     ],
+     "energy_dbfs_at_cut": [
+      -36.4,
+      -80.0
+     ],
+     "word_audio_s": 0.4483,
+     "lead_tail_silence_s": [
+      0.015,
+      0.258
+     ],
+     "gain_db": -4.37,
+     "peak_dbfs_after": -9.85,
+     "level_to": "word-book/audio/words/fin.m4a",
+     "out": "site/test-apps/word-book-live-fix/audio/fin.fish-body-part.v1018-cut.m4a",
+     "master": "word-book/audio-source/sentences/fin.fish-body-part.mp3",
+     "fade_ms": 6.0,
+     "pad_ms": 10.0,
+     "soft": true,
+     "fades_ms": [
+      15.0,
+      36.0
+     ],
+     "soft_move_ms": [
+      0.0,
+      30.0
+     ],
+     "flags": [
+      {
+       "flag": "sentence-final",
+       "why": "the last word of the sentence: terminal fall, and B ends in its decay"
+      }
+     ]
+    }
+   },
+   "Plain": {
+    "file": "audio/fin.fish-body-part.v1018-plain.m4a",
+    "label": "Plain",
+    "sha256": "1b37e65fb72bfb986e8ce4707c58d2d24a95290f4a012d67c40f1170effaca94",
+    "master": "word-book/audio-source/word-candidates/fin.fish-body-part.v1018-plain.mp3",
+    "master_sha256": "ee0468e61a65a937f13ad700645836460fa4c3b392abef5a3c68ffba62a0b99f",
+    "alignment": "word-book/audio-alignment/word-candidates/fin.fish-body-part.v1018-plain.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "text": "fin.",
+    "request": {
+     "text": "fin.",
+     "model_id": "eleven_v4"
+    },
+    "rendered_at": "2026-10-18T10:38:31Z",
+    "shared_take_of": null
+   }
+  },
+  "palm.hand-part": {
+   "Now": {
+    "source": "word-book/audio/words/palm.m4a",
+    "sha256": "64d36a65008d0f8feae0ca084ba4adf7b5ed91da0138c161516d1f8bc1eade4f"
+   },
+   "Cut": {
+    "file": "audio/palm.hand-part.v1018-cut.m4a",
+    "label": "Cut",
+    "sha256": "4377f0f7b6af675f126fd9f2f3a0d6f9ffbe3504dd7abfbdb2785f93ed0979e3",
+    "source": "word-book/audio/sentences/palm.hand-part.m4a",
+    "master": "word-book/audio-source/sentences/palm.hand-part.mp3",
+    "master_sha256": "c95463d5ba8fad65ba498738f908ab735d01bb47e3cb85caa32251984792dbfe",
+    "alignment": "word-book/audio-alignment/sentences/palm.hand-part.json",
+    "tool": "word-book/tools/extract-sentence-word.py --soft (free cut from the card's own sentence master, AI-generated speech rendered 2026-09-23)",
+    "sentence_sha256": "f8fdf688a3b961c732364d057be16c7159c9564cbccd9795a175ee564efd4e62",
+    "cut_report": {
+     "sense": "palm.hand-part",
+     "word": "palm",
+     "sentence": "A tiny shell rests in my palm.",
+     "char_span": [
+      25,
+      29
+     ],
+     "word_index": 6,
+     "words_in_sentence": 7,
+     "sentence_final": true,
+     "raw_alignment_span_s": [
+      1.614,
+      1.997
+     ],
+     "neighbours_s": {
+      "previous_char_end": 1.533,
+      "next_char_start": 1.997
+     },
+     "energy_dbfs_at_raw_edges": [
+      -49.6,
+      -29.5
+     ],
+     "quietest_near_start": {
+      "t": 1.6015,
+      "dbfs": -82.1
+     },
+     "quietest_near_end": {
+      "t": 2.027,
+      "dbfs": -49.2
+     },
+     "refined": true,
+     "edge_rule": [
+      "dip+soft-reach",
+      "decay+soft-reach"
+     ],
+     "cut_s": [
+      1.5622,
+      2.334
+     ],
+     "edge_shift_ms_vs_raw": [
+      -51.8,
+      337.0
+     ],
+     "energy_dbfs_at_cut": [
+      -57.7,
+      -88.6
+     ],
+     "word_audio_s": 0.7718,
+     "lead_tail_silence_s": [
+      0.08,
+      0.282
+     ],
+     "gain_db": 2.59,
+     "peak_dbfs_after": -9.2,
+     "level_to": "word-book/audio/words/palm.m4a",
+     "out": "site/test-apps/word-book-live-fix/audio/palm.hand-part.v1018-cut.m4a",
+     "master": "word-book/audio-source/sentences/palm.hand-part.mp3",
+     "fade_ms": 6.0,
+     "pad_ms": 10.0,
+     "soft": true,
+     "fades_ms": [
+      36.0,
+      36.0
+     ],
+     "soft_move_ms": [
+      -30.0,
+      30.0
+     ],
+     "flags": [
+      {
+       "flag": "sentence-final",
+       "why": "the last word of the sentence: terminal fall, and B ends in its decay"
+      }
+     ]
+    }
+   },
+   "Plain": {
+    "file": "audio/palm.hand-part.v1018-plain.m4a",
+    "label": "Plain",
+    "sha256": "b9e0145c90d744c3fe2d73dd5239d7e4bb952c0a03e9ea76300b044213579c73",
+    "master": "word-book/audio-source/word-candidates/palm.hand-part.v1018-plain.mp3",
+    "master_sha256": "83355b261a664ec9c20916dd5e7dbda0d4ea8d56ba4b8cd23787a042ec503383",
+    "alignment": "word-book/audio-alignment/word-candidates/palm.hand-part.v1018-plain.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "text": "palm.",
+    "request": {
+     "text": "palm.",
+     "model_id": "eleven_v4"
+    },
+    "rendered_at": "2026-10-18T10:38:38Z",
+    "shared_take_of": null
+   }
+  },
+  "palm.tree": {
+   "Now": {
+    "source": "word-book/audio/words/palm.m4a",
+    "sha256": "64d36a65008d0f8feae0ca084ba4adf7b5ed91da0138c161516d1f8bc1eade4f"
+   },
+   "Cut": {
+    "file": "audio/palm.tree.v1018-cut.m4a",
+    "label": "Cut",
+    "sha256": "2dfe9b1f07bef815432a83b8efa72eb66893c9b15b03907d482c4ad38d4f9605",
+    "source": "word-book/audio/sentences/palm.tree.m4a",
+    "master": "word-book/audio-source/sentences/palm.tree.mp3",
+    "master_sha256": "91d39df1a937970c36a04bc45b79190d4277f2f03bcaced19120600dde6f7b5c",
+    "alignment": "word-book/audio-alignment/sentences/palm.tree.json",
+    "tool": "word-book/tools/extract-sentence-word.py --soft (free cut from the card's own sentence master, AI-generated speech rendered 2026-09-23)",
+    "sentence_sha256": "8eb824d6800d2b5f817e5450191e613a49faefa1e0bd3d97ff066d2d737a2765",
+    "cut_report": {
+     "sense": "palm.tree",
+     "word": "palm",
+     "sentence": "A tall palm stands beside the beach.",
+     "char_span": [
+      7,
+      11
+     ],
+     "word_index": 2,
+     "words_in_sentence": 7,
+     "sentence_final": false,
+     "raw_alignment_span_s": [
+      0.453,
+      0.755
+     ],
+     "neighbours_s": {
+      "previous_char_end": 0.383,
+      "next_char_start": 0.824
+     },
+     "energy_dbfs_at_raw_edges": [
+      -80.4,
+      -26.0
+     ],
+     "quietest_near_start": {
+      "t": 0.453,
+      "dbfs": -80.4
+     },
+     "quietest_near_end": {
+      "t": 0.7825,
+      "dbfs": -27.8
+     },
+     "refined": true,
+     "edge_rule": [
+      "dip+soft-reach",
+      "raw"
+     ],
+     "cut_s": [
+      0.413,
+      0.754
+     ],
+     "edge_shift_ms_vs_raw": [
+      -40.0,
+      -1.0
+     ],
+     "energy_dbfs_at_cut": [
+      -51.3,
+      -24.8
+     ],
+     "word_audio_s": 0.3409,
+     "lead_tail_silence_s": [
+      0.08,
+      0.282
+     ],
+     "gain_db": 0.63,
+     "peak_dbfs_after": -9.2,
+     "level_to": "word-book/audio/words/palm.m4a",
+     "out": "site/test-apps/word-book-live-fix/audio/palm.tree.v1018-cut.m4a",
+     "master": "word-book/audio-source/sentences/palm.tree.mp3",
+     "fade_ms": 6.0,
+     "pad_ms": 10.0,
+     "soft": true,
+     "fades_ms": [
+      36.0,
+      40.0
+     ],
+     "soft_move_ms": [
+      -30.0,
+      0.0
+     ],
+     "flags": [
+      {
+       "flag": "edge-in-speech",
+       "why": "the end cut sits at -24.8 dBFS, above -35: inside speech, so clipped or smeared"
+      }
+     ]
+    }
+   },
+   "Plain": {
+    "file": "audio/palm.tree.v1018-plain.m4a",
+    "label": "Plain",
+    "sha256": "b9e0145c90d744c3fe2d73dd5239d7e4bb952c0a03e9ea76300b044213579c73",
+    "master": "word-book/audio-source/word-candidates/palm.hand-part.v1018-plain.mp3",
+    "master_sha256": "83355b261a664ec9c20916dd5e7dbda0d4ea8d56ba4b8cd23787a042ec503383",
+    "alignment": "word-book/audio-alignment/word-candidates/palm.hand-part.v1018-plain.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "text": "palm.",
+    "request": {
+     "text": "palm.",
+     "model_id": "eleven_v4"
+    },
+    "rendered_at": "2026-10-18T10:38:38Z",
+    "shared_take_of": "palm.hand-part.v1018-plain"
+   }
+  },
+  "parcel.wrapped-package": {
+   "Now": {
+    "source": "word-book/audio/words/parcel.m4a",
+    "sha256": "5c5b3381f123b6b53f708382557f0b67f6da1599fe4be30599a253049f2e1756"
+   },
+   "Cut": {
+    "file": "audio/parcel.wrapped-package.v1018-cut.m4a",
+    "label": "Cut",
+    "sha256": "c77583668eb36106a338752a042a1baf8f88e2fe75ebce34bacba4dbf21d26a9",
+    "source": "word-book/audio/sentences/parcel.wrapped-package.m4a",
+    "master": "word-book/audio-source/sentences/parcel.wrapped-package.mp3",
+    "master_sha256": "7fa929ddc6e00dbe5e77d18f1ea75d3fb800c56b2d3dcb29d5fb5835ceeb7604",
+    "alignment": "word-book/audio-alignment/sentences/parcel.wrapped-package.json",
+    "tool": "word-book/tools/extract-sentence-word.py --soft (free cut from the card's own sentence master, AI-generated speech rendered 2026-09-23)",
+    "sentence_sha256": "0ca6278fa6fa2ab488d80e8ab40b379944c98890f4d376300762a8edc48b8643",
+    "cut_report": {
+     "sense": "parcel.wrapped-package",
+     "word": "parcel",
+     "sentence": "The parcel contains a new puzzle.",
+     "char_span": [
+      4,
+      10
+     ],
+     "word_index": 1,
+     "words_in_sentence": 6,
+     "sentence_final": false,
+     "raw_alignment_span_s": [
+      0.209,
+      0.557
+     ],
+     "neighbours_s": {
+      "previous_char_end": 0.174,
+      "next_char_start": 0.615
+     },
+     "energy_dbfs_at_raw_edges": [
+      -61.6,
+      -22.0
+     ],
+     "quietest_near_start": {
+      "t": 0.209,
+      "dbfs": -61.6
+     },
+     "quietest_near_end": {
+      "t": 0.602,
+      "dbfs": -65.7
+     },
+     "refined": true,
+     "edge_rule": [
+      "dip+soft-reach",
+      "dip+soft-reach"
+     ],
+     "cut_s": [
+      0.1922,
+      0.6068
+     ],
+     "edge_shift_ms_vs_raw": [
+      -16.8,
+      49.8
+     ],
+     "energy_dbfs_at_cut": [
+      -48.1,
+      -52.4
+     ],
+     "word_audio_s": 0.4146,
+     "lead_tail_silence_s": [
+      0.05,
+      0.313
+     ],
+     "gain_db": -0.08,
+     "peak_dbfs_after": -8.61,
+     "level_to": "word-book/audio/words/parcel.m4a",
+     "out": "site/test-apps/word-book-live-fix/audio/parcel.wrapped-package.v1018-cut.m4a",
+     "master": "word-book/audio-source/sentences/parcel.wrapped-package.mp3",
+     "fade_ms": 6.0,
+     "pad_ms": 10.0,
+     "soft": true,
+     "fades_ms": [
+      21.0,
+      8.5
+     ],
+     "soft_move_ms": [
+      -15.0,
+      2.5
+     ],
+     "flags": []
+    }
+   },
+   "Plain": {
+    "file": "audio/parcel.wrapped-package.v1018-plain.m4a",
+    "label": "Plain",
+    "sha256": "7908c618e0803fafb57117137f038373d09e8b99364bb11ab54fb8bfa8b2bcd7",
+    "master": "word-book/audio-source/word-candidates/parcel.wrapped-package.v1018-plain.mp3",
+    "master_sha256": "1c54f17b0fb8476d6dcf5ce0374cca16e6b1f729cd22549c32462f056170f860",
+    "alignment": "word-book/audio-alignment/word-candidates/parcel.wrapped-package.v1018-plain.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "text": "parcel.",
+    "request": {
+     "text": "parcel.",
+     "model_id": "eleven_v4"
+    },
+    "rendered_at": "2026-10-18T10:38:43Z",
+    "shared_take_of": null
+   }
+  },
+  "poor.having-little-money": {
+   "Now": {
+    "source": "word-book/audio/words/poor.m4a",
+    "sha256": "3018d0a08b2a156170c634315b07407f20e00818d7afb9428f17208c7ad9e0d9"
+   },
+   "Cut": {
+    "file": "audio/poor.having-little-money.v1018-cut.m4a",
+    "label": "Cut",
+    "sha256": "a2f2e110efe61854e3bcdab8110c3cb7d23aedcdb2f1a387691c01f5f98e3c48",
+    "source": "word-book/audio/sentences/poor.having-little-money.m4a",
+    "master": "word-book/audio-source/sentences/poor.having-little-money.mp3",
+    "master_sha256": "6c50384561db7138cb28a45dcd5c0735b979b54cd305df8f2a43f71e64767678",
+    "alignment": "word-book/audio-alignment/sentences/poor.having-little-money.json",
+    "tool": "word-book/tools/extract-sentence-word.py --soft (free cut from the card's own sentence master, AI-generated speech rendered 2026-09-23)",
+    "sentence_sha256": "a714b7454b1092ac0fe7a9bae2f3a8b01b1e956fc2c9c3e1c142f0b1c09141d9",
+    "cut_report": {
+     "sense": "poor.having-little-money",
+     "word": "poor",
+     "sentence": "The poor woodcutter has little money but kind neighbours.",
+     "char_span": [
+      4,
+      8
+     ],
+     "word_index": 1,
+     "words_in_sentence": 9,
+     "sentence_final": false,
+     "raw_alignment_span_s": [
+      0.209,
+      0.383
+     ],
+     "neighbours_s": {
+      "previous_char_end": 0.163,
+      "next_char_start": 0.43
+     },
+     "energy_dbfs_at_raw_edges": [
+      -61.9,
+      -20.6
+     ],
+     "quietest_near_start": {
+      "t": 0.214,
+      "dbfs": -68.8
+     },
+     "quietest_near_end": {
+      "t": 0.428,
+      "dbfs": -32.1
+     },
+     "refined": true,
+     "edge_rule": [
+      "dip+soft-reach",
+      "gap-min"
+     ],
+     "cut_s": [
+      0.1919,
+      0.4269
+     ],
+     "edge_shift_ms_vs_raw": [
+      -17.1,
+      43.9
+     ],
+     "energy_dbfs_at_cut": [
+      -45.9,
+      -31.9
+     ],
+     "word_audio_s": 0.235,
+     "lead_tail_silence_s": [
+      0.075,
+      0.267
+     ],
+     "gain_db": -0.84,
+     "peak_dbfs_after": -12.01,
+     "level_to": "word-book/audio/words/poor.m4a",
+     "out": "site/test-apps/word-book-live-fix/audio/poor.having-little-money.v1018-cut.m4a",
+     "master": "word-book/audio-source/sentences/poor.having-little-money.mp3",
+     "fade_ms": 6.0,
+     "pad_ms": 10.0,
+     "soft": true,
+     "fades_ms": [
+      23.5,
+      40.0
+     ],
+     "soft_move_ms": [
+      -17.5,
+      0.0
+     ],
+     "flags": [
+      {
+       "flag": "edge-in-speech",
+       "why": "the end cut sits at -31.9 dBFS, above -35: inside speech, so clipped or smeared"
+      }
+     ]
+    }
+   },
+   "Plain": {
+    "file": "audio/poor.having-little-money.v1018-plain.m4a",
+    "label": "Plain",
+    "sha256": "afe0f6d68c94e09d055979e3531c04ea46a8263295955c88522a69bf2c161bc1",
+    "master": "word-book/audio-source/word-candidates/poor.having-little-money.v1018-plain.mp3",
+    "master_sha256": "1d5b1f1fca5633a9668c624f4d718674be53d0de1d3634c214cbbc3a160eecc9",
+    "alignment": "word-book/audio-alignment/word-candidates/poor.having-little-money.v1018-plain.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "text": "poor.",
+    "request": {
+     "text": "poor.",
+     "model_id": "eleven_v4"
+    },
+    "rendered_at": "2026-10-18T10:38:49Z",
+    "shared_take_of": null
+   }
+  },
+  "raisin.dried-grape": {
+   "Now": {
+    "source": "word-book/audio/words/raisin.m4a",
+    "sha256": "0c50baeaaea6a5b24de47e911014a0b3c9acbd15a4e9ad7b4e74bf97b9e25754"
+   },
+   "Cut": {
+    "file": "audio/raisin.dried-grape.v1018-cut.m4a",
+    "label": "Cut",
+    "sha256": "aa75c2eee31d666a35e9286f4bec588cb3f792ed94a6bae836ddff2cf663114f",
+    "source": "word-book/audio/sentences/raisin.dried-grape.m4a",
+    "master": "word-book/audio-source/sentences/raisin.dried-grape.mp3",
+    "master_sha256": "781a2709676cf1c576ba6508cc2e1b96488f5a147c71899193f441741891fa11",
+    "alignment": "word-book/audio-alignment/sentences/raisin.dried-grape.json",
+    "tool": "word-book/tools/extract-sentence-word.py --soft (free cut from the card's own sentence master, AI-generated speech rendered 2026-09-23)",
+    "sentence_sha256": "d0a5508772b338843089c2ef53fa1d4e2931cbeae45f2b7df956b9734db6dd3a",
+    "cut_report": {
+     "sense": "raisin.dried-grape",
+     "word": "raisin",
+     "sentence": "A raisin sticks to my spoon.",
+     "char_span": [
+      2,
+      8
+     ],
+     "word_index": 1,
+     "words_in_sentence": 6,
+     "sentence_final": false,
+     "raw_alignment_span_s": [
+      0.186,
+      0.511
+     ],
+     "neighbours_s": {
+      "previous_char_end": 0.104,
+      "next_char_start": 0.569
+     },
+     "energy_dbfs_at_raw_edges": [
+      -24.2,
+      -20.5
+     ],
+     "quietest_near_start": {
+      "t": 0.1785,
+      "dbfs": -24.8
+     },
+     "quietest_near_end": {
+      "t": 0.5985,
+      "dbfs": -26.8
+     },
+     "refined": true,
+     "edge_rule": [
+      "raw",
+      "gap-min"
+     ],
+     "cut_s": [
+      0.185,
+      0.5485
+     ],
+     "edge_shift_ms_vs_raw": [
+      -1.0,
+      37.5
+     ],
+     "energy_dbfs_at_cut": [
+      -24.3,
+      -26.5
+     ],
+     "word_audio_s": 0.3634,
+     "lead_tail_silence_s": [
+      0.17,
+      0.385
+     ],
+     "gain_db": 1.85,
+     "peak_dbfs_after": -3.92,
+     "level_to": "word-book/audio/words/raisin.m4a",
+     "out": "site/test-apps/word-book-live-fix/audio/raisin.dried-grape.v1018-cut.m4a",
+     "master": "word-book/audio-source/sentences/raisin.dried-grape.mp3",
+     "fade_ms": 6.0,
+     "pad_ms": 10.0,
+     "soft": true,
+     "fades_ms": [
+      15.0,
+      40.0
+     ],
+     "soft_move_ms": [
+      0.0,
+      0.0
+     ],
+     "flags": [
+      {
+       "flag": "edge-in-speech",
+       "why": "the start cut sits at -24.3 dBFS, above -35: inside speech, so clipped or smeared"
+      },
+      {
+       "flag": "edge-in-speech",
+       "why": "the end cut sits at -26.5 dBFS, above -35: inside speech, so clipped or smeared"
+      }
+     ]
+    }
+   },
+   "Plain": {
+    "file": "audio/raisin.dried-grape.v1018-plain.m4a",
+    "label": "Plain",
+    "sha256": "b0ffee0ecb41c22665d1fb6dacfe721da331fd04ddeca83f0cf65dc5d71d25c3",
+    "master": "word-book/audio-source/word-candidates/raisin.dried-grape.v1018-plain.mp3",
+    "master_sha256": "125b6845c23c3b7d8cd3b8daf746a0f42c15a65f6de999b7c03f91dae52e07a1",
+    "alignment": "word-book/audio-alignment/word-candidates/raisin.dried-grape.v1018-plain.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "text": "raisin.",
+    "request": {
+     "text": "raisin.",
+     "model_id": "eleven_v4"
+    },
+    "rendered_at": "2026-10-18T10:38:55Z",
+    "shared_take_of": null
+   }
+  },
+  "tunnel.underground-passage": {
+   "Now": {
+    "source": "word-book/audio/words/tunnel.m4a",
+    "sha256": "cfc569034f830ea336713804886a6b28521e4c38a0b95476c4934abbcc459e28"
+   },
+   "Cut": {
+    "file": "audio/tunnel.underground-passage.v1018-cut.m4a",
+    "label": "Cut",
+    "sha256": "d67b0c6c6e2c503071743b0f2e72a377a4031cd0bd077b3e23676c30d1d27483",
+    "source": "word-book/audio/sentences/tunnel.underground-passage.m4a",
+    "master": "word-book/audio-source/sentences/tunnel.underground-passage.mp3",
+    "master_sha256": "ba6625f4983d1bdcd2540f6dcc975afb00dc64166170020b4b2c9ed061f699b2",
+    "alignment": "word-book/audio-alignment/sentences/tunnel.underground-passage.json",
+    "tool": "word-book/tools/extract-sentence-word.py --soft (free cut from the card's own sentence master, AI-generated speech rendered 2026-09-23)",
+    "sentence_sha256": "d05e91bd4e55460db663ccd2ad842356e93639e2ba1f1d60da7a8fd8565b2732",
+    "cut_report": {
+     "sense": "tunnel.underground-passage",
+     "word": "tunnel",
+     "sentence": "The train disappears into the tunnel.",
+     "char_span": [
+      30,
+      36
+     ],
+     "word_index": 5,
+     "words_in_sentence": 6,
+     "sentence_final": true,
+     "raw_alignment_span_s": [
+      1.347,
+      1.741
+     ],
+     "neighbours_s": {
+      "previous_char_end": 1.3,
+      "next_char_start": 1.741
+     },
+     "energy_dbfs_at_raw_edges": [
+      -37.8,
+      -36.8
+     ],
+     "quietest_near_start": {
+      "t": 1.3245,
+      "dbfs": -67.2
+     },
+     "quietest_near_end": {
+      "t": 1.771,
+      "dbfs": -69.4
+     },
+     "refined": true,
+     "edge_rule": [
+      "dip+soft-reach",
+      "decay+soft-reach"
+     ],
+     "cut_s": [
+      1.2977,
+      1.8034
+     ],
+     "edge_shift_ms_vs_raw": [
+      -49.3,
+      62.4
+     ],
+     "energy_dbfs_at_cut": [
+      -45.9,
+      -76.4
+     ],
+     "word_audio_s": 0.5056,
+     "lead_tail_silence_s": [
+      0.015,
+      0.115
+     ],
+     "gain_db": 2.17,
+     "peak_dbfs_after": -3.71,
+     "level_to": "word-book/audio/words/tunnel.m4a",
+     "out": "site/test-apps/word-book-live-fix/audio/tunnel.underground-passage.v1018-cut.m4a",
+     "master": "word-book/audio-source/sentences/tunnel.underground-passage.mp3",
+     "fade_ms": 6.0,
+     "pad_ms": 10.0,
+     "soft": true,
+     "fades_ms": [
+      23.5,
+      36.0
+     ],
+     "soft_move_ms": [
+      -17.5,
+      30.0
+     ],
+     "flags": [
+      {
+       "flag": "sentence-final",
+       "why": "the last word of the sentence: terminal fall, and B ends in its decay"
+      }
+     ]
+    }
+   },
+   "Plain": {
+    "file": "audio/tunnel.underground-passage.v1018-plain.m4a",
+    "label": "Plain",
+    "sha256": "82cbb7c11759beb2ab21e193f43ec5a1bb329db80af1e995b46cecc443f272ce",
+    "master": "word-book/audio-source/word-candidates/tunnel.underground-passage.v1018-plain.mp3",
+    "master_sha256": "39b15a0a67bda1fec76e63781c8fc934e6f06aa958b48411f93ec45db829f111",
+    "alignment": "word-book/audio-alignment/word-candidates/tunnel.underground-passage.v1018-plain.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "text": "tunnel.",
+    "request": {
+     "text": "tunnel.",
+     "model_id": "eleven_v4"
+    },
+    "rendered_at": "2026-10-18T10:39:00Z",
+    "shared_take_of": null
+   }
+  }
+ }
+}

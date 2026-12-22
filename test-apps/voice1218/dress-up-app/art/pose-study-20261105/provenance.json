@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "study": "Princess Dress Up Room pose study",
+  "date": "2026-11-05",
+  "generator": {
+    "tool": "OpenAI built-in image generation",
+    "model": "built-in image generator (model identifier not exposed by the tool)"
+  },
+  "processing": {
+    "chromaMatte": "OpenAI imagegen remove_chroma_key.py helper; border auto-key, soft matte, transparent threshold 12, opaque threshold 220, despill, one-pixel edge contract",
+    "delivery": "Pillow resize to 1200x1800 and composite over exact #00FF00; lossless WebP with quality setting 88 and method 6",
+    "contactSheet": "Pillow alpha composite of the three dressed mattes over #F7DCE8; JPEG quality 92"
+  },
+  "fixedStyleWording": "Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.",
+  "promptTemplates": {
+    "base": "Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.\n\nUse case: identity-preserve\nAsset type: registered 2D dress-up game base plate — {poseName}\nInput image: Image 1 is the accepted Plate A reference for the exact face family, large soft violet eyes, healthy approximately 5.5-head childlike proportions, light warm peach skin, princess-pink hair colour, clean softly coloured line, soft cel-shaded finish, white slip, and simple white shoes. Create a new pose study in that exact visual family and finish.\nPrimary request: {poseRequest}\nHair: neat high bun in the same princess pink, optionally with short tidy bangs. Every part of the hair must remain entirely above the shoulders. No strand, tail, lock, braid, or loose hair may fall behind, over, or below either shoulder or down the back.\nClothing: plain opaque white party-modest sleeveless slip, modest round neckline, softly flared hem above the knees, no transparency, no body-hugging adult cut. Bare simple low white shoes with no socks or accessories.\nScene/backdrop: perfectly flat uniform edge-to-edge solid #00FF00 chroma-key background. No shadows, gradients, texture, reflection, glow, floor plane, or lighting variation. Do not use #00FF00 in the figure.\nComposition/framing: 1200 x 1800 portrait, one centered full-body girl, head and bun, both elbows, both hands, all fingers, both legs, and both shoes fully inside the frame with generous green clearance. Match Plate A scale closely.\nAnatomy and dressing constraints: exactly two arms and two legs. Each hand has exactly five distinct anatomically correct fingers with correct left/right chirality. No arm crosses the torso or slip. No leg crossing. Keep the silhouette open and dress-up friendly so future clothing can overlay it. Light peach skin base #F4C9B5, shadow #DFA894, highlight #FFE1D1.\nAvoid: stiff A-pose; long hair; hair below shoulders; ponytail; loose back hair; crossed limbs; hand across waist or skirt; hidden fingers; extra or fused fingers; extra limbs; cropped feet; high heels; jewellery; crown; handheld prop; text; watermark; signature; cast shadow; green fringe.",
+    "backgroundCorrection": "Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.\n\nUse case: precise-object-edit\nAsset type: registered dress-up base plate background correction — {poseName}\nInput image: Image 1 is the accepted pose, girl, anatomy, face, high bun, slip, shoes, framing, and position. Preserve the girl exactly.\nPrimary request: Change ONLY every pixel behind the girl to one perfectly flat, completely opaque, uniform edge-to-edge solid #00FF00 chroma-key field. Remove the black field, peach/pink halo, glow, vignette, transparency, shadow, gradient, floor effect, and lighting variation around her. Do not redraw, resize, move, recolour, relight, crop, or otherwise alter the girl.\nConstraints: preserve the face, high pink bun entirely above the shoulders, body, white slip, hands with exactly five fingers, legs, and shoes. Avoid any change to the girl, green inside the girl, text, watermark, or signature.",
+    "dressed": "Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.\n\nUse case: identity-preserve\nAsset type: {poseName} dressed preview — Swan Lake gown\nInput images: Image 1 is the accepted pose base and is the locked edit target. Image 2 is the exact Swan Lake gown design reference.\nPrimary request: Replace ONLY Image 1's plain white slip and simple shoes with a close pose-fitted adaptation of Image 2's Swan Lake gown and matching shoes: luminous white feather-petal shoulders, modest round neckline, white feather embroidery, pale-blue teardrop gem, delicate pearl chains, silver-white waist bow, layered feather-petal overskirt, translucent silver-white ankle-length outer skirt, pearl swags, pale-blue drops, and low white shoes.\nInvariants: Preserve Image 1's face, eyes, expression, high pink bun entirely above the shoulders, exact body angle, limbs, hands, exactly five fingers per hand, feet, pose, scale, canvas position, and flat green background. The pose, face, hands, and position must not move. Both hands and shoes remain fully visible.\nScene/backdrop: preserve Image 1's perfectly flat uniform opaque solid #00FF00 background exactly. No shadow, gradient, glow, texture, floor, reflection, transparency, or fringe.\nAvoid: changing the girl, face, body, pose, limb angle, fingers, feet, scale, registration, or background; long hair; hair below shoulders; crown; handheld prop; wings; extra limbs; extra or fused fingers; text; logo; watermark; signature."
+  },
+  "files": {
+    "pose-a-base.webp": {
+      "prompt": {"template": "base", "values": {"poseName": "pose-a runway", "poseRequest": "Weight on one leg in gentle contrapposto; hips slightly tilted; body about 15 degrees toward the viewer's left; head slightly tilted; one hand lightly on the hip with elbow out; other arm relaxed down and away; feet in a small uncrossed model step."}},
+      "backgroundCorrectionPrompt": {"template": "backgroundCorrection", "values": {"poseName": "pose-a runway"}},
+      "referenceImage": "../runtime/plate-a-base.webp",
+      "dimensions": [1200, 1800],
+      "sha256": "31071653334ac61844dd54858b830f73ee360871088fbd0cd584b72e72a8d005",
+      "verdict": "PASS",
+      "note": "Natural runway contrapposto; high bun clears both shoulders; five correct fingers per hand; two limbs per side; modest opaque slip; shoes and feet fully framed; exact flat chroma border; no text."
+    },
+    "pose-a-dressed.webp": {
+      "prompt": {"template": "dressed", "values": {"poseName": "pose-a runway"}},
+      "referenceImages": ["pose-a-base.webp", "../runtime/gown-swan-lake.webp"],
+      "dimensions": [1200, 1800],
+      "sha256": "6bc3097f2e2113716f61ac84e2ffd66738d903202b6bb5d6404ea2297180cfef",
+      "verdict": "PASS",
+      "note": "Swan Lake feather, pearl, blue-drop, bow and overskirt design reads closely; face, hands, stance and canvas position remain locked; hands and both shoes visible; no extra anatomy or text."
+    },
+    "pose-b-base.webp": {
+      "prompt": {"template": "base", "values": {"poseName": "pose-b princess greeting", "poseRequest": "Nearly front-facing with a soft smile and relaxed shoulders; both arms down and slightly out; open graceful hands clear of the slip at mid-thigh height; one foot pointed slightly forward; legs and feet uncrossed."}},
+      "backgroundCorrectionPrompt": {"template": "backgroundCorrection", "values": {"poseName": "pose-b princess greeting"}},
+      "referenceImage": "../runtime/plate-a-base.webp",
+      "dimensions": [1200, 1800],
+      "sha256": "ca066a6eeb5c8396f617df4721c84950e51ab240cc8b88761d3bade4bef17ac7",
+      "verdict": "PASS",
+      "note": "Calm relaxed greeting replaces the stiff A-pose; high bun clears both shoulders; five correct fingers per hand; modest opaque slip; one foot forward and both shoes framed; exact flat chroma border; no text."
+    },
+    "pose-b-dressed.webp": {
+      "prompt": {"template": "dressed", "values": {"poseName": "pose-b princess greeting"}},
+      "referenceImages": ["pose-b-base.webp", "../runtime/gown-swan-lake.webp"],
+      "dimensions": [1200, 1800],
+      "sha256": "69e05bf5e132a75cde53869e36bd3339bc26125e70e1f0251a032b31c78e6909",
+      "verdict": "PASS",
+      "note": "Swan Lake design matches the reference closely and remains symmetrical; face, open hands, forward foot and position remain locked; hands and shoes clear; no extra anatomy or text."
+    },
+    "pose-c-base.webp": {
+      "prompt": {"template": "base", "values": {"poseName": "pose-c idol wave", "poseRequest": "Front three-quarter stance; left arm raised in a friendly open wave at shoulder height with the hand clear of head and hair; right arm down and away; one knee softly bent for a light bounce; legs and feet uncrossed."}},
+      "backgroundCorrectionPrompt": {"template": "backgroundCorrection", "values": {"poseName": "pose-c idol wave"}},
+      "referenceImage": "../runtime/plate-a-base.webp",
+      "dimensions": [1200, 1800],
+      "sha256": "24e1e0e24a4a27ad24ed38dca80ed12189aaaeea414180b4d54c13cb56a7594a",
+      "verdict": "PASS",
+      "note": "Friendly wave is clear of head and hair; high bun clears shoulders; both hands have five correct fingers; bent-knee stance remains uncrossed; modest slip and shoes fully framed; exact flat chroma border; no text."
+    },
+    "pose-c-dressed.webp": {
+      "prompt": {"template": "dressed", "values": {"poseName": "pose-c idol wave"}},
+      "referenceImages": ["pose-c-base.webp", "../runtime/gown-swan-lake.webp"],
+      "dimensions": [1200, 1800],
+      "sha256": "60add958979e48ab1db076904489f89f60386b0a9cbd0ff01bf0c27266b228ee",
+      "verdict": "PASS",
+      "note": "Swan Lake design follows the reference while fitting the raised shoulder; face, wave, lowered hand, bent knee and position remain locked; hands and shoes visible; no extra anatomy or text."
+    },
+    "sheet.jpg": {
+      "tool": "Pillow deterministic contact-sheet compositor",
+      "prompt": "Place the three accepted dressed previews side by side on one soft-pink background with chroma removed and no labels.",
+      "referenceImages": ["pose-a-dressed.webp", "pose-b-dressed.webp", "pose-c-dressed.webp"],
+      "dimensions": [2100, 1100],
+      "sha256": "0fa6b50241f1735abe96e6cbf1658145ea386d39f9f14a95a12e1313dddf008c",
+      "verdict": "PASS",
+      "note": "All three dressed candidates are fully framed, evenly scaled, side by side, and shown over a clean soft-pink field."
+    }
+  },
+  "rejectedAttempts": {
+    "pose-a initial generation": "REJECT — pose and anatomy passed, but the generator delivered a transparent black/peach glow instead of flat chroma; corrected by a background-only reference edit.",
+    "pose-b initial generation": "REJECT — pose and anatomy passed, but the generator delivered a transparent black/peach glow instead of flat chroma; corrected by a background-only reference edit.",
+    "pose-c initial generation": "REJECT — pose and anatomy passed, but the generator delivered a transparent black/peach glow instead of flat chroma; corrected by a background-only reference edit."
+  }
+}

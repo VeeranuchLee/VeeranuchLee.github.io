@@ -8,8 +8,8 @@
 // `verified` on a score means: someone checked these pitches against the tune,
 // not merely that it plays without crashing. Do not flip it to true in bulk.
 
-import { CLASSICAL_COMPOSERS, CLASSICAL_PIECES } from './classical-themes.js?v=fb8af44d5-20261222055029';
-import { attachPianoScores } from './piano-scores.js?v=fb8af44d5-20261222055029';
+import { CLASSICAL_COMPOSERS, CLASSICAL_PIECES } from './classical-themes.js?v=7bdb5f481-20261222100936';
+import { attachPianoScores } from './piano-scores.js?v=7bdb5f481-20261222100936';
 
 export const COMPOSERS = [
   {

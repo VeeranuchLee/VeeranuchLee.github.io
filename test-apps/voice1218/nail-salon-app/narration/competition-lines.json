@@ -1,0 +1,324 @@
+{
+  "app": "nail-salon-app",
+  "set": "competition",
+  "mode": "Nail Show: Luma the judge's spoken lines. The speech bubble shows the same text, so every line also works with sound off.",
+  "why": "Owner 2026-12-07: \"Also pls add nail salon competition. Maybe 1. Make judge character, 2. Judge set theme and 3. Design nails, 4. Compete with another artist (computer) 5. Get prize.\" Spec: nail-salon-app/COMPETITION-RESEARCH.md (Grok research).",
+  "format": {
+    "container": "m4a",
+    "codec": "aac",
+    "channels": 1,
+    "sampleRateHz": 24000,
+    "bitrateBps": 32000,
+    "trimmed": true
+  },
+  "provenance": {
+    "REQUIRED_BEFORE_SHIPPING": "AUDIO-DIRECTION.md: tool, model, date and the prompt or voice. Filled at render time.",
+    "tool": "ElevenLabs API /v1/text-to-speech, rendered offline by math-app/tools/render-narration.py",
+    "model": "eleven_multilingual_v2",
+    "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+    "voiceName": "Alice - Clear, Engaging, Educational (British)",
+    "voiceNote": "Reused, not new: the voice already speaking in this app (\"Tap again to clear.\", AUDIO-DIRECTION.md decision 13) and the decision-11 British narration voice. An ElevenLabs default (premade) voice, not cloned and not a third-party Voice Library voice. Same model as the existing clip so the two sit together.",
+    "termsCheckedForPublicRedistribution": true,
+    "models": [
+      "eleven_multilingual_v2"
+    ],
+    "renderedOn": "2026-12-07",
+    "newRenderDefaultModel": "eleven_v4"
+  },
+  "counts": {
+    "clips": 40,
+    "characters": 1447
+  },
+  "lines": [
+    {
+      "id": "hello",
+      "text": "Let’s make nails for the show!",
+      "role": "judge",
+      "note": "Hello screen",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "pick-theme",
+      "text": "Which picture shall we make?",
+      "role": "judge",
+      "note": "Theme picker",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "every-picture",
+      "text": "You lit up every picture!",
+      "role": "judge",
+      "note": "Result: child met all three goals",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "both-did-it",
+      "text": "You both did it!",
+      "role": "judge",
+      "note": "Result: child met as many goals as Pip",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-hand",
+      "text": "Paint all five nails to light up the star.",
+      "role": "judge",
+      "note": "So close: whole-hand star open",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-snow-sparkle",
+      "text": "Add glitter or shimmer to make it sparkle.",
+      "role": "judge",
+      "note": "So close: Snow has cloud/pearl but no sparkle",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "this-one-is-yours",
+      "text": "This one is yours!",
+      "role": "judge",
+      "note": "Prize: trophy",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "prize-shelf",
+      "text": "Here’s your prize shelf.",
+      "role": "judge",
+      "note": "Prize shelf",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "prize-pearl",
+      "text": "A pearl for your shelf!",
+      "role": "judge",
+      "note": "Prize: first pearl for a theme",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "thank-you",
+      "text": "Thank you for showing us your nails!",
+      "role": "judge",
+      "note": "Prize: pearl already earned",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "theme-ocean",
+      "text": "Ocean. Blue, and a fish.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-ocean-colour",
+      "text": "A blue nail would make it ocean.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-ocean-sticker",
+      "text": "A fish or a shell would make it ocean.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "theme-garden",
+      "text": "Garden. Green, and a flower.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-garden-colour",
+      "text": "A green or pink nail would make it a garden.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-garden-sticker",
+      "text": "A flower would make it a garden.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "theme-sweets",
+      "text": "Sweet shop. Pink, and a sweet treat.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-sweets-colour",
+      "text": "A pink or yellow nail would make it sweet.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-sweets-sticker",
+      "text": "A cupcake would make it sweet.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "theme-night",
+      "text": "Night sky. Blue or purple, and a moon.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-night-colour",
+      "text": "Blue or purple would make it night time.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-night-sticker",
+      "text": "A moon or a star would light up the night.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "theme-birthday",
+      "text": "Birthday. Pink or gold, and a bow.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-birthday-colour",
+      "text": "Pink or gold would make it a party.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-birthday-sticker",
+      "text": "A bow or a heart would make it a party.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "theme-sunshine",
+      "text": "Sunshine. Yellow, and a sun.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-sunshine-colour",
+      "text": "A yellow nail would make it sunny.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-sunshine-sticker",
+      "text": "A sun or a flower would make it sunny.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "theme-animals",
+      "text": "Animal friends. Pink or green, and an animal.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-animals-colour",
+      "text": "A pink, green or purple nail would be lovely.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-animals-sticker",
+      "text": "An animal friend would make it lovely.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "theme-rainbow",
+      "text": "Rainbow. Three colours, and a rainbow.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-rainbow-colour",
+      "text": "Three different colours would make a rainbow.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-rainbow-sticker",
+      "text": "A rainbow sticker or pattern would finish it.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "theme-snow",
+      "text": "Snow sparkle. White or blue, a cloud, and sparkle.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-snow-colour",
+      "text": "White, blue or lilac would make it snowy.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-snow-sticker",
+      "text": "A cloud or a pearl would make it snowy.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "theme-fruit",
+      "text": "Picnic fruit. Two fruit colours, and a strawberry.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-fruit-colour",
+      "text": "Two colours from the card would make it fruity.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    },
+    {
+      "id": "so-close-fruit-sticker",
+      "text": "A strawberry or cherries would make it fruity.",
+      "role": "judge",
+      "model": "eleven_multilingual_v2",
+      "renderedOn": "2026-12-07"
+    }
+  ]
+}

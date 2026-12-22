@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "tool": "OpenAI built-in image generation",
+    "model": "built-in image generator (model identifier not exposed by the tool)",
+    "date": "2026-11-04"
+  },
+  "fixedStyleWording": "Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.",
+  "promptTemplates": {
+    "outfit": "Use case: identity-preserve\nAsset type: registered Plate A outfit plate — {name}\nInput images: Image 1 is the accepted Plate A edit target. Preserve its canvas, identity, face, eyes, head, hair, skin, arms, open hands, exactly five fingers per hand, legs, feet, pose, scale, and exact position.\nPrimary request: Replace only the plain white slip and plain shoes with {request}\nScene/backdrop: perfectly flat uniform solid #00FF00 chroma-key background, edge to edge.\nStyle/medium: {fixedStyleWording}\nComposition/framing: preserve Image 1 exactly; full body, garment, hands, and both shoes completely inside the 2:3 portrait canvas.\nMaterials/textures: all recolourable fabric is WHITE or SILVER with soft neutral-grey shading and preserved shine; only trims, gems, pearls, embroidery, and small accents use their stated final colours.\nConstraints: change only clothing and shoes; preserve every exposed body pixel, face, hair, hands, fingers, leg alignment, and registration; keep both open hands fully visible outside the garment; matching low shoes included; modest opaque neckline and bodice; one girl only.\nAvoid: {avoid}; changing the girl, hair, face, body width, pose, hands, feet, scale, registration, or background; colored main fabric; extra limbs or fingers; handheld prop; crown; earrings; necklace; wings; text; letters; numbers; logo; watermark; signature; franchise costume; revealing neckline; bare midriff; transparent bodice; high slit; adult body-hugging cut; thin waist; cast shadow; floor; reflection; background gradient or texture.",
+    "accessory": "Use case: identity-preserve\nAsset type: registered Plate A accessory placement plate — {name}\nInput images: Image 1 is the accepted Plate A edit target. Preserve its canvas, identity, face, eyes, head, hair, ears, neck, shoulders, body, white slip, arms, open hands, exactly five fingers per hand, legs, feet, shoes, pose, scale, and exact position.\nPrimary request: Add ONLY {request}\nScene/backdrop: perfectly flat uniform solid #00FF00 chroma-key background, edge to edge.\nStyle/medium: {fixedStyleWording}\nComposition/framing: preserve Image 1 exactly, full body centered and completely inside the 2:3 portrait canvas.\nConstraints: add only the named accessory in its anatomically correct wearable position; preserve every other pixel and registration; the accessory must be clearly visible at full size and plausible at wardrobe-thumbnail size; exactly one girl.\nAvoid: {avoid}; changing or moving the girl, face, hair, body, slip, hands, feet, scale, registration, or background; adding any second accessory; extra limbs or fingers; handheld prop; text; letters; numbers; logo; watermark; signature; franchise costume; cast shadow; floor; reflection; background gradient or texture."
+  },
+  "files": {
+    "runtime/plate-a-base.webp": {
+      "tool": "OpenAI built-in image generation plus Pillow alpha cleanup",
+      "model": "built-in image generator (model identifier not exposed by the tool)",
+      "date": "2026-11-04",
+      "exactPrompt": "Use case: precise-object-edit\nAsset type: registered 2D dress-up game base plate, Plate A idol-teen proportion\nInput images: Image 1 is the edit target and its girl is already accepted in design, anatomy, pose, scale, proportions, clothing, and placement.\nPrimary request: Change ONLY the entire background behind the girl to one perfectly flat, uniform, edge-to-edge solid #00FF00 chroma-key field. Remove every black area, peach glow, vignette, halo, shadow, gradient, floor effect, and lighting variation from the background. Do not redraw, resize, move, recolor, relight, crop, or otherwise alter any pixel of the girl.\nStyle/medium: Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.\nComposition/framing: preserve Image 1 exactly: same 2:3 portrait canvas, centered full-body figure, same clearance on all sides.\nConstraints: background RGB must be uniform #00FF00 from every canvas edge to the girl's silhouette, with no cast shadow, contact shadow, glow, reflection, texture, floor plane, vignette, stray mark, or antialiased background object. Preserve exactly the girl's face, violet eyes, princess-pink hair, body, 5.5-head proportions, healthy build, white slip, hands with five distinct fingers each, legs, and shoes. Keep her edges crisp and separated from green.\nAvoid: any change to the girl; any black, grey, peach, white, or gradient background; any shadow or glow; text; watermark; signature; #00FF00 inside the girl.",
+      "referenceImage": "art-source/raw/plate-a-base.attempt2.source.png",
+      "verdict": "PASS",
+      "reason": "About 5.2 heads tall, healthy childlike build, symmetric face, five fingers on each hand, both feet registered, modest slip, full canvas fit; native-alpha glow removed and matte contracted one pixel."
+    },
+    "runtime/plate-a-sample-gown.webp": {
+      "tool": "OpenAI built-in image generation plus chroma-key cut",
+      "model": "built-in image generator (model identifier not exposed by the tool)",
+      "date": "2026-11-04",
+      "exactPrompt": "Use case: identity-preserve. Input image: accepted Plate A. Replace only the white slip and shoes with an exceptionally pretty child-appropriate princess ball gown: princess-pink and lilac silk, lavender tulle, sky-blue bow, white pearls, violet gems, matching low shoes. Preserve face, hair, body, five-finger hands, feet, pose, scale, position, and flat #00FF00 background exactly. " ,
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Pretty, modest, fully in frame, both shoes visible, five fingers per hand, face and pose retained, clean cut."
+    },
+    "runtime/plate-b-base.webp": {
+      "tool": "OpenAI built-in image generation plus chroma-key cut",
+      "model": "built-in image generator (model identifier not exposed by the tool)",
+      "date": "2026-11-04",
+      "exactPrompt": null,
+      "promptRecovery": "The exact tool prompt was lost in the host restart that preceded this resumed run; the surviving 1200x1800 master and task brief were reviewed directly.",
+      "referenceImage": null,
+      "verdict": "PASS",
+      "reason": "About three heads tall, symmetric face, healthy build, five fingers per hand, both feet visible, modest slip, clean cut."
+    },
+    "runtime/plate-b-sample-gown.webp": {
+      "tool": "OpenAI built-in image generation plus chroma-key cut",
+      "model": "built-in image generator (model identifier not exposed by the tool)",
+      "date": "2026-11-04",
+      "exactPrompt": null,
+      "promptRecovery": "The exact tool prompt was lost in the host restart that preceded this resumed run; the surviving 1200x1800 master and task brief were reviewed directly.",
+      "referenceImage": "art-source/raw/plate-b-base.png",
+      "verdict": "PASS",
+      "reason": "Pretty, modest, fully in frame, both shoes visible, five fingers per hand, face and pose retained, clean cut."
+    },
+    "runtime/hana-head-hair.webp": {
+      "tool": "OpenAI built-in image generation plus Pillow alpha cleanup",
+      "model": "built-in image generator (model identifier not exposed by the tool)",
+      "date": "2026-11-04",
+      "exactPrompt": "Reference-edit the accepted Plate A only into HANA: long straight princess-pink hair with tidy bangs and connected front side locks falling in front of both shoulders to upper-chest height, violet eyes, rose-pink signature tone, no accessory. Preserve canvas, face family, ears, jaw, neck, shoulders, body, white slip, open five-finger hands, feet, shoes, pose, scale, position, and flat #00FF00 background. Quote the fixed style wording verbatim.",
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Front locks visibly cross both shoulders; violet eyes, five-finger hands, feet, pose and registration pass full-size review."
+    },
+    "runtime/mina-head-hair.webp": {
+      "tool": "OpenAI built-in image generation plus Pillow alpha cleanup",
+      "model": "built-in image generator (model identifier not exposed by the tool)",
+      "date": "2026-11-04",
+      "exactPrompt": "Reference-edit the accepted Plate A only into MINA: long natural chestnut-brown hair in soft polished waves, mostly behind the shoulders, honey-amber eyes, tiny sky-blue reflected eye highlight, no accessory. Preserve canvas, face family, ears, jaw, neck, shoulders, body, white slip, open five-finger hands, feet, shoes, pose, scale, position, and flat #00FF00 background. Quote the fixed style wording verbatim.",
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Natural chestnut waves and honey eyes read clearly; five-finger hands, feet, pose and registration pass full-size review."
+    },
+    "runtime/gown-princess-ball.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": {
+        "name": "Princess Ball gown",
+        "request": "a grand classic Princess Ball gown: modest round neckline, short puff sleeves, shaped but not tight bodice, very full layered floor-length skirt kept above the shoes, WHITE satin and SILVER-white tulle with soft grey shading, final-colour pale-gold filigree trim, rose-pink gems, small white pearls, and matching white low shoes. The silhouette should be exceptionally pretty and regal.",
+        "avoid": "modern jacket, short skirt, snowflakes, flowers, colored bow covering the waist"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Full registered ball silhouette, modest bodice, visible hands and shoes, white/silver fabric separated from final-colour trim."
+    },
+    "runtime/gown-snow-princess.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": {
+        "name": "Snow Princess gown",
+        "request": "a graceful Snow Princess gown: modest high-soft neckline, long fitted sleeves that end above the hands, full layered floor-length skirt kept above the shoes, WHITE satin and SILVER translucent overskirt with soft grey-blue shading, final-colour icy-blue snowflake trim, crystal-blue gems, white faux-fur edging, and matching silver-white low shoes. It should feel luminous and wintry, never like a franchise costume.",
+        "avoid": "cape covering hands, colored main fabric, dark fur, bare shoulders, high heels"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Snowflake trim, fur and blue gems read clearly; hands, shoes, face and modest coverage pass."
+    },
+    "runtime/gown-white-pearls.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": {
+        "name": "worst-case white pearls gown",
+        "request": "an elegant WHITE-on-WHITE test gown: modest jewel neckline, short soft sleeves, full floor-length WHITE satin skirt with WHITE tulle layers and soft neutral-grey shading, abundant final-colour WHITE pearl strands clearly separated from the fabric, final-colour SILVER trim and silver filigree, clear crystal gems, and matching white low shoes. This is the worst-case mask test: white fabric, white pearls, and silver trim must remain visually distinct through edges, shading, and specular highlights.",
+        "avoid": "pink, purple, blue, gold, or any colored main fabric or bow; disappearing pearls; muddy silver trim"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "White pearls and silver filigree stay visibly distinct from white fabric; hands, shoes, face and modest coverage pass."
+    },
+    "runtime/gown-flower-fairy.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": {
+        "name": "Flower Fairy gown",
+        "request": "a magical Flower Fairy princess gown without wings: modest soft square neckline, short petal sleeves, shaped but not tight bodice, layered full skirt with an unmistakable overlapping PETAL HEM above matching shoes, WHITE and SILVER fabric with soft grey shading, final-colour blush-rose flower centres, fresh leaf-green embroidery and tiny gold pollen-light glints, plus matching white low shoes. It should be floral, airy, and exceptionally pretty.",
+        "avoid": "actual wings, bare shoulders, leaf bikini, dark green main fabric, floor-length train"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Petal hem is unmistakable; flowers and leaves remain final-colour details; modest fit and anatomy pass."
+    },
+    "runtime/dress-starlight-idol.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": {
+        "name": "Starlight Idol stage dress",
+        "request": "a child-appropriate Japanese idol coordinate: modest high round neckline, short puff sleeves, fitted jacket-like bodice, layered knee-length WHITE and SILVER tulle skirt with abundant frills and ribbon structure, final-colour midnight-violet star trim, sky-blue ribbons, gold star gems, white knee socks, and matching silver-white low stage shoes. The silhouette is lively, polished, and cute, with sparkle as stage light.",
+        "avoid": "micro skirt, bare shoulders, bare midriff, thigh-high boots, microphone, black main fabric"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Japanese idol frills, ribbons and layered tulle read clearly while remaining party-modest; anatomy passes."
+    },
+    "runtime/look-kpop-stage.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": {
+        "name": "K-pop stage look",
+        "request": "a child-appropriate cartoony K-pop stage look: a cropped-looking but fully covering SILVER sparkle jacket over an opaque modest WHITE high-neck top, a structured knee-length WHITE pleated skirt with SILVER panels, final-colour rose-pink piping, sky-blue crystal buttons, small violet light accents, white ankle socks, and matching silver-white low sneakers. It should read as a coordinated concert outfit while remaining as modest as a children's party dress.",
+        "avoid": "exposed midriff, crop top revealing skin, mini skirt, shorts, high heels, thigh boots, dark leather, microphone, letters or band logo"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Sparkle jacket, pleated skirt and sneakers read as K-pop styling; fully covered midriff and modest hem pass."
+    },
+    "runtime/accessory-pearl-tiara.webp": {
+      "promptTemplate": "accessory",
+      "promptValues": {"name": "pearl tiara", "request": "one delicate child-princess PEARL TIARA seated securely on the crown band of the head: a slim pale-silver arc with graduated luminous white pearls and one small rose-pink centre gem. It must follow the head curve and sit in front of the hair without floating.", "avoid": "full crown, tall spikes, flowers, earrings, necklace"},
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Tiara follows the crown band symmetrically and remains readable at contact-sheet size."
+    },
+    "runtime/accessory-flower-crown.webp": {
+      "promptTemplate": "accessory",
+      "promptValues": {"name": "flower crown", "request": "one sweet FLOWER CROWN seated securely across the upper hairline: a slender vine arc with small blush-rose blossoms, tiny sky-blue flowers, and fresh green leaves, balanced symmetrically and never covering the eyes.", "avoid": "metal tiara, full crown, large bouquet, earrings, necklace"},
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Flower crown sits on the upper hairline, is symmetric, and leaves the eyes clear."
+    },
+    "runtime/accessory-pearl-earrings.webp": {
+      "promptTemplate": "accessory",
+      "promptValues": {"name": "pearl drop earrings", "request": "one matching pair of child-appropriate PEARL DROP EARRINGS attached exactly at the visible ear-lobe anchors: each has a tiny pale-silver stud and one luminous white pearl drop. Both earrings must be visible and symmetric.", "avoid": "tiara, crown, necklace, oversized chandelier earrings, extra ear piercings"},
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Both drops are symmetric and attached at the visible lobe anchors."
+    },
+    "runtime/accessory-heart-locket.webp": {
+      "promptTemplate": "accessory",
+      "promptValues": {"name": "heart locket necklace", "request": "one delicate HEART LOCKET NECKLACE resting naturally across the collarbones above the slip neckline: a fine pale-gold chain with one small rose-pink enamel heart locket centred at the upper chest. The chain must curve around the neck and visibly connect to the pendant.", "avoid": "tiara, crown, earrings, choker, oversized pendant, chain crossing hair"},
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Chain spans the collarbones and connects to a centred, child-scale heart locket."
+    },
+    "qa/pilot/plates-A-vs-B.webp": {
+      "tool": "Pillow deterministic contact-sheet compositor",
+      "model": "none",
+      "date": "2026-11-04",
+      "exactPrompt": "Arrange accepted Plate A base, Plate A dressed sample, Plate B base, and Plate B dressed sample in a labelled two-by-two review sheet no wider than 1600 px.",
+      "referenceImage": "accepted runtime plate files",
+      "verdict": "PASS",
+      "reason": "Both proportions are legible at a glance and each is shown plain and dressed."
+    },
+    "qa/pilot/pilot-sheet.webp": {
+      "tool": "Pillow deterministic review compositor",
+      "model": "none",
+      "date": "2026-11-04",
+      "exactPrompt": "Show every accepted pilot dress on Hana and Mina and every accepted accessory on both dolls in a labelled contact sheet no wider than 1600 px.",
+      "referenceImage": "accepted Plate A runtime files",
+      "verdict": "PASS",
+      "reason": "All six dresses and all four accessories are shown on both pilot identities in one 1040 px-wide review sheet."
+    },
+    "runtime/stage-sakura.webp": {
+      "tool": "Grok Build CLI image_gen (preparation tier); resized to 1200x1800 and encoded WebP q82 with Pillow",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-08",
+      "exactPrompt": "You are making background art for a children's dress-up app (Princess Dress Up). Use your image generation tool only. Do not run shell commands. Do not edit any files.\n\nGenerate THREE separate portrait images, aspect ratio 2:3 (tall), each an empty stage backdrop with Japanese style. No people, no animals in the middle, no text, letters, numbers, signs, logos or writing anywhere (including on lanterns and stalls), no religious shrines or gates.\n\nStyle for all three (quote): \"Clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel ground with saturated accents.\" Palette rests on pale pink, lilac, powder blue, mint and pearl white, with rose, violet, sky blue and small gold accents.\n\nComposition for all three: a princess doll will stand in the CENTRE, feet at about 83% of the image height. So keep the centre third clear and simple from top to bottom (soft background only), and put a flat, open floor or ground across the lower 30% of the picture, level and seen from the front, with a clear place to stand at the centre. Decorative detail goes at the left and right edges and the top.\n\n1. \"Cherry blossom path\": spring park, cherry blossom trees framing left and right, petals drifting, a pale stone path or grass floor at the bottom, soft blue sky, a small red arched wooden bridge far in the background at one side.\n2. \"Summer festival night\": evening sky in violet and deep blue with a few fireworks, rows of round paper lanterns (plain, no writing) strung across the top, small blurred festival stalls at the far left and right edges (no signs), a smooth wooden boardwalk floor at the bottom.\n3. \"Japanese garden room\": a bright traditional room, tatami mat floor across the bottom, open sliding paper screens at the back showing a garden with a pond, maple trees and a distant soft blue mountain; a low vase of flowers at one side.\n\nWhen done, reply with the file path of each image and which one it is.\n",
+      "referenceImage": "none",
+      "master": "sidecar dress-up-app/raw-downloads/2026-12-08-japan-stages/cherry-blossom-path.jpg",
+      "masterSha256": "baf6020ae3af38bd9a0ce217a32bbdc8df14ff28ea96454f4d154a3968e20765",
+      "verdict": "PASS",
+      "reason": "Cherry blossom trees framing a pale stone path, petals drifting, a small red arched bridge far behind. Centre clear for the doll; no text, people or signs."
+    },
+    "runtime/stage-festival.webp": {
+      "tool": "Grok Build CLI image_gen (preparation tier); resized to 1200x1800 and encoded WebP q82 with Pillow",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-08",
+      "exactPrompt": "You are making background art for a children's dress-up app (Princess Dress Up). Use your image generation tool only. Do not run shell commands. Do not edit any files.\n\nGenerate THREE separate portrait images, aspect ratio 2:3 (tall), each an empty stage backdrop with Japanese style. No people, no animals in the middle, no text, letters, numbers, signs, logos or writing anywhere (including on lanterns and stalls), no religious shrines or gates.\n\nStyle for all three (quote): \"Clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel ground with saturated accents.\" Palette rests on pale pink, lilac, powder blue, mint and pearl white, with rose, violet, sky blue and small gold accents.\n\nComposition for all three: a princess doll will stand in the CENTRE, feet at about 83% of the image height. So keep the centre third clear and simple from top to bottom (soft background only), and put a flat, open floor or ground across the lower 30% of the picture, level and seen from the front, with a clear place to stand at the centre. Decorative detail goes at the left and right edges and the top.\n\n1. \"Cherry blossom path\": spring park, cherry blossom trees framing left and right, petals drifting, a pale stone path or grass floor at the bottom, soft blue sky, a small red arched wooden bridge far in the background at one side.\n2. \"Summer festival night\": evening sky in violet and deep blue with a few fireworks, rows of round paper lanterns (plain, no writing) strung across the top, small blurred festival stalls at the far left and right edges (no signs), a smooth wooden boardwalk floor at the bottom.\n3. \"Japanese garden room\": a bright traditional room, tatami mat floor across the bottom, open sliding paper screens at the back showing a garden with a pond, maple trees and a distant soft blue mountain; a low vase of flowers at one side.\n\nWhen done, reply with the file path of each image and which one it is.\n",
+      "referenceImage": "none",
+      "master": "sidecar dress-up-app/raw-downloads/2026-12-08-japan-stages/summer-festival-night.jpg",
+      "masterSha256": "b6142ed988a6d03984d5ca331042bc57803c98991076e7878c689eb3b922c69e",
+      "verdict": "PASS",
+      "reason": "Evening sky with fireworks, plain paper lanterns strung across the top, festival stalls at the edges, a wooden boardwalk floor. Centre clear for the doll; no text, people or signs."
+    },
+    "runtime/stage-tatami.webp": {
+      "tool": "Grok Build CLI image_gen (preparation tier); resized to 1200x1800 and encoded WebP q82 with Pillow",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-08",
+      "exactPrompt": "You are making background art for a children's dress-up app (Princess Dress Up). Use your image generation tool only. Do not run shell commands. Do not edit any files.\n\nGenerate THREE separate portrait images, aspect ratio 2:3 (tall), each an empty stage backdrop with Japanese style. No people, no animals in the middle, no text, letters, numbers, signs, logos or writing anywhere (including on lanterns and stalls), no religious shrines or gates.\n\nStyle for all three (quote): \"Clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel ground with saturated accents.\" Palette rests on pale pink, lilac, powder blue, mint and pearl white, with rose, violet, sky blue and small gold accents.\n\nComposition for all three: a princess doll will stand in the CENTRE, feet at about 83% of the image height. So keep the centre third clear and simple from top to bottom (soft background only), and put a flat, open floor or ground across the lower 30% of the picture, level and seen from the front, with a clear place to stand at the centre. Decorative detail goes at the left and right edges and the top.\n\n1. \"Cherry blossom path\": spring park, cherry blossom trees framing left and right, petals drifting, a pale stone path or grass floor at the bottom, soft blue sky, a small red arched wooden bridge far in the background at one side.\n2. \"Summer festival night\": evening sky in violet and deep blue with a few fireworks, rows of round paper lanterns (plain, no writing) strung across the top, small blurred festival stalls at the far left and right edges (no signs), a smooth wooden boardwalk floor at the bottom.\n3. \"Japanese garden room\": a bright traditional room, tatami mat floor across the bottom, open sliding paper screens at the back showing a garden with a pond, maple trees and a distant soft blue mountain; a low vase of flowers at one side.\n\nWhen done, reply with the file path of each image and which one it is.\n",
+      "referenceImage": "none",
+      "master": "sidecar dress-up-app/raw-downloads/2026-12-08-japan-stages/japanese-garden-room.jpg",
+      "masterSha256": "9cc3cb6a257b69739a5ecba6eecbb7b2480444269345528d8f1570302e682e4f",
+      "verdict": "PASS",
+      "reason": "A bright traditional room with a tatami floor and open sliding paper screens onto a pond garden and distant mountain. Centre clear for the doll; no text, people or signs."
+    },
+    "runtime/wand-star.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-11",
+      "source": "one 8-wand sheet on flat #00FF00, keyed and cut by Claude Code; rainbow wand dropped (cut off at the sheet edge)",
+      "exactPrompt": "Recorded summary from coordination/tasks/TURN-2026-12-11-2210-grok-dressup-wands.md, not a reconstructed image prompt: seven wand styles (star, heart, crescent moon, crystal, rose, butterfly, snowflake) painted by Grok on a flat green sheet in the STYLE-BIBLE finish, keyed and cut by Claude into dress-up-app/art/runtime/wand-*.webp. The rainbow wand from the same sheet was cut off at the image edge and is left out. STYLE-BIBLE's \"no handheld prop\" exclusion governed the base doll renders; the owner's request adds a prop as its own layer held in the doll's hand.",
+      "referenceImage": "none",
+      "reason": "Star wand, the star cut from that sheet. Upright, tip at the top, transparent."
+    },
+    "runtime/wand-heart.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-11",
+      "source": "one 8-wand sheet on flat #00FF00, keyed and cut by Claude Code; rainbow wand dropped (cut off at the sheet edge)",
+      "exactPrompt": "Recorded summary from coordination/tasks/TURN-2026-12-11-2210-grok-dressup-wands.md, not a reconstructed image prompt: seven wand styles (star, heart, crescent moon, crystal, rose, butterfly, snowflake) painted by Grok on a flat green sheet in the STYLE-BIBLE finish, keyed and cut by Claude into dress-up-app/art/runtime/wand-*.webp. The rainbow wand from the same sheet was cut off at the image edge and is left out. STYLE-BIBLE's \"no handheld prop\" exclusion governed the base doll renders; the owner's request adds a prop as its own layer held in the doll's hand.",
+      "referenceImage": "none",
+      "reason": "Heart wand, the heart cut from that sheet. Upright, tip at the top, transparent."
+    },
+    "runtime/wand-moon.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-11",
+      "source": "one 8-wand sheet on flat #00FF00, keyed and cut by Claude Code; rainbow wand dropped (cut off at the sheet edge)",
+      "exactPrompt": "Recorded summary from coordination/tasks/TURN-2026-12-11-2210-grok-dressup-wands.md, not a reconstructed image prompt: seven wand styles (star, heart, crescent moon, crystal, rose, butterfly, snowflake) painted by Grok on a flat green sheet in the STYLE-BIBLE finish, keyed and cut by Claude into dress-up-app/art/runtime/wand-*.webp. The rainbow wand from the same sheet was cut off at the image edge and is left out. STYLE-BIBLE's \"no handheld prop\" exclusion governed the base doll renders; the owner's request adds a prop as its own layer held in the doll's hand.",
+      "referenceImage": "none",
+      "reason": "Moon wand, the crescent-moon cut from that sheet. Upright, tip at the top, transparent."
+    },
+    "runtime/wand-crystal.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-11",
+      "source": "one 8-wand sheet on flat #00FF00, keyed and cut by Claude Code; rainbow wand dropped (cut off at the sheet edge)",
+      "exactPrompt": "Recorded summary from coordination/tasks/TURN-2026-12-11-2210-grok-dressup-wands.md, not a reconstructed image prompt: seven wand styles (star, heart, crescent moon, crystal, rose, butterfly, snowflake) painted by Grok on a flat green sheet in the STYLE-BIBLE finish, keyed and cut by Claude into dress-up-app/art/runtime/wand-*.webp. The rainbow wand from the same sheet was cut off at the image edge and is left out. STYLE-BIBLE's \"no handheld prop\" exclusion governed the base doll renders; the owner's request adds a prop as its own layer held in the doll's hand.",
+      "referenceImage": "none",
+      "reason": "Crystal wand, the crystal cut from that sheet. Upright, tip at the top, transparent."
+    },
+    "runtime/wand-rose.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-11",
+      "source": "one 8-wand sheet on flat #00FF00, keyed and cut by Claude Code; rainbow wand dropped (cut off at the sheet edge)",
+      "exactPrompt": "Recorded summary from coordination/tasks/TURN-2026-12-11-2210-grok-dressup-wands.md, not a reconstructed image prompt: seven wand styles (star, heart, crescent moon, crystal, rose, butterfly, snowflake) painted by Grok on a flat green sheet in the STYLE-BIBLE finish, keyed and cut by Claude into dress-up-app/art/runtime/wand-*.webp. The rainbow wand from the same sheet was cut off at the image edge and is left out. STYLE-BIBLE's \"no handheld prop\" exclusion governed the base doll renders; the owner's request adds a prop as its own layer held in the doll's hand.",
+      "referenceImage": "none",
+      "reason": "Rose wand, the rose cut from that sheet. Upright, tip at the top, transparent."
+    },
+    "runtime/wand-butterfly.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-11",
+      "source": "one 8-wand sheet on flat #00FF00, keyed and cut by Claude Code; rainbow wand dropped (cut off at the sheet edge)",
+      "exactPrompt": "Recorded summary from coordination/tasks/TURN-2026-12-11-2210-grok-dressup-wands.md, not a reconstructed image prompt: seven wand styles (star, heart, crescent moon, crystal, rose, butterfly, snowflake) painted by Grok on a flat green sheet in the STYLE-BIBLE finish, keyed and cut by Claude into dress-up-app/art/runtime/wand-*.webp. The rainbow wand from the same sheet was cut off at the image edge and is left out. STYLE-BIBLE's \"no handheld prop\" exclusion governed the base doll renders; the owner's request adds a prop as its own layer held in the doll's hand.",
+      "referenceImage": "none",
+      "reason": "Butterfly wand, the butterfly cut from that sheet. Upright, tip at the top, transparent."
+    },
+    "runtime/wand-snowflake.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-11",
+      "source": "one 8-wand sheet on flat #00FF00, keyed and cut by Claude Code; rainbow wand dropped (cut off at the sheet edge)",
+      "exactPrompt": "Recorded summary from coordination/tasks/TURN-2026-12-11-2210-grok-dressup-wands.md, not a reconstructed image prompt: seven wand styles (star, heart, crescent moon, crystal, rose, butterfly, snowflake) painted by Grok on a flat green sheet in the STYLE-BIBLE finish, keyed and cut by Claude into dress-up-app/art/runtime/wand-*.webp. The rainbow wand from the same sheet was cut off at the image edge and is left out. STYLE-BIBLE's \"no handheld prop\" exclusion governed the base doll renders; the owner's request adds a prop as its own layer held in the doll's hand.",
+      "referenceImage": "none",
+      "reason": "Snowflake wand, the snowflake cut from that sheet. Upright, tip at the top, transparent."
+    },
+    "runtime/bfly-rose.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 1 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces except the woodland leaves (use a yellow-green or olive green clearly different from the pure #00FF00 background, with a dark outline).\n\nTop-left quarter: Rose garden crown, a ring of pink and peach roses, with two small pink butterflies perched on the blossoms, wings open.\n\nTop-right quarter: Crystal tiara, clear pale-blue faceted crystals in a peaked tiara; the centrepiece is one big crystal butterfly with sparkling glass wings.\n\nBottom-left quarter: Pearl tiara, a delicate silver tiara of white pearls; two pearl-studded butterfly wings rise from the middle like a fan.\n\nBottom-right quarter: Woodland crown, a wreath of soft autumn leaves in olive and amber, tiny acorns and berries, with three small orange-and-brown butterflies resting on the leaves. Olive leaf green is dark-outlined and clearly different from the #00FF00 background.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Rose garden crown, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-rose.webp is a byte-identical copy with its own Runway box."
+    },
+    "runway/bfly-rose.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 1 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces except the woodland leaves (use a yellow-green or olive green clearly different from the pure #00FF00 background, with a dark outline).\n\nTop-left quarter: Rose garden crown, a ring of pink and peach roses, with two small pink butterflies perched on the blossoms, wings open.\n\nTop-right quarter: Crystal tiara, clear pale-blue faceted crystals in a peaked tiara; the centrepiece is one big crystal butterfly with sparkling glass wings.\n\nBottom-left quarter: Pearl tiara, a delicate silver tiara of white pearls; two pearl-studded butterfly wings rise from the middle like a fan.\n\nBottom-right quarter: Woodland crown, a wreath of soft autumn leaves in olive and amber, tiny acorns and berries, with three small orange-and-brown butterflies resting on the leaves. Olive leaf green is dark-outlined and clearly different from the #00FF00 background.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Rose garden crown, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-rose.webp is a byte-identical copy with its own Runway box."
+    },
+    "runtime/bfly-crystal.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 1 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces except the woodland leaves (use a yellow-green or olive green clearly different from the pure #00FF00 background, with a dark outline).\n\nTop-left quarter: Rose garden crown, a ring of pink and peach roses, with two small pink butterflies perched on the blossoms, wings open.\n\nTop-right quarter: Crystal tiara, clear pale-blue faceted crystals in a peaked tiara; the centrepiece is one big crystal butterfly with sparkling glass wings.\n\nBottom-left quarter: Pearl tiara, a delicate silver tiara of white pearls; two pearl-studded butterfly wings rise from the middle like a fan.\n\nBottom-right quarter: Woodland crown, a wreath of soft autumn leaves in olive and amber, tiny acorns and berries, with three small orange-and-brown butterflies resting on the leaves. Olive leaf green is dark-outlined and clearly different from the #00FF00 background.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Crystal butterfly tiara, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-crystal.webp is a byte-identical copy with its own Runway box."
+    },
+    "runway/bfly-crystal.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 1 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces except the woodland leaves (use a yellow-green or olive green clearly different from the pure #00FF00 background, with a dark outline).\n\nTop-left quarter: Rose garden crown, a ring of pink and peach roses, with two small pink butterflies perched on the blossoms, wings open.\n\nTop-right quarter: Crystal tiara, clear pale-blue faceted crystals in a peaked tiara; the centrepiece is one big crystal butterfly with sparkling glass wings.\n\nBottom-left quarter: Pearl tiara, a delicate silver tiara of white pearls; two pearl-studded butterfly wings rise from the middle like a fan.\n\nBottom-right quarter: Woodland crown, a wreath of soft autumn leaves in olive and amber, tiny acorns and berries, with three small orange-and-brown butterflies resting on the leaves. Olive leaf green is dark-outlined and clearly different from the #00FF00 background.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Crystal butterfly tiara, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-crystal.webp is a byte-identical copy with its own Runway box."
+    },
+    "runtime/bfly-pearl.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 1 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces except the woodland leaves (use a yellow-green or olive green clearly different from the pure #00FF00 background, with a dark outline).\n\nTop-left quarter: Rose garden crown, a ring of pink and peach roses, with two small pink butterflies perched on the blossoms, wings open.\n\nTop-right quarter: Crystal tiara, clear pale-blue faceted crystals in a peaked tiara; the centrepiece is one big crystal butterfly with sparkling glass wings.\n\nBottom-left quarter: Pearl tiara, a delicate silver tiara of white pearls; two pearl-studded butterfly wings rise from the middle like a fan.\n\nBottom-right quarter: Woodland crown, a wreath of soft autumn leaves in olive and amber, tiny acorns and berries, with three small orange-and-brown butterflies resting on the leaves. Olive leaf green is dark-outlined and clearly different from the #00FF00 background.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Pearl butterfly tiara, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-pearl.webp is a byte-identical copy with its own Runway box."
+    },
+    "runway/bfly-pearl.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 1 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces except the woodland leaves (use a yellow-green or olive green clearly different from the pure #00FF00 background, with a dark outline).\n\nTop-left quarter: Rose garden crown, a ring of pink and peach roses, with two small pink butterflies perched on the blossoms, wings open.\n\nTop-right quarter: Crystal tiara, clear pale-blue faceted crystals in a peaked tiara; the centrepiece is one big crystal butterfly with sparkling glass wings.\n\nBottom-left quarter: Pearl tiara, a delicate silver tiara of white pearls; two pearl-studded butterfly wings rise from the middle like a fan.\n\nBottom-right quarter: Woodland crown, a wreath of soft autumn leaves in olive and amber, tiny acorns and berries, with three small orange-and-brown butterflies resting on the leaves. Olive leaf green is dark-outlined and clearly different from the #00FF00 background.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Pearl butterfly tiara, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-pearl.webp is a byte-identical copy with its own Runway box."
+    },
+    "runtime/bfly-woodland.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 1 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces except the woodland leaves (use a yellow-green or olive green clearly different from the pure #00FF00 background, with a dark outline).\n\nTop-left quarter: Rose garden crown, a ring of pink and peach roses, with two small pink butterflies perched on the blossoms, wings open.\n\nTop-right quarter: Crystal tiara, clear pale-blue faceted crystals in a peaked tiara; the centrepiece is one big crystal butterfly with sparkling glass wings.\n\nBottom-left quarter: Pearl tiara, a delicate silver tiara of white pearls; two pearl-studded butterfly wings rise from the middle like a fan.\n\nBottom-right quarter: Woodland crown, a wreath of soft autumn leaves in olive and amber, tiny acorns and berries, with three small orange-and-brown butterflies resting on the leaves. Olive leaf green is dark-outlined and clearly different from the #00FF00 background.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Woodland leaf crown, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-woodland.webp is a byte-identical copy with its own Runway box."
+    },
+    "runway/bfly-woodland.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 1 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces except the woodland leaves (use a yellow-green or olive green clearly different from the pure #00FF00 background, with a dark outline).\n\nTop-left quarter: Rose garden crown, a ring of pink and peach roses, with two small pink butterflies perched on the blossoms, wings open.\n\nTop-right quarter: Crystal tiara, clear pale-blue faceted crystals in a peaked tiara; the centrepiece is one big crystal butterfly with sparkling glass wings.\n\nBottom-left quarter: Pearl tiara, a delicate silver tiara of white pearls; two pearl-studded butterfly wings rise from the middle like a fan.\n\nBottom-right quarter: Woodland crown, a wreath of soft autumn leaves in olive and amber, tiny acorns and berries, with three small orange-and-brown butterflies resting on the leaves. Olive leaf green is dark-outlined and clearly different from the #00FF00 background.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Woodland leaf crown, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-woodland.webp is a byte-identical copy with its own Runway box."
+    },
+    "runtime/bfly-rainbow.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 2 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces.\n\nTop-left quarter: Starlight tiara, a gold tiara of five-pointed stars; little yellow butterflies flying between the stars, held on thin gold wires.\n\nTop-right quarter: Rainbow crown, a rounded rainbow arch band in soft pastel stripes with white clouds at the ends, and a rainbow-winged butterfly sitting on top of each cloud.\n\nBottom-left quarter: Candy crown, a crown made of lollipops, wrapped sweets and a pink frosting band; the middle lollipop is a swirled candy butterfly.\n\nBottom-right quarter: Snow crown, a white and icy-blue crown of snowflakes; frosty blue butterflies with snowflake patterns on their wings perched between the points.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Rainbow cloud crown, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-rainbow.webp is a byte-identical copy with its own Runway box."
+    },
+    "runway/bfly-rainbow.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 2 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces.\n\nTop-left quarter: Starlight tiara, a gold tiara of five-pointed stars; little yellow butterflies flying between the stars, held on thin gold wires.\n\nTop-right quarter: Rainbow crown, a rounded rainbow arch band in soft pastel stripes with white clouds at the ends, and a rainbow-winged butterfly sitting on top of each cloud.\n\nBottom-left quarter: Candy crown, a crown made of lollipops, wrapped sweets and a pink frosting band; the middle lollipop is a swirled candy butterfly.\n\nBottom-right quarter: Snow crown, a white and icy-blue crown of snowflakes; frosty blue butterflies with snowflake patterns on their wings perched between the points.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Rainbow cloud crown, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-rainbow.webp is a byte-identical copy with its own Runway box."
+    },
+    "runtime/bfly-star.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 2 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces.\n\nTop-left quarter: Starlight tiara, a gold tiara of five-pointed stars; little yellow butterflies flying between the stars, held on thin gold wires.\n\nTop-right quarter: Rainbow crown, a rounded rainbow arch band in soft pastel stripes with white clouds at the ends, and a rainbow-winged butterfly sitting on top of each cloud.\n\nBottom-left quarter: Candy crown, a crown made of lollipops, wrapped sweets and a pink frosting band; the middle lollipop is a swirled candy butterfly.\n\nBottom-right quarter: Snow crown, a white and icy-blue crown of snowflakes; frosty blue butterflies with snowflake patterns on their wings perched between the points.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Starlight butterfly tiara, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-star.webp is a byte-identical copy with its own Runway box."
+    },
+    "runway/bfly-star.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 2 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces.\n\nTop-left quarter: Starlight tiara, a gold tiara of five-pointed stars; little yellow butterflies flying between the stars, held on thin gold wires.\n\nTop-right quarter: Rainbow crown, a rounded rainbow arch band in soft pastel stripes with white clouds at the ends, and a rainbow-winged butterfly sitting on top of each cloud.\n\nBottom-left quarter: Candy crown, a crown made of lollipops, wrapped sweets and a pink frosting band; the middle lollipop is a swirled candy butterfly.\n\nBottom-right quarter: Snow crown, a white and icy-blue crown of snowflakes; frosty blue butterflies with snowflake patterns on their wings perched between the points.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Starlight butterfly tiara, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-star.webp is a byte-identical copy with its own Runway box."
+    },
+    "runtime/bfly-candy.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 2 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces.\n\nTop-left quarter: Starlight tiara, a gold tiara of five-pointed stars; little yellow butterflies flying between the stars, held on thin gold wires.\n\nTop-right quarter: Rainbow crown, a rounded rainbow arch band in soft pastel stripes with white clouds at the ends, and a rainbow-winged butterfly sitting on top of each cloud.\n\nBottom-left quarter: Candy crown, a crown made of lollipops, wrapped sweets and a pink frosting band; the middle lollipop is a swirled candy butterfly.\n\nBottom-right quarter: Snow crown, a white and icy-blue crown of snowflakes; frosty blue butterflies with snowflake patterns on their wings perched between the points.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Candy crown, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-candy.webp is a byte-identical copy with its own Runway box."
+    },
+    "runway/bfly-candy.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 2 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces.\n\nTop-left quarter: Starlight tiara, a gold tiara of five-pointed stars; little yellow butterflies flying between the stars, held on thin gold wires.\n\nTop-right quarter: Rainbow crown, a rounded rainbow arch band in soft pastel stripes with white clouds at the ends, and a rainbow-winged butterfly sitting on top of each cloud.\n\nBottom-left quarter: Candy crown, a crown made of lollipops, wrapped sweets and a pink frosting band; the middle lollipop is a swirled candy butterfly.\n\nBottom-right quarter: Snow crown, a white and icy-blue crown of snowflakes; frosty blue butterflies with snowflake patterns on their wings perched between the points.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Candy crown, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-candy.webp is a byte-identical copy with its own Runway box."
+    },
+    "runtime/bfly-heart.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 3 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces.\n\nTop-left quarter: Heart tiara, a rose-gold tiara with pink heart gems; butterflies with heart-shaped wings sit at both sides.\n\nTop-right quarter: Moonlight tiara, a deep blue and silver tiara with a crescent moon in the centre; lilac butterflies with tiny star dots on their wings flutter around the moon.\n\nBottom-left quarter: Sea shell tiara, a pearly aqua tiara of scallop shells and pearls; aqua butterflies with shimmering shell-pattern wings perched on the shells.\n\nBottom-right quarter: Royal gold crown, a classic gold crown with five points and red, blue and pink jewels, still wider than tall; a small jewelled butterfly sits on the tip of each point.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Heart butterfly tiara, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-heart.webp is a byte-identical copy with its own Runway box."
+    },
+    "runway/bfly-heart.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 3 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces.\n\nTop-left quarter: Heart tiara, a rose-gold tiara with pink heart gems; butterflies with heart-shaped wings sit at both sides.\n\nTop-right quarter: Moonlight tiara, a deep blue and silver tiara with a crescent moon in the centre; lilac butterflies with tiny star dots on their wings flutter around the moon.\n\nBottom-left quarter: Sea shell tiara, a pearly aqua tiara of scallop shells and pearls; aqua butterflies with shimmering shell-pattern wings perched on the shells.\n\nBottom-right quarter: Royal gold crown, a classic gold crown with five points and red, blue and pink jewels, still wider than tall; a small jewelled butterfly sits on the tip of each point.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Heart butterfly tiara, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-heart.webp is a byte-identical copy with its own Runway box."
+    },
+    "runtime/bfly-royal.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 3 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces.\n\nTop-left quarter: Heart tiara, a rose-gold tiara with pink heart gems; butterflies with heart-shaped wings sit at both sides.\n\nTop-right quarter: Moonlight tiara, a deep blue and silver tiara with a crescent moon in the centre; lilac butterflies with tiny star dots on their wings flutter around the moon.\n\nBottom-left quarter: Sea shell tiara, a pearly aqua tiara of scallop shells and pearls; aqua butterflies with shimmering shell-pattern wings perched on the shells.\n\nBottom-right quarter: Royal gold crown, a classic gold crown with five points and red, blue and pink jewels, still wider than tall; a small jewelled butterfly sits on the tip of each point.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Royal butterfly crown, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-royal.webp is a byte-identical copy with its own Runway box."
+    },
+    "runway/bfly-royal.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 3 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces.\n\nTop-left quarter: Heart tiara, a rose-gold tiara with pink heart gems; butterflies with heart-shaped wings sit at both sides.\n\nTop-right quarter: Moonlight tiara, a deep blue and silver tiara with a crescent moon in the centre; lilac butterflies with tiny star dots on their wings flutter around the moon.\n\nBottom-left quarter: Sea shell tiara, a pearly aqua tiara of scallop shells and pearls; aqua butterflies with shimmering shell-pattern wings perched on the shells.\n\nBottom-right quarter: Royal gold crown, a classic gold crown with five points and red, blue and pink jewels, still wider than tall; a small jewelled butterfly sits on the tip of each point.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Royal butterfly crown, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-royal.webp is a byte-identical copy with its own Runway box."
+    },
+    "runtime/bfly-fairy.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 4 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces.\n\nTop-left quarter: Butterfly tiara, the whole tiara shaped as one big lavender butterfly with open wings, outlined in silver filigree and set with violet gems, base band gently arched.\n\nTop-right quarter: Cherry blossom crown, a band of pink cherry blossoms and buds on thin brown twigs, with small pale-pink butterflies among the flowers.\n\nBottom-left quarter: Fairy halo, a thin gold hoop wound with tiny white and pink flowers; above the hoop, butterflies bob on curly spring wires like antennae, all still inside its quarter with green space around them.\n\nBottom-right quarter: Sunshine crown, a sunny yellow-and-orange crown with a plain round sun disc that has no face and no smile in the centre and sun-ray points, and bright orange butterflies with black-edged wings resting on the rays.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Fairy flower halo, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-fairy.webp is a byte-identical copy with its own Runway box."
+    },
+    "runway/bfly-fairy.webp": {
+      "tool": "Grok Imagine (image_gen) via Grok Build CLI",
+      "model": "Grok image generation (model identifier not exposed)",
+      "date": "2026-12-14",
+      "source": "crown sheet 4 of 4 (2x2 on flat #00FF00), keyed, de-spilled and cut by Claude Code; brief coordination/tasks/TURN-2026-12-14-2144-claude-dressup-butterfly-crowns.grok-brief.md; independent review PASS (round 2)",
+      "exactPrompt": "Square image, flat solid pure green background (#00FF00) edge to edge, no gradient, no shadow on the ground, no floor. Exactly FOUR headpieces in a 2x2 grid, each centred in its own quarter with wide empty green margins on all sides. Nothing may touch or cross the image edge or another quarter. Leave at least 10% green space around each piece. Each headpiece is shown alone, front view as it would look worn on top of a child's head, the base band gently arched following the curve of the top of a head. Wider than tall (roughly 2:1). NO head, NO hair, NO doll, NO hands, NO text, letters, numbers or logos. Style: clean anime line, soft cel shading with gentle gradients, sparkle as light; pastel with saturated accents; cute, glossy, children's-toy-jewellery look, matching a pastel anime princess dress-up game. No green anywhere in the headpieces.\n\nTop-left quarter: Butterfly tiara, the whole tiara shaped as one big lavender butterfly with open wings, outlined in silver filigree and set with violet gems, base band gently arched.\n\nTop-right quarter: Cherry blossom crown, a band of pink cherry blossoms and buds on thin brown twigs, with small pale-pink butterflies among the flowers.\n\nBottom-left quarter: Fairy halo, a thin gold hoop wound with tiny white and pink flowers; above the hoop, butterflies bob on curly spring wires like antennae, all still inside its quarter with green space around them.\n\nBottom-right quarter: Sunshine crown, a sunny yellow-and-orange crown with a plain round sun disc that has no face and no smile in the centre and sun-ray points, and bright orange butterflies with black-edged wings resting on the rays.\n\nLarge pure-green gaps separate all four pieces. Each piece floats alone with no cast shadow.",
+      "referenceImage": "none",
+      "reason": "Fairy flower halo, cut from that sheet. Front view, transparent, drawn over the head on Standing; art/runway/bfly-fairy.webp is a byte-identical copy with its own Runway box."
+    }
+  },
+  "rejectedAttempts": {
+    "plate-a-base.attempt1.png": "REJECT — attractive and anatomically sound, but only about 4.6 heads tall rather than the required approximately 5.5-head idol proportion.",
+    "plate-a-base.attempt2.png": "REJECT as delivered — correct figure but native-alpha peach glow required another cleanup/edit pass.",
+    "plate-b-sample-gown.attempt1.png": "REJECT — retained from the interrupted run; the accepted replacement is plate-b-sample-gown.png."
+  }
+}

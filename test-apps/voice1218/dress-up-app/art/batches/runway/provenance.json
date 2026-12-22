@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "tool": "OpenAI built-in image generation",
+    "model": "built-in image generator (model identifier not exposed by the tool)",
+    "date": "2026-11-05",
+    "reference": "art/pose-study-20261105/pose-a-base.webp"
+  },
+  "batch1Reference": "art/runway/runway-base.webp",
+  "fixedStyleWording": "Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.",
+  "sharedConstraints": "Every prompt begins with fixedStyleWording verbatim. Image 1 is the pose-A base edit target and geometry authority. Preserve the exact pose, face, hands, five fingers, chirality, scale, 2:3 composition and position. Preserve a flat solid RGB #00FF00 chroma field. No text, extra limb, missing finger, revealing cut, green fringe, dark pocket, cast shadow, floor, reflection or background variation.",
+  "files": {
+    "art/runway/runway-base.webp": {
+      "method": "Accepted pose-a-base copied through the same one-pixel contracted chroma-to-alpha runtime conversion; not regenerated.",
+      "verdict": "PASS"
+    },
+    "art/runway/doll-hana.webp": {
+      "request": "Change only the hair to long wavy princess-pink hair behind both shoulders to mid-back, with connected front side locks over both shoulders; preserve skin, face and slip.",
+      "verdict": "PASS"
+    },
+    "art/runway/doll-yuna.webp": {
+      "request": "Change only the hair to long lilac twin tails behind the shoulders to mid-back, with restrained pale-pink tips; preserve skin, face and slip.",
+      "verdict": "PASS"
+    },
+    "art/runway/doll-mina-black.webp": {
+      "request": "Change only the hair to long straight natural-black hair behind both shoulders to mid-back, with subtle blue-grey highlights and no brown tint; preserve skin, face and slip.",
+      "verdict": "PASS"
+    },
+    "art/runway/gown-swan-lake.webp": {
+      "request": "Replace only the slip and shoes with the preview's Swan Lake design, but make every layered white/silver feather skirt panel opaque; no sheer tulle or green showing through fabric; repaint the hip hand over the gown.",
+      "verdict": "PASS"
+    },
+    "art/runway/gown-rose-ball.webp": {
+      "request": "Replace only the slip and shoes with an opaque white/silver full rose ball gown with blush roses, ribbons, pearls and pale-gold glints; repaint the hip hand over the gown.",
+      "verdict": "PASS"
+    },
+    "art/runway/gown-crystal-ice.webp": {
+      "request": "Replace only the slip and shoes with an opaque white/silver crystal-ice gown with clean ice facets, snow-petal panels and icy-blue/lilac crystals; no black blobs; repaint the hip hand over the gown.",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-ballet-tutu.webp": {
+      "request": "Replace only the slip and shoes with a party-modest opaque white/silver classical tutu, pearl-pink edging and ribbon ballet shoes; keep the runway doll pixel-registered and repaint the hip hand over fabric.",
+      "verdict": "PASS on attempt 2",
+      "rejected": "Attempt 1 read as a generic ruffle party skirt rather than a projecting tutu."
+    },
+    "art/runway/rw-sapphire-ball.webp": {
+      "request": "Replace only the slip and shoes with a white/silver sapphire ball gown, wide modest off-shoulder-inspired inset neckline, sapphire puff sleeves and jewel trim.",
+      "verdict": "PASS on attempt 2",
+      "rejected": "Attempt 1 used a sailor-like collar and did not meet the requested neckline."
+    },
+    "art/runway/rw-lavender-fairy.webp": {
+      "request": "Replace only the slip and shoes with an opaque lavender fairy-princess dress built from large overlapping solid petal panels; no wings or transparent fabric.",
+      "verdict": "PASS on attempt 2",
+      "rejected": "Attempt 1 used horizontal scalloped tiers rather than clear petal construction."
+    },
+    "art/runway/rw-butterfly-garden.webp": {
+      "request": "Replace only the slip and shoes with an opaque tea-length white/silver garden dress carrying sewn butterfly appliques, flowers and vines in final colours.",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-ruby-royal.webp": {
+      "request": "Replace only the slip and shoes with a white/silver royal gown with ruby panels, gold embroidery and a visible short asymmetric train.",
+      "verdict": "PASS on attempt 2",
+      "rejected": "Attempt 1 did not show the requested short train; intermediate matte passes retained chroma at the train edge."
+    },
+    "art/runway/rw-starry-night.webp": {
+      "request": "Replace only the slip and shoes with an opaque white/silver starry-night gown, midnight-blue panels and sewn silver/pale-gold star sequins.",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-rose-gold-bow.webp": {
+      "request": "Replace only the slip and shoes with a knee-length white/silver party dress, rose-gold trim and one large sculpted waist bow.",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-autumn-leaves.webp": {
+      "request": "Replace only the slip and shoes with an opaque white/silver autumn gown, copper embroidery and a layered leaf-shaped hem in amber, russet and gold.",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-rainbow-layered.webp": {
+      "request": "Replace only the slip and shoes with an opaque white recolourable tiered dress whose tier edges carry ordered rainbow trims, plus white shoes with rainbow ankle straps.",
+      "verdict": "PASS",
+      "note": "Lossless WebP preserves the legitimate green tier while keeping the #00FF00 hand/background key transparent."
+    },
+    "art/runway/rw-snowflake-winter.webp": {
+      "request": "Replace only the slip and shoes with a long-sleeved opaque white/silver winter coat-gown, faux-fur trim, icy-blue piping and snowflake embroidery.",
+      "verdict": "PASS"
+    },
+    "art/runway/cape-snow-fur.webp": {
+      "request": "Add only an opaque pearl-white snow-princess cape behind the bun-base doll, with pale-blue lining, white faux-fur trim and a small silver clasp.",
+      "verdict": "PASS"
+    },
+    "art/runway/wings-fairy-sparkle.webp": {
+      "request": "Add only a matched pair of large pearl-white, pale-blue and lilac four-lobed fairy sparkle wings entirely behind the bun-base doll, with opaque feathered-glass styling.",
+      "verdict": "PASS"
+    },
+    "art/runway/tiara-silver-star.webp": {
+      "request": "Add only a delicate silver five-star tiara seated on the bun hairline, with one small pale-blue central crystal.",
+      "verdict": "PASS on attempt 2",
+      "rejected": "Attempt 1 used a cropped 946x1663 canvas and was rejected for registration failure."
+    },
+    "art/runway/necklace-crystal-pendant.webp": {
+      "request": "Add only a fine silver necklace with one small centred faceted pale-blue crystal pendant at the collarbones.",
+      "verdict": "PASS"
+    }
+  },
+  "postprocess": "Generator deliveries with native-alpha glow or varied green were rejected as delivered. Accepted runtime WebPs use the established alpha floor, one-pixel contracted matte, 0.6 px soft edge, edge-colour propagation and alpha crop in the 1200x1800 registered frame.",
+  "proof": "art/runway/sheet.jpg is built by tools/build-runway-sheet.py in runtime order wingsBack, backHair, plate, head patch. It shows all three dolls in all three gowns with the cape."
+}

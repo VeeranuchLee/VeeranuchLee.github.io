@@ -1,0 +1,24 @@
+PASS write: 12 rapid taps on one card -> max 1 playing, 1 now
+PASS write: alternating two cards mid-clip -> max 1
+PASS write: 8 rapid replay taps -> max 1
+PASS write: word then sentence badge mid-clip -> max 1
+PASS write: Back mid-clip silences (0 playing)
+PASS write: nothing starts after Back (0 plays in 3 s)
+PASS write: visibilitychange(hidden) silences (0)
+PASS write: nothing plays while hidden (0)
+PASS find: first question speaks once (words/on.m4a)
+PASS find: 12 rapid replay taps -> max 1
+PASS find: letters tapped rapidly -> max 1 (word on)
+PASS find: replay mid-celebration still advances to the next question (on -> it)
+PASS find: next-question transition single (max 1)
+PASS find: Back during celebration -> silent, nothing queued (0 plays)
+PASS spell: first question speaks once (words/i.m4a)
+PASS spell: 12 rapid replay taps -> max 1
+PASS spell: letters tapped rapidly -> max 1 (word i)
+PASS spell: replay mid-celebration still advances to the next question (i -> it)
+PASS spell: next-question transition single (max 1)
+PASS spell: Back during celebration -> silent, nothing queued (0 plays)
+PASS reward: sticker word plays once, no overlap (words/my.m4a)
+PASS reward: rapid sticker taps then Home -> silent (0), max 1
+PASS reward: nothing starts after Home
+RESULT: ALL PASSED

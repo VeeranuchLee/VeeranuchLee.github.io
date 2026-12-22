@@ -1,0 +1,568 @@
+{
+ "what": "Provenance for the L-words voice takes page (not shipped)",
+ "shipped": false,
+ "spec": "word-book/tools/word-candidates-2026-10-07-voice-l/spec.json",
+ "senses": {
+  "lettuce.vegetable": {
+   "Now": {
+    "file": "audio/lettuce.vegetable.now.m4a",
+    "label": "Now",
+    "kind": "the clip the app plays today",
+    "sha256": "f96b4089672343c2819f771e6a2e5dd2a012001ee59d725e382385687531cf70",
+    "source": "word-book/audio/words/lettuce.m4a",
+    "sentence_file": "audio/lettuce.vegetable.sentence.m4a"
+   },
+   "v4 take 1": {
+    "file": "audio/lettuce.vegetable.l1007-v4-1.m4a",
+    "label": "v4 take 1",
+    "kind": "eleven_v4, 'lettuce.'",
+    "sha256": "256dbdd1d43e70219d31fd5887788cb9236fb22227443512503544af5ffd77f5",
+    "master": "word-book/audio-source/word-candidates/lettuce.vegetable.l1007-v4-1.mp3",
+    "master_sha256": "34ceaa81657f7e0e1c4bac33e66914eeb600622c27c1c5f6daf5e38056ada47e",
+    "alignment": "word-book/audio-alignment/word-candidates/lettuce.vegetable.l1007-v4-1.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "lettuce.",
+     "model_id": "eleven_v4",
+     "seed": 1001
+    },
+    "rendered_at": "2026-10-07T03:14:06Z"
+   },
+   "v4 take 2": {
+    "file": "audio/lettuce.vegetable.l1007-v4-2.m4a",
+    "label": "v4 take 2",
+    "kind": "eleven_v4, 'lettuce.'",
+    "sha256": "683d16fd98aa2d5b2955356b77440cd78cf7a12aaca1af36f0a8f0b13e8e7dbd",
+    "master": "word-book/audio-source/word-candidates/lettuce.vegetable.l1007-v4-2.mp3",
+    "master_sha256": "6175b306f16afcf11a9d7506b5022e936a1e3d44d2467d12f189e127b8a4c154",
+    "alignment": "word-book/audio-alignment/word-candidates/lettuce.vegetable.l1007-v4-2.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "lettuce.",
+     "model_id": "eleven_v4",
+     "seed": 2002
+    },
+    "rendered_at": "2026-10-07T03:14:12Z"
+   },
+   "v4 take 3": {
+    "file": "audio/lettuce.vegetable.l1007-v4-3.m4a",
+    "label": "v4 take 3",
+    "kind": "eleven_v4, 'lettuce'",
+    "sha256": "bc7f5c82c387fd23b6a5d0eff7eb399b0194e63239261487e7e3056778fe6a1b",
+    "master": "word-book/audio-source/word-candidates/lettuce.vegetable.l1007-v4-3.mp3",
+    "master_sha256": "50825494c8ebb0c1f8b7d0c0f29f7c7b40d43a6d8f643e403667948eafbe65ae",
+    "alignment": "word-book/audio-alignment/word-candidates/lettuce.vegetable.l1007-v4-3.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "lettuce",
+     "model_id": "eleven_v4",
+     "seed": 3003
+    },
+    "rendered_at": "2026-10-07T03:14:18Z"
+   },
+   "v4 take 4": {
+    "file": "audio/lettuce.vegetable.l1007-v4-4.m4a",
+    "label": "v4 take 4",
+    "kind": "eleven_v4, 'lettuce.' (slower)",
+    "sha256": "bd13b5ecde6b279e0b1b5c2840ad64da832cd99dba9086a12b2c0f3c162d6ea6",
+    "master": "word-book/audio-source/word-candidates/lettuce.vegetable.l1007-v4-4.mp3",
+    "master_sha256": "10f3daee1f9b9cb9d84d68a7131e656935c0757d2a4b5c98b6c513c971f6beda",
+    "alignment": "word-book/audio-alignment/word-candidates/lettuce.vegetable.l1007-v4-4.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "lettuce.",
+     "model_id": "eleven_v4",
+     "seed": 4004,
+     "voice_settings": {
+      "stability": 0.5,
+      "use_speaker_boost": true,
+      "similarity_boost": 0.75,
+      "style": 0.0,
+      "speed": 0.85
+     }
+    },
+    "rendered_at": "2026-10-07T03:14:24Z"
+   },
+   "Flash": {
+    "file": "audio/lettuce.vegetable.l1007-flash.m4a",
+    "label": "Flash",
+    "kind": "eleven_flash_v2_5, 'lettuce.'",
+    "sha256": "f1412812a81c9e9a78d6028b6d9fdaa2c5668b539dd11a2713b1bfdf42ca5ade",
+    "master": "word-book/audio-source/word-candidates/lettuce.vegetable.l1007-flash.mp3",
+    "master_sha256": "bb3752343e2d6c48a5bac8f26f16d87d58a8d4366ed009f5b8ae3cc8e8b311ab",
+    "alignment": "word-book/audio-alignment/word-candidates/lettuce.vegetable.l1007-flash.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_flash_v2_5",
+    "request": {
+     "text": "lettuce.",
+     "model_id": "eleven_flash_v2_5",
+     "seed": 5005
+    },
+    "rendered_at": "2026-10-07T03:14:30Z"
+   }
+  },
+  "like.enjoy": {
+   "Now": {
+    "file": "audio/like.enjoy.now.m4a",
+    "label": "Now",
+    "kind": "the clip the app plays today",
+    "sha256": "22b52ef763275576678e0b1b22885b6828042773b80c2481b7929e5d65f09465",
+    "source": "word-book/audio/words/like.m4a",
+    "sentence_file": "audio/like.enjoy.sentence.m4a"
+   },
+   "v4 take 1": {
+    "file": "audio/like.enjoy.l1007-v4-1.m4a",
+    "label": "v4 take 1",
+    "kind": "eleven_v4, 'like.'",
+    "sha256": "0a8dbc0b870d8f4097445d6892604112ab7d515718f1d56a0266efd8050574ad",
+    "master": "word-book/audio-source/word-candidates/like.enjoy.l1007-v4-1.mp3",
+    "master_sha256": "7d72a5330846c6fbb75f97c09884e34da38f642180a0a0a9d8665c150451a014",
+    "alignment": "word-book/audio-alignment/word-candidates/like.enjoy.l1007-v4-1.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "like.",
+     "model_id": "eleven_v4",
+     "seed": 1001
+    },
+    "rendered_at": "2026-10-07T03:14:36Z"
+   },
+   "v4 take 2": {
+    "file": "audio/like.enjoy.l1007-v4-2.m4a",
+    "label": "v4 take 2",
+    "kind": "eleven_v4, 'like.'",
+    "sha256": "218f9514cd2b66461f5e499612d1ba999b5f72a87a11f10b83d6492e1629199d",
+    "master": "word-book/audio-source/word-candidates/like.enjoy.l1007-v4-2.mp3",
+    "master_sha256": "9624747ce47d76893211e874713aee0c198f489dc1a3aef6a6ce85f93bf190e9",
+    "alignment": "word-book/audio-alignment/word-candidates/like.enjoy.l1007-v4-2.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "like.",
+     "model_id": "eleven_v4",
+     "seed": 2002
+    },
+    "rendered_at": "2026-10-07T03:14:42Z"
+   },
+   "v4 take 3": {
+    "file": "audio/like.enjoy.l1007-v4-3.m4a",
+    "label": "v4 take 3",
+    "kind": "eleven_v4, 'like'",
+    "sha256": "33a74fe18e1a8c6dc7a305533a6ba726bed8a314bd850154a47baf5dc713627e",
+    "master": "word-book/audio-source/word-candidates/like.enjoy.l1007-v4-3.mp3",
+    "master_sha256": "30772f6fadf4cf26db1bd062079bec1ff9554f83340d2a9d4586818a5ab0500f",
+    "alignment": "word-book/audio-alignment/word-candidates/like.enjoy.l1007-v4-3.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "like",
+     "model_id": "eleven_v4",
+     "seed": 3003
+    },
+    "rendered_at": "2026-10-07T03:14:48Z"
+   },
+   "v4 take 4": {
+    "file": "audio/like.enjoy.l1007-v4-4.m4a",
+    "label": "v4 take 4",
+    "kind": "eleven_v4, 'like.' (slower)",
+    "sha256": "0d14f0932a0a31b33b113d5aa777dc1c5f82fca82167428b02bfd76b5b729ebe",
+    "master": "word-book/audio-source/word-candidates/like.enjoy.l1007-v4-4.mp3",
+    "master_sha256": "69c0d05b89764eb7a9a2d3e28a76c8349001f6e671518eb4d19ac763028e9cb9",
+    "alignment": "word-book/audio-alignment/word-candidates/like.enjoy.l1007-v4-4.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "like.",
+     "model_id": "eleven_v4",
+     "seed": 4004,
+     "voice_settings": {
+      "stability": 0.5,
+      "use_speaker_boost": true,
+      "similarity_boost": 0.75,
+      "style": 0.0,
+      "speed": 0.85
+     }
+    },
+    "rendered_at": "2026-10-07T03:14:54Z"
+   },
+   "Flash": {
+    "file": "audio/like.enjoy.l1007-flash.m4a",
+    "label": "Flash",
+    "kind": "eleven_flash_v2_5, 'like.'",
+    "sha256": "6e70cc387125fa361f5f63337ad0bff5830aa55c64711d4031f662e89f2041fd",
+    "master": "word-book/audio-source/word-candidates/like.enjoy.l1007-flash.mp3",
+    "master_sha256": "5d9797f77c6a39cb01d6ffa192878b82e3d1d2774bf33fc2e6a679268fe0a5f7",
+    "alignment": "word-book/audio-alignment/word-candidates/like.enjoy.l1007-flash.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_flash_v2_5",
+    "request": {
+     "text": "like.",
+     "model_id": "eleven_flash_v2_5",
+     "seed": 5005
+    },
+    "rendered_at": "2026-10-07T03:15:00Z"
+   }
+  },
+  "line.long-thin-mark": {
+   "Now": {
+    "file": "audio/line.long-thin-mark.now.m4a",
+    "label": "Now",
+    "kind": "the clip the app plays today",
+    "sha256": "a81bdb3f7f143a30bdee125ba493a82fdbecb03e08d0fe4a7e50201a4dc86f9d",
+    "source": "word-book/audio/words/line.m4a",
+    "sentence_file": "audio/line.long-thin-mark.sentence.m4a"
+   },
+   "v4 take 1": {
+    "file": "audio/line.long-thin-mark.l1007-v4-1.m4a",
+    "label": "v4 take 1",
+    "kind": "eleven_v4, 'line.'",
+    "sha256": "f6f164cf6b69226e3ab22c981d1de0668a37368a7079a7c94c16570eea9cbe1b",
+    "master": "word-book/audio-source/word-candidates/line.long-thin-mark.l1007-v4-1.mp3",
+    "master_sha256": "782c0f50d079d853980640c43be77422080af74efabde1af0d160e57e3568fc8",
+    "alignment": "word-book/audio-alignment/word-candidates/line.long-thin-mark.l1007-v4-1.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "line.",
+     "model_id": "eleven_v4",
+     "seed": 1001
+    },
+    "rendered_at": "2026-10-07T03:15:06Z"
+   },
+   "v4 take 2": {
+    "file": "audio/line.long-thin-mark.l1007-v4-2.m4a",
+    "label": "v4 take 2",
+    "kind": "eleven_v4, 'line.'",
+    "sha256": "2af6e0d41015a52a72483fd8415f9ab13fbacc5235d19a106a58b4cc6293921c",
+    "master": "word-book/audio-source/word-candidates/line.long-thin-mark.l1007-v4-2.mp3",
+    "master_sha256": "88ddc0fa1a55fe0c8329957140039bfdc05b3dcfe5daea6e991ef3c12194af98",
+    "alignment": "word-book/audio-alignment/word-candidates/line.long-thin-mark.l1007-v4-2.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "line.",
+     "model_id": "eleven_v4",
+     "seed": 2002
+    },
+    "rendered_at": "2026-10-07T03:15:12Z"
+   },
+   "v4 take 3": {
+    "file": "audio/line.long-thin-mark.l1007-v4-3.m4a",
+    "label": "v4 take 3",
+    "kind": "eleven_v4, 'line'",
+    "sha256": "a2b1c561a34173e68c0bc832d72659db3159ce97dc92ba6193c83d9e994a7dec",
+    "master": "word-book/audio-source/word-candidates/line.long-thin-mark.l1007-v4-3.mp3",
+    "master_sha256": "7ca899e5b5e3501c37469a6150d82ccfb2ece65ac0345438c17195eed31fda53",
+    "alignment": "word-book/audio-alignment/word-candidates/line.long-thin-mark.l1007-v4-3.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "line",
+     "model_id": "eleven_v4",
+     "seed": 3003
+    },
+    "rendered_at": "2026-10-07T03:15:18Z"
+   },
+   "v4 take 4": {
+    "file": "audio/line.long-thin-mark.l1007-v4-4.m4a",
+    "label": "v4 take 4",
+    "kind": "eleven_v4, 'line.' (slower)",
+    "sha256": "99ab45b45f75864a1919c4f424bfb8e2ae88c75204cf1eeb91e790d133d559ae",
+    "master": "word-book/audio-source/word-candidates/line.long-thin-mark.l1007-v4-4.mp3",
+    "master_sha256": "26b7f4df160f0ff0e085924a549836aab264a2bb8c692295a9810d86681e7da2",
+    "alignment": "word-book/audio-alignment/word-candidates/line.long-thin-mark.l1007-v4-4.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "line.",
+     "model_id": "eleven_v4",
+     "seed": 4004,
+     "voice_settings": {
+      "stability": 0.5,
+      "use_speaker_boost": true,
+      "similarity_boost": 0.75,
+      "style": 0.0,
+      "speed": 0.85
+     }
+    },
+    "rendered_at": "2026-10-07T03:15:24Z"
+   },
+   "Flash": {
+    "file": "audio/line.long-thin-mark.l1007-flash.m4a",
+    "label": "Flash",
+    "kind": "eleven_flash_v2_5, 'line.'",
+    "sha256": "53fe6da8bd028880d4fe5c62ef4207d1472cb60652f014b77420937ed465005a",
+    "master": "word-book/audio-source/word-candidates/line.long-thin-mark.l1007-flash.mp3",
+    "master_sha256": "57792a236264ecbc8f875995464e3fe5c46b4b5a416cd5ef3064648b1b90969e",
+    "alignment": "word-book/audio-alignment/word-candidates/line.long-thin-mark.l1007-flash.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_flash_v2_5",
+    "request": {
+     "text": "line.",
+     "model_id": "eleven_flash_v2_5",
+     "seed": 5005
+    },
+    "rendered_at": "2026-10-07T03:15:29Z"
+   }
+  },
+  "live.have-a-home": {
+   "Now": {
+    "file": "audio/live.have-a-home.now.m4a",
+    "label": "Now",
+    "kind": "the clip the app plays today",
+    "sha256": "d0af59596ec6c39fd2a4459160b07296488d31190c2f81ef271944e1c934bf8a",
+    "source": "word-book/audio/words/live.m4a",
+    "sentence_file": "audio/live.have-a-home.sentence.m4a"
+   },
+   "v4 take 1": {
+    "file": "audio/live.have-a-home.l1007-v4-1.m4a",
+    "label": "v4 take 1",
+    "kind": "eleven_v4, 'live.'",
+    "sha256": "27dd19d7336eee908dec9730a2a2c280be21ec146c856b92325c026abdb47ff6",
+    "master": "word-book/audio-source/word-candidates/live.have-a-home.l1007-v4-1.mp3",
+    "master_sha256": "1e670b2f22a38bcaf1997fbfbe4a7a836a2298236730f273714c0bc94e2b262a",
+    "alignment": "word-book/audio-alignment/word-candidates/live.have-a-home.l1007-v4-1.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "live.",
+     "model_id": "eleven_v4",
+     "seed": 1001
+    },
+    "rendered_at": "2026-10-07T03:15:35Z"
+   },
+   "v4 take 2": {
+    "file": "audio/live.have-a-home.l1007-v4-2.m4a",
+    "label": "v4 take 2",
+    "kind": "eleven_v4, 'live.'",
+    "sha256": "29effcdf1bfdca13b906c57427f58bd9de6565f166bf4afe0649285b2807a2fe",
+    "master": "word-book/audio-source/word-candidates/live.have-a-home.l1007-v4-2.mp3",
+    "master_sha256": "9a955312d6304ccc8dfc9ae0c6ddabc039ff51c1a10ee50c60ab76a45396addc",
+    "alignment": "word-book/audio-alignment/word-candidates/live.have-a-home.l1007-v4-2.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "live.",
+     "model_id": "eleven_v4",
+     "seed": 2002
+    },
+    "rendered_at": "2026-10-07T03:15:41Z"
+   },
+   "Flash": {
+    "file": "audio/live.have-a-home.l1007-flash.m4a",
+    "label": "Flash",
+    "kind": "eleven_flash_v2_5, 'live.'",
+    "sha256": "1050bc74bf0cc9abe708459ecd5ec88e2fb8c17814841a95508126a8609225ca",
+    "master": "word-book/audio-source/word-candidates/live.have-a-home.l1007-flash.mp3",
+    "master_sha256": "2e4cdefb9f750687e3c36949542ef57b524945f4f351919ee0b0ca61c7c7296b",
+    "alignment": "word-book/audio-alignment/word-candidates/live.have-a-home.l1007-flash.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_flash_v2_5",
+    "request": {
+     "text": "live.",
+     "model_id": "eleven_flash_v2_5",
+     "seed": 5005
+    },
+    "rendered_at": "2026-10-07T03:15:58Z"
+   },
+   "v4 take 3": {
+    "file": "audio/live.have-a-home.l1007-v4-3b.m4a",
+    "label": "v4 take 3",
+    "kind": "eleven_v4, 'live' (with context)",
+    "sha256": "9edeb63e7b116e0408363cf0c26b9250c11ee7d08f8e27e255e91756e75d6785",
+    "master": "word-book/audio-source/word-candidates/live.have-a-home.l1007-v4-3b.mp3",
+    "master_sha256": "a48f755ed78fc88e67ad7aca55ceaf07ac6aefa13ff351a5fcb54309a1c17e7b",
+    "alignment": "word-book/audio-alignment/word-candidates/live.have-a-home.l1007-v4-3b.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "live",
+     "model_id": "eleven_v4",
+     "previous_text": "We",
+     "seed": 3003
+    },
+    "rendered_at": "2026-10-07T03:17:21Z"
+   },
+   "v4 take 4": {
+    "file": "audio/live.have-a-home.l1007-v4-4b.m4a",
+    "label": "v4 take 4",
+    "kind": "eleven_v4, 'live.' (slower)",
+    "sha256": "59dc8172d4f6fe6d610ca500fdb77dfcc309457265068e4802e99e8a1e7e4364",
+    "master": "word-book/audio-source/word-candidates/live.have-a-home.l1007-v4-4b.mp3",
+    "master_sha256": "9de98bc4abbb6fe7e0cbe6f932d291a6774a41688a0284a5332a91e2c1418ed4",
+    "alignment": "word-book/audio-alignment/word-candidates/live.have-a-home.l1007-v4-4b.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "live.",
+     "model_id": "eleven_v4",
+     "seed": 4004,
+     "voice_settings": {
+      "stability": 0.35,
+      "use_speaker_boost": true,
+      "similarity_boost": 0.75,
+      "style": 0.0,
+      "speed": 0.85
+     }
+    },
+    "rendered_at": "2026-10-07T03:17:27Z"
+   }
+  },
+  "lychee.fruit": {
+   "Now": {
+    "file": "audio/lychee.fruit.now.m4a",
+    "label": "Now",
+    "kind": "the clip the app plays today",
+    "sha256": "a104d3b53dd3bf7bcab22cb059e8043434cdf22bebaea09555be28c1c5701038",
+    "source": "word-book/audio/words/lychee.m4a",
+    "sentence_file": "audio/lychee.fruit.sentence.m4a"
+   },
+   "v4 take 1": {
+    "file": "audio/lychee.fruit.l1007-v4-1.m4a",
+    "label": "v4 take 1",
+    "kind": "eleven_v4, 'lychee.'",
+    "sha256": "c9be604608172d4c61053a985e5b283b5389106494a85ca42df75e5312a2137b",
+    "master": "word-book/audio-source/word-candidates/lychee.fruit.l1007-v4-1.mp3",
+    "master_sha256": "c4ab80d306a3a49e9e5234b6f9414c25326262070cc1f31fd6c97f3bbcec1e62",
+    "alignment": "word-book/audio-alignment/word-candidates/lychee.fruit.l1007-v4-1.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "lychee.",
+     "model_id": "eleven_v4",
+     "seed": 1001
+    },
+    "rendered_at": "2026-10-07T03:16:04Z"
+   },
+   "v4 take 2": {
+    "file": "audio/lychee.fruit.l1007-v4-2.m4a",
+    "label": "v4 take 2",
+    "kind": "eleven_v4, 'lychee.'",
+    "sha256": "ec51863fb93a6974039cf91f816cb89e4b0ba963470008caa62c217cf6e74c3e",
+    "master": "word-book/audio-source/word-candidates/lychee.fruit.l1007-v4-2.mp3",
+    "master_sha256": "1bf4f0ca353313ab6a2c59348c687541cd67f05f9be8cf75c1d66c1320445890",
+    "alignment": "word-book/audio-alignment/word-candidates/lychee.fruit.l1007-v4-2.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "lychee.",
+     "model_id": "eleven_v4",
+     "seed": 2002
+    },
+    "rendered_at": "2026-10-07T03:16:10Z"
+   },
+   "v4 take 3": {
+    "file": "audio/lychee.fruit.l1007-v4-3.m4a",
+    "label": "v4 take 3",
+    "kind": "eleven_v4, 'lychee'",
+    "sha256": "f9d0aa8735d4f94e54b0839dfed96228e7788c4079057c058c5dd578d3491512",
+    "master": "word-book/audio-source/word-candidates/lychee.fruit.l1007-v4-3.mp3",
+    "master_sha256": "fd7e66c589d9b56d51761afe0caff91d5b5fa9ae30f83fabd5298727fcd2f89b",
+    "alignment": "word-book/audio-alignment/word-candidates/lychee.fruit.l1007-v4-3.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "lychee",
+     "model_id": "eleven_v4",
+     "seed": 3003
+    },
+    "rendered_at": "2026-10-07T03:16:16Z"
+   },
+   "v4 take 4": {
+    "file": "audio/lychee.fruit.l1007-v4-4.m4a",
+    "label": "v4 take 4",
+    "kind": "eleven_v4, 'lychee.' (slower)",
+    "sha256": "ce1e85b71c9d13df56dcf01a9f9c039cfa32534e2db2f87940ba5c1fdb3827ff",
+    "master": "word-book/audio-source/word-candidates/lychee.fruit.l1007-v4-4.mp3",
+    "master_sha256": "417118eee76360631cda6a9b3ac55d7fe542df00e8856ab6ac2477f01b7186d7",
+    "alignment": "word-book/audio-alignment/word-candidates/lychee.fruit.l1007-v4-4.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_v4",
+    "request": {
+     "text": "lychee.",
+     "model_id": "eleven_v4",
+     "seed": 4004,
+     "voice_settings": {
+      "stability": 0.5,
+      "use_speaker_boost": true,
+      "similarity_boost": 0.75,
+      "style": 0.0,
+      "speed": 0.85
+     }
+    },
+    "rendered_at": "2026-10-07T03:16:22Z"
+   },
+   "Flash": {
+    "file": "audio/lychee.fruit.l1007-flash.m4a",
+    "label": "Flash",
+    "kind": "eleven_flash_v2_5, 'lychee.'",
+    "sha256": "1a611b4ca2a6d8685e9fa7737094ca1f609da1b86ab3857cfef2658c98ba926d",
+    "master": "word-book/audio-source/word-candidates/lychee.fruit.l1007-flash.mp3",
+    "master_sha256": "2348b02c68a66005da58efa953c87477434eabbbde5dbbf52bf4976a61b7ca64",
+    "alignment": "word-book/audio-alignment/word-candidates/lychee.fruit.l1007-flash.json",
+    "tool": "word-book/tools/render-word-candidates.py (ElevenLabs, AI-generated speech)",
+    "voice": "Alice - Clear, Engaging, Educational (British)",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model": "eleven_flash_v2_5",
+    "request": {
+     "text": "lychee.",
+     "model_id": "eleven_flash_v2_5",
+     "seed": 5005
+    },
+    "rendered_at": "2026-10-07T03:16:28Z"
+   }
+  }
+ }
+}

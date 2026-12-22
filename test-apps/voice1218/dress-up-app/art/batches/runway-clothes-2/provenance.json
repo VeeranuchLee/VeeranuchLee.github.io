@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "batch": "runway-clothes-2",
+  "generator": {
+    "tool": "OpenAI built-in image generation",
+    "model": "built-in image generator (model identifier not exposed by the tool)",
+    "date": "2026-11-05",
+    "reference": "art/runway/runway-base.webp placed at x=252, y=13 in a 1200x1800 flat #00FF00 edit frame"
+  },
+  "fixedStyleWording": "Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.",
+  "sharedPrompt": "Use case: identity-preserve. Asset type: registered 1200x1800 Princess Dress Up Room runway outfit plate. Image 1 is the exact full-frame geometry authority derived directly from art/runway/runway-base.webp. Keep the same narrow central figure and generous green space; never zoom, widen, recrop or move her. Change only clothing and footwear. Preserve the face, bun, exposed skin, runway pose, hands, five fingers, chirality, feet, scale and registration. The hip hand is repainted over fabric. Main recolourable fabric is white or silver with neutral-grey shading; small trims and details may use final colours. Background is perfectly flat #00FF00. No text, logos, franchise cues, dark pockets, transparent fabric, revealing cuts, handheld props or extra anatomy.",
+  "files": {
+    "art/runway/rw-denim-dungarees.webp": {
+      "request": "White/silver denim dungarees over a striped long-sleeve T-shirt with low white trainers and tiny pastel-blue fasteners; no dark pockets.",
+      "style": "everyday",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-yellow-raincoat.webp": {
+      "request": "Knee-length white/silver child raincoat with yellow trim, hood down, and matching white wellington boots; no umbrella or hat.",
+      "style": "everyday",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-cosy-winter.webp": {
+      "request": "Cosy white/silver winter coat, scarf, beanie seated around the existing bun with the face fully visible, and matching ankle boots.",
+      "style": "everyday",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-summer-sundress.webp": {
+      "request": "Party-modest calf-length white/silver sundress with yellow flower embroidery and flat strapped sandals; no hat.",
+      "style": "everyday",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-bunny-pyjamas.webp": {
+      "request": "Loose white bunny pyjamas with pink piping and fluffy bunny slippers; bunny motif only on the slippers.",
+      "style": "everyday",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-tennis-outfit.webp": {
+      "request": "White polo top, pleated tennis skirt with modest shorts, sky-blue trim, ankle socks and white trainers; no racket, cap or logo.",
+      "style": "everyday",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-pinafore-dress.webp": {
+      "request": "White pinafore dress over a long-sleeve Peter Pan-collar blouse with lilac trim and flat Mary-Jane shoes.",
+      "style": "everyday",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-sweater-dress.webp": {
+      "request": "Loose white/silver cable-knit sweater dress, opaque leggings and white flat ankle boots with tiny lavender stitch accents.",
+      "style": "everyday",
+      "verdict": "PASS (r3: warm generator fringe neutralised along sleeves/shoulders and re-encoded losslessly)"
+    },
+    "art/runway/rw-mermaid-tail.webp": {
+      "request": "One opaque modest white/silver scaled-tail dress ending in a large fin at the ankles; the fin intentionally hides both feet.",
+      "style": "magical",
+      "verdict": "PASS"
+    },
+    "art/runway/rw-astronaut-suit.webp": {
+      "request": "Loose child astronaut costume with abstract aqua/lilac patches and padded boots; no helmet, gloves, backpack, text, flag or agency logo.",
+      "style": "everyday",
+      "verdict": "PASS (r3: warm generator fringe neutralised along suit seams/edges and re-encoded losslessly)"
+    }
+  },
+  "rejected": "All ten attempt-1 images were rejected for registration: editing the alpha-cropped runtime base made the generator expand the figure to the full canvas width. Attempt 2 used the exact 1200x1800 frame reconstructed from that required base at its recorded runway offset and passed registration.",
+  "postprocess": "Accepted attempt-2 sources were resized to the registered 1200x1800 frame, keyed from #00FF00, contracted one pixel, feathered 0.6 px, de-spilled by nearest-interior colour propagation, alpha-cropped with six pixels of padding, and encoded as quality-60 WebP. Every runtime has non-empty soft alpha and zero key-dominant pixels above alpha 20. R3 additionally neutralised low-chroma warm fringe beside pale fabric in rw-sweater-dress and rw-astronaut-suit, protected the exposed hands/forearms, and re-encoded only those two plates as lossless WebP so compression could not recreate the fringe; the controller then re-encoded them as quality-90 lossy WebP with exact, lossless alpha (Pillow exact=True, alpha_quality=100): alpha bit-identical, RGB p99 difference 6, no fringe at full size, ~423/388 KB down to ~87/75 KB.",
+  "review": "PASS at full size for pose, face, bun, hands, five fingers, chirality, feet or intentional mermaid fin, clean edges, opaque modest coverage, neutral recolourable fabric, no dark pockets, no text or logos, and no helmet. R3 rechecked Hana/Swan gown, Yuna/sweater dress and Mina/astronaut in the actual changed-layer compositor; the QA renderer was corrected to constrain its three-pixel patch growth to the same free-pixel mask as runtime, eliminating its false peach/white edge paint. Private evidence: art-pending/runway-accessories-qa/runway-accessories-outfit-edges-fullsize-r3.jpg."
+}

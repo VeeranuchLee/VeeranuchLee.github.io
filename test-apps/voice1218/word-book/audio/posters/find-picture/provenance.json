@@ -1,0 +1,109 @@
+{
+ "clips": {
+  "intro": {
+   "text": "Let's play Find the picture.",
+   "takes": [
+    {
+     "take": 1,
+     "master": "word-book/audio-source/word-book-find-picture-shared-lines/intro.take1.mp3",
+     "master_sha256": "4e2b31d04c3aa15b3bc64198b473721d71e402570d095641b3b45d042f9ec636",
+     "rendered_at": "2026-10-18T10:52:03Z"
+    }
+   ],
+   "clip": "word-book/audio/posters/find-picture/intro.m4a",
+   "clip_sha256": "961105c5e80f89fd29551a851fdbf303f0881170a05c95263460ccd25d040504",
+   "current_take": 1
+  },
+  "carrier": {
+   "text": "Find the picture:",
+   "takes": [
+    {
+     "take": 1,
+     "master": "word-book/audio-source/word-book-find-picture-shared-lines/carrier.take1.mp3",
+     "master_sha256": "6ce06e9372f3b485512739d2ca09991887d2ac25bff6048e9d7724af8b19c36c",
+     "rendered_at": "2026-10-18T10:52:05Z"
+    }
+   ],
+   "clip": "word-book/audio/posters/find-picture/carrier.m4a",
+   "clip_sha256": "bc3e6b61ef153975027963bbdcccf2b5ba690b18c72cef635c76838fce4d1065",
+   "current_take": 1
+  },
+  "try-again": {
+   "text": "Try again.",
+   "takes": [
+    {
+     "take": 1,
+     "master": "word-book/audio-source/word-book-find-picture-shared-lines/try-again.take1.mp3",
+     "master_sha256": "64b35c315712e458a4b7dd9dbb9a7b5266ec6c63680f7394c24d69bc53facfdc",
+     "rendered_at": "2026-10-18T10:52:06Z"
+    }
+   ],
+   "clip": "word-book/audio/posters/find-picture/try-again.m4a",
+   "clip_sha256": "26e8d3d96a9e34abd3a201de125b23f8c5b4690a0ddfee171c2690695d99eb7f",
+   "current_take": 1
+  },
+  "listen-again": {
+   "text": "Listen again:",
+   "takes": [
+    {
+     "take": 1,
+     "master": "word-book/audio-source/word-book-find-picture-shared-lines/listen-again.take1.mp3",
+     "master_sha256": "e692d198aae633d1e6fa290555aa348e87d4d8db016b2fa0b6158f9e69374069",
+     "rendered_at": "2026-10-18T10:52:07Z"
+    }
+   ],
+   "clip": "word-book/audio/posters/find-picture/listen-again.m4a",
+   "clip_sha256": "c6948001531621a585a45eaeab660dc784bba3830207e1c90a44e1b489d17e0d",
+   "current_take": 1
+  },
+  "reveal": {
+   "text": "Here it is!",
+   "takes": [
+    {
+     "take": 1,
+     "master": "word-book/audio-source/word-book-find-picture-shared-lines/reveal.take1.mp3",
+     "master_sha256": "b67b9e89873bfe990118aad1a8c21d3e6ab3983e2996cf9fffe0571fb701eb62",
+     "rendered_at": "2026-10-18T10:52:08Z"
+    }
+   ],
+   "clip": "word-book/audio/posters/find-picture/reveal.m4a",
+   "clip_sha256": "b2fc59c0fcf9b353b8dc75114ccca7dfe750cddc3d555a9f765443d89ef30dd7",
+   "current_take": 1
+  },
+  "complete": {
+   "text": "You found them all!",
+   "takes": [
+    {
+     "take": 1,
+     "master": "word-book/audio-source/word-book-find-picture-shared-lines/complete.take1.mp3",
+     "master_sha256": "1c416747a51b425b0fdc4c1d62735f9433d4ac7387aa12da0cbeca124aa9b61c",
+     "rendered_at": "2026-10-18T10:52:09Z"
+    }
+   ],
+   "clip": "word-book/audio/posters/find-picture/complete.m4a",
+   "clip_sha256": "947420d5b6e25beb0bdc3a06abb9dae06dc8df851660b46b58b64acd5f970994",
+   "current_take": 1
+  }
+ },
+ "voice": "Alice - Clear, Engaging, Educational (British)",
+ "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+ "model": "eleven_v4",
+ "voice_settings": "none sent (account default)",
+ "output_format": "mp3_44100_128",
+ "encoding": "afconvert AAC mono 64 kbps .m4a",
+ "runs": [
+  {
+   "at": "2026-10-18T10:52:17Z",
+   "ids": [
+    "intro",
+    "carrier",
+    "try-again",
+    "listen-again",
+    "reveal",
+    "complete"
+   ],
+   "before": 106580,
+   "after": 106580
+  }
+ ]
+}

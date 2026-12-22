@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "tool": "OpenAI built-in image generation",
+    "model": "built-in image generator (model identifier not exposed by the tool)",
+    "date": "2026-11-05"
+  },
+  "fixedStyleWording": "Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.",
+  "promptTemplates": {
+    "outfit": "{fixedStyleWording}\nUse case: identity-preserve.\nAsset type: registered 1200x1800 dress-up game outfit master.\nInput image 1: EDIT TARGET, the accepted Plate A Hana base master.\nPrimary request: Change only her white slip and shoes into {request}\nConstraints: Preserve Hana's face, expression, pink hair including both front side locks, ears, jaw, neck, shoulders, arms, open five-fingered hands, legs, healthy body proportions, front-facing pose, scale, and exact canvas position pixel-for-pixel. Keep both hands fully visible and anatomically unchanged. Keep both shoes fully inside the canvas. Dress fabric must be WHITE and SILVER with soft neutral-grey shading so it can be recoloured; only trims, gems, pearls, flowers, embroidery, ribbons, and other small details may use final accent colours. Full-body single doll only.\nScene/backdrop: perfectly flat solid #00FF00 chroma background, or #FF00FF where the subject contains green; exactly uniform, no shadow, gradient, texture, floor, reflection, glow, stray mark, or key colour inside the subject.\nAvoid: crown, necklace, wings, handheld prop, watermark, signature, extra limb, missing finger, transparent bodice, high slit, bare midriff, body-hugging adult cut, exposed cleavage, text, letters, numbers, logos, or recognisable franchise costume."
+  },
+  "files": {
+    "runtime/gown-rose-ball.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a grand floor-length rose-ball princess gown with the collection's widest rounded rose-petal skirt, layered sculpted petal panels, modest bodice with small puff sleeves, pink rose rosettes and green leaves clustered at the waist, and matching white-and-silver closed-toe shoes" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "tool": "OpenAI built-in image generation plus U2Net human segmentation, one-pixel matte contraction, and Pillow chroma-key cut",
+      "verdict": "PASS",
+      "reason": "Huge rose-petal silhouette, modest coverage, five-finger hands, visible shoes, white/silver recolourable fabric, exact magenta master background, and clean dark/magenta edge check."
+    },
+    "runtime/gown-mermaid-princess.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a modest floor-length mermaid-princess gown, gently fitted without an adult cut to the knees then opening into a broad soft fishtail flare, with high rounded neckline, short flutter sleeves, shell-shaped silver embroidery, pale aqua pearl trim, wave-layered tail, and matching closed-toe shoes" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "tool": "OpenAI built-in image generation plus U2Net human segmentation, one-pixel matte contraction, and Pillow chroma-key cut",
+      "verdict": "PASS",
+      "reason": "Distinct knee-to-fishtail silhouette, modest coverage, five-finger hands, shoes, pearl/shell details, white/silver fabric, exact green master background, and clean edge check."
+    },
+    "runtime/gown-cinder-sparkle.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a fairy-tale floor-length cinder-sparkle ball gown with small cap sleeves, modest rounded neckline, broad bell silhouette, layered opaque tulle tiers, pale-blue and silver star glints, sky-blue crystal trim, and matching closed-toe shoes" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "tool": "OpenAI built-in image generation plus flood-connected chroma removal, one-pixel erosion, and Pillow WebP encoding",
+      "verdict": "PASS",
+      "reason": "Cap sleeves replace the forbidden off-shoulder cut; layered tulle, stars, anatomy, shoes, canvas fit, and edge checks pass."
+    },
+    "runtime/gown-moonlight.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a floor-length moonlight princess gown with long narrow bell sleeves, modest square neckline, column-like inner gown, broad opaque sheer-effect overskirt, pale-lilac and midnight-blue crescent moon and star embroidery, silver light glints, and matching closed-toe shoes" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "tool": "OpenAI built-in image generation plus flood-connected chroma removal, one-pixel erosion, and Pillow WebP encoding",
+      "verdict": "PASS",
+      "reason": "Moon-and-star embroidery and column/overskirt silhouette are distinct; hands, shoes, modest coverage, white/silver fabric, and edges pass."
+    },
+    "runtime/gown-garden-tea.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a below-knee tea-length garden princess gown with modest bateau neckline, elbow-length lace sleeves, gently flared tea skirt, scalloped lace hem, tiny embroidered pastel flowers, narrow sage ribbon waist, and visible matching white flower-buckle shoes" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "tool": "OpenAI built-in image generation plus flood-connected chroma replacement, one-pixel erosion, and Pillow WebP encoding",
+      "verdict": "PASS",
+      "reason": "Only tea-length silhouette in the batch; lace, flowers, visible legs and shoes, five-finger hands, magenta master background, and edges pass."
+    },
+    "runtime/gown-butterfly.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a floor-length butterfly princess gown using large symmetrical butterfly-wing-shaped WHITE/SILVER skirt panels only, no real wings, with modest jewel neckline, layered petal sleeves, narrow pale-lilac, sky-blue, and gold piping, tiny gems, wide A-line skirt, and matching shoes" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "tool": "OpenAI built-in image generation plus flood-connected chroma removal, one-pixel erosion, and Pillow WebP encoding",
+      "verdict": "PASS",
+      "reason": "Retry keeps panel interiors white/silver and colour to narrow trim; panels read as skirt construction rather than back wings; anatomy and edges pass."
+    },
+    "runtime/gown-heart-candy.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a floor-length heart-candy princess gown with high modest rounded neckline, puff sleeves, heart-shaped bodice piping rather than a low neckline, three separated ruffled tiers, candy-pastel trim and heart gems, and matching heart-buckle shoes" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "tool": "OpenAI built-in image generation plus flood-connected chroma removal, one-pixel erosion, and Pillow WebP encoding",
+      "verdict": "PASS",
+      "reason": "Heart trim stays modest, three-tier silhouette is clear, hands and shoes pass, main fabric is white/silver, and edges are clean."
+    },
+    "runtime/gown-royal-cape-gown.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a stately floor-length royal gown with tall jewel neckline, long structured A-line skirt, silver filigree, sapphire and tiny gold accents, matching closed-toe shoes, and a short attached shoulder capelet ending around the upper arms without covering the hands" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "tool": "OpenAI built-in image generation plus flood-connected chroma removal, one-pixel erosion, and Pillow WebP encoding",
+      "verdict": "PASS",
+      "reason": "Short integrated capelet and narrow regal silhouette are distinct; hands, shoes, modest coverage, white/silver fabric, and edges pass."
+    },
+    "runtime/gown-crystal-ice.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a floor-length crystal-ice princess gown with long sleeves ending above the hands, high rounded neckline, faceted silver-white bodice panels, geometric pointed overlays, pale icy-blue crystals, frosted hem embroidery, light glints, and matching shoes; no snowflakes" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "round2Correction": "Fresh reference edit of accepted Plate A with explicit uniform-chroma arm-to-body gaps and clean fingertips, followed by U2Net human segmentation, explicit gap flooding, one-pixel matte contraction, nearest-interior edge de-fringing, and Pillow WebP encoding.",
+      "tool": "OpenAI built-in image generation plus U2Net human segmentation, explicit enclosed-gap flooding, one-pixel matte contraction, nearest-interior edge de-fringing, and Pillow WebP encoding",
+      "verdict": "PASS",
+      "reason": "ROUND 2 replacement: faceted ice geometry remains distinct from the pilot snow gown; both waist-to-hip arm/body gaps are fully transparent; long sleeves, skirt, hands, fingertips, shoes, modest coverage, full-size dark/magenta/white edge checks, and 4x fingertip checks pass without black blobs, ragged edges, or chroma speckles."
+    },
+    "runtime/gown-rainbow-ribbon.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a floor-length rainbow-ribbon princess gown with modest rounded neckline, puff sleeves, smooth white/silver bodice and A-line skirt, many narrow satin ribbons cascading in red, orange, yellow, green, blue, and violet while the actual fabric stays white, silver waist knot, and matching ribbon-bow shoes" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "tool": "OpenAI built-in image generation plus U2Net human segmentation, hard foreground matte, one-pixel contraction, and Pillow chroma-key cut",
+      "verdict": "PASS",
+      "reason": "Rainbow colour is confined to cascading ribbons; white fabric, hands, shoes, magenta master background, thin-ribbon silhouette, and edge checks pass."
+    },
+    "runtime/gown-cherry-blossom.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a floor-length western princess gown with modest boat neckline, three-quarter sleeves, bell-shaped white/silver skirt, blush sakura embroidery, an obi-inspired rose sash, and a back-tied sash bow whose side loops are visible, plus matching sakura shoes; unmistakably a western gown rather than a kimono" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "tool": "OpenAI built-in image generation plus flood-connected chroma removal, one-pixel erosion, and Pillow WebP encoding",
+      "verdict": "PASS",
+      "reason": "Western ball silhouette, side-visible back bow, sakura embroidery, anatomy, shoes, modest coverage, and edges pass."
+    },
+    "runtime/gown-pearl-waltz.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "an elegant floor-length pearl-waltz ball gown with modest scoop neckline, elbow sleeves, full smooth white satin skirt, multiple luminous pearl strands in symmetrical arcs across the skirt and waist, silver filigree connectors, blush gems, scalloped overskirt, and matching shoes" },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "tool": "OpenAI built-in image generation plus flood-connected chroma removal, one-pixel erosion, and Pillow WebP encoding",
+      "verdict": "PASS",
+      "reason": "Pearl arcs stay distinct from white satin; full waltz silhouette, hands, shoes, modest coverage, and edges pass."
+    },
+    "qa/gowns-a/sheet.webp": {
+      "tool": "Pillow deterministic contact-sheet compositor",
+      "model": "none",
+      "date": "2026-11-05",
+      "exactPrompt": "Arrange all twelve accepted gowns on Hana in a labelled three-column contact sheet no wider than 1600 px.",
+      "referenceImage": "accepted gowns-a runtime WebPs",
+      "verdict": "PASS",
+      "reason": "All twelve gowns appear once on Hana, labels are readable, silhouettes are distinct, and the sheet is 1500 px wide."
+    }
+  },
+  "rejectedAttempts": {
+    "gown-rose-ball.attempt1.png": "REJECT — black gradient background instead of flat chroma.",
+    "gown-rose-ball.attempt2.png": "REJECT as delivered — otherwise accepted gown retained on a black gradient; accepted final uses a locally segmented one-pixel-contracted matte on exact magenta.",
+    "gown-rose-ball.attempt3.png": "REJECT — background-only image edit again preserved the black gradient.",
+    "gown-mermaid-princess.attempt1.png": "REJECT — black gradient background instead of flat chroma.",
+    "gown-mermaid-princess.attempt2.png": "REJECT as delivered — otherwise accepted gown retained on a black gradient; accepted final uses a locally segmented one-pixel-contracted matte on exact green.",
+    "gown-mermaid-princess.attempt3.png": "REJECT — background-only image edit again preserved the black gradient.",
+    "gown-butterfly.attempt1.png": "REJECT — too much pastel colour filled the skirt panels instead of white/silver recolourable fabric.",
+    "gown-crystal-ice.attempt1.png": "REJECT as delivered — otherwise accepted gown on a black gradient; accepted final uses a locally segmented one-pixel-contracted matte on exact green.",
+    "gown-crystal-ice.attempt2.png": "REJECT — background-only image edit again preserved the black gradient.",
+    "gown-crystal-ice.attempt3.png": "REJECT after controller review — black blobs remained in both waist-to-hip arm/body gaps, sleeve and skirt cuts were ragged, and both hands had green/red fingertip speckles. Preserved with its source as attempt 3; ROUND 2 uses a fresh Plate A reference edit.",
+    "gown-rainbow-ribbon.attempt1.png": "REJECT as delivered — otherwise accepted gown on a black gradient; accepted final uses a locally segmented hard matte for clean thin ribbons on exact magenta.",
+    "gown-rainbow-ribbon.attempt2.png": "REJECT — background-only image edit again preserved the black gradient."
+  }
+}

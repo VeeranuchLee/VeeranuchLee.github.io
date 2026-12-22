@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nail Salon Sparkle — Before / After</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:30px;font-family:system-ui,sans-serif;background:linear-gradient(145deg,#ffd9e9,#e7dcff);color:#5f436f}h1{text-align:center;margin:0 0 24px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1000px;margin:auto}.panel{background:#fff9;border:3px solid #fff;border-radius:28px;padding:22px;box-shadow:0 12px 30px #87517430}.panel h2{margin:0 0 8px;text-align:center}.panel p{margin:0 0 20px;text-align:center}.row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}.sample{display:grid;justify-items:center;gap:8px;font-weight:750}.nail{position:relative;width:82px;height:120px;overflow:hidden;border-radius:48% 48% 22% 22%;background:#6c315e;border:2px solid #9e668c;box-shadow:inset 12px 5px 14px #fff3,inset -10px -8px 18px #30142b44}.light{background:#f6d6e6}.old:after{content:"✦";position:absolute;left:12px;top:6px;color:#ffec55;font-size:40px;text-shadow:35px 45px 0 #fff,8px 70px 0 #70ebdf}.glitter:after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle,#fff0a5 0 1.8px,transparent 2.4px),radial-gradient(circle,#d9fbff 0 .8px,transparent 1.5px);background-size:9px 10px,15px 17px,12px 13px;background-position:1px 2px,5px 8px,8px 3px}.glints:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 27%,#fff 0 3px,#fff8 5px,transparent 15px),radial-gradient(circle at 70% 52%,#fff 0 2px,#fff7 4px,transparent 13px),radial-gradient(circle at 43% 78%,#fff 0 2px,#fff6 3px,transparent 10px)}.glints:after{content:"";position:absolute;left:13px;top:32px;width:24px;height:1px;background:#fff;box-shadow:35px 30px #fff,10px 56px #fff;filter:drop-shadow(12px -12px #fff) drop-shadow(18px 18px #fff)}.shine:after{content:"";position:absolute;left:27px;top:-10px;width:25px;height:145px;border-radius:50%;background:linear-gradient(90deg,transparent,#fff4,#fffd,#fff4,transparent);transform:rotate(9deg)}.holo:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ff7fb455,#fff2a866 22%,#7affe666 43%,#78cfff66 64%,#b58aff66 82%,#ff8ec755);mix-blend-mode:screen}.note{max-width:1000px;margin:20px auto 0;text-align:center;font-size:14px}@media(max-width:760px){body{padding:16px}.compare{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <h1>Sparkle: stickers → light</h1>
+  <div class="compare">
+    <section class="panel"><h2>Before</h2><p>Hard-edged four-point stars sit on top like stickers.</p><div class="row"><div class="sample"><div class="nail old"></div>Old twinkles</div></div></section>
+    <section class="panel"><h2>After</h2><p>Fine reflected particles, soft flares, specular light, and translucent iridescence.</p><div class="row"><div class="sample"><div class="nail glitter"></div>Glitter</div><div class="sample"><div class="nail light glints"></div>Glints</div><div class="sample"><div class="nail shine"></div>Shine</div><div class="sample"><div class="nail light holo"></div>Holo</div></div></section>
+  </div>
+  <p class="note">Dark and light bases are both represented. The live app uses the nail’s real SVG clip path for every shape and length.</p>
+</body>
+</html>

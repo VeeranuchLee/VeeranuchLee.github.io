@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "tool": "OpenAI built-in image generation",
+    "model": "built-in image generator (model identifier not exposed by the tool)",
+    "date": "2026-11-05"
+  },
+  "fixedStyleWording": "Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.",
+  "promptTemplates": {
+    "outfit": "Use case: identity-preserve. Input image: accepted Plate A Hana edit target. Replace only the white slip and shoes with {request}. Quote fixedStyleWording verbatim. Preserve Hana's face, eyes, pink hair and front locks, exposed skin, arms, open hands, exactly five fingers per hand, legs, feet, pose, scale, canvas position, and registration. Keep the full body, entire garment, both hands and both shoes inside the 2:3 plate. Recolourable fabric is WHITE or SILVER; only trims, gems, pearls, embroidery and small accents use final colours. Preserve a perfectly flat uniform {background} chroma background. Avoid {avoid}; changing identity or anatomy; crown; jewellery; wings; handheld prop; text; logo; watermark; revealing neckline; bare midriff; transparent bodice; high slit; adult body-hugging cut; thin waist; cast shadow; floor; reflection; background gradient or texture."
+  },
+  "assets": {
+    "runtime/gown-fairy-tale-tiers.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "an exceptionally pretty princess gown with exactly five progressively wider soft tiers, scalloped edges, modest round neckline, short soft sleeves, WHITE satin and SILVER-white tulle, pale-rose piping, sky-blue crystals, pearl glints, and matching white low shoes", "background": "#00FF00", "avoid": "fewer or more than five tiers, colored main fabric, train" },
+      "referenceImage": "art-source/raw/plate-a-base.png", "verdict": "PASS", "reason": "Five distinct scalloped tiers, modest coverage, clean anatomy, visible shoes and hands, white/silver fabric and final-colour trim."
+    },
+    "runtime/gown-swan-lake.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a swan-lake princess gown with feather-texture cap sleeves, layered white feather-shaped tulle petals under a long sheer SILVER-white ankle overskirt, pale-silver waist ribbon, powder-blue crystal drops, pearl glints, and matching white low shoes", "background": "#00FF00", "avoid": "wings, real bird body parts, short bare-legged tutu, colored main fabric" },
+      "referenceImage": "art-source/raw/plate-a-base.png", "verdict": "PASS", "reason": "Feather-petal ballet layer and long sheer overskirt read clearly; no wings; anatomy and modest coverage pass."
+    },
+    "runtime/gown-starlight-train.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a high-soft-neckline WHITE and SILVER starlight gown with star-point flutter sleeves, a long back train fully contained inside the canvas, midnight-violet and sky-blue star sprinkles, pale-gold star glints, and matching white low shoes", "background": "#00FF00", "avoid": "cropped train, colored main fabric, short skirt" },
+      "referenceImage": "art-source/raw/plate-a-base.png", "verdict": "PASS", "reason": "Wide contained train silhouette, readable star field, hands and shoes visible, no canvas clipping."
+    },
+    "runtime/gown-bow-bouquet.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a full floor-length WHITE and SILVER princess gown with many small neat blush-rose, lilac, powder-blue and pale-gold bows scattered over the skirt like a bouquet, pearl centres, square neckline, puff sleeves and matching low shoes", "background": "#00FF00", "avoid": "one giant bow, flowers, colored main fabric" },
+      "referenceImage": "art-source/raw/plate-a-base.png", "verdict": "PASS", "reason": "Many small balanced bows make the silhouette distinct while remaining modest and recolourable."
+    },
+    "runtime/gown-lace-rose-sleeves.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "an opaque high-round-neck WHITE satin gown with floral-lace long sleeves ending above the hands, blush-rose waistband, vertical SILVER-white lace skirt panels, pearl edging and white low shoes", "background": "#00FF00", "avoid": "covered hands, transparent bodice, colored main fabric" },
+      "referenceImage": "art-source/raw/plate-a-base.png", "verdict": "PASS", "reason": "Long lace sleeves, rose waistband and panelled skirt read clearly; hands, fingers and shoes remain visible."
+    },
+    "runtime/gown-princess-peplum.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a modest WHITE satin princess gown with cap sleeves, unmistakable double peplum, long SILVER-white column skirt built from slit-free front panels, lilac piping, pale-gold filigree buttons, rose gems and white low shoes", "background": "#00FF00", "avoid": "slit, tight adult column silhouette, colored main fabric" },
+      "referenceImage": "art-source/raw/plate-a-base.png", "verdict": "PASS", "reason": "Double peplum and layered slit-free column panels form a distinct regal silhouette."
+    },
+    "runtime/gown-bubble-hem.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a cute ankle-length WHITE and SILVER princess gown with puff sleeves and a clearly gathered bubble/puffball hem of soft rounded lobes, sky-blue piping, blush beads, white ankle socks and matching low shoes", "background": "#00FF00", "avoid": "short skirt, colored main fabric, oversized balloon shape hiding shoes" },
+      "referenceImage": "art-source/raw/plate-a-base.png", "verdict": "PASS", "reason": "Rounded puffball hem is unmistakable, childlike and ankle length; socks and shoes remain clear."
+    },
+    "runtime/gown-sunflower-summer.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "an airy ankle-length WHITE and SILVER summer princess gown with short puff sleeves, final-colour sunny-yellow sunflower embroidery, brown centres, fresh-green leaves, pale-gold piping and matching white low shoes", "background": "#FF00FF", "avoid": "green chroma background, rustic costume, colored main fabric, short skirt" },
+      "referenceImage": "art-source/raw/plate-a-base.png", "verdict": "PASS", "reason": "Sunflower embroidery and green leaves remain intact through the magenta-key cut; ankle-length summer silhouette passes."
+    },
+    "runtime/gown-ocean-wave.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a WHITE and SILVER floor-length princess gown with multiple wave-shaped ruffle bands, sky-blue and aqua piping, luminous white pearl drops, pale-gold glints and matching low white shoes", "background": "#00FF00", "avoid": "mermaid tail, colored main fabric, slit" },
+      "referenceImage": "art-source/raw/plate-a-base.png", "verdict": "PASS", "reason": "Wave ruffles and pearl drops are clear and distinctive without becoming a mermaid costume."
+    },
+    "runtime/gown-snow-angel.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a high-neck WHITE and SILVER winter gown with cape-style sleeves ending at mid-forearm, snowflake lace panels, icy-blue crystals, white pearl and faux-fur edging, and matching low shoes", "background": "#00FF00", "avoid": "wings, halo, covered hands, colored main fabric" },
+      "referenceImage": "art-source/raw/plate-a-base.png", "verdict": "PASS", "reason": "Cape sleeves, snowflake lace and fur edging read clearly; both open hands and shoes remain visible."
+    },
+    "runtime/gown-jewel-queen.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a regal child-appropriate WHITE and SILVER full-skirt gown with structured sleeves, rose-pink, sapphire-blue and amethyst bodice gems in pale-gold filigree, gem-bordered panels and matching white low shoes", "background": "#00FF00", "avoid": "crown, necklace, heavy adult styling, colored main fabric" },
+      "referenceImage": "art-source/raw/plate-a-base.png", "verdict": "PASS", "reason": "Jewelled bodice and broad full skirt read queenly while coverage and proportions stay child-appropriate."
+    },
+    "runtime/gown-ribbon-ballerina.webp": {
+      "promptTemplate": "outfit",
+      "promptValues": { "request": "a fully covering ballet-style WHITE wrap bodice, short translucent-white flutter sleeves, long layered SILVER-white tulle skirt, blush-pink and lilac waist ribbon ties, pale-silver edging and matching low ribboned ballet shoes", "background": "#00FF00", "avoid": "short tutu, exposed wrap neckline, colored main fabric, high heels" },
+      "referenceImage": "art-source/raw/plate-a-base.png", "verdict": "PASS", "reason": "Wrap bodice, long tulle layers and ribbon ties read as ballerina styling with party-modest coverage."
+    },
+    "qa/gowns-c/sheet.webp": {
+      "tool": "Pillow deterministic contact-sheet compositor",
+      "model": "none",
+      "date": "2026-11-05",
+      "exactPrompt": "Arrange all 12 accepted gowns on Hana in a labelled four-by-three checkerboard review sheet no wider than 1600 px.",
+      "referenceImage": "accepted gowns-c runtime files",
+      "verdict": "PASS",
+      "reason": "All 12 accepted gowns are visible on Hana at once in a 1440 px-wide labelled sheet."
+    }
+  },
+  "rejectedAttempts": {
+    "gown-fairy-tale-tiers.attempt1.png": "REJECT — pretty and anatomically sound, but replaced the required chroma plate with a dark glow.",
+    "gown-swan-lake.attempt1.png": "REJECT — design and anatomy pass, but the dark glowing background fails the registered chroma rig.",
+    "gown-bow-bouquet.attempt1.png": "REJECT — design and anatomy pass, but the dark glowing background fails the registered chroma rig.",
+    "gown-lace-rose-sleeves.attempt1.png": "REJECT — design and anatomy pass, but the dark glowing background fails the registered chroma rig.",
+    "gown-lace-rose-sleeves.attempt2.png": "REJECT — repeated the dark glowing background; accepted attempt 3 preserves the chroma plate."
+  }
+}

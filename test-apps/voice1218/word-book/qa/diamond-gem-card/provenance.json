@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-20",
+  "task": "coordination/tasks/TURN-2026-10-20-1518-codex-diamond-gem-card.md",
+  "base_commit": "4ade1a5ef066df9c27ac9dc1c9b08b32addb6548",
+  "sense": "diamond.gem",
+  "tool": "Codex built-in image generation",
+  "mode": "new image with existing Word Book cards as style and framing references",
+  "attempts_allowed": 2,
+  "attempts_used": 1,
+  "accepted_attempt": 1,
+  "verdict": "PASS",
+  "prompt_summary": "One large centred loose colourless classic round brilliant-cut diamond, gently sparkling, on a plain soft warm cream-to-pale-blue background with one soft contact shadow; polished children's picture-book style; no text, hands, people, jewellery setting, extra stones or props.",
+  "style_references": [
+    "word-book/assets/words/crystal.mineral-form.webp",
+    "word-book/assets/words/pearl.shell-gem.webp",
+    "word-book/assets/words/gold.metal.webp",
+    "word-book/assets/words/diamond.shape.webp"
+  ],
+  "supporting_references_reviewed": [
+    "coordination/drafts/reading-words-to-dictionary/batch-01/art/runtime/gem.beautiful-cut-stone.webp (on agent/glm-rt-words-qa)",
+    "coordination/drafts/reading-words-to-dictionary/batch-01/art/runtime/amber.hardened-tree-gold.webp (on agent/glm-rt-words-qa)",
+    "coordination/drafts/reading-words-to-dictionary/batch-01/art/runtime/amethyst.purple-quartz.webp (on agent/glm-rt-words-qa)",
+    "reading-app/books/gems/art/diamond.webp (on agent/glm-rt-words-qa)"
+  ],
+  "master": "shared-data/dictionary/art/incoming/diamond-gem-card/diamond.gem.png",
+  "master_ignored": true,
+  "master_dimensions": "1448x1086",
+  "master_sha256": "91e589aa2b207fbca8ad733bd73cf14686742c74314546bb2fbcc7495ed49b27",
+  "runtime": "word-book/assets/words/diamond.gem.webp",
+  "runtime_dimensions": "480x360",
+  "runtime_sha256": "29930032108de71a03c71b42991937833d39a520142eaf7091884c0657846a1e",
+  "comparison": "word-book/qa/diamond-gem-card/compare.png",
+  "comparison_ignored": true,
+  "comparison_sha256": "f2a243a5433a017bd538dbaab975d54c33448b85cdfc190cecae71bed5d5a50c",
+  "qa": "PASS without caveat at full master size and exact 480x360 runtime size: exactly one loose classic brilliant-cut diamond, large and centred, coherent facets, restrained natural glints, plain soft background, soft shadow, and no text, hands, people, jewellery, extra stones or competing props. It is immediately distinct from diamond.shape."
+}

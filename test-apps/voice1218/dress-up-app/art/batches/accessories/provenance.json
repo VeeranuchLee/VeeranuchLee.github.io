@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "tool": "OpenAI built-in image generation",
+    "model": "built-in image generator (model identifier not exposed by the tool)",
+    "date": "2026-11-05"
+  },
+  "fixedStyleWording": "Clean anime line, soft cel shading with gentle gradients, glossy hair highlights, sparkle as light; pastel ground with saturated accents. Never text, letters, numbers, logos, recognisable franchise costumes, or revealing cuts — necklines and hems as modest as a children's party dress. Light skin, one shared tone; mostly straight or wavy hair; same face family; cute and not thin; five-fingered anatomically sound hands.",
+  "promptTemplates": {
+    "head": "Use case: identity-preserve\nAsset type: registered Plate A accessory placement plate — {name}\nInput images: Image 1 is the accepted Plate A edit target. Preserve the full registered doll exactly.\nPrimary request: Add ONLY {request}\nScene/backdrop: perfectly flat uniform solid RGB #00FF00 chroma-key background.\nStyle/medium: {fixedStyleWording}\nConstraints: accessory touches and follows the hair/head curve with hair beneath it; preserve every other pixel and registration.\nAvoid: floating accessory; changing the girl; extra accessory; text; logo; watermark; background variation.",
+    "jewelry": "Use case: identity-preserve\nAsset type: registered Plate A accessory placement plate — {name}\nInput images: Image 1 is the accepted Plate A edit target. Preserve the full registered doll exactly.\nPrimary request: Add ONLY {request}\nScene/backdrop: perfectly flat uniform solid RGB #00FF00 chroma-key background.\nStyle/medium: {fixedStyleWording}\nConstraints: earrings physically attach to both ear lobes; necklaces lie on the collarbones; preserve every other pixel and registration.\nAvoid: floating jewellery; changing the girl; extra accessory; text; logo; watermark; background variation.",
+    "jewelry-retry": "Use case: identity-preserve\nAsset type: registered Plate A accessory placement plate — necklace-ribbon-choker attempt 2\nInput images: Image 1 is the accepted Plate A edit target. Preserve the full registered doll exactly.\nPrimary request: Add ONLY one simple narrow princess-pink satin ribbon choker with a tiny centred violet gem. NO BOW AND NO RIBBON TAILS.\nScene/backdrop: perfectly flat uniform solid RGB #00FF00 chroma-key background.\nStyle/medium: {fixedStyleWording}\nConstraints: change only the narrow ribbon band and gem; preserve every other pixel and registration.",
+    "back": "Use case: identity-preserve\nAsset type: registered Plate A accessory placement plate — {name}\nInput images: Image 1 is the accepted Plate A edit target. Preserve the full registered doll exactly.\nPrimary request: Add ONLY {request}\nScene/backdrop: perfectly flat uniform solid RGB #00FF00 chroma-key background.\nStyle/medium: {fixedStyleWording}\nConstraints: accessory is entirely behind the girl; roots or clasps align at shoulder blades or shoulders; everything stays inside canvas; preserve every girl pixel and registration.\nAvoid: accessory in front; detached roots; changing the girl; extra accessory; text; logo; watermark; background variation."
+  },
+  "assets": {
+    "runtime/crown-gold-jewel.webp": {
+      "promptTemplate": "head",
+      "promptValues": {
+        "name": "crown-gold-jewel",
+        "request": "pale-gold five-point child-princess crown with rose-pink centre jewel, sky-blue side jewels and pearl highlights"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Crown sits into the hair curve; jewel hierarchy reads clearly."
+    },
+    "runtime/crown-silver-star.webp": {
+      "promptTemplate": "head",
+      "promptValues": {
+        "name": "crown-silver-star",
+        "request": "luminous low silver star crown with violet centre star and sky-blue crystals"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Low star points sit securely on the hair and remain thumbnail-readable."
+    },
+    "runtime/tiara-heart.webp": {
+      "promptTemplate": "head",
+      "promptValues": {
+        "name": "tiara-heart",
+        "request": "delicate pearl-silver and pale-gold tiara with a centred rose-pink heart gem"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Heart centre is clear and the arc follows the head."
+    },
+    "runtime/tiara-snowflake.webp": {
+      "promptTemplate": "head",
+      "promptValues": {
+        "name": "tiara-snowflake",
+        "request": "icy-silver tiara with a sky-blue snowflake centre and clear crystal branches"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Snowflake reads cleanly without covering the eyes."
+    },
+    "runtime/tiara-moon.webp": {
+      "promptTemplate": "head",
+      "promptValues": {
+        "name": "tiara-moon",
+        "request": "moonlight-silver tiara with a pearly crescent, violet and sky-blue crystal stars"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Crescent and stars are balanced on a secure head arc."
+    },
+    "runtime/flower-crown-roses.webp": {
+      "promptTemplate": "head",
+      "promptValues": {
+        "name": "flower-crown-roses",
+        "request": "slender upper-hairline vine of small blush-pink and cream roses with fresh-green leaves"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Rose crown is balanced, attached, and keeps the eyes clear."
+    },
+    "runtime/flower-crown-daisies.webp": {
+      "promptTemplate": "head",
+      "promptValues": {
+        "name": "flower-crown-daisies",
+        "request": "slender upper-hairline fresh-green vine with small white daisies and pale-gold centres"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Daisies read distinctly and sit on the hairline."
+    },
+    "runtime/bow-big-pink.webp": {
+      "promptTemplate": "head",
+      "promptValues": {
+        "name": "bow-big-pink",
+        "request": "large glossy princess-pink satin bow secured at the back/top of the head with two short tails"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Bow is exceptionally pretty, centred, secure, and fully in frame."
+    },
+    "runtime/bow-twin-ribbons.webp": {
+      "promptTemplate": "head",
+      "promptValues": {
+        "name": "bow-twin-ribbons",
+        "request": "exactly two small sky-blue satin bows clipped symmetrically above the ears"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Both bows are attached and symmetric."
+    },
+    "runtime/hair-clip-stars.webp": {
+      "promptTemplate": "head",
+      "promptValues": {
+        "name": "hair-clip-stars",
+        "request": "three graduated pale-gold, sky-blue and violet enamel star clips at the left temple"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Three clips visibly grip the hair without covering the eye."
+    },
+    "runtime/headband-pearls.webp": {
+      "promptTemplate": "head",
+      "promptValues": {
+        "name": "headband-pearls",
+        "request": "slim pale-silver headband with one row of luminous white pearls"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Headband follows the head and tucks into the hair."
+    },
+    "runtime/crown-mini-idol.webp": {
+      "promptTemplate": "head",
+      "promptValues": {
+        "name": "crown-mini-idol",
+        "request": "tiny tilted pale-gold idol crown with rose-pink velvet, violet star gem, pearl trim and visible clip"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Small tilted crown is visibly clipped and thumbnail-readable."
+    },
+    "runtime/earrings-heart.webp": {
+      "promptTemplate": "jewelry",
+      "promptValues": {
+        "name": "earrings-heart",
+        "request": "matching pale-gold and rose-pink heart-drop earrings attached at both lobes"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Both hearts visibly connect to symmetric lobe studs."
+    },
+    "runtime/earrings-star.webp": {
+      "promptTemplate": "jewelry",
+      "promptValues": {
+        "name": "earrings-star",
+        "request": "matching silver and sky-blue crystal star earrings attached at both lobes"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Both star drops visibly connect to the lobes."
+    },
+    "runtime/earrings-crystal-drop.webp": {
+      "promptTemplate": "jewelry",
+      "promptValues": {
+        "name": "earrings-crystal-drop",
+        "request": "matching short clear teardrop crystal earrings with pale violet light attached at both lobes"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Crystal drops are child-scale, symmetric, and attached."
+    },
+    "runtime/earrings-flower.webp": {
+      "promptTemplate": "jewelry",
+      "promptValues": {
+        "name": "earrings-flower",
+        "request": "matching small blush-pink five-petal flower earrings attached at both lobes"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Both flowers sit directly at the lobe anchors."
+    },
+    "runtime/earrings-moon.webp": {
+      "promptTemplate": "jewelry",
+      "promptValues": {
+        "name": "earrings-moon",
+        "request": "matching pearly silver crescent earrings with sky-blue crystal points attached at both lobes"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Both crescent drops attach symmetrically and remain fully visible."
+    },
+    "runtime/necklace-pearl-strand.webp": {
+      "promptTemplate": "jewelry",
+      "promptValues": {
+        "name": "necklace-pearl-strand",
+        "request": "one delicate graduated white pearl strand following the collarbones"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Pearl strand follows the neck curve and rests on the collarbones."
+    },
+    "runtime/necklace-star.webp": {
+      "promptTemplate": "jewelry",
+      "promptValues": {
+        "name": "necklace-star",
+        "request": "one fine pale-gold chain with a small sky-blue crystal star pendant"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Chain visibly connects around the neck to a centred star."
+    },
+    "runtime/necklace-crystal-pendant.webp": {
+      "promptTemplate": "jewelry",
+      "promptValues": {
+        "name": "necklace-crystal-pendant",
+        "request": "one fine pale-silver chain with a small clear violet-blue teardrop crystal"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Chain and centred crystal rest naturally at the collarbones."
+    },
+    "runtime/necklace-ribbon-choker.webp": {
+      "promptTemplate": "jewelry-retry",
+      "promptValues": {
+        "name": "necklace-ribbon-choker",
+        "request": "one narrow plain princess-pink satin ribbon choker with a tiny centred violet gem and no bow or tails"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Attempt 2 passes: clean fitted band, centred gem, no loose tails."
+    },
+    "runtime/necklace-flower.webp": {
+      "promptTemplate": "jewelry",
+      "promptValues": {
+        "name": "necklace-flower",
+        "request": "one fine pale-gold chain with a small blush-rose flower pendant and tiny green leaf"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Flower pendant is centred and visibly connected to the collarbone chain."
+    },
+    "runtime/wings-fairy-sparkle.webp": {
+      "promptTemplate": "back",
+      "promptValues": {
+        "name": "wings-fairy-sparkle",
+        "request": "four translucent pearl-white and pale-lilac fairy wings with sky-blue veins and star-light sparkles"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Four wings root at the shoulder blades, remain behind Hana, and fit inside canvas."
+    },
+    "runtime/wings-butterfly-pastel.webp": {
+      "promptTemplate": "back",
+      "promptValues": {
+        "name": "wings-butterfly-pastel",
+        "request": "broad pastel butterfly wings in pink, lilac, powder blue and pearl-white with soft gold veins"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Symmetric butterfly silhouette is behind Hana and fully in frame."
+    },
+    "runtime/wings-angel-small.webp": {
+      "promptTemplate": "back",
+      "promptValues": {
+        "name": "wings-angel-small",
+        "request": "small rounded pearl-white fantasy feather wings with pale sky-blue shading, cute not religious"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Small soft wings sit behind the shoulders with no religious symbol."
+    },
+    "runtime/wings-star.webp": {
+      "promptTemplate": "back",
+      "promptValues": {
+        "name": "wings-star",
+        "request": "airy pale-gold and pearl-white open star-frame wings with violet and sky-blue light accents"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Open star frames are symmetric, behind Hana, fully keyed through their internal holes."
+    },
+    "runtime/cape-royal-velvet.webp": {
+      "promptTemplate": "back",
+      "promptValues": {
+        "name": "cape-royal-velvet",
+        "request": "rich violet royal velvet cape with pearl-white lining, gold edging and rose-jewel shoulder clasps"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Cape pins at both shoulders, falls behind to the ankles, and leaves hands and feet clear."
+    },
+    "runtime/cape-starry-night.webp": {
+      "promptTemplate": "back",
+      "promptValues": {
+        "name": "cape-starry-night",
+        "request": "midnight-violet to deep-sky-blue starry cape with silver edge and star clasps"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Starry cape stays behind Hana, reaches the ankles, and remains fully inside canvas."
+    },
+    "runtime/cape-rose-petal.webp": {
+      "promptTemplate": "back",
+      "promptValues": {
+        "name": "cape-rose-petal",
+        "request": "layered blush-pink and cream rose-petal cape with green leaf edging and rose clasps"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Petal cape is exceptionally pretty, pinned at both shoulders, and behind the body."
+    },
+    "runtime/cape-snow-fur-trim.webp": {
+      "promptTemplate": "back",
+      "promptValues": {
+        "name": "cape-snow-fur-trim",
+        "request": "pearl-white and pale-silver snow cape with powder-blue snowflakes, faux-fur trim and icy crystal clasps"
+      },
+      "referenceImage": "art-source/raw/plate-a-base.png",
+      "verdict": "PASS",
+      "reason": "Snow cape stays behind Hana with both hands and feet unobscured."
+    },
+    "qa/accessories/sheet.webp": {
+      "tool": "Pillow deterministic contact-sheet compositor",
+      "model": "none",
+      "date": "2026-11-05",
+      "exactPrompt": "Show all 30 accepted accessories on Hana in requested order on a labelled contact sheet no wider than 1600 px.",
+      "referenceImage": "accepted accessories runtime plates",
+      "verdict": "PASS",
+      "reason": "All 30 requested accessories are shown on Hana in a labelled 1000 px-wide sheet."
+    }
+  },
+  "rejectedAttempts": {
+    "crown-gold-jewel.attempt1.png": "REJECT as delivered — native-alpha glow/background instead of flat chroma; accepted after deterministic cleanup.",
+    "crown-silver-star.attempt1.png": "REJECT as delivered — non-uniform green background; accepted after deterministic cleanup.",
+    "tiara-heart.attempt1.png": "REJECT as delivered — native-alpha glow/background instead of flat chroma; accepted after deterministic cleanup.",
+    "tiara-snowflake.attempt1.png": "REJECT as delivered — native-alpha glow/background instead of flat chroma; accepted after deterministic cleanup.",
+    "necklace-ribbon-choker.attempt1.png": "REJECT — visible side ribbon tails; attempt 2 is a clean fitted band with no bow or tails."
+  },
+  "postProcessing": {
+    "method": "Resize to 1200x1800; find chroma connected to every canvas edge; remove background; contract alpha one pixel; feather 0.6 px; de-spill the antialiased rim; normalize master background to exact #00FF00; trim with 6 px padding. The first quality-88, max-800x1200 encode was rejected by the repository's 850 MB hard size guard; final runtime plates are quality 60, max 400x600 so this batch fits without changing the budget.",
+    "wings-star": "Also remove enclosed pixels matching the bright saturated chroma key inside the open star framework."
+  }
+}

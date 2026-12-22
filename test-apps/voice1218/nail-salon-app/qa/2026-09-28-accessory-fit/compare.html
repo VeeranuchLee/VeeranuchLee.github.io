@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nail Salon accessory fit comparison</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;padding:28px;background:#fff4fa;color:#68465f;font:700 18px system-ui,sans-serif}h1{margin:0 0 6px;font-size:30px}p{margin:0 0 22px;font-weight:500}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.card{background:white;border:3px solid #edcfe0;border-radius:24px;padding:14px;box-shadow:0 7px 18px #824d6c22}.card h2{margin:0 0 10px;font-size:21px}.viewport{display:grid;place-items:center;overflow:hidden;border-radius:16px;background:url("../../assets/art/salon-landscape.webp") center/cover}.portrait .viewport{aspect-ratio:3/4;background-image:url("../../assets/art/salon-portrait.webp")}.landscape .viewport{aspect-ratio:4/3}.viewport svg{width:min(96%,650px);height:100%;filter:drop-shadow(0 7px 8px #7f476833)}.tag{display:inline-block;margin-left:8px;padding:4px 9px;border-radius:99px;background:#f05ba8;color:white;font-size:13px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <h1>Accessory fit: before vs after</h1>
+  <p>Both orientations use the same measured hand anchors. After art is split behind/in front of the hand.</p>
+  <div class="grid">
+    <article class="card portrait"><h2>Portrait 768×1024 <span class="tag">BEFORE</span></h2><div class="viewport" data-mode="before"></div></article>
+    <article class="card portrait"><h2>Portrait 768×1024 <span class="tag">AFTER</span></h2><div class="viewport" data-mode="after"></div></article>
+    <article class="card landscape"><h2>Landscape 1024×768 <span class="tag">BEFORE</span></h2><div class="viewport" data-mode="before"></div></article>
+    <article class="card landscape"><h2>Landscape 1024×768 <span class="tag">AFTER</span></h2><div class="viewport" data-mode="after"></div></article>
+  </div>
+  <script>
+    const NS='http://www.w3.org/2000/svg';
+    const node=(name,attrs={})=>{const n=document.createElementNS(NS,name);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n};
+    function oldArt(svg){
+      svg.append(node('path',{d:'M382 305 Q405 315 428 305',fill:'none',stroke:'#e7a82b','stroke-width':8,'stroke-linecap':'round'}));
+      const heart=node('text',{x:405,y:307,'text-anchor':'middle','font-size':23,fill:'#f04a9c',stroke:'#fff','stroke-width':1.5});heart.textContent='♥';svg.append(heart);
+      svg.append(node('path',{d:'M228 526 Q310 574 392 526',fill:'none',stroke:'#925275','stroke-width':22,'stroke-linecap':'round'}));
+      for(let x=238;x<=382;x+=18){const cy=535+Math.abs(310-x)*.2;svg.append(node('circle',{cx:x,cy,r:10,fill:'#fffdf7',stroke:'#b8799b','stroke-width':3}));}
+      svg.append(node('path',{d:'M299 566 Q310 554 321 566 Q321 577 310 584 Q299 577 299 566Z',fill:'#f04a9c',stroke:'#873b70','stroke-width':3}));
+    }
+    function picture(id,layer,a,heightWidth,ratio,coverage){const w=a.width/coverage.visibleSpanFraction,h=heightWidth*ratio,x=a.centreX-w/2,bandY=a.row,y=bandY-h*.43;return node('image',{href:`../../assets/accessories/${id}-${layer}.webp`,x,y,width:w,height:h,preserveAspectRatio:'none',transform:`rotate(${a.bandAngleDegrees} ${a.centreX} ${bandY})`,mask:'url(#skin)'});}
+    async function build(){
+      const [data,metrics]=await Promise.all([fetch('../../assets/art/hand-anchors.json').then(r=>r.json()),fetch('../../assets/accessories/provenance.json').then(r=>r.json())]);
+      document.querySelectorAll('.viewport').forEach(box=>{
+        const svg=node('svg',{viewBox:'0 -28 620 690'}),defs=node('defs'),mask=node('mask',{id:'skin',maskUnits:'userSpaceOnUse',x:100,y:0,width:420,height:621});
+        mask.append(node('image',{href:'../../assets/art/hand.webp',x:100,y:0,width:420,height:621,preserveAspectRatio:'none'}));defs.append(mask);svg.append(defs);
+        if(box.dataset.mode==='before'){svg.append(node('image',{href:'../../assets/art/hand.webp',x:100,y:0,width:420,height:621,preserveAspectRatio:'none'}));oldArt(svg);}
+        else{
+          const wrist=data.anchors.wrist.svg,upper=data.anchors.upperWrist.svg,ring=data.anchors.ringFingerBase.svg;
+          [['pearl-bracelet',wrist,wrist.width,440/640],['pink-bow',upper,wrist.width,400/640],['heart-ring',ring,ring.width,440/640]].forEach(([id,a,hw,r])=>svg.append(picture(id,'back',a,hw,r,metrics.wrapCoverage[id])));
+          svg.append(node('image',{href:'../../assets/art/hand.webp',x:100,y:0,width:420,height:621,preserveAspectRatio:'none'}));
+          [['pearl-bracelet',wrist,wrist.width,440/640],['pink-bow',upper,wrist.width,400/640],['heart-ring',ring,ring.width,440/640]].forEach(([id,a,hw,r])=>svg.append(picture(id,'front',a,hw,r,metrics.wrapCoverage[id])));
+        }
+        box.append(svg);
+      });
+    }
+    build();
+  </script>
+</body>
+</html>
