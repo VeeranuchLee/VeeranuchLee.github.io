@@ -375,8 +375,8 @@ button, .jar, .spot, .path-box {
 /* Same watercolour mask the old wall splashes used. The file is splat-mask.webp. */
 body.has-splat .try-splash {
   border-radius: 0;
-  -webkit-mask-image: url("assets/art/splat-mask.webp?v=7bdb5f481-20261222100936");
-  mask-image: url("assets/art/splat-mask.webp?v=7bdb5f481-20261222100936");
+  -webkit-mask-image: url("assets/art/splat-mask.webp?v=b8767332f-20261222103445");
+  mask-image: url("assets/art/splat-mask.webp?v=b8767332f-20261222103445");
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -552,7 +552,7 @@ body.has-splat .try-splash {
 }
 
 body.has-shelf .shelf::after {
-  background: url("assets/art/shelf.webp?v=7bdb5f481-20261222100936") center / 100% 100% no-repeat;
+  background: url("assets/art/shelf.webp?v=b8767332f-20261222103445") center / 100% 100% no-repeat;
 }
 
 .jar {
@@ -596,7 +596,7 @@ body.has-shelf .shelf::after {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: url(assets/art/splat-mask.webp?v=7bdb5f481-20261222100936) center / 140% 140% no-repeat;
+  background: url(assets/art/splat-mask.webp?v=b8767332f-20261222103445) center / 140% 140% no-repeat;
   opacity: 0.12;
   mix-blend-mode: soft-light;
 }

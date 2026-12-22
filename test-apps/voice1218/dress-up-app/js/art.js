@@ -6,8 +6,8 @@
 // with `mask`, only the masked (fabric) pixels are repainted and patterned, so trims and
 // gems keep their colours. Source images are decoded only when a layer is first shown,
 // and every decoded/canvas bitmap cache is bounded for the 9.7-inch iPad.
-import { buildLut, patternInk, hexToRgb } from './colour.js?v=7bdb5f481-20261222100936';
-import { hairShapeOf } from './look.js?v=7bdb5f481-20261222100936';
+import { buildLut, patternInk, hexToRgb } from './colour.js?v=b8767332f-20261222103445';
+import { hairShapeOf } from './look.js?v=b8767332f-20261222103445';
 
 const IMAGE_CAP = 14; // ~4.7 MB each decoded: the dressed doll (pinned) plus one tile's sources
 const images = new Map();       // LRU: src -> decoded HTMLImageElement

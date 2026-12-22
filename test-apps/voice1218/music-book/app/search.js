@@ -18,9 +18,9 @@
 // rooms, wings, vocabulary, composers. Words of five letters or more forgive
 // one typo, so "chrismas" still finds Christmas. At most 24 results.
 
-import { PIECES, COMPOSERS } from '../data/catalogue.js?v=7bdb5f481-20261222100936';
-import { WINGS, ROOMS, PIECE_ROOMS } from '../data/rooms.js?v=7bdb5f481-20261222100936';
-import { IDEAS, SUGGESTED_IDEAS } from '../data/search-ideas.js?v=7bdb5f481-20261222100936';
+import { PIECES, COMPOSERS } from '../data/catalogue.js?v=b8767332f-20261222103445';
+import { WINGS, ROOMS, PIECE_ROOMS } from '../data/rooms.js?v=b8767332f-20261222103445';
+import { IDEAS, SUGGESTED_IDEAS } from '../data/search-ideas.js?v=b8767332f-20261222103445';
 
 const MAX_RESULTS = 24;
 const MIN_PARTIAL = 3;   // shorter query words match only whole words, or they

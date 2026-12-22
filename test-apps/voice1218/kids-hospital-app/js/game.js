@@ -12,7 +12,7 @@ import {
   VISITOR_NAMES,
   roomById,
   problemById,
-} from "./data.js?v=7bdb5f481-20261222100936";
+} from "./data.js?v=b8767332f-20261222103445";
 
 export const HELPER_WAGE = 6;
 export const CAFE_CUP = 4;

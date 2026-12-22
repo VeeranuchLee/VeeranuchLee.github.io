@@ -1,4 +1,4 @@
-import { LEARN_MORE_ROOM_SCRIPTS, LEARN_MORE_WORD_MEANINGS } from './learnmore-clips.js?v=7bdb5f481-20261222100936';
+import { LEARN_MORE_ROOM_SCRIPTS, LEARN_MORE_WORD_MEANINGS } from './learnmore-clips.js?v=b8767332f-20261222103445';
 
 let engine = null;
 let audio = null;

@@ -26,7 +26,7 @@ body {
   min-height: 100dvh;
   overflow-x: hidden;
   overflow: hidden;
-  background: #f7e7d1 url("./assets/art/background-portrait.webp?v=7bdb5f481-20261222100936") center / cover fixed no-repeat;
+  background: #f7e7d1 url("./assets/art/background-portrait.webp?v=b8767332f-20261222103445") center / cover fixed no-repeat;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -209,7 +209,7 @@ h2 {
   width: 118px;
   height: 56px;
   flex: none;
-  background: url("./assets/art/white-black-switch-track.webp?v=7bdb5f481-20261222100936") center / contain no-repeat;
+  background: url("./assets/art/white-black-switch-track.webp?v=b8767332f-20261222103445") center / contain no-repeat;
   filter: grayscale(0.45) brightness(0.82);
   transition: filter 160ms ease;
 }
@@ -220,7 +220,7 @@ h2 {
   left: 6px;
   width: 46px;
   height: 46px;
-  background: url("./assets/art/white-black-switch-knob.webp?v=7bdb5f481-20261222100936") center / contain no-repeat;
+  background: url("./assets/art/white-black-switch-knob.webp?v=b8767332f-20261222103445") center / contain no-repeat;
   filter: grayscale(0.55) brightness(0.78);
   transition: transform 160ms ease;
 }
@@ -470,8 +470,8 @@ h2 {
 
 .crayon-tint {
   background: var(--shade);
-  -webkit-mask: url("./assets/explore/crayon-colour-mask.webp?v=7bdb5f481-20261222100936") center / contain no-repeat;
-  mask: url("./assets/explore/crayon-colour-mask.webp?v=7bdb5f481-20261222100936") center / contain no-repeat;
+  -webkit-mask: url("./assets/explore/crayon-colour-mask.webp?v=b8767332f-20261222103445") center / contain no-repeat;
+  mask: url("./assets/explore/crayon-colour-mask.webp?v=b8767332f-20261222103445") center / contain no-repeat;
 }
 
 .crayon-frame {
@@ -782,8 +782,8 @@ button.found-colour:active { background: rgba(255, 255, 255, 0.6); }
   width: 100%;
   height: 100%;
   background-color: var(--bowl-decoration, #A56BDB);
-  -webkit-mask-image: url("./assets/art/mixing-bowl-decoration-mask.webp?v=7bdb5f481-20261222100936");
-  mask-image: url("./assets/art/mixing-bowl-decoration-mask.webp?v=7bdb5f481-20261222100936");
+  -webkit-mask-image: url("./assets/art/mixing-bowl-decoration-mask.webp?v=b8767332f-20261222103445");
+  mask-image: url("./assets/art/mixing-bowl-decoration-mask.webp?v=b8767332f-20261222103445");
   -webkit-mask-position: center;
   mask-position: center;
   -webkit-mask-repeat: no-repeat;
@@ -845,7 +845,7 @@ button.found-colour:active { background: rgba(255, 255, 255, 0.6); }
   min-height: 64px;
   padding: 9px 26px 13px;
   border: 0;
-  background: transparent url("./assets/art/reset-plaque.webp?v=7bdb5f481-20261222100936") center / 100% 100% no-repeat;
+  background: transparent url("./assets/art/reset-plaque.webp?v=b8767332f-20261222103445") center / 100% 100% no-repeat;
   color: #60405f;
   font-weight: 900;
   text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
@@ -893,7 +893,7 @@ button.found-colour:active { background: rgba(255, 255, 255, 0.6); }
 }
 
 @media (orientation: landscape) {
-  body { background-image: url("./assets/art/background-landscape.webp?v=7bdb5f481-20261222100936"); }
+  body { background-image: url("./assets/art/background-landscape.webp?v=b8767332f-20261222103445"); }
 }
 
 /* Five paints wrap 3 + 2 in every orientation. The wrap used to live only inside the

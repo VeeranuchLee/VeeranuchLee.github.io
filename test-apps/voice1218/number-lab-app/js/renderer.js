@@ -1,4 +1,4 @@
-import {BalanceConfig as C} from './balance-config.js?v=7bdb5f481-20261222100936';
+import {BalanceConfig as C} from './balance-config.js?v=b8767332f-20261222103445';
 // Keys are family+tier using the SAME tier value the game stores on the tile
 // (BalanceConfig.familyA/.familyB digit strings — Family B's are Thai
 // numerals, not "1"/"3"/"9"/"27"). A key that doesn't match the live tier

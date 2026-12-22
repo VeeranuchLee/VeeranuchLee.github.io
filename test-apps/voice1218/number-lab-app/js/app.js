@@ -1,10 +1,10 @@
-import {GameState} from './game-state.js?v=7bdb5f481-20261222100936';
-import {QueueEngine} from './queue-engine.js?v=7bdb5f481-20261222100936';
-import {RulesEngine} from './rules-engine.js?v=7bdb5f481-20261222100936';
-import {ShopEngine} from './shop-engine.js?v=7bdb5f481-20261222100936';
-import {CPUPlayer} from './cpu-player.js?v=7bdb5f481-20261222100936';
-import {Renderer} from './renderer.js?v=7bdb5f481-20261222100936';
-import {BalanceConfig as C} from './balance-config.js?v=7bdb5f481-20261222100936';
+import {GameState} from './game-state.js?v=b8767332f-20261222103445';
+import {QueueEngine} from './queue-engine.js?v=b8767332f-20261222103445';
+import {RulesEngine} from './rules-engine.js?v=b8767332f-20261222103445';
+import {ShopEngine} from './shop-engine.js?v=b8767332f-20261222103445';
+import {CPUPlayer} from './cpu-player.js?v=b8767332f-20261222103445';
+import {Renderer} from './renderer.js?v=b8767332f-20261222103445';
+import {BalanceConfig as C} from './balance-config.js?v=b8767332f-20261222103445';
 
 /* One clip at a time, on one Audio element. iPadOS rejects play() on an element
    created after a timer, so the battle-clock line ("CPU WINS") would be silent
