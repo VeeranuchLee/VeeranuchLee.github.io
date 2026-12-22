@@ -4,9 +4,9 @@
 // mid-way transformation glitter over the dress fabric, one gentle twirl, a fanfare, a
 // single soft white fade (never a strobe), then the photo card is taken and flies to
 // the album. Taps do nothing until the card is taken.
-import { drawLook, drawStage, fitDoll, drawDressMask } from './art.js?v=b8767332f-20261222103445';
-import { matchedTheme } from './look.js?v=b8767332f-20261222103445';
-import { play } from './sound.js?v=b8767332f-20261222103445';
+import { drawLook, drawStage, fitDoll, drawDressMask } from './art.js?v=6055b1976-20261222115552';
+import { matchedTheme } from './look.js?v=6055b1976-20261222115552';
+import { play } from './sound.js?v=6055b1976-20261222115552';
 
 const reducedMotion = () => {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }

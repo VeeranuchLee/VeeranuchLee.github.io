@@ -16,7 +16,18 @@
     "side": "experiment",
     "status": "your-turn",
     "ask": "Open a song's info and a composer card: do the new speak buttons work, and is the voice right?",
-    "note": "288 lines in the Music Book Narrator voice: each song popup's \"Listen for\" and \"Why it matters\", and the summary on 24 composer cards. They play through the same player as the existing song facts, one at a time. The 120 short descriptions are not shown anywhere in the book, so they are not wired, and the grown-ups lines wait for an audio decision.",
+    "note": "288 lines in the Music Book Narrator voice: each song popup's \"Listen for\" and \"Why it matters\", and the summary on 24 composer cards. They play through the same player as the existing song facts, one at a time. The 120 short descriptions are not shown anywhere in the book, so they are not wired, and the \"For grown-ups\" lines stay silent (your call, 22 Dec).",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-22",
+    "staged": true
+  },
+  {
+    "path": "voice1218/toy-guitar-app",
+    "title": "Toy Guitar: spoken words, with a Voice switch",
+    "side": "experiment",
+    "status": "your-turn",
+    "ask": "Record and play a song with sound on, then try the new Voice button: is the voice right, and is the switch easy to find?",
+    "note": "Your answer: \"add voice to toy guitar with switch to able to turn off.\" Alice now speaks the Record/Play messages (\"Record a song first!\", \"Your song — press Play\", \"Finished! press Play again\", \"New song — the old one goes away!\") and \"Effects: ON\". A Voice button sits between Effects and Mute: on to start, it remembers your choice, and Off or Mute stops a line. The guitars and drums are unchanged, and guitar and pad names are not spoken, so nothing talks over the music.",
     "entry": "index.html",
     "ready_for_you": "2026-12-22",
     "staged": true
@@ -29,10 +40,10 @@
     "ask": "Listen to the narration: open the handbook and tap a speaker button. Is Alice right for the chess stories and rules?",
     "note": "Your answer: \"narration: just render all.\" Every heading, paragraph and list item of the handbook (the five kingdom stories and the rules) has a small speaker button; Alice, the books' British voice, reads it. One plays at a time; closing the handbook stops it; with Sound off the buttons hide. Hoot's tutorial lines stay as text.",
     "entry": "index.html",
-      "ready_for_you": "2026-12-16",
-      "staged": true
-    },
-    {
+    "ready_for_you": "2026-12-16",
+    "staged": true
+  },
+  {
     "path": "math-gate",
     "title": "Math Gate: the Edge add-on, ready to install on Windows",
     "side": "candidate",

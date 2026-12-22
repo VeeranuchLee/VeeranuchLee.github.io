@@ -1,7 +1,7 @@
 /* Paint Shelf. A blank shelf. When every spot has a pot, the shelf checks itself.
    Tap a pot then a spot, or drag. Correct pots lock. Each failed try paints one row. */
 
-import { colourName } from "./stages.js?v=b8767332f-20261222103445";
+import { colourName } from "./stages.js?v=6055b1976-20261222115552";
 import {
   SAVE_KEY,
   STAGE_COUNT,
@@ -12,7 +12,7 @@ import {
   playAgain as logicAgain,
   publicState,
   resetProgress,
-} from "./game.js?v=b8767332f-20261222103445";
+} from "./game.js?v=6055b1976-20261222115552";
 import {
   isVoiceOn,
   preload as preloadVoice,
@@ -21,7 +21,7 @@ import {
   speak,
   speakId,
   stop as stopVoice,
-} from "./voice.js?v=b8767332f-20261222103445";
+} from "./voice.js?v=6055b1976-20261222115552";
 import {
   attachWake,
   isSoundOn,
@@ -34,7 +34,7 @@ import {
   playWrong,
   setSoundOn,
   unlock,
-} from "./sound.js?v=b8767332f-20261222103445";
+} from "./sound.js?v=6055b1976-20261222115552";
 
 const TAP_PX = 8;
 const HIT_SCALE = 1.3;

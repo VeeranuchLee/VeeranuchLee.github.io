@@ -1,7 +1,7 @@
 /* Spoken guide. Every line is a pre-rendered clip in assets/voice/.
    Playback uses the game AudioContext from sound.js. One voice at a time. */
 
-import { getContext, isSoundOn } from "./sound.js?v=b8767332f-20261222103445";
+import { getContext, isSoundOn } from "./sound.js?v=6055b1976-20261222115552";
 
 const VOICE_KEY = "paintShelf.voice";
 

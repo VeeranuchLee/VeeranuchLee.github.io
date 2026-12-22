@@ -1,14 +1,14 @@
 // Princess Dress Up Room — the dressing room, Show time, the album and the fashion show.
 // PLAN.md 3 is the design; this file wires it to the page.
-import { preload, ensureLook, onImageReady, pinLook, lookReady, drawLook, drawStage, fitDoll, drawThumb, drawPattern, hairStyleDoll } from './art.js?v=b8767332f-20261222103445';
-import { defaultLook, sanitize, applyItem, isWorn, setShade, setPattern, currentShade, surprise, sameLook, matchedTheme } from './look.js?v=b8767332f-20261222103445';
-import { play, setEnabled, isEnabled, context as audioContext, rebuild as rebuildAudio } from './sound.js?v=b8767332f-20261222103445';
-import { initVoice, setVoiceEnabled, isVoiceEnabled, say, sayTab, sayWear, sayWords } from './voice.js?v=b8767332f-20261222103445';
-import { icons } from './icons.js?v=b8767332f-20261222103445';
-import { runShowTime, runFashionShow, drawCard } from './show.js?v=b8767332f-20261222103445';
-import * as store from './store.js?v=b8767332f-20261222103445';
-import { hexToRgb, mix, rgbToHex } from './colour.js?v=b8767332f-20261222103445';
-import { POSE_DATASETS, poseForDataset, choosePoseDoll, rememberPoseLook, entryPose, tagAlbum, mergeLegacyAlbums } from './poses.js?v=b8767332f-20261222103445';
+import { preload, ensureLook, onImageReady, pinLook, lookReady, drawLook, drawStage, fitDoll, drawThumb, drawPattern, hairStyleDoll } from './art.js?v=6055b1976-20261222115552';
+import { defaultLook, sanitize, applyItem, isWorn, setShade, setPattern, currentShade, surprise, sameLook, matchedTheme } from './look.js?v=6055b1976-20261222115552';
+import { play, setEnabled, isEnabled, context as audioContext, rebuild as rebuildAudio } from './sound.js?v=6055b1976-20261222115552';
+import { initVoice, setVoiceEnabled, isVoiceEnabled, say, sayTab, sayWear, sayWords } from './voice.js?v=6055b1976-20261222115552';
+import { icons } from './icons.js?v=6055b1976-20261222115552';
+import { runShowTime, runFashionShow, drawCard } from './show.js?v=6055b1976-20261222115552';
+import * as store from './store.js?v=6055b1976-20261222115552';
+import { hexToRgb, mix, rgbToHex } from './colour.js?v=6055b1976-20261222115552';
+import { POSE_DATASETS, poseForDataset, choosePoseDoll, rememberPoseLook, entryPose, tagAlbum, mergeLegacyAlbums } from './poses.js?v=6055b1976-20261222115552';
 
 const $ = (id) => document.getElementById(id);
 // Production always opens the reviewed Standing room. Runway is reached through the

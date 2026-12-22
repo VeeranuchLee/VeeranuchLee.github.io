@@ -18,12 +18,12 @@
 // image being counted correctly. The painted plate carries no ribbon, no notes
 // and no words: the ribbon over it is the same score-derived contour.
 
-import { chapterFor, MAP_BRIDGE_PENDING_VOICE_LINES } from '../data/read-together-room-01.js?v=b8767332f-20261222103445';
-import { trackBeats } from './player.js?v=b8767332f-20261222103445';
-import { noteToFrequency } from './audio-engine.js?v=b8767332f-20261222103445';
-import { MAP_BRIDGE_CLIP_TEXTS } from './mapbridge-clips.js?v=b8767332f-20261222103445';
+import { chapterFor, MAP_BRIDGE_PENDING_VOICE_LINES } from '../data/read-together-room-01.js?v=6055b1976-20261222115552';
+import { trackBeats } from './player.js?v=6055b1976-20261222115552';
+import { noteToFrequency } from './audio-engine.js?v=6055b1976-20261222115552';
+import { MAP_BRIDGE_CLIP_TEXTS } from './mapbridge-clips.js?v=6055b1976-20261222115552';
 const RT_BACK='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',RT_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>',RT_MUSIC='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>';
-import { configureMapBridge, speakMapBridgeClip, stopMapBridgeClip } from './mapbridge.js?v=b8767332f-20261222103445';
+import { configureMapBridge, speakMapBridgeClip, stopMapBridgeClip } from './mapbridge.js?v=6055b1976-20261222115552';
 
 // ── deriving the teaching layer from the scores ──────────────────────────────
 

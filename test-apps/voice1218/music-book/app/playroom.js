@@ -29,13 +29,13 @@
 // Everything is WebAudio through the shared engine — no audio files (decision 6),
 // and both pages are HTML+CSS+SVG like every other screen in this book.
 
-import { COMPANIONS, companionById } from '../data/instruments.js?v=b8767332f-20261222103445';
-import { PLAYALONG_SONGS, playalongSongById, CATALOGUE_TO_PLAYALONG } from '../data/playalong-songs.js?v=b8767332f-20261222103445';
-import { ROOMS } from '../data/rooms.js?v=b8767332f-20261222103445';
-import { PLAYALONG_TITLE_CLIPS } from '../data/playalong-title-clips.js?v=b8767332f-20261222103445';
-import { PLAYALONG_FACTS, PLAYALONG_FACT_CLIPS } from '../data/playalong-facts.js?v=b8767332f-20261222103445';
-import { EXPLANATIONS } from '../data/explanations.js?v=b8767332f-20261222103445';
-import { speakTitleUrl, stopTitle } from './titles.js?v=b8767332f-20261222103445';
+import { COMPANIONS, companionById } from '../data/instruments.js?v=6055b1976-20261222115552';
+import { PLAYALONG_SONGS, playalongSongById, CATALOGUE_TO_PLAYALONG } from '../data/playalong-songs.js?v=6055b1976-20261222115552';
+import { ROOMS } from '../data/rooms.js?v=6055b1976-20261222115552';
+import { PLAYALONG_TITLE_CLIPS } from '../data/playalong-title-clips.js?v=6055b1976-20261222115552';
+import { PLAYALONG_FACTS, PLAYALONG_FACT_CLIPS } from '../data/playalong-facts.js?v=6055b1976-20261222115552';
+import { EXPLANATIONS } from '../data/explanations.js?v=6055b1976-20261222115552';
+import { speakTitleUrl, stopTitle } from './titles.js?v=6055b1976-20261222115552';
 
 const roomById = (id) => ROOMS.find((r) => r.id === id);
 

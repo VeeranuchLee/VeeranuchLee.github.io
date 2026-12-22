@@ -3,7 +3,7 @@
 :root{font-family:ui-rounded,"Avenir Next Rounded","Arial Rounded MT Bold",system-ui,sans-serif;color:#4d302d;--cream:#fff8e9;--coral:#eb6f7f;--lav:#9b75d7;--wood:#c78346;--green:#5f9b75;--cg-back-ink:#7d4a36}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;touch-action:manipulation}
-body{height:100svh;background:#efd1b4 url('assets/painted-room.webp?v=b8767332f-20261222103445') center/cover no-repeat}
+body{height:100svh;background:#efd1b4 url('assets/painted-room.webp?v=6055b1976-20261222115552') center/cover no-repeat}
 button,select{font:inherit;color:inherit}
 button{border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,select:focus-visible,.bead-hit:focus-visible{outline:5px solid #285bc5;outline-offset:3px}
@@ -39,7 +39,7 @@ header{display:grid;grid-template-columns:64px 1fr 64px;align-items:center}
 .play-top{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;text-align:center}
 .step-name{font-size:16px;font-weight:850;color:#784b43}
 .prompt{display:inline-block;background:#fff8e9e8;border:3px solid #e0a060;border-radius:24px;padding:5px 22px;font-size:clamp(24px,4vw,42px);font-weight:900;box-shadow:0 4px 0 #b56e45}
-.board{container-type:size;--bead-h:min(48px,9cqh);--slot:var(--bead-h);--hit-h:64px;--travel:min(44px,6.5cqh);--bar-h:18px;--bar-top:29%;min-height:0;position:relative;display:flex;align-items:stretch;justify-content:center;gap:0;padding:2% 12% 3%;border-radius:42px;background:#fff5de url('assets/wooden-frame.webp?v=b8767332f-20261222103445') center/100% 100% no-repeat;filter:drop-shadow(0 10px 12px #5d3b2e42);touch-action:manipulation}
+.board{container-type:size;--bead-h:min(48px,9cqh);--slot:var(--bead-h);--hit-h:64px;--travel:min(44px,6.5cqh);--bar-h:18px;--bar-top:29%;min-height:0;position:relative;display:flex;align-items:stretch;justify-content:center;gap:0;padding:2% 12% 3%;border-radius:42px;background:#fff5de url('assets/wooden-frame.webp?v=6055b1976-20261222115552') center/100% 100% no-repeat;filter:drop-shadow(0 10px 12px #5d3b2e42);touch-action:manipulation}
 /* Rods share the row width so the beads sit inside the painted opening at every rod count (3-7);
    13vw/120px rods once pushed 7-rod beads onto the wood in landscape. */
 .rod{position:relative;flex:0 1 calc((100% - 5vw)/var(--rod-count,5));max-width:min(13vw,120px);height:100%;min-width:74px}

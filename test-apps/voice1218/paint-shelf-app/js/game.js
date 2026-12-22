@@ -4,7 +4,7 @@
    Each failed check also records one try row. At most eight rows are kept.
    A check with an empty spot changes nothing. */
 
-import { STAGES } from "./stages.js?v=b8767332f-20261222103445";
+import { STAGES } from "./stages.js?v=6055b1976-20261222115552";
 
 export const STAGE_COUNT = STAGES.length;
 export const BOX_EVERY = 3;
