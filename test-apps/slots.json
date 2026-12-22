@@ -1301,16 +1301,29 @@
     "removed": true
   },
   {
+    "path": "solar-tap-hear-1223",
+    "thumb": "thumbs/solar-tap-to-hear.webp",
+    "title": "Solar: tap the big picture to hear it",
+    "side": "candidate",
+    "status": "your-turn",
+    "ask": "Tap the big planets, moons and Pluto on pages 3-19 on your iPad: do they speak and glow the way you want, so this can go live?",
+    "note": "Rebuilt on today's book. Every big painted planet, moon, dwarf planet and asteroid on pages 3-19 speaks when you tap it and glows to answer; the small copy beside it is gone, its name pill stays. Name pills and the Sound / Calm / Replay / Full screen row are now at least 44px. The Saturn guide's Next runs all 21 pages and back; the Moon guide opens from pages 7 and 9; in every moons panel a moon is one picture-and-name button plus Explore; the white discs behind Iapetus and Phoebe are gone. Checked in Safari's engine at 1024x768 and 768x1024 and reviewed by a second model. Pages 1, 2 and 20 were not part of this pass.",
+    "entry": "page-03.html",
+    "ready_for_you": "2026-12-23",
+    "staged": true
+  },
+  {
     "path": "solar-tap-to-hear",
     "thumb": "thumbs/solar-tap-to-hear.webp",
     "title": "Solar deep dives: tap to hear (planets, moons, asteroids)",
     "side": "candidate",
-    "status": "answered",
+    "status": "retired",
     "note": "Tap the painted moon or asteroid to hear its page read aloud, and tap any fact box to hear its own short sentence (80 new voiced sentences). Jupiter, Saturn, Uranus and the Moon guide now open on one shared roster of featured moons: real-size row, a Zoomed in group, and a name tag that speaks the name. Glow answers the tap; the Read button stays only where there is no body to tap. 16 Nov: a helper tapped through the book and the moon and asteroid guides at both iPad sizes. All 160 fact boxes play their own sentence and two never play at once; every moon and asteroid in the guides says its own name. Faults found, not yet fixed: on the story pages the big painted Pluto, Charon, Mars and Moon are silent (only a small 24px picture chip speaks); the Saturn guide stops at page 10 of 21 when you tap Next; the Moon guide has no button to open it; name labels are only 21px tall.",
     "ready_for_you": "2026-11-16",
     "staged": true,
     "answered": "2026-12-22",
-    "answer": "\"Put on live.\" Not shippable yet: the branch is from October, conflicts with today's book in 11 files, and the faults in the note (Saturn guide stops at page 10, no Moon guide button) are still open. It needs a rebuild pass before it can go live."
+    "answer": "\"Put on live.\" Not shippable then (October branch, open faults). Rebuilt on 23 Dec: see the new card \"Solar: tap the big picture to hear it\".",
+    "archived": true
   },
   {
     "path": "solar-voice-review",
