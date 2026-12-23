@@ -18,8 +18,8 @@
       "id": "computers"
     },
     {
-      "type": "book",
-      "id": "what-if-it-rained-money"
+      "type": "set",
+      "id": "money"
     },
     {
       "type": "book",
@@ -31,6 +31,15 @@
     }
   ],
   "sets": [
+    {
+      "id": "money",
+      "title": "Money",
+      "colour": "#b08a3e",
+      "books": [
+        "what-if-it-rained-money",
+        "what-if-gold-were-free"
+      ]
+    },
     {
       "id": "space",
       "title": "Space",
@@ -262,6 +271,11 @@
     {
       "id": "what-if-it-rained-money",
       "title": "What If It Rained Money?"
+    },
+    {
+      "id": "what-if-gold-were-free",
+      "title": "What If Gold Were Free?",
+      "draft": true
     },
     {
       "id": "magnets",
