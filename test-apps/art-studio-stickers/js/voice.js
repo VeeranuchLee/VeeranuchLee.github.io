@@ -4,7 +4,7 @@ const STORAGE_ON = 'art-studio-voice';
 const STORAGE_WELCOME = 'art-studio-voice-welcome';
 const GAP_MS = 4000;
 
-export function createVoice({ isSoundOn, isRecording }) {
+export function createVoice({ isSoundOn, isRecording, isGuideOn }) {
   let on = true;
   try {
     if (localStorage.getItem(STORAGE_ON) === 'off') on = false;
@@ -55,6 +55,7 @@ export function createVoice({ isSoundOn, isRecording }) {
 
   function gates() {
     if (!on) return false;
+    if (typeof isGuideOn === 'function' && !isGuideOn()) return false;
     try {
       if (typeof isSoundOn === 'function' && !isSoundOn()) return false;
     } catch (err) { return false; }

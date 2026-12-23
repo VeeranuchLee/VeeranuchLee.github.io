@@ -53,6 +53,7 @@ export const SHORTCUTS = [
   { id: 'onion', combo: 'k', keys: 'K', label: 'Onion skin' },
   { id: 'sound', combo: 'm', keys: 'M', label: 'Sound on or off' },
   { id: 'voice', combo: 'v', keys: 'V', label: 'Voice on or off' },
+  { id: 'guide', combo: 'g', keys: 'G', label: 'Guide on or off' },
   { id: 'mode-draw', combo: '1', keys: '1', label: 'Draw mode' },
   { id: 'mode-animate', combo: '2', keys: '2', label: 'Animate mode' },
   { id: 'help', combo: '?', keys: '?', label: 'Help' },

@@ -23,8 +23,8 @@ import {
   animationLoops,
   shouldCancelPinchStroke,
   stickerSize,
-} from './core.js?v=c1684ae62-20261223093001';
-import { createMusic } from './music.js?v=c1684ae62-20261223093001';
+} from './core.js?v=e4af45f63-20261223230907';
+import { createMusic } from './music.js?v=e4af45f63-20261223230907';
 import {
   FONTS,
   blendOver,
@@ -41,11 +41,13 @@ import {
   hexToRgba,
   normalizeHex,
   pencilWidth,
-} from './draw.js?v=c1684ae62-20261223093001';
-import { STICKERS, STICKER_GROUPS } from './stickers.js?v=c1684ae62-20261223093001';
-import { openLibrary } from './store.js?v=c1684ae62-20261223093001';
-import { createHelper } from './helper.js?v=c1684ae62-20261223093001';
-import { createVoice } from './voice.js?v=c1684ae62-20261223093001';
+} from './draw.js?v=e4af45f63-20261223230907';
+import { STICKERS, STICKER_GROUPS, stickerSrc } from './stickers.js?v=e4af45f63-20261223230907';
+import { openLibrary } from './store.js?v=e4af45f63-20261223230907';
+import { createHelper } from './helper.js?v=e4af45f63-20261223230907';
+import { createVoice } from './voice.js?v=e4af45f63-20261223230907';
+import { createGuide } from './guide.js?v=e4af45f63-20261223230907';
+import { MAIN_SWATCHES, createTouch, sheetName } from './touch.js?v=e4af45f63-20261223230907';
 import {
   isSoundOn,
   setSoundOn,
@@ -57,7 +59,7 @@ import {
   playUndo,
   playChime,
   playFrame,
-} from './sound.js?v=c1684ae62-20261223093001';
+} from './sound.js?v=e4af45f63-20261223230907';
 
 const W = 960;
 const H = 540;
@@ -205,9 +207,39 @@ const helper = createHelper({
   tip: $('helper-tip'),
   panel: $('helper-panel'),
   button: $('helper-toggle'),
+  notice: $('notice'),
 });
+const touch = createTouch({
+  onChange() {
+    if (ready) renderAll();
+  },
+});
+/* Everything the guide needs to know, as plain values. */
+function guideSummary() {
+  return {
+    pages: project.frames.length,
+    page: project.activeFrame,
+    sheets: project.layers.length,
+    sheet: project.activeLayer,
+  };
+}
+const guide = createGuide({
+  summary: guideSummary,
+  openSheets: () => showSheets(true),
+  showPages: () => { if (state.mode !== 'animate') setMode('animate'); },
+  cheer: () => playChime(),
+  onOpen: () => {
+    if (state.playing) stop();
+    clearBlankTimer();
+  },
+  onClose: () => armBlankTimer(),
+});
+function tell(type, detail) {
+  guide.tell({ type, ...detail });
+}
 const voice = createVoice({
   isSoundOn,
+  isGuideOn: () => helper.isOn(),
   isRecording: () => !!activeRecord,
 });
 const VOICE_FOR_TOOL = {
@@ -290,7 +322,7 @@ function resetArtwork() {
   state.dirty = false;
   state.needsDraft = false;
   state.savedLabel = 'not yet';
-  state.mode = 'draw';
+  state.mode = touch.isOn() ? 'animate' : 'draw';
   state.playing = false;
   canvasPristine = true;
 }
@@ -411,6 +443,7 @@ function redraw() {
   }
   paintLayers(viewCtx, project.activeFrame);
   updateThumb(project.activeFrame);
+  if (!gesture.kind) paintSheetThumbs();
 }
 
 function mergeImageData(frameIndex) {
@@ -448,6 +481,11 @@ function syncTray() {
   $('sticker-browser').hidden = !on;
   $('sticker-note').hidden = on;
   document.querySelector('.side').classList.toggle('is-sticker', on);
+  const shapes = on && state.stickerGroup === 'shapes';
+  document.querySelector('.side').classList.toggle('is-shape-pack', shapes);
+  const note = document.querySelector('.sticker-colour-note');
+  if (note) note.textContent = shapes ? 'Arrows & Boxes use your left colour.' : 'Stickers keep their own colours.';
+  if (shapes && stickerGrid.dataset.colour !== state.primary) renderStickers();
   if (opening) showStickerGroup();
 }
 
@@ -459,7 +497,7 @@ function syncControls() {
     setPressed(btn, btn.dataset.mode === state.mode);
   });
   document.querySelectorAll('[data-swatch]').forEach((btn) => {
-    setPressed(btn, btn.dataset.swatch.toUpperCase() === state.primary);
+    setPressed(btn, btn.dataset.swatch.toUpperCase() === (touch.isOn() ? paintColour() : state.primary));
   });
   document.querySelectorAll('[data-action="stickerGroup"]').forEach((btn) => {
     setPressed(btn, btn.dataset.group === state.stickerGroup);
@@ -508,10 +546,20 @@ function syncControls() {
   $('font').value = state.font;
   $('font').disabled = state.tool !== 'text';
   $('fps').value = String(project.fps);
-  $('timeline-draw').textContent = 'Frame ' + (project.activeFrame + 1) + ' of ' + project.frames.length + ' — switch to Animate to make frames';
+  $('timeline-draw').textContent = touch.isOn()
+    ? 'Page ' + (project.activeFrame + 1) + ' of ' + project.frames.length
+    : 'Frame ' + (project.activeFrame + 1) + ' of ' + project.frames.length + ' — switch to Animate to make frames';
   $('timeline-draw').hidden = state.mode !== 'draw';
   $('timeline-anim').hidden = state.mode !== 'animate';
   syncTray();
+  syncGuideButtons();
+  touch.sync({
+    tool: state.tool,
+    size: state.size,
+    opacity: state.opacity,
+    colour: paintColour(),
+    stickerId: state.stickerId,
+  });
   renderStatus();
   if ($('video-dialog').open) updateVideoCopy();
 }
@@ -526,9 +574,17 @@ function renderLayers() {
     select.type = 'button';
     select.dataset.action = 'selectLayer';
     select.dataset.index = String(i);
-    select.textContent = layer.name;
-    select.title = layer.name;
-    select.setAttribute('aria-label', layer.name);
+    const name = touch.isOn() ? sheetName(i, project.layers.length) : layer.name;
+    select.textContent = name;
+    select.title = name;
+    select.setAttribute('aria-label', name);
+    if (touch.isOn()) {
+      const thumb = document.createElement('canvas');
+      thumb.width = 96;
+      thumb.height = 54;
+      thumb.dataset.sheet = String(i);
+      select.prepend(thumb);
+    }
     if (i === project.activeLayer) select.setAttribute('aria-current', 'true');
     const vis = document.createElement('button');
     vis.type = 'button';
@@ -536,12 +592,24 @@ function renderLayers() {
     vis.dataset.index = String(i);
     const showWord = layer.visible ? 'Hide' : 'Show';
     vis.textContent = showWord;
-    vis.title = showWord + ' ' + layer.name;
+    vis.title = showWord + ' ' + name;
     vis.setAttribute('aria-label', vis.title);
     vis.setAttribute('aria-pressed', layer.visible ? 'true' : 'false');
     row.append(select, vis);
     layerList.append(row);
   }
+  paintSheetThumbs();
+}
+
+/** Touch only: each sheet shows what is on it, on this page. */
+function paintSheetThumbs() {
+  if (!touch.isOn() || !touch.sheetsOpen()) return;
+  layerList.querySelectorAll('[data-sheet]').forEach((canvas) => {
+    const row = buffers[project.activeFrame];
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (row && row[Number(canvas.dataset.sheet)]) ctx.drawImage(row[Number(canvas.dataset.sheet)], 0, 0, canvas.width, canvas.height);
+  });
 }
 
 function updateThumb(index) {
@@ -566,15 +634,16 @@ function renderFrames() {
     btn.className = 'frame-btn';
     btn.dataset.action = 'gotoFrame';
     btn.dataset.index = String(i);
-    btn.title = 'Frame ' + (i + 1);
-    btn.setAttribute('aria-label', 'Frame ' + (i + 1));
+    const name = (touch.isOn() ? 'Page ' : 'Frame ') + (i + 1);
+    btn.title = name;
+    btn.setAttribute('aria-label', name);
     if (i === project.activeFrame) btn.setAttribute('aria-current', 'true');
     const canvas = document.createElement('canvas');
     canvas.width = 64;
     canvas.height = 36;
     canvas.dataset.thumb = String(i);
     const label = document.createElement('span');
-    label.textContent = 'Frame ' + (i + 1);
+    label.textContent = name;
     btn.append(canvas, label);
     frameStrip.append(btn);
   }
@@ -623,6 +692,7 @@ function renderStickers() {
   renderStickerGroups();
   const keep = stickerGrid.dataset.group === state.stickerGroup ? stickerGrid.scrollTop : 0;
   stickerGrid.dataset.group = state.stickerGroup;
+  stickerGrid.dataset.colour = state.primary;
   stickerGrid.replaceChildren();
   const list = STICKERS.filter((item) => item.group === state.stickerGroup);
   for (let i = 0; i < list.length; i += 1) {
@@ -672,6 +742,7 @@ function getState() {
     saved: state.savedLabel,
     sound: isSoundOn(),
     voiceOn: voice.isOn(),
+    guideOn: helper.isOn(),
   };
 }
 
@@ -700,9 +771,13 @@ function setTool(name) {
   if (textSession) commitText();
   state.tool = tool;
   syncControls();
+  if (touch.isOn()) {
+    document.querySelectorAll('.side, .side-scroll').forEach((box) => { box.scrollTop = 0; box.scrollLeft = 0; });
+  }
   playTool();
   const guideLine = VOICE_FOR_TOOL[tool];
   if (guideLine) speak(guideLine, { once: true, user: true });
+  tell('tool', { tool });
   if (hoverPoint && !gesture.kind) paintOverlay(hoverPoint);
 }
 
@@ -725,11 +800,18 @@ function setColor(hex, which) {
 function syncPaintWith() {
   const btn = $('paint-with');
   if (!btn) return;
-  const label = state.paintWith === 'secondary' ? 'Paint with: Right colour' : 'Paint with: Left colour';
+  const second = state.paintWith === 'secondary';
+  const label = touch.isOn()
+    ? 'Paint with: Colour ' + (second ? '2' : '1')
+    : 'Paint with: ' + (second ? 'Right' : 'Left') + ' colour';
   btn.textContent = label;
   btn.setAttribute('aria-label', label);
   btn.setAttribute('aria-pressed', state.paintWith === 'secondary' ? 'true' : 'false');
   btn.title = label;
+}
+
+function paintColour() {
+  return state.paintWith === 'secondary' ? state.secondary : state.primary;
 }
 
 function setPaintWith(which) {
@@ -778,6 +860,7 @@ function toggleOnion() {
   project.onion = !project.onion;
   syncControls();
   redraw();
+  tell('onion');
 }
 
 function toggleLoop() {
@@ -791,6 +874,28 @@ function selectLayer(index) {
   project.activeLayer = n;
   renderLayers();
   syncControls();
+  tell('sheet', { index: n });
+}
+
+/** Touch only: the Sheets panel. Putting it away goes back to the top sheet, so a child
+    never paints behind her picture without seeing why. */
+function showSheets(open) {
+  touch.setSheetsOpen(open);
+  if (!open && project.activeLayer !== project.layers.length - 1) project.activeLayer = project.layers.length - 1;
+  renderLayers();
+  syncControls();
+  redraw();
+  const panel = document.querySelector('.panel.layers');
+  if (open && panel) panel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+function openMore() {
+  if (!$('more-dialog').open) $('more-dialog').showModal();
+  tell('more-open');
+}
+
+function closeMore() {
+  if ($('more-dialog').open) $('more-dialog').close();
 }
 
 function showFrame(index, fromPlay) {
@@ -832,6 +937,7 @@ function play() {
   }, 1000 / project.fps);
   syncControls();
   redraw();
+  tell('play');
 }
 
 function togglePlay() {
@@ -893,6 +999,7 @@ function commitPixels(token, kind) {
   markDirty();
   redraw();
   syncControls();
+  tell('ink', { kind, tool: gesture.kind ? gesture.tool : state.tool });
 }
 
 function dataUrlToBlob(url) {
@@ -953,6 +1060,7 @@ function doPick(x, y, which) {
   const o = (py * W + px) * 4;
   const hex = '#' + [data[o], data[o + 1], data[o + 2]].map((n) => n.toString(16).padStart(2, '0')).join('').toUpperCase();
   setColor(hex, which);
+  tell('caught');
 }
 
 function paintText(value, x, y, color) {
@@ -1030,8 +1138,14 @@ function cancelText() {
   syncEmptyHint();
 }
 
+// Arrows & Boxes take the left colour, as in Color Garden: the drawing's currentColor
+// becomes state.primary inside a data: URL, cached per shape and colour.
+function stickerKey(item) {
+  return item.kind === 'shape' ? item.id + '@' + state.primary : item.id;
+}
+
 function stickerUrl(item) {
-  return new URL('../assets/stickers/' + item.file, import.meta.url).href;
+  return stickerSrc(item, state.primary);
 }
 
 function resolveSticker(nameOrIndex) {
@@ -1042,20 +1156,21 @@ function resolveSticker(nameOrIndex) {
 }
 
 function whenSticker(item) {
-  let img = stickerCache.get(item.id);
+  const key = stickerKey(item);
+  let img = stickerCache.get(key);
   if (!img) {
     img = new Image();
     img.src = stickerUrl(item);
-    stickerCache.set(item.id, img);
+    stickerCache.set(key, img);
   }
   if (img.complete && img.naturalWidth) return Promise.resolve(img);
-  if (img.complete) return Promise.reject(new Error(item.file));
+  if (img.complete) return Promise.reject(new Error(item.file || item.id));
   return new Promise((resolve, reject) => {
     img.addEventListener('load', () => {
       if (state.tool === 'sticker' && hoverPoint && !gesture.kind) paintOverlay(hoverPoint);
       resolve(img);
     }, { once: true });
-    img.addEventListener('error', () => reject(new Error(item.file)), { once: true });
+    img.addEventListener('error', () => reject(new Error(item.file || item.id)), { once: true });
   });
 }
 
@@ -1263,6 +1378,7 @@ function addLayer() {
   history.push({ type: 'add-layer', index: result.index, layer: result.layer, canvases });
   markDirty();
   renderAll();
+  tell('sheet-added');
   return true;
 }
 
@@ -1315,7 +1431,8 @@ function addFrame() {
   markDirty();
   renderAll();
   playFrame();
-  helper.cheer('New frame. Draw the next move!');
+  helper.cheer(touch.isOn() ? 'New page. Draw the next move!' : 'New frame. Draw the next move!');
+  tell('page');
   return true;
 }
 
@@ -1329,6 +1446,7 @@ function copyFrame() {
   history.push({ type: 'copy-frame', index: result.index, frame: result.frame, canvases });
   markDirty();
   renderAll();
+  tell('page', { copy: true });
   return true;
 }
 
@@ -1372,7 +1490,7 @@ function shapeBox() {
 
 function paintStickerPreview(cursor) {
   const item = resolveSticker(state.stickerId);
-  const img = item ? stickerCache.get(item.id) : null;
+  const img = item ? stickerCache.get(stickerKey(item)) : null;
   const long = stickerSize(state.size);
   let dw = long;
   let dh = long;
@@ -1468,6 +1586,8 @@ function onPointerDown(e) {
   if (e.button !== 0 && e.button !== 2) return;
   if (gesture.pointerId != null) return;
   if (state.playing) stop();
+  /* Touch only: a mark on a hidden sheet would vanish as she draws it, so the sheet shows. */
+  if (touch.isOn() && state.tool !== 'picker' && !project.layers[project.activeLayer].visible) toggleLayer(project.activeLayer);
   const p = pointFromEvent(e);
   const which = colorForPress(e.button, state.paintWith);
   const color = which === 'secondary' ? state.secondary : state.primary;
@@ -1657,9 +1777,9 @@ function shareOrDownload(blob, name, title) {
 
 function finishDeliver(how) {
   if (how === 'aborted') return;
-  if (how === 'shared') helper.cheer('Picture shared!');
-  else if (how === 'fallback') helper.cheer('Download started.');
-  else helper.cheer('Picture downloaded!');
+  if (how === 'shared') helper.cheer('Picture shared!', true);
+  else if (how === 'fallback') helper.cheer('Download started.', true);
+  else helper.cheer('Picture downloaded!', true);
   speak('save-picture', { once: true });
 }
 
@@ -1769,7 +1889,7 @@ async function applyPayload(payload) {
     for (let i = 0; i < layers.length; i += 1) row.push(await canvasFromPng(urls[i]));
     buffers.push(row);
   }
-  if (payload.mode === 'draw' || payload.mode === 'animate') state.mode = payload.mode;
+  if (payload.mode === 'draw' || payload.mode === 'animate') state.mode = touch.isOn() ? 'animate' : payload.mode;
   if (payload.tool && TOOL_LABELS[payload.tool]) state.tool = payload.tool;
   if (payload.primary) state.primary = normalizeHex(payload.primary) || state.primary;
   if (payload.secondary) state.secondary = normalizeHex(payload.secondary) || state.secondary;
@@ -1787,6 +1907,9 @@ async function applyPayload(payload) {
   state.needsDraft = false;
   history = new History(HISTORY_LIMIT);
   shots = [];
+  /* A picture that was left on another sheet, or with one hidden, opens with Sheets in view. */
+  touch.setSheetsOpen(project.activeLayer !== layers.length - 1 || layers.some((layer) => !layer.visible));
+  tell('fresh');
 }
 
 async function writePiece() {
@@ -1819,12 +1942,13 @@ async function writePiece() {
     await library.saveDraft(payload);
     syncControls();
     playChime();
-    helper.cheer('Saved to your gallery!');
+    helper.cheer('Saved to your gallery!', true);
     speak('save-picture', { once: true });
     return record.id;
   } catch (err) {
     state.savedLabel = 'failed';
     syncControls();
+    helper.cheer('That did not save. Please try again.', true);
     return null;
   }
 }
@@ -1885,6 +2009,8 @@ function requestNew() {
 
 function doNew() {
   resetArtwork();
+  touch.setSheetsOpen(false);
+  tell('fresh');
   library.clearDraft().catch(() => {});
   renderAll();
 }
@@ -2092,6 +2218,7 @@ function openVideo() {
   if (!$('video-dialog').open) $('video-dialog').showModal();
   if (!activeRecord) { showVideoSetup(); music.refresh(); }
   speak('video-open', { once: true });
+  tell('video-open');
 }
 
 function blobToImage(blob) {
@@ -2317,7 +2444,8 @@ function showVideoResult(blob, mime, note) {
   $('video-format').textContent = 'Format used: ' + label + ' (' + mime + ').' + (note ? ' ' + note : '');
   pendingVideo = { blob, ext };
   playChime();
-  helper.cheer('Video ready!');
+  helper.cheer('Video ready!', true);
+  tell('video-done');
 }
 
 function cancelVideo() {
@@ -2342,7 +2470,7 @@ function downloadVideo() {
   if (!pendingVideo) return;
   const blob = pendingVideo.blob;
   shareOrDownload(blob, artFileName(pendingVideo.ext, new Date()), 'Art Studio video').then((how) => {
-    if (how === 'fallback') helper.cheer('Download started.');
+    if (how === 'fallback') helper.cheer('Download started.', true);
   });
 }
 
@@ -2380,6 +2508,7 @@ function buildSwatches() {
     btn.style.setProperty('--pot', hex);
     btn.title = 'Colour ' + hex + '. Tap or left click sets primary. Right click or a long press sets secondary.';
     btn.setAttribute('aria-label', 'Colour ' + hex);
+    if (MAIN_SWATCHES.includes(hex)) btn.classList.add('main-pot');
     root.append(btn);
   }
 }
@@ -2412,7 +2541,7 @@ function shortcutId(e) {
   const simple = {
     b: 'brush', p: 'pencil', e: 'eraser', f: 'fill', l: 'line', r: 'rectangle',
     o: 'ellipse', t: 'text', s: 'sticker', i: 'picker', x: 'swap', k: 'onion',
-    m: 'sound', v: 'voice', 1: 'mode-draw', 2: 'mode-animate',
+    m: 'sound', v: 'voice', g: 'guide', 1: 'mode-draw', 2: 'mode-animate',
   };
   return simple[key] || null;
 }
@@ -2433,6 +2562,7 @@ function runShortcut(id) {
   else if (id === 'help') openHelp();
   else if (id === 'sound') toggleSound();
   else if (id === 'voice') toggleVoice();
+  else if (id === 'guide') toggleGuide();
   else if (id === 'mode-draw') setMode('draw');
   else if (id === 'mode-animate') setMode('animate');
   else if (TOOL_LABELS[id]) setTool(id);
@@ -2461,7 +2591,10 @@ function onKeyDown(e) {
 function runAction(action, btn) {
   if (!ready) return;
   if (action === 'setMode') setMode(btn.dataset.mode);
-  else if (action === 'setTool') setTool(btn.dataset.tool);
+  else if (action === 'setTool') {
+    closeMore();
+    setTool(btn.dataset.tool);
+  }
   else if (action === 'new') requestNew();
   else if (action === 'gallery') openGallery();
   else if (action === 'save') save();
@@ -2470,14 +2603,36 @@ function runAction(action, btn) {
   else if (action === 'help') openHelp();
   else if (action === 'toggleSound') toggleSound();
   else if (action === 'toggleVoice') toggleVoice();
-  else if (action === 'toggleHelper') helper.toggle();
+  else if (action === 'toggleHelper' || action === 'toggleGuide') toggleGuide();
+  else if (action === 'showMe') guide.open();
+  else if (action === 'guideDemo') guide.openDemo(btn.dataset.demo);
+  else if (action === 'guideMenu') guide.menu();
+  else if (action === 'guideAgain') guide.again();
+  else if (action === 'guideTry') guide.tryIt();
+  else if (action === 'closeGuide') guide.close();
+  else if (action === 'coachStop') guide.stopCoach();
+  else if (action === 'shapes') setTool(touch.shape());
+  else if (action === 'moreTools') openMore();
+  else if (action === 'closeMore') closeMore();
+  else if (action === 'showSheets') {
+    closeMore();
+    showSheets(true);
+  } else if (action === 'hideSheets') showSheets(false);
+  else if (action === 'allColours') {
+    touch.toggleAllColours();
+    syncControls();
+  } else if (action === 'sizeDot') setSize(Number(btn.dataset.size));
+  else if (action === 'solidPaint') setOpacity(100);
   else if (action === 'togglePaintWith') togglePaintWith();
   else if (action === 'closeHelp') $('help-dialog').close();
   else if (action === 'undo') undo();
   else if (action === 'redo') redo();
-  else if (action === 'clearLayer') clearLayer();
+  else if (action === 'clearLayer') {
+    closeMore();
+    clearLayer();
+  }
   else if (action === 'swapColors') swapColors();
-  else if (action === 'setColor') setColor(btn.dataset.swatch, 'primary');
+  else if (action === 'setColor') setColor(btn.dataset.swatch, touch.isOn() ? state.paintWith : 'primary');
   else if (action === 'addLayer') addLayer();
   else if (action === 'deleteLayer') deleteLayer();
   else if (action === 'moveLayerUp') moveActiveLayer(1);
@@ -2500,7 +2655,9 @@ function runAction(action, btn) {
   } else if (action === 'selectSticker') {
     state.stickerId = btn.dataset.sticker;
     renderStickers();
+    syncControls();
     if (hoverPoint && !gesture.kind) paintOverlay(hoverPoint);
+    tell('sticker-chosen');
   } else if (action === 'exportVideo') {
     exportVideo({ kind: btn.dataset.kind }).catch(() => {});
   } else if (action === 'cancelVideo') cancelVideo();
@@ -2544,6 +2701,30 @@ function setVoiceOn(on) {
   return voice.isOn();
 }
 
+function syncGuideButtons() {
+  const label = helper.isOn() ? 'Guide on' : 'Guide off';
+  document.querySelectorAll('[data-action="toggleGuide"]').forEach((btn) => {
+    btn.querySelector('span').textContent = label;
+    btn.setAttribute('aria-label', label);
+    setPressed(btn, helper.isOn());
+  });
+  document.querySelector('.app').classList.toggle('guide-off', !helper.isOn());
+  $('show-me').hidden = !helper.isOn();
+}
+
+/** The Guide switch: Show me, the helper and its tips, the coach, and the spoken lines. */
+function setGuideOn(on) {
+  helper.setOn(!!on);
+  if (!helper.isOn()) voice.stop();
+  guide.setOn(helper.isOn());
+  syncGuideButtons();
+  return helper.isOn();
+}
+
+function toggleGuide() {
+  setGuideOn(!helper.isOn());
+}
+
 function toggleVoice() {
   voice.toggle();
   syncVoiceButton();
@@ -2561,6 +2742,8 @@ function armSwatchHold(e) {
   if (!swatch) return;
   if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
   if (e.button !== 0) return;
+  /* The touch layout shows one colour at a time, so a slow press there is just a press. */
+  if (touch.isOn()) return;
   clearSwatchHold();
   swatchHold.pointerId = e.pointerId;
   swatchHold.x = e.clientX;
@@ -2699,6 +2882,13 @@ function bindEvents() {
       saveResolver = null;
     }
   });
+  ['more-dialog', 'guide-dialog'].forEach((id) => {
+    $(id).addEventListener('click', (e) => {
+      if (e.target !== $(id)) return;
+      const box = $(id).getBoundingClientRect();
+      if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) $(id).close();
+    });
+  });
   $('confirm-dialog').addEventListener('close', () => { pendingConfirm = null; });
   $('video-dialog').addEventListener('close', () => {
     if (activeRecord) cancelVideo();
@@ -2751,10 +2941,12 @@ const api = {
   open,
   setSound,
   setVoiceOn,
+  setGuideOn,
   get lastVoiceLine() { return lastVoiceLine; },
 };
 
 async function init() {
+  touch.update();
   buildSwatches();
   buildHelp();
   bindEvents();
@@ -2770,6 +2962,8 @@ async function init() {
   renderAll();
   window.artStudio = api;
   ready = true;
+  setGuideOn(helper.isOn());
+  guide.glowOnce();
   armBlankTimer();
   setInterval(autosave, 30000);
   preloadStickers();

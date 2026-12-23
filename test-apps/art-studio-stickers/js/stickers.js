@@ -3,12 +3,15 @@
    File: assets/stickers/<pack>-<name>.webp, byte-identical to coloring-app/assets/blank-stamps/.
    Owner, 2026-12-22: Art Studio gets the whole live set (288). Color Garden's letter and
    number tiles are painted in code, not sticker files, and are not part of this list.
-   Hook: when the owner approves a staged pack (Kings & Queens, Arrows & Boxes), add its
-   names here and its label to STICKER_GROUPS, then `scripts/media.sh add` its files. */
+   Owner, 2026-12-22, "approve both. put them in art studio pls.": Kings & Queens (28 files,
+   after Princess) and Arrows & Boxes (first). Arrows & Boxes are not files: they are the
+   drawings in ../blank-shapes.js (byte-identical to Color Garden's), painted in the left
+   colour when stamped, as in Color Garden. */
 
 const FILES = {
   space: ['ringed-planet', 'smiling-star', 'rocket', 'crescent-moon', 'blue-planet', 'comet', 'astronaut-helmet', 'ufo', 'sun', 'constellation', 'satellite', 'telescope', 'galaxy', 'astronaut-boot', 'lunar-rover'],
   princess: ['crown', 'wand', 'glass-slipper', 'gown', 'heart-tiara', 'carriage', 'royal-kitten', 'rose-bouquet', 'gem-heart', 'mirror', 'sceptre', 'pearl-necklace', 'hand-fan', 'royal-pony', 'teacup'],
+  royal: ['king-crown', 'royal-robe', 'king-tunic', 'golden-belt', 'royal-boots', 'chain-of-office', 'signet-ring', 'royal-gloves', 'royal-cape', 'queen-crown', 'queen-gown', 'royal-slippers', 'king', 'queen', 'prince', 'little-princess', 'royal-guard', 'jester', 'herald', 'throne', 'royal-orb', 'crown-cushion', 'royal-banner', 'treasure-chest', 'red-carpet', 'royal-feast-table', 'royal-letter', 'royal-dog'],
   mermaid: ['tail', 'seashell', 'pearl-oyster', 'seahorse', 'coral', 'starfish', 'treasure-chest', 'dolphin', 'tropical-fish', 'sea-crown', 'trident', 'hair-comb', 'harp', 'kelp', 'anchor'],
   castle: ['rainbow-castle', 'turret', 'magic-door', 'magic-key', 'crystal-ball', 'dragon', 'unicorn', 'potion', 'spell-book', 'crystal', 'wizard-hat', 'cauldron', 'broom', 'shield', 'lantern'],
   animals: ['cat', 'puppy', 'bunny', 'panda', 'fox', 'owl', 'hamster', 'turtle', 'duck', 'koala'],
@@ -28,6 +31,19 @@ const FILES = {
   effects: ['campfire-flames', 'candle-flame', 'ice-block', 'icicles', 'snowflakes', 'water-splash', 'rain-drops', 'waves', 'bubbles', 'smoke-puff', 'steam-swirl', 'sparkles', 'lightning-bolt', 'rainbow', 'wind-swirl'],
 };
 
+// Where a sticker's picture comes from. Arrows & Boxes have no file: the drawing's
+// currentColor becomes `colour` inside a data: URL (Color Garden's default purple if none).
+export function stickerSrc(item, colour) {
+  if (item.kind === 'shape') {
+    const paint = /^#[0-9a-f]{6}$/i.test(colour || '') ? colour : '#60439b';
+    const parts = String(item.shape.viewBox).trim().split(/\s+/).map(Number);
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + parts[2] + '" height="' + parts[3]
+      + '" viewBox="' + item.shape.viewBox + '">' + item.shape.body.replaceAll('currentColor', paint) + '</svg>';
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
+  return new URL('../assets/stickers/' + item.file, import.meta.url).href;
+}
+
 function readable(slug) {
   return slug.split('-').map((part) => {
     if (part === 'ufo') return 'UFO';
@@ -36,8 +52,10 @@ function readable(slug) {
 }
 
 export const STICKER_GROUPS = [
+  { id: 'shapes', label: 'Arrows & Boxes' },
   { id: 'space', label: 'Space' },
   { id: 'princess', label: 'Princess' },
+  { id: 'royal', label: 'Kings & Queens' },
   { id: 'mermaid', label: 'Mermaid' },
   { id: 'castle', label: 'Magic Castle' },
   { id: 'animals', label: 'Animals & Pets' },
@@ -59,8 +77,17 @@ export const STICKER_GROUPS = [
 
 export const STICKERS = [];
 
+const SHAPES = (typeof window !== 'undefined' && Array.isArray(window.BLANK_SHAPES)) ? window.BLANK_SHAPES : [];
+
 for (let g = 0; g < STICKER_GROUPS.length; g += 1) {
   const group = STICKER_GROUPS[g].id;
+  if (group === 'shapes') {
+    for (let i = 0; i < SHAPES.length; i += 1) {
+      const shape = SHAPES[i];
+      STICKERS.push({ id: 'shapes-' + shape.id, file: '', group, name: shape.label, kind: 'shape', shape });
+    }
+    continue;
+  }
   const names = FILES[group];
   for (let i = 0; i < names.length; i += 1) {
     const id = group + '-' + names[i];

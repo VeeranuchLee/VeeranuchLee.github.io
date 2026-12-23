@@ -1,6 +1,6 @@
 /* IndexedDB gallery and autosave draft. No network. */
 
-import { databaseName } from './core.js?v=c1684ae62-20261223093001';
+import { databaseName } from './core.js?v=e4af45f63-20261223230907';
 
 function requestToPromise(req) {
   return new Promise((resolve, reject) => {
