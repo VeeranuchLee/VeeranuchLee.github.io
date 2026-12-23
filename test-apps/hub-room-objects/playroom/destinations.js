@@ -147,8 +147,10 @@ window.PLAYROOM = {
       image: "./playroom/art-room/scene.webp",
       width: 1448, height: 1086, fit: true,
       objects: [
-        { app: "little-color-garden", badgeAt: [22.0, 34.0],
-          points: [[0.0,8.0],[31.5,8.0],[41.0,21.0],[45.5,42.5],[41.0,49.0],[31.0,50.0],[15.0,49.0],[0.0,46.0]] },
+        { app: "little-color-garden", badgeAt: [22.0, 34.0],   /* 2026-12-12: right edge pulled back to the easel so the paint cart can be Art Studio */
+          points: [[0.0,8.0],[31.5,8.0],[32.0,14.0],[31.0,31.0],[33.5,34.0],[34.0,45.0],[31.0,50.0],[15.0,49.0],[0.0,46.0]] },
+        { app: "art-studio", badgeAt: [38.5, 17.0],   /* 2026-12-12: the paint cart with the palette beside the easel */
+          points: [[32.5,14.0],[42.5,14.0],[43.5,24.0],[43.5,39.0],[34.5,39.0],[34.5,33.5],[31.8,30.5]] },
         { app: "color-lab", badgeAt: [78.0, 35.0],
           points: [[60.0,22.0],[89.0,22.0],[100.0,27.0],[100.0,50.5],[94.0,52.5],[72.0,51.5],[58.0,45.0]] },
         { app: "nail-salon", badgeAt: [55.0, 70.0],
@@ -213,9 +215,12 @@ window.PLAYROOM = {
           points: [[3.0,44.0],[8.5,40.0],[20.5,41.0],[23.5,48.5],[22.0,70.0],[18.0,73.0],[5.0,70.0],[2.5,63.0]] },
         { app: "read-write",
           badgeAt: [50.0, 57.0],
-          points: [[40.0,49.0],[44.0,47.0],[58.5,47.5],[60.0,53.0],[59.0,68.0],[55.0,71.0],[41.0,69.0],[39.5,63.0]] }
+          points: [[40.0,49.0],[44.0,47.0],[58.5,47.5],[60.0,53.0],[59.0,68.0],[55.0,71.0],[41.0,69.0],[39.5,63.0]] },
+        { app: "spelling-stars",   /* the C-A-T letter blocks (2026-12-03) */
+          badgeAt: [32.0, 52.0],
+          points: [[24.0,57.0],[29.0,49.5],[35.0,47.5],[38.8,52.0],[38.8,62.0],[37.0,66.5],[26.0,67.0],[24.0,64.0]] }
       ],
-      unmatched: ["C-A-T blocks", "checklist clipboard", "book rack"]
+      unmatched: ["checklist clipboard", "book rack"]
     },
     music: {
       /* The owner's "Whimsical Pastel Music Studio" plate, supplied 2026-10-07 (4:3, 1448x1086;
@@ -305,6 +310,8 @@ window.PLAYROOM = {
       href: "../jewel-studio/", tile: "./playroom/assets/jewel-studio.svg", tone: ["#a65d79", "#763e58", "#f9e7ef"] },
     { id: "princess-dress-up", landmark: "art", name: "Princess Dress Up", desc: "Choose a doll and make a beautiful look",
       href: "../princess-dress-up/", tile: "./playroom/assets/princess-dress-up.webp", tone: ["#e8679e", "#a94372", "#fde6f1"] },
+    { id: "art-studio", landmark: "art", name: "Art Studio", desc: "Paint, animate and make your own videos",
+      href: "../art-studio/", tile: "./playroom/assets/art-studio.webp", tone: ["#6d4ee8", "#4a32a8", "#f1ecff"] },
     { id: "space", landmark: "space", name: "Space", desc: "A story about the planets, and a game about where they go",
       href: "https://veeranuchlee.github.io/test-apps/space-hub/", tile: "./playroom/assets/space.webp", tone: ["#26306e", "#151c46", "#e6eaff"] },
     { id: "animal-book", landmark: "nature", name: "Our Animal Book", desc: "Tap an animal to hear its name",
@@ -312,13 +319,13 @@ window.PLAYROOM = {
     /* Live at /reading/ (Reading Tree) but not on the card hub; it joins the book corner. */
     { id: "bookshelf", landmark: "words", name: "Bookshelf", desc: "Picture books to read and listen to",
       href: "../reading/", tile: "./playroom/tiles/bookshelf.webp", cutout: true, tone: ["#5b64c9", "#3b429c", "#eceeff"] },
-    { id: "magic-spelling", landmark: "words", cards: false, name: "Spelling", desc: "Letters and words, grade by grade",
+    { id: "magic-spelling", landmark: "words", name: "Spelling", desc: "Letters and words, grade by grade",
       href: "../magic-math/magic-spelling.html", tile: "./playroom/assets/magic-spelling.webp", tone: ["#6967d9", "#4543a4", "#eeedff"] },
-    { id: "writing-book", landmark: "words", cards: false, name: "Writing Book", desc: "Trace letters and practise writing",
+    { id: "writing-book", landmark: "words", name: "Writing Book", desc: "Trace letters and practise writing",
       href: "../writing-book/", tile: "./playroom/assets/writing-book.webp", tone: ["#d99b32", "#9e691e", "#fff3da"] },
-    { id: "spelling-exam", landmark: "words", cards: false, name: "Spelling Exam", desc: "Listen and spell the word",
+    { id: "spelling-exam", landmark: "words", name: "Spelling Exam", desc: "Listen and spell the word",
       href: "../spelling-exam/", tile: "./playroom/assets/spelling-exam.webp", tone: ["#e46f6f", "#a74747", "#ffeded"] },
-    { id: "grammar-game", landmark: "words", cards: false, name: "Grammar Game", desc: "Pick the word that fits the sentence",
+    { id: "grammar-game", landmark: "words", name: "Grammar Game", desc: "Pick the word that fits the sentence",
       href: "../word-book/grammar-game.html", tile: "./playroom/assets/grammar-game.webp", tone: ["#7d8ee8", "#4a5bc0", "#eef0ff"] },
     { id: "shadow-matching", landmark: "arcade", name: "Shadow Matching", desc: "Look at the picture, find its shadow",
       href: "../shadow-matching/", tile: "./playroom/assets/shadow-matching.webp", tone: ["#2d5d7c", "#1b3e56", "#e4eff6"] },
@@ -328,6 +335,8 @@ window.PLAYROOM = {
       href: "../memory-echo/", tile: "./playroom/assets/memory-echo.webp", tone: ["#29a8df", "#1676a8", "#e8f8ff"] },
     { id: "number-lab", landmark: "arcade", name: "Number Lab", desc: "Match numbers and grow bigger pieces",
       href: "../number-lab/", tile: "./playroom/assets/number-lab.webp", tone: ["#2f8bd8", "#1c568f", "#edf7ff"] },
+    { id: "kingdom-chess", landmark: "arcade", name: "Kingdom Chess", desc: "Pick two kingdoms and play chess",   /* Cards only until the painted chess board lands (2026-12-23) */
+      href: "../kingdom-chess/", tile: "./playroom/assets/kingdom-chess.webp", tone: ["#7a4a9e", "#4f2c6b", "#f4ecfa"] },
     { id: "flags", landmark: "world", name: "Flags", desc: "Explore flags and name the country",
       href: "../flags/", tile: "./playroom/assets/flags.webp", tone: ["#c0392b", "#8e2a20", "#fdecea"] },
     { id: "periodic-table", landmark: "science", name: "Periodic Table",
@@ -343,7 +352,9 @@ window.PLAYROOM = {
     { id: "october-homework", landmark: "homework", cards: false, name: "การบ้านปิดเทอม ป.2", desc: "October homework: 20 missions, 200 answers",
       href: "../magic-math/october-homework.html", tile: "./playroom/assets/october-homework.webp", tone: ["#5a6fd6", "#3a4aa0", "#e8ecff"] },
     { id: "read-write", landmark: "homework", cards: false, name: "การบ้านปิดเทอม Read & Write", desc: "School-break homework: 20 days of reading and writing",
-      href: "../read-write/", tile: "./playroom/assets/read-write.webp", tone: ["#2f8f9d", "#1d6570", "#e3f5f7"] }
+      href: "../read-write/", tile: "./playroom/assets/read-write.webp", tone: ["#2f8f9d", "#1d6570", "#e3f5f7"] },
+    { id: "spelling-stars", landmark: "homework", cards: false, name: "Spelling Stars", desc: "This term's spelling words, ready for Friday's dictation",
+      href: "../spelling-stars/", tile: "./playroom/assets/spelling-stars.webp", tone: ["#d04f97", "#a33574", "#fde8f3"] }
   ]
 };
 
