@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-build="v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pattern Pegs</title>
+<link rel="apple-touch-icon" href="./assets/icons/icon-192.png?v=eade3e80a-20261223190330">
+<link rel="stylesheet" href="./styles.css?v=eade3e80a-20261223190330">
+  <link rel="stylesheet" href="./cg-back.css?v=eade3e80a-20261223190330" />
+    <script src="./cg-update.js?v=eade3e80a-20261223190330" defer></script>
+</head>
+<body>
+<main id="stage">
+
+  <!-- Menu -->
+  <section id="menu" class="screen" aria-label="Pattern Pegs menu">
+    <header class="topbar">
+      <span class="cg-back-slot" aria-hidden="true"></span><a class="cg-back" href="../toy-room/" aria-label="Back to the Toy Box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <h1 class="title">Pattern Pegs</h1>
+      <!-- Owner rule, 2026-10-20: no emoji in UI. The speaker-on/speaker-mute emoji are
+           drawn by the operating system
+           (grey metal on macOS, something else again on the iPad) and never matched the
+           beads this app draws itself. The button now carries a drawn speaker, 24px in
+           the 52px disc — the size the emoji rendered at; app.js's paintSound() swaps in
+           the slashed one when muted. Same speaker as writing-book/vocab.js and
+           math-app/magic-spelling.html. aria-label and aria-pressed unchanged. -->
+      <button id="sound-toggle" class="round-btn" type="button" aria-label="Sound on or off" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </header>
+    <section id="bench" aria-label="Make a necklace">
+      <div id="string" class="lace"></div>
+      <div id="wells"></div>
+      <div class="tools"><button id="undo">↶ Undo</button><button id="listen">▶ Play</button></div>
+    </section>
+    <nav class="menu-grid" aria-label="Choose an activity">
+      <button class="menu-card" type="button" data-activity="copy">
+        <span class="menu-beads" data-beads="square:blue,circle:red,square:blue"></span>
+        <span class="menu-name">Copy the Tower</span>
+      </button>
+      <button class="menu-card" type="button" data-activity="continue">
+        <span class="menu-beads" data-beads="circle:red,circle:blue,circle:red"></span>
+        <span class="menu-name">Continue the Pattern</span>
+      </button>
+      <button class="menu-card" type="button" data-activity="sort">
+        <span class="menu-beads" data-beads="star:red,star:yellow,heart:red"></span>
+        <span class="menu-name">Sort by Rule</span>
+      </button>
+      <button class="menu-card" type="button" data-activity="lace">
+        <span class="menu-beads" data-beads="triangle:purple,circle:yellow,triangle:purple"></span>
+        <span class="menu-name">Lace the Beads</span>
+      </button>
+      <button class="menu-card" type="button" data-activity="decode">
+        <span class="menu-beads" data-beads="heart:blue,circle:red,star:green"></span>
+        <span class="menu-name">Decode the Card</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- Activity (re-rendered per activity) -->
+  <section id="activity" class="screen hidden" aria-label="Activity">
+    <header class="topbar">
+      <span class="cg-back-slot" aria-hidden="true"></span><button id="home-btn" class="cg-back" type="button" aria-label="Back to the games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 id="activity-title" class="title">Activity</h2>
+      <div class="status-row">
+        <button id="next" hidden>Next →</button>
+        <div id="stars" class="stars" aria-label="Solved puzzles"></div>
+      </div>
+    </header>
+    <div id="levels" class="levels" aria-label="Choose difficulty"></div>
+    <div id="activity-body"></div>
+  </section>
+
+</main>
+
+<!-- Zoom fix C (2026-09-25, owner: "pick the method that most likely to work well").
+     First, before any app script, because it is a document-level listener and must be in
+     place before the game starts handling taps. It stops the ZOOM of a second quick tap
+     and re-delivers that tap; a multi-finger pinch is never touched, so a child who is
+     zoomed in can always pinch back out. It is NOT a gesturestart handler and must never
+     become one: a document-level pinch blocker is the banned pattern in
+     INTERACTION-DIRECTION.md. -->
+<script src="./tap-zoom-guard.js?v=eade3e80a-20261223190330"></script>
+<script src="./safe-storage.js?v=eade3e80a-20261223190330"></script>
+
+<script src="./js/pattern-core.js?v=eade3e80a-20261223190330"></script>
+<script src="./js/rule-icons.js?v=eade3e80a-20261223190330"></script>
+<script src="./audio-wake.js?v=eade3e80a-20261223190330"></script>
+<script src="./app.js?v=eade3e80a-20261223190330"></script>
+  </body>
+</html>
