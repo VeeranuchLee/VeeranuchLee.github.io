@@ -7,7 +7,8 @@
    the first visit does not download every kingdom a child may never pick.
    Owner decision 2026-10-25: immediate takeover (skipWaiting + clients.claim) so
    cg-update.js can see the new worker on an open page. */
-const CACHE_NAME = 'kingdom-chess-v1';
+// v2 2026-12-23: the handbook, lessons, hints and results are read aloud (Alice).
+const CACHE_NAME = 'kingdom-chess-v2';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './icon.svg',
   './css/chess.css', './cg-back.css', './cg-update.js', './safe-storage.js',
