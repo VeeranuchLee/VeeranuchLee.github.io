@@ -25,6 +25,8 @@
       <nav id="ribbon" role="tablist" aria-label="Choose a guitar"></nav>
       <div class="parent">
         <button type="button" id="effects-toggle" aria-pressed="true"><span class="effects-word">Effects</span> <strong>ON</strong></button>
+        <!-- Spoken words on or off (owner 2026-12-22): pre-rendered narration, never the instruments. -->
+        <button type="button" id="voice-toggle" aria-pressed="true" aria-label="Voice on"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18.3 6.6a7.5 7.5 0 0 1 0 10.8"/><path class="slash" d="M16 9l5 6M21 9l-5 6"/></svg><span class="voice-word">Voice</span> <strong>ON</strong></button>
         <!-- The stop hand is drawn in the button's own ink — it flashes gold with
              the word — where an OS emoji would ignore the button's colour. -->
         <button type="button" class="mute" id="muteBtn" aria-label="Mute: stop all strings and drums"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 11.4V7.8"/><path d="M10.8 11V5.1"/><path d="M14.4 11V5.9"/><path d="M17.8 11.9V8.8"/><path d="M19 12.8v2.3a6.6 6.6 0 0 1-6.6 6.6h-1.1c-1.8 0-3-.5-4.2-1.7l-3.5-3.6a1.85 1.85 0 0 1 2.6-2.6l2 2v-3.2"/></svg><span class="mute-word">Mute</span></button>
@@ -43,6 +45,7 @@
   </div>
   <script src="./tap-zoom-guard.js"></script>
   <script src="./js/audio-wake.js"></script>
+  <script src="./my-tunes.js"></script>
   <script type="module" src="./app.js"></script>
   <script>
     if ('serviceWorker' in navigator) {

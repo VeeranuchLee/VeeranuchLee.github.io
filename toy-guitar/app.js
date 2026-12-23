@@ -27,6 +27,7 @@ import { PadKit } from './audio/percussion.js';
 import { drawGuitar, drawChip, stringD } from './ui/draw-guitar.js';
 import { icon } from './ui/pad-icons.js';
 import { mountSparkles } from './ui/sparkle.js';
+import { createVoice } from './lib/voice.js';
 
 const STORE_KEY = 'toy-guitar.v2';
 const RAIL_MIN = 112;   // side compartments: pads >= 88 px with room for their frame
@@ -64,8 +65,11 @@ let unmountTransport = () => {};
 function readStore() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
 const stored = readStore();
 let effectsPref = typeof stored.effects === 'boolean' ? stored.effects : null;
+// Voice is on unless a grown-up turned it off (owner 2026-12-22).
+let voicePref = stored.voice !== false;
+const voice = createVoice({ isOn: () => voicePref });
 function writeStore(snapshot) {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify({ ...snapshot, effects: effectsPref })); } catch (e) { /* private mode */ }
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({ ...snapshot, effects: effectsPref, voice: voicePref })); } catch (e) { /* private mode */ }
 }
 
 // ---------- sound + picture: what the board asks for ----------
@@ -151,6 +155,28 @@ const session = new GuitarSession({
     save: (snapshot) => writeStore(snapshot)
   }
 });
+
+// ---------- Keep: My tunes (owner, 2026-12-22) ----------
+// While Record is on, my-tunes.js copies what the speakers get; Keep puts that
+// song on the device's shared My tunes shelf, which Art Studio's video maker
+// reads. It follows the recorder rather than being called by it, so
+// lib/recorder.js and its tests are unchanged.
+const keeper = window.MyTunes ? window.MyTunes.keeper({
+  instrument: 'guitar',
+  context: () => { ensureAudio(); return shell.ctx; },
+  output: () => shell.master,
+  look: () => session.model
+}) : null;
+if (keeper) {
+  let wasRecording = false;
+  recorder.onChange((snap) => {
+    const recording = snap.mode === 'recording';
+    if (recording && !wasRecording) keeper.recStart();
+    else if (!recording && wasRecording) keeper.recStop();
+    else if (!recording && !snap.hasTake) keeper.discard();
+    wasRecording = recording;
+  });
+}
 
 // ---------- mounting a toy ----------
 const TRANSPORT = `<div class="transport" role="group" aria-label="Record">
@@ -404,6 +430,7 @@ function mountTransport() {
   const recBtn = $('recBtn'); const playBtn = $('playBtn'); const statusEl = $('status'); const clockEl = $('clock');
   const row = railA.querySelector('.transport');
   let say = null; let sayTimer = 0; let ticker = 0; let nudging = 0; let prevHadTake = recorder.snapshot().hasTake;
+  let lastWords = stateWords(recorder.snapshot());
   function paint(snap = recorder.snapshot()) {
     const recording = snap.mode === 'recording'; const playing = snap.mode === 'playing';
     recBtn.setAttribute('aria-pressed', String(recording));
@@ -424,7 +451,13 @@ function mountTransport() {
   }
   function saySoon(text, ms) { say = text; paint(); clearTimeout(sayTimer); sayTimer = setTimeout(() => { say = null; paint(); }, ms); }
   const unsubscribe = recorder.onChange((snap) => {
-    if (snap.mode === 'recording' && prevHadTake) saySoon('New song — the old one goes away!', 1800);
+    const words = stateWords(snap);
+    if (snap.mode === 'recording' && prevHadTake) { saySoon('New song — the old one goes away!', 1800); voice.say('New song — the old one goes away!'); }
+    // Recording or playing starts: a line still speaking stops. Back at rest, the
+    // new status line is spoken once (only the two with a clip have words).
+    else if (snap.mode !== 'idle') { if (words !== lastWords) voice.stop(); }
+    else if (words !== lastWords) voice.say(words);
+    lastWords = words;
     prevHadTake = snap.hasTake || snap.mode === 'recording';
     paint(snap);
   });
@@ -438,6 +471,7 @@ function mountTransport() {
     if (snap.mode === 'playing') { recorder.stop(); return; }
     if (!snap.hasTake) {
       saySoon('Record a song first!', 1800);
+      voice.say('Record a song first!');
       clearTimeout(nudging);
       [recBtn, playBtn].forEach((b) => { b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); });
       nudging = setTimeout(() => [recBtn, playBtn].forEach((b) => b.classList.remove('nudge')), 1600);
@@ -446,7 +480,8 @@ function mountTransport() {
     recorder.play();
   });
   paint();
-  return () => { unsubscribe(); clearInterval(ticker); clearTimeout(sayTimer); clearTimeout(nudging); };
+  const unkeep = keeper ? keeper.mount(row, statusEl) : () => {};
+  return () => { unsubscribe(); unkeep(); clearInterval(ticker); clearTimeout(sayTimer); clearTimeout(nudging); };
 }
 
 // ---------- the chrome: ribbon, Effects, Mute ----------
@@ -491,13 +526,28 @@ function paintEffects() {
   effectsBtn.setAttribute('aria-label', 'Sparkle effects ' + (on ? 'on' : 'off'));
   if (!on && sparkles) sparkles.clear();
 }
-effectsBtn.addEventListener('click', () => { effectsPref = !effectsOn(); writeStore(session.snapshot()); paintEffects(); });
+effectsBtn.addEventListener('click', () => {
+  effectsPref = !effectsOn(); writeStore(session.snapshot()); paintEffects();
+  if (effectsOn()) voice.say('Effects: ON'); else voice.stop();
+});
 paintEffects();
 
+const voiceBtn = $('voice-toggle');
+function paintVoice() {
+  voiceBtn.setAttribute('aria-pressed', String(voicePref));
+  voiceBtn.querySelector('strong').textContent = voicePref ? 'ON' : 'OFF';
+  voiceBtn.setAttribute('aria-label', 'Voice ' + (voicePref ? 'on' : 'off'));
+}
+voiceBtn.addEventListener('click', () => {
+  voicePref = !voicePref; if (!voicePref) voice.stop();
+  writeStore(session.snapshot()); paintVoice();
+});
+paintVoice();
+
 const muteBtn = $('muteBtn');
-muteBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); shell.resume(); board.mute(); });
-muteBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); board.mute(); } });
-muteBtn.addEventListener('click', (e) => { if (e.detail === 0) board.mute(); });
+muteBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); shell.resume(); board.mute(); voice.stop(); });
+muteBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); board.mute(); voice.stop(); } });
+muteBtn.addEventListener('click', (e) => { if (e.detail === 0) { board.mute(); voice.stop(); } });
 
 // ---------- start ----------
 // A turn of the iPad changes the geometry under the fingers: let go of everything first.

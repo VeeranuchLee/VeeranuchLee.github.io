@@ -245,6 +245,10 @@ body[data-toy="rock"] {
 }
 .landscape .transport { width: 168px; }
 .portrait .transport { grid-template-columns: 1fr; }
+/* Keep (My tunes, 2026-12-22) shows only once a song exists. Landscape gives
+   it a third column rather than a new row, so Record and Play do not move
+   under a finger and the status line keeps its room. */
+.landscape .transport.mt-has-keep { width: 252px; grid-template-columns: 1fr 1fr 1fr; }
 .tbtn {
   appearance: none; -webkit-appearance: none;
   min-height: 52px; padding: 0 6px;
@@ -485,4 +489,37 @@ body[data-toy="rock"] {
 @media (prefers-reduced-motion: reduce) {
   .tbtn.rec[aria-pressed="true"], .tbtn.nudge, .transport.is-finished .record-status { animation: none; }
   .chosen-again { animation: none; outline: 3px solid rgba(255, 214, 92, .95); outline-offset: 2px; }
+}
+
+/* Voice on/off (2026-12-22): the Effects button's twin, with a speaker that loses
+   its waves when the voice is off. On a narrower topbar its word drops first, so
+   three parent buttons still clear the 376 px ribbon on a portrait iPad. */
+#voice-toggle {
+  height: 44px; padding: 0 12px;
+  border: 1px solid #4a5060; border-radius: 9px;
+  background: rgba(24, 27, 35, .9); color: #c3c9d6;
+  font: 800 13px/1 "Nunito", sans-serif; letter-spacing: .03em;
+  cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+#voice-toggle svg { display: block; flex: none; }
+#voice-toggle strong { color: #79d8b1; font-size: 12px; }
+#voice-toggle[aria-pressed="false"] strong { color: #9299a8; }
+#voice-toggle .slash { display: none; }
+#voice-toggle[aria-pressed="false"] .slash { display: inline; }
+#voice-toggle[aria-pressed="false"] .wave { display: none; }
+#voice-toggle:active { transform: translateY(1px); }
+#voice-toggle:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+@media (max-width: 1100px) {
+  .voice-word { display: none; }
+}
+@media (max-width: 860px) {
+  /* "Effects ON" keeps its word; Voice and Mute become their icons (the speaker
+     shows waves or a cross, so its state still reads without the ON/OFF word). */
+  #voice-toggle, .mute { padding: 0 9px; }
+  #voice-toggle strong, .mute-word { display: none; }
+}
+@media (max-width: 760px) {
+  /* Narrower still (iPad Split View, a phone on its side): Effects keeps only ON/OFF. */
+  .effects-word { display: none; }
 }
