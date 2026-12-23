@@ -1,0 +1,74 @@
+/* Sticker catalogue: the same packs, order and names as Little Color Garden's Blank Page
+   (coloring-app/sticker-kit.js `cgStickerPacks`, labels from coloring-app/blank-page.js).
+   File: assets/stickers/<pack>-<name>.webp, byte-identical to coloring-app/assets/blank-stamps/.
+   Owner, 2026-12-22: Art Studio gets the whole live set (288). Color Garden's letter and
+   number tiles are painted in code, not sticker files, and are not part of this list.
+   Hook: when the owner approves a staged pack (Kings & Queens, Arrows & Boxes), add its
+   names here and its label to STICKER_GROUPS, then `scripts/media.sh add` its files. */
+
+const FILES = {
+  space: ['ringed-planet', 'smiling-star', 'rocket', 'crescent-moon', 'blue-planet', 'comet', 'astronaut-helmet', 'ufo', 'sun', 'constellation', 'satellite', 'telescope', 'galaxy', 'astronaut-boot', 'lunar-rover'],
+  princess: ['crown', 'wand', 'glass-slipper', 'gown', 'heart-tiara', 'carriage', 'royal-kitten', 'rose-bouquet', 'gem-heart', 'mirror', 'sceptre', 'pearl-necklace', 'hand-fan', 'royal-pony', 'teacup'],
+  mermaid: ['tail', 'seashell', 'pearl-oyster', 'seahorse', 'coral', 'starfish', 'treasure-chest', 'dolphin', 'tropical-fish', 'sea-crown', 'trident', 'hair-comb', 'harp', 'kelp', 'anchor'],
+  castle: ['rainbow-castle', 'turret', 'magic-door', 'magic-key', 'crystal-ball', 'dragon', 'unicorn', 'potion', 'spell-book', 'crystal', 'wizard-hat', 'cauldron', 'broom', 'shield', 'lantern'],
+  animals: ['cat', 'puppy', 'bunny', 'panda', 'fox', 'owl', 'hamster', 'turtle', 'duck', 'koala'],
+  bugs: ['grasshopper', 'firefly', 'stag-beetle', 'rhinoceros-beetle', 'cricket', 'luna-moth', 'praying-mantis', 'centipede', 'pill-bug', 'cicada', 'lacewing', 'stick-insect', 'leaf-insect', 'mayfly', 'weevil'],
+  ocean: ['fish', 'octopus', 'whale', 'starfish', 'shell', 'crab', 'seahorse', 'dolphin', 'jellyfish', 'coral'],
+  food: ['cupcake', 'ice-cream', 'donut', 'strawberry', 'lollipop', 'cookie', 'cake-slice', 'watermelon', 'cherries', 'candy', 'pudding', 'macaron', 'ice-lolly', 'pancake-stack', 'fruit-tart'],
+  fruit: ['apple', 'banana', 'orange', 'grapes', 'pear', 'pineapple', 'mango', 'peach', 'lemon', 'kiwi', 'blueberries', 'coconut', 'plum', 'papaya', 'dragon-fruit', 'raspberry', 'blackberry', 'cranberry', 'gooseberry', 'mulberry', 'boysenberry', 'cloudberry', 'goji', 'currants', 'elderberry'],
+  veg: ['carrot', 'broccoli', 'tomato', 'corn', 'peas-pod', 'cucumber', 'pumpkin', 'mushroom', 'potato', 'onion', 'bell-pepper', 'aubergine', 'lettuce', 'sweet-potato', 'radish'],
+  meals: ['rice-bowl', 'noodle-bowl', 'dumplings', 'sushi', 'fried-egg', 'toast', 'sandwich', 'pizza-slice', 'spaghetti', 'soup-bowl', 'bread-loaf', 'croissant', 'cheese-wedge', 'milk-carton', 'rice-ball'],
+  dishes: ['steak-vegetables', 'fried-rice', 'chicken-curry-rice', 'pad-thai', 'ramen', 'burger', 'fish-chips', 'roast-chicken', 'omelette', 'fried-chicken', 'salad-bowl', 'tacos', 'lasagne', 'mac-cheese', 'bibimbap', 'tom-yum-soup', 'green-curry', 'dim-sum-basket', 'pho', 'roast-dinner-plate'],
+  vehicles: ['car', 'bus', 'train', 'plane', 'boat', 'bicycle', 'fire-truck', 'tractor', 'hot-air-balloon', 'scooter'],
+  home: ['teapot', 'teacup-saucer', 'tea-table', 'sofa', 'armchair', 'pink-princess-castle', 'cupcake-stand', 'lamp', 'cushion', 'bookshelf'],
+  beds: ['double-bed', 'king-canopy', 'princess-canopy', 'bunk-bed', 'loft-bed', 'toddler-bed', 'car-bed', 'castle-bed', 'daybed', 'four-poster', 'floor-futon', 'hammock', 'sofa-bed', 'rocket-bed', 'heart-headboard', 'trundle-bed', 'single-bed', 'japanese-futon', 'cloud-bed', 'sleigh-bed'],
+  cleaning: ['broom', 'dustpan', 'mop-bucket', 'spray-bottle', 'sponge', 'vacuum-cleaner', 'feather-duster', 'rubber-gloves', 'laundry-basket', 'washing-machine', 'clothes-pegs', 'soap-bottle', 'scrub-brush', 'cleaning-rag', 'trash-bin', 'bug-spray'],
+  baby: ['baby-food-jar', 'baby-bottle', 'bib', 'nappy', 'pink-crib', 'pram', 'rattle', 'dummy', 'high-chair', 'baby-bath', 'baby-blanket', 'onesie', 'baby-booties', 'cot-mobile', 'teething-ring', 'spoon-bowl', 'sippy-cup', 'changing-bag', 'stacking-rings', 'baby-monitor'],
+  dinosaurs: ['t-rex', 'triceratops', 'stegosaurus', 'brachiosaurus', 'diplodocus', 'ankylosaurus', 'pteranodon', 'parasaurolophus', 'spinosaurus', 'velociraptor', 'egg', 'baby-hatching'],
+  effects: ['campfire-flames', 'candle-flame', 'ice-block', 'icicles', 'snowflakes', 'water-splash', 'rain-drops', 'waves', 'bubbles', 'smoke-puff', 'steam-swirl', 'sparkles', 'lightning-bolt', 'rainbow', 'wind-swirl'],
+};
+
+function readable(slug) {
+  return slug.split('-').map((part) => {
+    if (part === 'ufo') return 'UFO';
+    return part.charAt(0).toUpperCase() + part.slice(1);
+  }).join(' ');
+}
+
+export const STICKER_GROUPS = [
+  { id: 'space', label: 'Space' },
+  { id: 'princess', label: 'Princess' },
+  { id: 'mermaid', label: 'Mermaid' },
+  { id: 'castle', label: 'Magic Castle' },
+  { id: 'animals', label: 'Animals & Pets' },
+  { id: 'bugs', label: 'Bugs' },
+  { id: 'ocean', label: 'Ocean' },
+  { id: 'food', label: 'Sweets' },
+  { id: 'fruit', label: 'Fruit' },
+  { id: 'veg', label: 'Vegetables' },
+  { id: 'meals', label: 'Meals & Snacks' },
+  { id: 'dishes', label: 'Dishes' },
+  { id: 'vehicles', label: 'Vehicles' },
+  { id: 'home', label: 'Home & Tea Party' },
+  { id: 'beds', label: 'Beds' },
+  { id: 'cleaning', label: 'Cleaning' },
+  { id: 'baby', label: 'Baby' },
+  { id: 'dinosaurs', label: 'Dinosaurs' },
+  { id: 'effects', label: 'Magic Effects' },
+];
+
+export const STICKERS = [];
+
+for (let g = 0; g < STICKER_GROUPS.length; g += 1) {
+  const group = STICKER_GROUPS[g].id;
+  const names = FILES[group];
+  for (let i = 0; i < names.length; i += 1) {
+    const id = group + '-' + names[i];
+    STICKERS.push({
+      id,
+      file: id + '.webp',
+      group,
+      name: readable(names[i]),
+    });
+  }
+}
