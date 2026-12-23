@@ -264,7 +264,7 @@ window.PLAYROOM = {
           points: [[65.5,28.7],[82.3,28.8],[85.0,31.5],[84.8,56.5],[82.5,60.5],[64.0,59.0],[61.7,56.0]] },
         { app: "our-maze",
           badgeAt: [42.0, 71.0],
-          points: [[1.0,76.0],[5.0,68.0],[14.0,60.0],[28.0,55.0],[45.0,52.5],[62.0,53.5],[73.0,57.0],[77.0,63.0],[76.0,71.0],[79.0,78.0],[73.0,85.0],[61.0,90.5],[46.0,94.0],[31.0,92.5],[20.0,88.0],[11.0,86.0],[5.0,82.0]] },
+          points: [[1.0,76.0],[5.0,68.0],[14.0,60.0],[28.0,55.0],[45.0,52.5],[62.0,53.5],[73.0,57.0],[77.0,63.0],[76.0,71.0],[76.3,78.0],[73.0,85.0],[61.0,90.5],[46.0,94.0],[31.0,92.5],[20.0,88.0],[11.0,86.0],[5.0,82.0]] },
         { app: "petal-kingdom",
           badgeAt: [33.0, 26.0],
           points: [[31.5,14.5],[34.5,15.5],[36.5,18.5],[38.0,20.5],[39.8,23.5],[39.6,28.5],[38.0,30.5],[39.3,31.5],[39.7,34.0],[38.0,35.2],[28.2,35.2],[26.3,33.0],[26.5,28.0],[28.0,24.0],[28.0,20.0],[29.5,18.0]] },
@@ -273,9 +273,12 @@ window.PLAYROOM = {
           points: [[44.5,14.5],[48.5,15.0],[51.5,19.0],[52.0,24.0],[51.0,29.0],[50.8,30.8],[52.6,31.5],[52.5,33.5],[51.5,34.5],[41.3,34.5],[40.5,33.0],[40.8,31.5],[42.0,30.7],[41.2,28.0],[40.7,23.0],[41.5,18.0]] },
         { app: "number-lab",
           badgeAt: [58.8, 24.5],
-          points: [[55.5,15.4],[61.8,15.4],[63.5,17.0],[63.7,28.7],[62.8,30.0],[64.3,30.0],[64.3,32.0],[62.8,32.4],[62.8,33.9],[61.0,33.9],[60.8,32.5],[56.0,32.5],[55.8,33.9],[54.0,33.9],[54.0,32.4],[53.2,32.0],[53.2,30.0],[54.2,29.7],[54.2,17.5]] }
+          points: [[55.5,15.4],[61.8,15.4],[63.5,17.0],[63.7,28.7],[62.8,30.0],[64.3,30.0],[64.3,32.0],[62.8,32.4],[62.8,33.9],[61.0,33.9],[60.8,32.5],[56.0,32.5],[55.8,33.9],[54.0,33.9],[54.0,32.4],[53.2,32.0],[53.2,30.0],[54.2,29.7],[54.2,17.5]] },
+        { app: "kingdom-chess",
+          badgeAt: [87.0, 91.0],
+          points: [[78.5,73.0],[99.0,74.0],[99.8,86.0],[96.0,93.5],[75.6,88.5],[75.6,84.0]] }
       ],
-      unmatched: ["jigsaw tray", "shape sorter", "dinosaur card", "teddy", "shelves"]
+      unmatched: ["shape sorter", "dinosaur card", "teddy", "shelves"]
     },
     "science-world": {
       image: "./playroom/science-world-room/scene.webp",
@@ -335,7 +338,7 @@ window.PLAYROOM = {
       href: "../memory-echo/", tile: "./playroom/assets/memory-echo.webp", tone: ["#29a8df", "#1676a8", "#e8f8ff"] },
     { id: "number-lab", landmark: "arcade", name: "Number Lab", desc: "Match numbers and grow bigger pieces",
       href: "../number-lab/", tile: "./playroom/assets/number-lab.webp", tone: ["#2f8bd8", "#1c568f", "#edf7ff"] },
-    { id: "kingdom-chess", landmark: "arcade", name: "Kingdom Chess", desc: "Pick two kingdoms and play chess",   /* Cards only until the painted chess board lands (2026-12-23) */
+    { id: "kingdom-chess", landmark: "arcade", name: "Kingdom Chess", desc: "Pick two kingdoms and play chess",
       href: "../kingdom-chess/", tile: "./playroom/assets/kingdom-chess.webp", tone: ["#7a4a9e", "#4f2c6b", "#f4ecfa"] },
     { id: "flags", landmark: "world", name: "Flags", desc: "Explore flags and name the country",
       href: "../flags/", tile: "./playroom/assets/flags.webp", tone: ["#c0392b", "#8e2a20", "#fdecea"] },

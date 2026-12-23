@@ -24,3 +24,9 @@ Add one tactile rounded wooden tile board in the empty lavender wall area, holdi
 ### What changed
 
 Three new wall-shelf toys were painted in previously empty upper-centre wall space. The existing shadow board, maze rug, jigsaw tray, shape sorter, teddy, window and shelves were not repainted or covered.
+
+## 2026-12-23 chess board
+
+- Tool: Codex built-in image editing (gpt-6.3-astra session), then Pillow: five thin floor and rug seams feathered with a local blur. Base plate: `scene.webp` of 2026-11-24.
+- Prompt: replace only the jigsaw tray (and its loose red piece) with a chunky wooden toy chess board in the same perspective, with a white king, queen and knight facing a dark purple king, queen and knight; same soft 3D storybook style; no text, people or hands.
+- Changed area: `(1104,688)`-`(1669,911)` of 1672x941. Working files are in `art-source/` (ignored).
