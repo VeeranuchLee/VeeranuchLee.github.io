@@ -95,10 +95,112 @@ var LINES = {
   memDone:       'You found every pair.'
 };
 
-/* The seam for a future voice: every line a child reads during play goes through here. */
-function say(key) {
+/* THE VOICE (2026-12-16). Every fixed line above has a pre-rendered clip in the Alice voice
+   (AUDIO-DIRECTION.md decision 11), assets-runtime/voice/<key>.m4a, from the manifest
+   narration/lines.json -- files only, no API call and no key in the app. It follows the one
+   speaker button: sound off silences the voice too. One line at a time: a new line stops the
+   one before it, and going back to the sets stops it. A failed or blocked play is silence,
+   never an error -- the line is always on screen as well. Tapping the line under the picture
+   says it again.
+
+   One Audio element for every line, blessed on the first tap (play it muted, then pause).
+   A line that starts only after another clip ends -- the question after a set name -- sets
+   .src and calls play() on that same element. iPadOS Safari would reject play() on a new
+   element there, because that moment is no longer inside the tap. */
+var VOICE = 'assets-runtime/voice/';
+var voiceEl = null, voiceKey = null, voiceGen = 0, voiceBlessed = false, voiceLead = null;
+/* Set-card titles the child can read (narration/just-in-case-1218.json). The key is the
+   title in lower case, so a later capital or a trailing ellipsis still matches. Spoken
+   only for the card that was tapped, never the whole row. */
+var TITLE_CLIP = { 'wild land animals': 'v1218/wild-land-animals-d128d3' };
+
+function titleClip(text) {
+  var key = String(text || '').replace(/[\u2026.]+$/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  return TITLE_CLIP[key] || null;
+}
+
+function voiceStop() {
+  voiceGen++;
+  if (!voiceEl) return;
+  try { voiceEl.onended = null; } catch (e) { /* already stopped */ }
+  try { voiceEl.pause(); } catch (e) { /* already stopped */ }
+}
+
+/* The first tap unlocks the one element. A later line can then play after a clip ends. */
+function blessVoice() {
+  if (voiceBlessed) return;
+  try {
+    if (!voiceEl) voiceEl = new Audio();
+    var gen = voiceGen;
+    voiceEl.muted = true;
+    var finish = function () {
+      if (!voiceEl || gen !== voiceGen) return;
+      voiceEl.muted = false;
+      try { voiceEl.pause(); } catch (e2) { /* already stopped */ }
+    };
+    var p = voiceEl.play();
+    voiceBlessed = true;
+    if (p && p.then) p.then(finish, finish); else finish();
+  } catch (e) { /* silent; the next tap can try */ }
+}
+document.addEventListener('pointerdown', blessVoice, true);
+document.addEventListener('touchend', blessVoice, true);
+
+function voice(key) {
+  voiceStop();
+  if (!LINES[key]) return;
+  voiceKey = key;
+  try {
+    if (typeof Sound !== 'undefined' && Sound.isEnabled && !Sound.isEnabled()) return;
+    if (!voiceEl) voiceEl = new Audio();
+    voiceEl.muted = false;
+    voiceEl.src = VOICE + key + '.m4a';
+    try { voiceEl.currentTime = 0; } catch (e2) { /* not loaded yet */ }
+    var p = voiceEl.play();
+    if (p && p.catch) p.catch(function () {});
+  } catch (e) { /* silent */ }
+}
+document.addEventListener('visibilitychange', function () { if (document.hidden) voiceStop(); });
+document.addEventListener('click', function (e) {
+  var t = e.target && e.target.closest && e.target.closest('#askline');
+  if (t && voiceKey) voice(voiceKey);
+});
+
+/* The seam for the voice: every line a child reads during play goes through here.
+   `quiet` changes the words on screen without speaking them (a line the child just heard). */
+function say(key, quiet) {
   var el = $('#askline');
   if (el) el.textContent = LINES[key];
+  if (quiet) voiceKey = key; else voice(key);
+}
+
+/* A screen's opening line: spoken once when the screen first appears. If the child just
+   tapped a set card whose title has a clip, that title plays first and this line follows
+   when the title ends, so the two never overlap and the tap is never held up. */
+function sayFirst(key) {
+  var lead = voiceLead;
+  voiceLead = null;
+  if (!lead) { voice(key); return; }
+  voiceStop();
+  voiceKey = key;
+  try {
+    if (typeof Sound !== 'undefined' && Sound.isEnabled && !Sound.isEnabled()) return;
+    if (!voiceEl) voiceEl = new Audio();
+    voiceEl.muted = false;
+    var gen = voiceGen;
+    var visit = state.visit;
+    var followed = false;
+    var follow = function () {
+      if (followed || gen !== voiceGen || state.visit !== visit) return;
+      followed = true;
+      voice(key);
+    };
+    voiceEl.onended = follow;
+    voiceEl.src = VOICE + lead + '.m4a';
+    try { voiceEl.currentTime = 0; } catch (e2) { /* not loaded yet */ }
+    var p = voiceEl.play();
+    if (p && p.catch) p.catch(follow);
+  } catch (e) { /* silent */ }
 }
 
 /* A sound cue, if the sound controller loaded (sound.js). Sound is never load-bearing: every
@@ -143,7 +245,7 @@ function wireSoundButton() {
     b.setAttribute('aria-pressed', String(on));
     b.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
     b.innerHTML = on ? SPEAKER_ON : SPEAKER_OFF;
-    if (on) sfx('on');
+    if (on) sfx('on'); else voiceStop();
   };
 }
 
@@ -182,6 +284,7 @@ function reduceMotion() {
 /* ---- screens ------------------------------------------------------------- */
 
 function home() {
+  voiceLead = null;
   state.set = null;
   if (state.mode === 'mirror' && !MIRROR) state.mode = 'find';
   var cards = roster.groups.map(function (g) {
@@ -223,8 +326,16 @@ function home() {
     '</section>' +
     '<section class="sets">' + cards + '</section>');
   wireSoundButton();
+  voiceStop();
+  /* The welcome line, only once the child has touched the page: before that a browser
+     refuses to play, and the line is on screen anyway. */
+  try { if (navigator.userActivation && navigator.userActivation.hasBeenActive) sayFirst('hero'); } catch (e) { /* silent */ }
   Array.prototype.forEach.call(document.querySelectorAll('.setcard'), function (b) {
-    b.onclick = function () { startSet(b.dataset.set); };
+    b.onclick = function () {
+      var name = b.querySelector('strong');
+      voiceLead = name ? titleClip(name.textContent) : null;
+      startSet(b.dataset.set);
+    };
   });
   Array.prototype.forEach.call(document.querySelectorAll('.mode'), function (b) {
     b.onclick = function () { state.mode = b.dataset.mode; home(); };
@@ -407,6 +518,9 @@ function ask() {
     '</section>');
 
   wireSoundButton();
+  /* The question is spoken on the first picture of a set; after that it is the same words
+     every time, so it is kept for a tap on the line rather than said over the last answer. */
+  if (state.i === 0) sayFirst(mirror ? 'mirrorAsk' : 'findAsk'); else voiceKey = mirror ? 'mirrorAsk' : 'findAsk';
   $('#back').onclick = home;
   Array.prototype.forEach.call(document.querySelectorAll('.choice'), function (b) {
     b.onclick = function () { pick(b, answer); };
@@ -498,6 +612,7 @@ function board() {
     '</section>');
 
   wireSoundButton();
+  sayFirst('boardAsk');
   $('#back').onclick = home;
   Array.prototype.forEach.call(document.querySelectorAll('.tile'), function (b) {
     b.onclick = function () { tapTile(b); };
@@ -549,6 +664,7 @@ function boardDone() {
     '<div class="actions"><button class="primary" id="again">Another board</button>' +
     '<button class="secondary" id="pick">Choose another set</button></div></section>');
   wireSoundButton();
+  sayFirst('boardDone');
   sfx('complete');
   $('#back').onclick = home;
   $('#again').onclick = function () { startSet(state.set.id); };
@@ -748,6 +864,7 @@ function renderMemory() {
       return '<button class="card" data-card="' + c.cardId + '" aria-label="face-down card"></button>';
     }).join('') + '</section>' + memTimerPanel(m.timer) + '</div>');
   wireSoundButton();
+  sayFirst('memAsk');
   $('#back').onclick = function () { memTimerAbandon(); home(); };
   Array.prototype.forEach.call(document.querySelectorAll('.card'), function (b) {
     b.onclick = function () { memFlip(b.dataset.card); };
@@ -823,7 +940,7 @@ function memResolve() {
     if (el && !el.classList.contains('found')) { el.classList.remove('up'); el.innerHTML = ''; el.setAttribute('aria-label', 'face-down card'); }
   });
   m.faceUp = []; m.resolving = false;
-  say('memAsk');
+  say('memAsk', true);
 }
 
 function memDone() {
@@ -834,6 +951,7 @@ function memDone() {
     '<div class="actions"><button class="primary" id="again">New cards</button>' +
     '<button class="secondary" id="pick">Choose another set</button></div></section>' + memTimerPanel(state.mem.timer) + '</div>');
   wireSoundButton();
+  sayFirst('memDone');
   sfx('complete');
   $('#back').onclick = home;
   /* A fresh shuffle, not the same board again. */
@@ -855,6 +973,7 @@ function finished() {
     '<div class="actions"><button class="primary" id="again">Play this set again</button>' +
     '<button class="secondary" id="pick">Choose another set</button></div></section>');
   wireSoundButton();
+  sayFirst(state.mode === 'mirror' ? 'mirrorDone' : 'findDone');
   sfx('complete');
   $('#back').onclick = home;
   $('#again').onclick = function () { startSet(state.set.id); };

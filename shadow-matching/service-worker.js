@@ -8,7 +8,8 @@
 // and the chosen level is shared across modes via LEVEL_KEY.
 // v9 2026-09-30: the magnifying-glass shadow's lens was see-through (it showed a grey smudge); it is now a solid silhouette.
 // v15 2026-11-01: in landscape the question screen puts the picture beside a 2x2 of shadows, so it no longer scrolls.
-const CACHE_NAME = 'shadow-matching-v15';
+// v16 2026-12-23: the game's fixed lines and the Wild land animals card are spoken (Alice).
+const CACHE_NAME = 'shadow-matching-v16';
 
 /* The SHELL is the app and the roster -- everything needed to show the set picker. The
    OBJECT ART IS NOT PRECACHED: 100 objects at two images each is several megabytes, and a
