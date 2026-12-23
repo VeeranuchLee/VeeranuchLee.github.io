@@ -1,8 +1,9 @@
 // Princess Dress Up Room — the dressing room, Show time, the album and the fashion show.
 // PLAN.md 3 is the design; this file wires it to the page.
 import { preload, ensureLook, onImageReady, pinLook, lookReady, drawLook, drawStage, fitDoll, drawThumb, drawPattern, hairStyleDoll } from './art.js';
-import { defaultLook, sanitize, applyItem, isWorn, setShade, setPattern, currentShade, surprise, sameLook } from './look.js';
+import { defaultLook, sanitize, applyItem, isWorn, setShade, setPattern, currentShade, surprise, sameLook, matchedTheme } from './look.js';
 import { play, setEnabled, isEnabled, context as audioContext, rebuild as rebuildAudio } from './sound.js';
+import { initVoice, setVoiceEnabled, isVoiceEnabled, say, sayTab, sayWear, sayWords } from './voice.js';
 import { icons } from './icons.js';
 import { runShowTime, runFashionShow, drawCard } from './show.js';
 import * as store from './store.js';
@@ -22,7 +23,7 @@ const DPR = () => Math.min(2, window.devicePixelRatio || 1);
 
 let data = null;
 let datasets = {};         // pose -> data; prototypes have a single entry
-let state = null;          // { poses: { pose: { doll, looks } }, album, sound }
+let state = null;          // { poses: { pose: { doll, looks } }, album, sound, voice }
 let tab = 'dresses';
 let dressStyle = 'all';
 let undoStack = [];
@@ -60,8 +61,8 @@ function wiggle(el) {
 const poseState = () => state.poses[pose];
 const look = () => poseState().looks[poseState().doll];
 function persist() {
-  if (POSE_ROOM) store.savePoseRoom({ pose, poses: state.poses, album: state.album, sound: state.sound });
-  else store.saveDataset(DATASET, { doll: poseState().doll, looks: poseState().looks, album: state.album, sound: state.sound });
+  if (POSE_ROOM) store.savePoseRoom({ pose, poses: state.poses, album: state.album, sound: state.sound, voice: state.voice });
+  else store.saveDataset(DATASET, { doll: poseState().doll, looks: poseState().looks, album: state.album, sound: state.sound, voice: state.voice });
 }
 function pushUndo() { undoStack.push({ doll: poseState().doll, look: JSON.parse(JSON.stringify(look())) }); }
 function commit(nextLook) {
@@ -193,6 +194,7 @@ function buildRibbon() {
     drawPortrait(c, d);
     b.addEventListener('click', () => {
       ack(b);
+      sayWords(d.name);
       if (d.id === poseState().doll) { play('same'); twirl(); return; }
       undoStack.push({ doll: poseState().doll, look: JSON.parse(JSON.stringify(look())), dollSwitch: true });
       poseState().doll = d.id; persist();
@@ -232,6 +234,7 @@ function setupPoseButtons() {
 
 async function switchPose(target, { dollId = null, rebuild = true } = {}) {
   if (!POSE_ROOM || !datasets[target]) return false;
+  const poseChanged = pose !== target;
   const token = ++poseSwitchToken;
   poseLoading = true;
   const targetData = datasets[target];
@@ -249,6 +252,7 @@ async function switchPose(target, { dollId = null, rebuild = true } = {}) {
   if (token !== poseSwitchToken) return false;
 
   pose = target;
+  if (poseChanged) initVoice({ enabled: state.voice !== false, pose });
   data = targetData;
   poseLoading = false;
   dollWait = null;
@@ -283,6 +287,7 @@ function buildTabs() {
     b.addEventListener('click', () => {
       ack(b);
       play('tap');
+      if (!sayTab(t.id)) sayWords(t.label);
       if (tab === t.id) return;
       tab = t.id;
       refreshTabs(); buildGrid(); buildColours();
@@ -324,6 +329,7 @@ function buildStyleFilters() {
     b.addEventListener('click', () => {
       ack(b);
       play('tap');
+      sayWords(label);
       if (dressStyle === id) return;
       dressStyle = id;
       buildGrid();
@@ -447,6 +453,7 @@ function wearItem(it, el) {
   }
   commit(res.look);
   play(res.change === 'remove' ? 'remove' : 'wear');
+  if (res.change === 'wear') sayWear(it);
   renderDoll();
   burst(it.anchor.x, it.anchor.y, res.change === 'remove' ? 10 : 26, res.change === 'remove' ? 0.6 : 1.1);
   afterChange(it.slot === 'dress' || it.slot === 'hair' || it.slot === 'hairstyle' || it.slot === 'wings');
@@ -586,6 +593,7 @@ function setupActions() {
   $('act-undo').addEventListener('click', (e) => {
     const b = e.currentTarget;
     ack(b);
+    sayWords('Undo');
     const snap = undoStack.pop();
     if (!snap) { play('same'); wiggle(b); return; }
     rememberPoseLook(state.poses, pose, snap.doll, snap.look);
@@ -597,6 +605,7 @@ function setupActions() {
   $('act-start-over').addEventListener('click', (e) => {
     const b = e.currentTarget;
     ack(b);
+    sayWords('Start over');
     const fresh = defaultLook(data, poseState().doll);
     if (sameLook(look(), fresh)) { play('same'); wiggle(b); return; }
     commit(fresh);
@@ -610,11 +619,12 @@ function setupActions() {
     lastTheme = res.theme.id;
     commit(res.look);
     play('sweep');
+    say('magic');
     refreshAll();
     burst(600, 300, 18, 1.2); burst(600, 1000, 30, 1.6); burst(600, 1500, 18, 1.2);
   });
   $('act-show').addEventListener('click', (e) => { ack(e.currentTarget); startShow(look(), { fromAlbum: false }); });
-  $('act-album').addEventListener('click', (e) => { ack(e.currentTarget); play('tap'); openAlbum(); });
+  $('act-album').addEventListener('click', (e) => { ack(e.currentTarget); sayWords('Album'); play('tap'); openAlbum(); });
 
   $('back-step').addEventListener('click', () => {
     play('tap');
@@ -625,6 +635,7 @@ function setupActions() {
   $('fashion-play').addEventListener('click', (e) => { ack(e.currentTarget); startFashion(); });
   $('card-wear').addEventListener('click', async (e) => {
     ack(e.currentTarget);
+    sayWords('Wear');
     if (!cardEntry) return;
     await switchPose(entryPose(cardEntry, pose), { dollId: cardEntry.look.doll });
     const L = sanitize(data, cardEntry.look, cardEntry.look.doll);
@@ -637,7 +648,9 @@ function setupActions() {
   });
   $('card-show').addEventListener('click', (e) => {
     ack(e.currentTarget);
-    if (cardEntry) startShow(sanitize(data, cardEntry.look, cardEntry.look.doll), { fromAlbum: true });
+    if (!cardEntry) return;
+    sayWords('Show');
+    startShow(sanitize(data, cardEntry.look, cardEntry.look.doll), { fromAlbum: true });
   });
   setupHold($('card-save'));
 }
@@ -647,6 +660,7 @@ function setScreen(name) {
   screen = name;
   for (const [id, n] of [['room', 'room'], ['show', 'show'], ['album', 'album'], ['card-view', 'card'], ['fashion', 'fashion']]) $(id).hidden = n !== name;
   $('back-hub').hidden = name !== 'room';
+  $('voice').hidden = name !== 'room'; // the guide speaks in the dressing room only
   $('back-step').hidden = !(name === 'album' || name === 'card');
   document.body.classList.toggle('fullscreen', name === 'show' || name === 'fashion');
   document.body.classList.remove('after');
@@ -671,6 +685,7 @@ function refreshAll() {
 // ---------- Show time ----------
 function startShow(showLook, { fromAlbum }) {
   setScreen('show');
+  if (!fromAlbum && !say('show')) sayWords('Show');
   showTaken = false;
   const shownAt = performance.now();
   const canvas = $('show-canvas');
@@ -680,6 +695,7 @@ function startShow(showLook, { fromAlbum }) {
     onCard: (entry) => {
       state.album.unshift({ ...entry, pose });
       persist();
+      if (matchedTheme(data, showLook)) sayWords('Full coord!');
     },
   }).then(() => {
     showTaken = true;
@@ -690,7 +706,7 @@ function startShow(showLook, { fromAlbum }) {
   $('show').onclick = () => {
     if (!showTaken) return;           // taps do nothing until the photo card is taken
     play('tap');
-    if (fromAlbum) openCard(cardEntry); else goRoom();
+    if (fromAlbum) openCard(cardEntry, { speak: true }); else goRoom();
   };
 }
 
@@ -716,7 +732,7 @@ function openAlbum() {
     b.dataset.index = String(i);
     b.setAttribute('aria-label', 'Photo card');
     b.appendChild(document.createElement('canvas'));
-    b.addEventListener('click', () => { ack(b); play('tap'); openCard(state.album[Number(b.dataset.index)]); });
+    b.addEventListener('click', () => { ack(b); play('tap'); openCard(state.album[Number(b.dataset.index)], { speak: true }); });
     grid.appendChild(b);
     if (albumObserver) albumObserver.observe(b); else requestAnimationFrame(() => drawAlbumCard(b));
   });
@@ -734,8 +750,22 @@ async function drawAlbumCard(b) {
   drawCard(c.getContext('2d'), cardData, { ...entry, look: cardLook }, c.width, c.height);
 }
 
-async function openCard(entry) {
+// The photo card paints the doll's name, and "Full coord!" when the outfit matches a theme.
+// One line: the feedback when it is written on the card, otherwise the name.
+function speakCard(entry) {
+  const cardPose = entryPose(entry, pose);
+  const cardData = datasets[cardPose] || data;
+  const cardLook = sanitize(cardData, entry.look, entry.look.doll);
+  if (matchedTheme(cardData, cardLook)) sayWords('Full coord!');
+  else {
+    const doll = cardData.dolls.find((d) => d.id === cardLook.doll);
+    if (doll) sayWords(doll.name);
+  }
+}
+
+async function openCard(entry, { speak = false } = {}) {
   if (!entry) { openAlbum(); return; }
+  if (speak) speakCard(entry);
   cardEntry = entry;
   setScreen('card');
   const cardPose = entryPose(entry, pose);
@@ -780,6 +810,7 @@ function setupHold(btn) {
     holding = true; ready = false; t0 = performance.now(); blob = null;
     btn.classList.add('holding');
     ack(btn);
+    sayWords('Hold');
     play('hold');
     // the picture is made while the grown-up holds, so the share sheet can open on release
     const c = document.createElement('canvas'); c.width = 800; c.height = 1200;
@@ -836,6 +867,22 @@ function setupSound() {
   try { if (window.AudioWake) window.AudioWake.attach(audioContext, rebuildAudio); } catch (e) { /* sound is a bonus */ }
 }
 
+function setupVoice() {
+  const b = $('voice');
+  const paint = () => { b.innerHTML = isVoiceEnabled() ? icons.voiceOn : icons.voiceOff; b.setAttribute('aria-pressed', String(isVoiceEnabled())); };
+  initVoice({ enabled: state.voice !== false, pose });
+  paint();
+  b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    ack(b);
+    setVoiceEnabled(!isVoiceEnabled());
+    state.voice = isVoiceEnabled();
+    persist();
+    paint();
+    play('tap');
+  });
+}
+
 // ---------- start ----------
 async function start() {
   if (POSE_ROOM) {
@@ -855,9 +902,10 @@ async function start() {
         },
         album: mergeLegacyAlbums(standing.album, runway.album),
         sound: pose === 'runway' ? runway.sound : standing.sound,
+        voice: pose === 'runway' ? runway.voice : standing.voice,
       };
     }
-    state = { poses: {}, album: [], sound: saved.sound !== false };
+    state = { poses: {}, album: [], sound: saved.sound !== false, voice: saved.voice !== false };
     for (const p of Object.keys(POSE_DATASETS)) {
       const dset = datasets[p];
       const raw = saved.poses && saved.poses[p] || {};
@@ -881,12 +929,13 @@ async function start() {
     const looks = {};
     for (const d of dset.dolls) looks[d.id] = saved.looks[d.id]
       ? sanitize(dset, saved.looks[d.id], d.id) : defaultLook(dset, d.id);
-    state = { poses: { [pose]: { doll, looks } }, album: tagAlbum(saved.album, pose), sound: saved.sound };
+    state = { poses: { [pose]: { doll, looks } }, album: tagAlbum(saved.album, pose), sound: saved.sound, voice: saved.voice };
   }
   data = datasets[pose];
   persist();
   await preload(data, look());
   setupSound();
+  setupVoice();
   setupActions();
   setupPoseButtons();
   buildRibbon();

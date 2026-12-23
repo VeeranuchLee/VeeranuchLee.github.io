@@ -29,13 +29,14 @@ function write(key, value) {
 // Plate B and the placeholder prototype remain URL-only sets with their original storage.
 export function loadDataset(name) {
   const parsed = read(datasetKey(name));
-  if (!parsed || parsed.schema !== SCHEMA) return { schema: SCHEMA, doll: null, looks: {}, album: [], sound: true };
+  if (!parsed || parsed.schema !== SCHEMA) return { schema: SCHEMA, doll: null, looks: {}, album: [], sound: true, voice: true };
   return {
     schema: SCHEMA,
     doll: typeof parsed.doll === 'string' ? parsed.doll : null,
     looks: parsed.looks && typeof parsed.looks === 'object' ? parsed.looks : {},
     album: Array.isArray(parsed.album) ? parsed.album : [],
     sound: parsed.sound !== false,
+    voice: parsed.voice !== false,
   };
 }
 
@@ -54,6 +55,7 @@ export function loadPoseRoom() {
     poses: parsed.poses && typeof parsed.poses === 'object' ? parsed.poses : {},
     album: Array.isArray(parsed.album) ? parsed.album : [],
     sound: parsed.sound !== false,
+    voice: parsed.voice !== false,
   };
 }
 

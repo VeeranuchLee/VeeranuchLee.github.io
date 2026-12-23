@@ -54,10 +54,14 @@ svg { display: block; }
   display: grid; place-items: center; padding: 0; cursor: pointer;
 }
 .round-btn svg { width: 40px; height: 40px; }
-.sound-btn {
+.sound-btn,
+#voice {
   position: fixed; z-index: 900;
   top: calc(8px + env(safe-area-inset-top, 0px));
   left: calc(88px + env(safe-area-inset-left, 0px));
+}
+#voice {
+  left: calc(88px + var(--cell) + 8px + env(safe-area-inset-left, 0px));
 }
 
 /* ---------- tap acknowledgement: highlight within a frame of the tap ---------- */
@@ -73,7 +77,7 @@ button:active { transform: scale(0.95); }
 /* ---------- dressing room grid ---------- */
 #room {
   --room-gap: 12px;
-  --header-start: calc(152px + env(safe-area-inset-left, 0px));
+  --header-start: calc(232px + env(safe-area-inset-left, 0px));
   display: grid;
   padding: var(--pad) var(--pad) var(--safe-bottom) var(--pad);
   gap: var(--room-gap);
@@ -249,9 +253,16 @@ button:active { transform: scale(0.95); }
       "stage acts";
   }
   #wardrobe-top { display: contents; }
-  /* 584 px after Back and Sound on a 768 px iPad: eight full 72 px faces in one row */
+  /* 584 px after Back and Sound on a 768 px iPad: eight full 72 px faces in one row.
+     The guide-voice button would cost the eighth face here, so in portrait it leaves
+     the header and sits at the left of the pose row, and the pose buttons move right. */
+  #room { --header-start: calc(152px + env(safe-area-inset-left, 0px)); }
   #ribbon { grid-area: top; margin-inline-start: var(--header-start); padding: 0; }
-  #pose-switch { grid-area: pose; justify-self: center; }
+  #pose-switch { grid-area: pose; justify-self: end; }
+  #voice {
+    left: calc(var(--pad) + env(safe-area-inset-left, 0px));
+    top: calc(var(--pad) + var(--cell) + var(--room-gap, 12px) + 4px + env(safe-area-inset-top, 0px));
+  }
   body.layout-a #actions { padding-right: 76px; }
   body.layout-a #actions { gap: 6px; }
   body.layout-a .act { width: 64px; height: 76px; }
