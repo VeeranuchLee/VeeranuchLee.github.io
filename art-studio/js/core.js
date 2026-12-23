@@ -16,6 +16,17 @@ export const VIDEO_MIME_CANDIDATES = [
   'video/webm',
 ];
 
+/* With music (js/music.js): a container that names an audio codec first, so
+   a browser that would record video-only under a bare type is not picked. */
+export const VIDEO_AUDIO_MIME_CANDIDATES = [
+  'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+  'video/mp4;codecs=avc1,mp4a.40.2',
+  'video/mp4',
+  'video/webm;codecs=vp9,opus',
+  'video/webm;codecs=vp8,opus',
+  'video/webm',
+];
+
 export const SHORTCUTS = [
   { id: 'brush', combo: 'b', keys: 'B', label: 'Brush' },
   { id: 'pencil', combo: 'p', keys: 'P', label: 'Pencil' },
@@ -41,6 +52,7 @@ export const SHORTCUTS = [
   { id: 'play', combo: 'space', keys: 'Space', label: 'Play or stop' },
   { id: 'onion', combo: 'k', keys: 'K', label: 'Onion skin' },
   { id: 'sound', combo: 'm', keys: 'M', label: 'Sound on or off' },
+  { id: 'voice', combo: 'v', keys: 'V', label: 'Voice on or off' },
   { id: 'mode-draw', combo: '1', keys: '1', label: 'Draw mode' },
   { id: 'mode-animate', combo: '2', keys: '2', label: 'Animate mode' },
   { id: 'help', combo: '?', keys: '?', label: 'Help' },
@@ -113,10 +125,11 @@ export function shouldCancelPinchStroke(info) {
   return elapsed >= 0 && elapsed <= 150;
 }
 
-export function pickVideoMime(isTypeSupported) {
+export function pickVideoMime(isTypeSupported, withAudio) {
   if (typeof isTypeSupported !== 'function') return null;
-  for (let i = 0; i < VIDEO_MIME_CANDIDATES.length; i += 1) {
-    const mime = VIDEO_MIME_CANDIDATES[i];
+  const list = withAudio ? VIDEO_AUDIO_MIME_CANDIDATES : VIDEO_MIME_CANDIDATES;
+  for (let i = 0; i < list.length; i += 1) {
+    const mime = list[i];
     if (isTypeSupported(mime)) return mime;
   }
   return null;

@@ -1,6 +1,7 @@
 // Art Studio service worker.
 // v1 2026-12-12: first publication (owner 2026-12-12: "art studio ->approve.").
-const CACHE_NAME = "art-studio-v1";
+// v2 2026-12-23: music from My tunes on videos, Mix a colour, a guide voice, 9.7" iPad fit.
+const CACHE_NAME = "art-studio-v2";
 const CACHE_PREFIX = "art-studio-v";
 
 const SHELL = [
@@ -86,17 +87,20 @@ const SHELL = [
   "./assets/stickers/vehicles-train.webp",
   "./cg-back.css",
   "./cg-update.js",
+  "./colour-field.js",
   "./index.html",
   "./js/app.js",
   "./js/core.js",
   "./js/draw.js",
   "./js/helper.js",
   "./js/sound.js",
+  "./js/music.js",
   "./js/stickers.js",
   "./js/store.js",
   "./manifest.webmanifest",
   "./styles.css",
-  "./tap-zoom-guard.js"
+  "./tap-zoom-guard.js",
+  "./my-tunes.js"
 ];
 
 self.addEventListener("install", (event) => {

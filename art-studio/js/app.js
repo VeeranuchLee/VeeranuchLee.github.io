@@ -24,6 +24,7 @@ import {
   shouldCancelPinchStroke,
   stickerSize,
 } from './core.js';
+import { createMusic } from './music.js';
 import {
   FONTS,
   blendOver,
@@ -44,6 +45,7 @@ import {
 import { STICKERS } from './stickers.js';
 import { openLibrary } from './store.js';
 import { createHelper } from './helper.js';
+import { createVoice } from './voice.js';
 import {
   isSoundOn,
   setSoundOn,
@@ -162,6 +164,10 @@ let saveResolver = null;
 let saveCloseIsCancel = true;
 let pendingConfirm = null;
 let activeRecord = null;
+let lastVoiceLine = '';
+let fillMisses = 0;
+let undoTimes = [];
+let blankTimer = 0;
 let videoUrl = '';
 let pendingVideo = null;
 let stampChain = Promise.resolve();
@@ -200,7 +206,66 @@ const helper = createHelper({
   panel: $('helper-panel'),
   button: $('helper-toggle'),
 });
+const voice = createVoice({
+  isSoundOn,
+  isRecording: () => !!activeRecord,
+});
+const VOICE_FOR_TOOL = {
+  brush: 'tool-brush',
+  pencil: 'tool-pencil',
+  eraser: 'tool-eraser',
+  fill: 'tool-fill',
+  line: 'tool-shapes',
+  rectangle: 'tool-shapes',
+  ellipse: 'tool-shapes',
+  text: 'tool-text',
+  sticker: 'tool-sticker',
+  picker: 'tool-picker',
+};
 let canvasPristine = true;
+
+function speak(id, opts) {
+  const ok = opts && opts.once ? voice.sayOnce(id, opts) : voice.say(id, opts);
+  if (ok) lastVoiceLine = id;
+  return ok;
+}
+
+function nudgeVoice() {
+  if (speak('welcome')) return;
+  voice.preload();
+}
+
+function clearBlankTimer() {
+  if (blankTimer) clearTimeout(blankTimer);
+  blankTimer = 0;
+}
+
+function armBlankTimer() {
+  clearBlankTimer();
+  if (!canvasPristine || document.hidden) return;
+  blankTimer = setTimeout(() => {
+    blankTimer = 0;
+    if (!canvasPristine || document.hidden) return;
+    speak('stuck-blank');
+  }, 25000);
+}
+
+function noteFillResult(changed) {
+  if (changed) {
+    fillMisses = 0;
+    return;
+  }
+  fillMisses += 1;
+  if (fillMisses >= 3 && speak('stuck-fill')) fillMisses = 0;
+}
+
+function noteUndoBurst() {
+  const now = Date.now();
+  undoTimes.push(now);
+  const cutoff = now - 10000;
+  while (undoTimes.length && undoTimes[0] < cutoff) undoTimes.shift();
+  if (undoTimes.length >= 6 && speak('stuck-undo')) undoTimes.length = 0;
+}
 
 function makeId() {
   if (globalThis.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
@@ -240,6 +305,7 @@ function markDirty() {
 function noteAction() {
   if (!canvasPristine) return;
   canvasPristine = false;
+  clearBlankTimer();
   syncEmptyHint();
 }
 
@@ -276,6 +342,18 @@ function syncSoundButton() {
   btn.setAttribute('aria-label', label);
   btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   btn.title = 'Sound (M)';
+}
+
+function syncVoiceButton() {
+  const btn = $('voice-toggle');
+  if (!btn) return;
+  const on = voice.isOn();
+  const label = on ? 'Voice on' : 'Voice off';
+  const span = btn.querySelector('span');
+  if (span) span.textContent = label;
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  btn.title = 'Voice (V)';
 }
 
 function syncSizeDot() {
@@ -412,13 +490,17 @@ function syncControls() {
   $('opacity-value').textContent = state.opacity + '%';
   syncSizeDot();
   syncSoundButton();
+  syncVoiceButton();
   syncPaintWith();
   helper.setTool(state.tool);
   syncEmptyHint();
   $('primary-chip').style.background = state.primary;
   $('secondary-chip').style.background = state.secondary;
-  const colour = state.primary.toLowerCase();
-  if ($('more-colours').value.toLowerCase() !== colour) $('more-colours').value = colour;
+  const colour = (state.paintWith === 'secondary' ? state.secondary : state.primary).toLowerCase();
+  const moreColours = $('more-colours');
+  if (moreColours.value.toLowerCase() !== colour) moreColours.value = colour;
+  const colourSwatch = moreColours.nextElementSibling;
+  if (colourSwatch && colourSwatch.classList.contains('cf-swatch')) colourSwatch.style.backgroundColor = colour;
   $('filled').checked = state.filled;
   $('filled').disabled = state.tool !== 'rectangle' && state.tool !== 'ellipse';
   $('font').value = state.font;
@@ -554,6 +636,7 @@ function getState() {
     playing: state.playing,
     saved: state.savedLabel,
     sound: isSoundOn(),
+    voiceOn: voice.isOn(),
   };
 }
 
@@ -561,9 +644,11 @@ function setMode(mode) {
   const next = String(mode || '').toLowerCase();
   if (next !== 'draw' && next !== 'animate') return;
   if (next === 'draw' && state.playing) stop();
+  const openedAnimate = next === 'animate' && state.mode !== 'animate';
   state.mode = next;
   syncControls();
   redraw();
+  if (openedAnimate) speak('mode-animate', { once: true });
 }
 
 function setTool(name) {
@@ -581,6 +666,8 @@ function setTool(name) {
   state.tool = tool;
   syncControls();
   playTool();
+  const guideLine = VOICE_FOR_TOOL[tool];
+  if (guideLine) speak(guideLine, { once: true, user: true });
   if (hoverPoint && !gesture.kind) paintOverlay(hoverPoint);
 }
 
@@ -613,7 +700,7 @@ function syncPaintWith() {
 function setPaintWith(which) {
   if (which !== 'primary' && which !== 'secondary') return;
   state.paintWith = which;
-  syncPaintWith();
+  syncControls();
 }
 
 function togglePaintWith() {
@@ -694,6 +781,7 @@ function stop() {
 
 function play() {
   if (state.mode !== 'animate') setMode('animate');
+  if (project.frames.length < 2) speak('stuck-one-frame');
   if (state.playing) return;
   state.playing = true;
   playTimer = setInterval(() => {
@@ -805,7 +893,11 @@ function doFill(x, y, color) {
   const before = new Uint8ClampedArray(merged.data);
   const rgba = hexToRgba(color, state.opacity);
   const filled = floodFill(merged.data, W, H, px, py, rgba, FILL_TOLERANCE);
-  if (!filled) return;
+  if (!filled) {
+    noteFillResult(false);
+    return;
+  }
+  noteFillResult(true);
   const layerData = token.ctx.getImageData(0, 0, W, H);
   const src = merged.data;
   for (let i = 0; i < src.length; i += 4) {
@@ -1109,6 +1201,7 @@ function undo() {
   markDirty();
   renderAll();
   playUndo();
+  noteUndoBurst();
   return true;
 }
 
@@ -1531,6 +1624,7 @@ function finishDeliver(how) {
   if (how === 'shared') helper.cheer('Picture shared!');
   else if (how === 'fallback') helper.cheer('Download started.');
   else helper.cheer('Picture downloaded!');
+  speak('save-picture', { once: true });
 }
 
 function exportPNG() {
@@ -1690,6 +1784,7 @@ async function writePiece() {
     syncControls();
     playChime();
     helper.cheer('Saved to your gallery!');
+    speak('save-picture', { once: true });
     return record.id;
   } catch (err) {
     state.savedLabel = 'failed';
@@ -1944,9 +2039,23 @@ function showVideoError(message) {
   $('video-error').textContent = message;
 }
 
+/* Music on the video (owner, 2026-12-22): songs kept in Toy Keyboard / Toy
+   Guitar, see js/music.js. The preview paints the animation, looping, into
+   the dialog's own small canvas while the song plays. */
+const music = createMusic({
+  width: W,
+  height: H,
+  paintPreview(ctx, elapsed) {
+    const frames = Math.max(1, project.frames.length);
+    paintFrameOn(ctx, Math.floor(elapsed * project.fps + 1e-6) % frames);
+  },
+});
+music.mount($('video-setup'));
+
 function openVideo() {
   if (!$('video-dialog').open) $('video-dialog').showModal();
-  if (!activeRecord) showVideoSetup();
+  if (!activeRecord) { showVideoSetup(); music.refresh(); }
+  speak('video-open', { once: true });
 }
 
 function blobToImage(blob) {
@@ -2016,35 +2125,67 @@ async function exportVideo(opts) {
   }
   openVideo();
   if (activeRecord) return null;
+  music.prime();
   if (state.playing) stop();
   const kind = options.kind === 'timelapse' ? 'timelapse' : 'animation';
   if (typeof MediaRecorder === 'undefined' || !recordCanvas.captureStream) {
     showVideoError(VIDEO_ERROR);
     throw new Error(VIDEO_ERROR);
   }
-  const mime = pickVideoMime((type) => MediaRecorder.isTypeSupported(type));
+  let mime = pickVideoMime((type) => MediaRecorder.isTypeSupported(type));
   if (!mime) {
     showVideoError(VIDEO_ERROR);
     throw new Error(VIDEO_ERROR);
   }
   const plan = kind === 'timelapse' ? await planTimelapse() : planAnimation();
+  /* Music: the song's track joins the canvas track. Where the browser will
+     not record the two together, the video is made without it and says so. */
+  let audio = null;
+  let musicNote = '';
+  if (music.hasChoice()) {
+    try { audio = await music.exportTrack(plan.total); } catch (err) { audio = { unsupported: true }; }
+    if (audio && audio.unsupported) { audio = null; musicNote = 'This browser made the video without music.'; }
+  }
   let stream;
   let rec;
   try {
     stream = recordCanvas.captureStream(30);
-    rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
   } catch (err) {
     showVideoError(VIDEO_ERROR);
     throw new Error(VIDEO_ERROR);
   }
+  if (audio) {
+    const audioMime = pickVideoMime((type) => MediaRecorder.isTypeSupported(type), true);
+    try {
+      const mixed = new MediaStream([...stream.getVideoTracks(), audio.track]);
+      rec = new MediaRecorder(mixed, { mimeType: audioMime || undefined, videoBitsPerSecond: 4000000, audioBitsPerSecond: 128000 });
+      stream = mixed;
+      mime = rec.mimeType || audioMime || mime;
+    } catch (err) {
+      audio.stop();
+      audio = null;
+      rec = null;
+      musicNote = 'This browser made the video without music.';
+    }
+  }
+  if (!rec) {
+    try {
+      rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+    } catch (err) {
+      showVideoError(VIDEO_ERROR);
+      throw new Error(VIDEO_ERROR);
+    }
+  }
   const chunks = [];
   const session = { cancelled: false, raf: 0, rec };
   activeRecord = session;
+  voice.stop();
   rec.ondataavailable = (event) => {
     if (event.data && event.data.size) chunks.push(event.data);
   };
   const done = new Promise((resolve, reject) => {
     rec.onstop = () => {
+      if (audio) audio.stop();
       stream.getTracks().forEach((track) => track.stop());
       if (session.raf) cancelAnimationFrame(session.raf);
       activeRecord = null;
@@ -2055,10 +2196,11 @@ async function exportVideo(opts) {
         return;
       }
       const blob = new Blob(chunks, { type: mime });
-      showVideoResult(blob, mime);
+      showVideoResult(blob, mime, audio ? 'With music.' : musicNote);
       resolve({ blob, mime, seconds: plan.total });
     };
     rec.onerror = () => {
+      if (audio) audio.stop();
       activeRecord = null;
       helper.setBusy(false);
       showVideoError(VIDEO_ERROR);
@@ -2072,6 +2214,7 @@ async function exportVideo(opts) {
   plan.draw(0);
   $('video-progress-text').textContent = 'Recording 0.0 of ' + plan.total.toFixed(1) + ' seconds';
   rec.start();
+  if (audio) audio.start();
   helper.setBusy(true, 'Recording. Keep this tab in front.');
   const started = performance.now();
   const step = () => {
@@ -2124,7 +2267,7 @@ function revealPreviewDuration(video, url) {
   if (video.readyState >= 1) arm();
 }
 
-function showVideoResult(blob, mime) {
+function showVideoResult(blob, mime, note) {
   helper.setBusy(false);
   $('video-setup').hidden = true;
   $('video-progress').hidden = true;
@@ -2135,7 +2278,7 @@ function showVideoResult(blob, mime) {
   revealPreviewDuration($('video-preview'), videoUrl);
   const ext = mime.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
   const label = ext === 'mp4' ? 'MP4' : 'WebM';
-  $('video-format').textContent = 'Format used: ' + label + ' (' + mime + ').';
+  $('video-format').textContent = 'Format used: ' + label + ' (' + mime + ').' + (note ? ' ' + note : '');
   pendingVideo = { blob, ext };
   playChime();
   helper.cheer('Video ready!');
@@ -2155,6 +2298,7 @@ function cancelVideo() {
 
 function closeVideo() {
   if (activeRecord) cancelVideo();
+  music.stopPreview();
   $('video-dialog').close();
 }
 
@@ -2184,6 +2328,9 @@ function buildHelp() {
   }
   table.append(body);
   $('help-body').append(table);
+  const voiceNote = document.createElement('p');
+  voiceNote.textContent = 'Every voice here is AI-generated. None is a recording of a real person.';
+  $('help-body').append(voiceNote);
 }
 
 function buildSwatches() {
@@ -2229,7 +2376,7 @@ function shortcutId(e) {
   const simple = {
     b: 'brush', p: 'pencil', e: 'eraser', f: 'fill', l: 'line', r: 'rectangle',
     o: 'ellipse', t: 'text', s: 'sticker', i: 'picker', x: 'swap', k: 'onion',
-    m: 'sound', 1: 'mode-draw', 2: 'mode-animate',
+    m: 'sound', v: 'voice', 1: 'mode-draw', 2: 'mode-animate',
   };
   return simple[key] || null;
 }
@@ -2249,6 +2396,7 @@ function runShortcut(id) {
   else if (id === 'onion') toggleOnion();
   else if (id === 'help') openHelp();
   else if (id === 'sound') toggleSound();
+  else if (id === 'voice') toggleVoice();
   else if (id === 'mode-draw') setMode('draw');
   else if (id === 'mode-animate') setMode('animate');
   else if (TOOL_LABELS[id]) setTool(id);
@@ -2265,6 +2413,7 @@ function onKeyDown(e) {
   }
   if (isTyping(e.target)) return;
   if (document.querySelector('dialog[open]')) return;
+  if (document.querySelector('.cf-backdrop:not([hidden])')) return;
   const id = shortcutId(e);
   if (!id) return;
   if (id === 'play' && state.mode !== 'animate') return;
@@ -2284,6 +2433,7 @@ function runAction(action, btn) {
   else if (action === 'openVideo') openVideo();
   else if (action === 'help') openHelp();
   else if (action === 'toggleSound') toggleSound();
+  else if (action === 'toggleVoice') toggleVoice();
   else if (action === 'toggleHelper') helper.toggle();
   else if (action === 'togglePaintWith') togglePaintWith();
   else if (action === 'closeHelp') $('help-dialog').close();
@@ -2339,14 +2489,28 @@ function runAction(action, btn) {
 }
 
 function setSound(on) {
-  setSoundOn(!!on);
-  if (on) unlockSound();
+  const next = !!on;
+  const was = isSoundOn();
+  setSoundOn(next);
+  if (next) unlockSound();
+  else if (was) voice.stop();
   syncSoundButton();
   renderStatus();
 }
 
 function toggleSound() {
   setSound(!isSoundOn());
+}
+
+function setVoiceOn(on) {
+  voice.setOn(!!on);
+  syncVoiceButton();
+  return voice.isOn();
+}
+
+function toggleVoice() {
+  voice.toggle();
+  syncVoiceButton();
 }
 
 function clearSwatchHold() {
@@ -2378,7 +2542,10 @@ function armSwatchHold(e) {
 }
 
 function bindEvents() {
-  document.addEventListener('pointerdown', () => unlockSound(), true);
+  document.addEventListener('pointerdown', () => {
+    unlockSound();
+    nudgeVoice();
+  }, true);
   document.addEventListener('pointerdown', onPossiblePinch, true);
   document.addEventListener('pointerdown', armSwatchHold, true);
   document.addEventListener('pointerdown', (e) => {
@@ -2398,7 +2565,10 @@ function bindEvents() {
     if (e.pointerId !== swatchHold.pointerId) return;
     clearSwatchHold();
   });
-  document.addEventListener('keydown', () => unlockSound(), true);
+  document.addEventListener('keydown', () => {
+    unlockSound();
+    nudgeVoice();
+  }, true);
   document.body.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-action]');
     if (!btn || btn.disabled) return;
@@ -2462,13 +2632,21 @@ function bindEvents() {
   });
   $('size').addEventListener('input', () => setSize(Number($('size').value)));
   $('opacity').addEventListener('input', () => setOpacity(Number($('opacity').value)));
-  $('more-colours').addEventListener('input', () => applyColor($('more-colours').value, 'primary'));
-  $('more-colours').addEventListener('change', () => setColor($('more-colours').value, 'primary'));
+  $('more-colours').addEventListener('input', () => applyColor($('more-colours').value, state.paintWith === 'secondary' ? 'secondary' : 'primary'));
+  $('more-colours').addEventListener('change', () => setColor($('more-colours').value, state.paintWith === 'secondary' ? 'secondary' : 'primary'));
   $('filled').addEventListener('change', () => { state.filled = $('filled').checked; });
   $('font').addEventListener('change', () => { state.font = $('font').value; });
   $('fps').addEventListener('change', () => setFps(Number($('fps').value)));
   $('video-repeat').addEventListener('change', updateVideoCopy);
   $('video-seconds').addEventListener('change', updateVideoCopy);
+  const colours = document.querySelector('.panel.colours');
+  if (colours) {
+    colours.addEventListener('click', (e) => {
+      const swatch = e.target && e.target.closest ? e.target.closest('button.cf-swatch') : null;
+      if (!swatch || !colours.contains(swatch)) return;
+      speak('colour-mix', { once: true });
+    });
+  }
   $('save-title').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
@@ -2491,7 +2669,14 @@ function bindEvents() {
   });
   window.addEventListener('resize', placeTextInput);
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') autosave();
+    clearBlankTimer();
+    undoTimes = [];
+    if (document.visibilityState === 'hidden') {
+      voice.stop();
+      autosave();
+    } else {
+      armBlankTimer();
+    }
   });
 }
 
@@ -2529,6 +2714,8 @@ const api = {
   listGallery,
   open,
   setSound,
+  setVoiceOn,
+  get lastVoiceLine() { return lastVoiceLine; },
 };
 
 async function init() {
@@ -2547,6 +2734,7 @@ async function init() {
   renderAll();
   window.artStudio = api;
   ready = true;
+  armBlankTimer();
   setInterval(autosave, 30000);
   preloadStickers();
 }
