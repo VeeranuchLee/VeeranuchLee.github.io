@@ -204,6 +204,7 @@
       KB.recorder.play();
     });
     host.insertBefore(row, before || null);
+    const unkeep = KB.keeper ? KB.keeper.mount(row) : () => {};
     /* The idle face baked into the markup is not a guess: the shell stops and
        clears the take before any toy mounts, so the recorder is always idle
        and empty at the moment this row appears. */
@@ -212,6 +213,7 @@
       window.clearTimeout(flash);
       window.clearTimeout(nudging);
       unsubscribe();
+      unkeep();
     };
   }
 

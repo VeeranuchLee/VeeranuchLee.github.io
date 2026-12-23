@@ -94,6 +94,9 @@
     ended = null;
     startedAt = KB.engine.time();
     mode = "recording";
+    /* My tunes (owner, 2026-12-22): the sound is copied while Record is on,
+       so Keep can put the song on the shared shelf Art Studio reads. */
+    if (KB.keeper) KB.keeper.recStart();
     /* The cap, armed from the moment recording starts. */
     timers.push(window.setTimeout(() => { if (mode === "recording") stop(); }, MAX_SECONDS * 1000));
     changed();
@@ -110,6 +113,7 @@
       mode = "idle";
       ended = "stop";
       clearTimers();
+      if (KB.keeper) KB.keeper.recStop();
       changed();
       return;
     }
@@ -151,12 +155,21 @@
 
   function clear() {
     if (mode !== "idle") stop();
+    if (KB.keeper) KB.keeper.discard();
     take = [];
     openNotes = new Map();
     duration = 0;
     ended = null;
     changed();
   }
+
+  /* Keep, beside Record and Play (my-tunes.js). */
+  KB.keeper = window.MyTunes ? window.MyTunes.keeper({
+    instrument: "keyboard",
+    context: () => KB.engine.context(),
+    output: () => KB.engine.output(),
+    look: () => document.body.dataset.toy || "",
+  }) : null;
 
   KB.recorder = {
     start: start,

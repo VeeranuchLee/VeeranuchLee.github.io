@@ -399,6 +399,7 @@
          that just ended is not the same words as one never played. Studio keeps
          its four buttons — this is the advanced face. */
       const transport = root.querySelector(".transport");
+      const unkeep = KB.keeper ? KB.keeper.mount(transport) : () => {};
       const unsubscribeRecorder = KB.recorder.onChange((snap) => {
         const recording = snap.mode === "recording";
         const playing = snap.mode === "playing";
@@ -448,6 +449,7 @@
         destroy() {
           stopClock();
           unsubscribeRecorder();
+          unkeep();
           if (bed) bed.destroy();
           KB.engine.panic("arp");
           root.remove();

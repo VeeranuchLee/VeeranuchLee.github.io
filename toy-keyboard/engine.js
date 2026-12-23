@@ -25,6 +25,7 @@
 
   let ctx = null;
   let master = null;
+  let out = null; /* the compressor: the one node every sound leaves through */
 
   /* Fourteen was the cap in the single-file app and it was chosen for ten
      fingers plus a little slack. Studio's arpeggiator and a rhythm can be
@@ -62,6 +63,7 @@
     master.gain.value = st.volume;
     master.connect(comp);
     comp.connect(ctx.destination);
+    out = comp;
     return ctx;
   }
 
@@ -289,9 +291,11 @@
     ensureAudio: ensureAudio,
     ready: () => Boolean(ctx),
     context: () => ctx,
+    /* What the speakers get, for My tunes' Keep (my-tunes.js). */
+    output: () => out,
     rebuildAudio() {
       if (!ctx || ctx.state !== "closed") return ctx;
-      held.clear(); sustained.clear(); ctx = null; master = null;
+      held.clear(); sustained.clear(); ctx = null; master = null; out = null;
       return ensureAudio();
     },
     time: now,

@@ -93,7 +93,8 @@
 // v18 2026-11-01: silent controls answer -- re-tapping the lit sound, voice or toy
 //      tab, or a Studio stepper at its limit, gives a small bounce and one short
 //      note (source "preview", never recorded) instead of nothing.
-const CACHE_NAME = "toy-keyboard-v18";
+// v19 2026-12-23: Keep saves a recorded song to My tunes for Art Studio videos.
+const CACHE_NAME = "toy-keyboard-v19";
 
 const SHELL = [
   "./",
@@ -110,6 +111,7 @@ const SHELL = [
   "./voices.js",
   "./engine.js",
   "./recorder.js",
+  "./my-tunes.js",
   "./guidance.js",
   "./keybed.js",
   "./effects.js",
