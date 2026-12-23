@@ -81,6 +81,96 @@
     }
     .clear[hidden]{display:none!important}
 
+    /* Letter boxes: a second search, beside the typed field. The control is a real
+       button (icon drawn, word visible). The row scrolls inside itself when ten
+       64px boxes do not fit; the page itself does not grow sideways. */
+    .boxes-toggle{
+      flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      min-width:64px;min-height:64px;padding:0 16px;border-radius:50px;
+      border:3px solid #e59bbb;background:#fff;color:#a8386a;
+      font:900 1rem 'Nunito',sans-serif;cursor:pointer;white-space:nowrap;
+      -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    }
+    .boxes-toggle svg{width:28px;height:22px;flex:none}
+    .boxes-toggle[aria-pressed="true"]{
+      background:linear-gradient(160deg,#d4739a,#a8386a);color:#fff;border-color:#a8386a;
+    }
+    .boxes-toggle:focus-visible{outline:4px solid #ffd54f;outline-offset:3px}
+    .letter-boxes{
+      display:flex;align-items:center;gap:6px;max-width:100%;
+      padding:8px 10px 10px;background:#fdf6ff;border-bottom:3px solid #f0dcea;
+    }
+    .letter-boxes[hidden]{display:none!important}
+    .letter-box-row{
+      flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:2px;
+      overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+      touch-action:pan-x pinch-zoom;scrollbar-width:none;padding:2px 0;
+    }
+    .letter-box-row::-webkit-scrollbar{display:none}
+    .letter-box{
+      flex:none;width:64px;height:64px;min-width:64px;min-height:64px;padding:0;
+      border-radius:16px;border:2.5px dashed #e8cddd;background:#fff;color:#a8386a;
+      font-family:'Fredoka One',Nunito,sans-serif;font-size:1.7rem;line-height:1;
+      cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+      -webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;
+    }
+    .letter-box.is-set{border-style:solid;border-color:#e59bbb;background:linear-gradient(160deg,#fff,#ffe9f1)}
+    .letter-box.is-open{border-style:solid;border-color:#a8386a;box-shadow:0 0 0 3px #ffd54f}
+    .letter-box:focus-visible,.letter-boxes-clear:focus-visible,.wheel-done:focus-visible,
+    .wheel-list:focus-visible{outline:4px solid #ffd54f;outline-offset:2px}
+    .letter-boxes-clear{
+      flex:none;width:64px;height:64px;min-width:64px;min-height:64px;padding:0;
+      border-radius:16px;border:3px solid #e59bbb;background:#fff5fa;color:#a8386a;
+      font:900 .78rem 'Nunito',sans-serif;cursor:pointer;
+      -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    }
+    /* The wheel is a vertical snap list. touch-action is pan-y (never none) so a finger
+       can scroll the letters and a pinch is not given the banned full block. */
+    .letter-wheel{
+      position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+      padding:16px;background:rgba(58,30,51,.28);
+    }
+    .letter-wheel[hidden]{display:none!important}
+    .letter-wheel-sheet{
+      width:min(420px,100%);background:#fff;border:3px solid #e59bbb;border-radius:28px;
+      padding:12px;box-shadow:0 12px 0 #e59bbb;
+    }
+    .letter-wheel-title{
+      margin:0 0 8px;text-align:center;font-family:'Fredoka One',Nunito,sans-serif;
+      font-size:1.35rem;color:#a8386a;
+    }
+    .wheel-frame{--wheel-row:64px;position:relative}
+    .wheel-window{
+      position:absolute;left:8px;right:8px;top:50%;height:var(--wheel-row);margin-top:calc(var(--wheel-row) / -2);
+      border-radius:16px;background:linear-gradient(160deg,#d4739a,#a8386a);
+      z-index:0;pointer-events:none;
+    }
+    .wheel-list{
+      position:relative;z-index:1;height:calc(var(--wheel-row) * 5);
+      overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;
+      touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none;
+      background:transparent;-webkit-overflow-scrolling:touch;
+    }
+    .wheel-list::-webkit-scrollbar{display:none}
+    .wheel-spacer{height:calc(var(--wheel-row) * 2);flex:none}
+    .wheel-opt{
+      display:flex;align-items:center;justify-content:center;width:100%;
+      height:var(--wheel-row);min-height:var(--wheel-row);padding:0;border:0;border-radius:16px;
+      background:transparent;color:#8a5c76;scroll-snap-align:center;
+      font-family:'Fredoka One',Nunito,sans-serif;font-size:2.2rem;line-height:1;
+      cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:pan-y;
+      -webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;
+    }
+    .wheel-opt[data-letter=""]{font-family:'Nunito',sans-serif;font-size:1.25rem;font-weight:900}
+    .wheel-opt[aria-selected="true"]{color:#fff}
+    .wheel-done{
+      display:block;width:100%;min-width:64px;min-height:64px;margin-top:10px;
+      border:0;border-radius:18px;background:#a8386a;color:#fff;
+      font:900 1.15rem 'Nunito',sans-serif;cursor:pointer;
+      -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    }
+    body.letter-wheel-open{overflow:hidden}
+
     .mode-switch{
       display:flex;justify-content:center;gap:8px;padding:10px 14px 0;background:#fdf6ff;
     }
@@ -623,6 +713,7 @@
     @media (max-width:560px){
       h1{font-size:1.1rem;width:100%;order:3;margin:0}
       .find{order:4;flex-basis:100%}
+      .boxes-toggle{order:5}
       .mode-switch button{min-width:0;flex:1;padding-inline:10px}
       .grid.collections{grid-template-columns:1fr}
     }
@@ -643,6 +734,20 @@
            enterkeyhint="search" aria-label="Find a word"/>
     <button class="clear" id="clear" type="button" hidden aria-label="Clear">✕</button>
   </label>
+  <button type="button" class="boxes-toggle" id="boxesToggle" aria-pressed="false" aria-expanded="false" aria-controls="letterBoxes">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="1.5" y="7" width="4.2" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <rect x="7.1" y="7" width="4.2" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <rect x="12.7" y="7" width="4.2" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <rect x="18.3" y="7" width="4.2" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </svg>
+    <span>Boxes</span>
+  </button>
+</div>
+
+<div class="letter-boxes" id="letterBoxes" hidden>
+  <div class="letter-box-row" id="letterBoxRow" role="group" aria-label="Letter boxes"></div>
+  <button type="button" class="letter-boxes-clear" id="letterBoxesClear" aria-label="Clear letter boxes">Clear</button>
 </div>
 
 <div class="mode-switch" role="group" aria-label="Browse the dictionary">
@@ -651,6 +756,17 @@
   <button id="modePosters" type="button" aria-pressed="false">Posters</button>
 </div>
 <nav class="az" id="az" aria-label="Choose a letter"></nav>
+</div>
+
+<div class="letter-wheel" id="letterWheel" hidden>
+  <div class="letter-wheel-sheet" role="dialog" aria-labelledby="letterWheelTitle">
+    <p class="letter-wheel-title" id="letterWheelTitle">Letter 1</p>
+    <div class="wheel-frame">
+      <div class="wheel-window" aria-hidden="true"></div>
+      <div class="wheel-list" id="wheelList" role="listbox" aria-label="Letters" tabindex="0"></div>
+    </div>
+    <button type="button" class="wheel-done" id="wheelDone">Done</button>
+  </div>
 </div>
 
 <main>
@@ -678,6 +794,14 @@
   var PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
   var enabledLetters = null;
   var cards = [], letter = null, query = '';
+  /* Ten positions. '' is empty and matches any character. A filled box fixes that
+     character of the headword (lowercased). All empty keeps the normal view. */
+  var BOX_COUNT = 10;
+  var boxLetters = ['', '', '', '', '', '', '', '', '', ''];
+  var wheelIndex = -1;
+  var wheelSettleTimer = 0;
+  var wheelScrollLock = false;
+  var wheelReturn = null;
   /* sense id -> the card A–Z/Word Groups draws it on. The poster Cards view shows the
      SAME card (a merged group whole, under its hero picture), never a divergent copy. */
   var cardBySense = {};
@@ -745,6 +869,15 @@
   var collectionTitle = document.getElementById('collectionTitle');
   var collectionCopy = document.getElementById('collectionCopy');
   var subgroupFilters = document.getElementById('subgroupFilters');
+  var boxesToggle = document.getElementById('boxesToggle');
+  var letterBoxes = document.getElementById('letterBoxes');
+  var letterBoxRow = document.getElementById('letterBoxRow');
+  var letterBoxesClear = document.getElementById('letterBoxesClear');
+  var letterWheel = document.getElementById('letterWheel');
+  var wheelList = document.getElementById('wheelList');
+  var wheelDone = document.getElementById('wheelDone');
+  var letterWheelTitle = document.getElementById('letterWheelTitle');
+  setupLetterBoxes();
 
   function readState() {
     try { return JSON.parse(window.sessionStorage.getItem('word-book-dictionary-view') || '{}'); }
@@ -900,7 +1033,7 @@
   }
 
   function collectionLinks(r) {
-    var here = (mode === 'collections' && !query) ? selectedCollection : null;
+    var here = (mode === 'collections' && !query && !boxPatternActive()) ? selectedCollection : null;
     var ids = (r[5] || []).filter(function (id) { return id !== here; });
     if (!ids.length) return '';
     return '<div class="explore"><p class="explore-label">Explore more:</p><div class="explore-links">' +
@@ -944,6 +1077,235 @@
       '</div></article>';
   }
 
+  /* Letter boxes. The row and the wheel are built once. A box pattern filters the
+     same card list as typed search; an empty pattern leaves the mode alone. */
+  function boxPatternActive() {
+    var i;
+    for (i = 0; i < boxLetters.length; i++) if (boxLetters[i]) return true;
+    return false;
+  }
+  function headwordMatchesBoxes(word) {
+    var w = String(word).toLowerCase();
+    var last = -1;
+    var i;
+    for (i = 0; i < boxLetters.length; i++) if (boxLetters[i]) last = i;
+    if (last < 0) return true;
+    /* Last filled box is position last+1 (1-based). The headword must reach it. */
+    if (w.length < last + 1) return false;
+    for (i = 0; i <= last; i++) {
+      if (boxLetters[i] && w.charAt(i) !== boxLetters[i]) return false;
+    }
+    return true;
+  }
+  function paintBoxes() {
+    var buttons = letterBoxRow.querySelectorAll('.letter-box');
+    var i, ch, button;
+    for (i = 0; i < buttons.length; i++) {
+      button = buttons[i];
+      ch = boxLetters[i] || '';
+      button.textContent = ch ? ch.toUpperCase() : '';
+      button.setAttribute('aria-label', 'Letter ' + (i + 1) + ', ' + (ch ? ch.toUpperCase() : 'empty'));
+      if (ch) button.classList.add('is-set'); else button.classList.remove('is-set');
+      if (i === wheelIndex) button.classList.add('is-open'); else button.classList.remove('is-open');
+    }
+    syncBoxesChrome();
+  }
+  function syncBoxesChrome() {
+    var open = !letterBoxes.hidden;
+    /* Pressed while the row is open or a pattern is still filtering, so hiding
+       the row does not make a live search look switched off. */
+    boxesToggle.setAttribute('aria-pressed', (open || boxPatternActive()) ? 'true' : 'false');
+    boxesToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function clearBoxLetters() {
+    var i;
+    for (i = 0; i < BOX_COUNT; i++) boxLetters[i] = '';
+    paintBoxes();
+  }
+  function setBoxLetter(index, raw) {
+    var next = '';
+    var changed;
+    if (index < 0 || index >= BOX_COUNT) return;
+    if (raw) {
+      next = String(raw).toLowerCase();
+      if (next.length !== 1 || next < 'a' || next > 'z') return;
+    }
+    changed = boxLetters[index] !== next;
+    boxLetters[index] = next;
+    /* Setting a box leaves the typed search. The two searches do not combine. */
+    if (query) { query = ''; q.value = ''; clear.hidden = true; changed = true; }
+    paintBoxes();
+    if (!changed) return;
+    syncAZ();
+    render();
+  }
+  function wheelOptions() { return wheelList.querySelectorAll('.wheel-opt'); }
+  function centeredWheelOption() {
+    var opts = wheelOptions();
+    var mid = wheelList.scrollTop + wheelList.clientHeight / 2;
+    var best = null, bestDist = 1e9, i, opt, dist;
+    for (i = 0; i < opts.length; i++) {
+      opt = opts[i];
+      dist = Math.abs(opt.offsetTop + opt.offsetHeight / 2 - mid);
+      if (dist < bestDist) { bestDist = dist; best = opt; }
+    }
+    return best;
+  }
+  function markWheel(opt) {
+    var opts = wheelOptions();
+    var i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].setAttribute('aria-selected', opts[i] === opt ? 'true' : 'false');
+    }
+    if (opt && opt.id) wheelList.setAttribute('aria-activedescendant', opt.id);
+  }
+  function scrollWheelTo(letter, lock) {
+    var opt = wheelList.querySelector('[data-letter="' + (letter || '') + '"]');
+    var top;
+    if (!opt) return;
+    if (lock) wheelScrollLock = true;
+    top = opt.offsetTop - (wheelList.clientHeight - opt.offsetHeight) / 2;
+    if (top < 0) top = 0;
+    wheelList.scrollTop = top;
+    markWheel(opt);
+    if (lock) window.setTimeout(function () { wheelScrollLock = false; }, 180);
+  }
+  function closeLetterWheel() {
+    var back = wheelReturn;
+    window.clearTimeout(wheelSettleTimer);
+    wheelIndex = -1;
+    wheelReturn = null;
+    letterWheel.hidden = true;
+    document.body.classList.remove('letter-wheel-open');
+    paintBoxes();
+    if (back && back.focus) { try { back.focus(); } catch (err) {} }
+  }
+  function commitWheelAndClose() {
+    var chosen;
+    if (wheelIndex > -1) {
+      chosen = centeredWheelOption();
+      if (chosen) setBoxLetter(wheelIndex, chosen.getAttribute('data-letter') || '');
+    }
+    closeLetterWheel();
+  }
+  function openWheel(index) {
+    var buttons = letterBoxRow.querySelectorAll('.letter-box');
+    wheelReturn = buttons[index] || null;
+    wheelIndex = index;
+    letterWheel.hidden = false;
+    document.body.classList.add('letter-wheel-open');
+    if (letterWheelTitle) letterWheelTitle.textContent = 'Letter ' + (index + 1);
+    wheelList.setAttribute('aria-label', 'Letter ' + (index + 1));
+    /* Only box 1 has a clip, and the title is "Letter 1" only then. */
+    if (index === 0) { hush(); speakShown('Letter 1'); }
+    paintBoxes();
+    scrollWheelTo(boxLetters[index] || '', true);
+    try { wheelList.focus(); } catch (err) {}
+  }
+  function stepWheel(delta) {
+    var opts = wheelOptions();
+    var current = centeredWheelOption();
+    var idx = 0, i, next, picked;
+    for (i = 0; i < opts.length; i++) if (opts[i] === current) idx = i;
+    next = opts[Math.max(0, Math.min(opts.length - 1, idx + delta))];
+    if (!next) return;
+    picked = next.getAttribute('data-letter') || '';
+    scrollWheelTo(picked, true);
+    if (wheelIndex > -1) setBoxLetter(wheelIndex, picked);
+  }
+  function onWheelScroll() {
+    var opt = centeredWheelOption();
+    if (opt) markWheel(opt);
+    if (wheelScrollLock || wheelIndex < 0) return;
+    window.clearTimeout(wheelSettleTimer);
+    wheelSettleTimer = window.setTimeout(function () {
+      var chosen;
+      if (wheelIndex < 0) return;
+      chosen = centeredWheelOption();
+      if (!chosen) return;
+      setBoxLetter(wheelIndex, chosen.getAttribute('data-letter') || '');
+    }, 140);
+  }
+  function setupLetterBoxes() {
+    var html = '';
+    var opts = '';
+    var i, ch;
+    for (i = 0; i < BOX_COUNT; i++) {
+      html += '<button type="button" class="letter-box" data-box="' + i +
+        '" aria-label="Letter ' + (i + 1) + ', empty"></button>';
+    }
+    letterBoxRow.innerHTML = html;
+    opts = '<div class="wheel-spacer" aria-hidden="true"></div>' +
+      '<button type="button" class="wheel-opt" role="option" tabindex="-1" data-letter="" id="wheelOptBlank" aria-selected="false">blank</button>';
+    for (i = 0; i < 26; i++) {
+      ch = String.fromCharCode(65 + i);
+      opts += '<button type="button" class="wheel-opt" role="option" tabindex="-1" data-letter="' +
+        ch.toLowerCase() + '" id="wheelOpt' + ch + '" aria-selected="false">' + ch + '</button>';
+    }
+    opts += '<div class="wheel-spacer" aria-hidden="true"></div>';
+    wheelList.innerHTML = opts;
+    boxesToggle.addEventListener('click', function () {
+      var show = !!letterBoxes.hidden;
+      letterBoxes.hidden = !show;
+      syncBoxesChrome();
+      if (!show) {
+        wheelReturn = boxesToggle;
+        closeLetterWheel();
+      }
+    });
+    letterBoxesClear.addEventListener('click', function () {
+      closeLetterWheel();
+      clearBoxLetters();
+      syncAZ();
+      render();
+    });
+    letterBoxRow.addEventListener('click', function (e) {
+      var button = e.target && e.target.closest ? e.target.closest('.letter-box') : null;
+      var index;
+      if (!button) return;
+      index = Number(button.getAttribute('data-box'));
+      if (index !== index || index < 0 || index >= BOX_COUNT) return;
+      if (wheelIndex === index && !letterWheel.hidden) { closeLetterWheel(); return; }
+      openWheel(index);
+    });
+    wheelList.addEventListener('scroll', onWheelScroll);
+    wheelList.addEventListener('click', function (e) {
+      var opt = e.target && e.target.closest ? e.target.closest('.wheel-opt') : null;
+      var picked;
+      if (!opt || wheelIndex < 0) return;
+      picked = opt.getAttribute('data-letter') || '';
+      scrollWheelTo(picked, true);
+      setBoxLetter(wheelIndex, picked);
+      closeLetterWheel();
+    });
+    wheelList.addEventListener('keydown', function (e) {
+      var key = e.key;
+      var picked;
+      if (key === 'ArrowDown') { e.preventDefault(); stepWheel(1); return; }
+      if (key === 'ArrowUp') { e.preventDefault(); stepWheel(-1); return; }
+      if (key === 'Home') { e.preventDefault(); scrollWheelTo('', true); if (wheelIndex > -1) setBoxLetter(wheelIndex, ''); return; }
+      if (key === 'End') { e.preventDefault(); scrollWheelTo('z', true); if (wheelIndex > -1) setBoxLetter(wheelIndex, 'z'); return; }
+      if (key === 'Enter' || key === ' ' || key === 'Escape') { e.preventDefault(); commitWheelAndClose(); return; }
+      if (key && key.length === 1 && key >= 'a' && key <= 'z') {
+        e.preventDefault();
+        scrollWheelTo(key, true);
+        if (wheelIndex > -1) setBoxLetter(wheelIndex, key);
+        return;
+      }
+      if (key && key.length === 1 && key >= 'A' && key <= 'Z') {
+        e.preventDefault();
+        picked = key.toLowerCase();
+        scrollWheelTo(picked, true);
+        if (wheelIndex > -1) setBoxLetter(wheelIndex, picked);
+      }
+    });
+    wheelDone.addEventListener('click', commitWheelAndClose);
+    letterWheel.addEventListener('click', function (e) {
+      if (e.target !== letterWheel) return;
+      commitWheelAndClose();
+    });
+  }
+
   /* A card matches when ANY of its senses does, so a merged card is found by either
      sense's Thai or sentence and is still shown whole. */
   function matches() {
@@ -955,6 +1317,11 @@
                r[3].toLowerCase().indexOf(n) > -1;
       };
       return cards.filter(function (c) { return c.rows.some(hit); });
+    }
+    /* Position match on the headword only. Box i fixes character i. The word must
+       reach the last filled box. Empty boxes are wildcards. */
+    if (boxPatternActive()) {
+      return cards.filter(function (c) { return headwordMatchesBoxes(c.rows[0][0]); });
     }
     if (mode === 'collections' && selectedCollection) {
       return cards.filter(function (c) {
@@ -970,17 +1337,19 @@
   function render() {
     if (findGame) exitFindGame(); else hush();
     syncMode();
+    var byBoxes = boxPatternActive();
     /* The poster lock belongs to one view: a chosen poster's plate. Every other render
        -- another mode, a search, the picker, a poster word's card -- is a list the page
-       may scroll, so the lock is off before anything else draws. */
-    if (query || mode !== 'posters') document.body.classList.remove('poster-view');
-    if (!query && mode === 'posters') { renderPosters(); return; }
-    if (!query && mode === 'collections' && !selectedCollection) {
+       may scroll, so the lock is off before anything else draws. A letter-box pattern
+       is a search, the same way a typed query is. */
+    if (query || byBoxes || mode !== 'posters') document.body.classList.remove('poster-view');
+    if (!query && !byBoxes && mode === 'posters') { renderPosters(); return; }
+    if (!query && !byBoxes && mode === 'collections' && !selectedCollection) {
       renderCollections();
       return;
     }
     grid.className = 'grid';
-    showCollectionHeading(!query && mode === 'collections' && selectedCollection);
+    showCollectionHeading(!query && !byBoxes && mode === 'collections' && selectedCollection);
     var found = matches();
     if (!found.length) {
       grid.innerHTML = '<p class="none">No words here yet. Try another letter.</p>';
@@ -1338,14 +1707,28 @@
     if (mode === next) return;
     rememberScroll();
     mode = next; query = ''; q.value = ''; clear.hidden = true;
+    closeLetterWheel();
+    clearBoxLetters();
     render(); saveState(); restoreScroll();
+    /* The mode button is one label. The group grid is a row of labels, so it stays
+       quiet. A group that is already open is the screen that just came back: its
+       title, then its one-line description, after the button. */
+    if (next === 'collections') {
+      var shownGroup = selectedCollection && collectionById[selectedCollection];
+      if (shownGroup) speakShown('Word Groups', shownGroup.label, shownGroup.description);
+      else speakShown('Word Groups');
+    }
   }
   function chooseCollection(id) {
     if (!collectionById[id]) return;
     rememberScroll();
     mode = 'collections'; selectedCollection = id; selectedSubgroup = null;
     query = ''; q.value = ''; clear.hidden = true;
+    closeLetterWheel();
+    clearBoxLetters();
     render(); saveState(); scrollTopNow();
+    var chosenGroup = collectionById[id];
+    if (chosenGroup) speakShown(chosenGroup.label, chosenGroup.description);
   }
   function chooseSubgroup(id) {
     var next = id || null;
@@ -1354,6 +1737,7 @@
     rememberScroll();
     selectedSubgroup = next;
     render(); saveState(); restoreScroll();
+    if (next && subgroupById[next]) speakShown(subgroupById[next].label);
   }
 
   function buildAZ() {
@@ -1368,6 +1752,8 @@
       query = '';
       q.value = '';
       clear.hidden = true;
+      closeLetterWheel();
+      clearBoxLetters();
       syncAZ();
       render();
       saveState();
@@ -1377,17 +1763,21 @@
 
   function syncAZ() {
     Array.prototype.forEach.call(az.querySelectorAll('button'), function (b) {
-      b.setAttribute('aria-pressed', String(!query && b.dataset.l === letter));
+      b.setAttribute('aria-pressed', String(!query && !boxPatternActive() && b.dataset.l === letter));
     });
   }
 
   q.addEventListener('input', function () {
     query = q.value.trim();
     clear.hidden = !query;
+    if (!letterWheel.hidden) closeLetterWheel();
+    clearBoxLetters();
     syncAZ();
     render();
   });
   clear.addEventListener('click', function () {
+    closeLetterWheel();
+    clearBoxLetters();
     query = ''; q.value = ''; clear.hidden = true; q.focus(); syncAZ(); render();
   });
   modeAZ.addEventListener('click', function () { chooseMode('az'); });
@@ -1524,6 +1914,128 @@
         settle(failed);
       });
     } catch (e) { settle(failed); }
+  }
+  /* UI LINES (2026-12-22). Pre-rendered clips for the words a child reads on a
+     Word Group, a subgroup pill, a poster title, the Word Groups button, or the
+     first letter-box wheel. Same one voice as the cards: a new line stops the
+     one before it, a missing line is silence, and nothing here calls the
+     network or the OS voice. A grid of labels stays quiet; only the label
+     that was tapped, or the one screen that just opened, speaks. */
+  var UI_LINES = {
+    'Action Words': 'audio/v1218/action-words-1cc0d2.m4a',
+    'Words for things we do': 'audio/v1218/words-for-things-we-do-cf3678.m4a',
+    'Move & Travel': 'audio/v1218/move-travel-d06446.m4a',
+    'Make & Change': 'audio/v1218/make-change-81799f.m4a',
+    'Talk & Share': 'audio/v1218/talk-share-3b609d.m4a',
+    'See, Hear & Feel': 'audio/v1218/see-hear-feel-67bcd2.m4a',
+    'Everyday & Care': 'audio/v1218/everyday-care-bf35ba.m4a',
+    'Play & Perform': 'audio/v1218/play-perform-65eac5.m4a',
+    'Feelings & Emotions': 'audio/v1218/feelings-emotions-4f24d1.m4a',
+    'Words for how we feel': 'audio/v1218/words-for-how-we-feel-2be612.m4a',
+    'Words about colour': 'audio/v1218/words-about-colour-f0d3f2.m4a',
+    'Shapes & Sizes': 'audio/v1218/shapes-sizes-928428.m4a',
+    'Words about shape and size': 'audio/v1218/words-about-shape-and-size-ae53ff.m4a',
+    'Describing Words': 'audio/v1218/describing-words-81c34a.m4a',
+    'Words that tell us more': 'audio/v1218/words-that-tell-us-more-8ed4d2.m4a',
+    'Size & Shape': 'audio/v1218/size-shape-b38864.m4a',
+    'Look & Colour': 'audio/v1218/look-colour-70d357.m4a',
+    'Feel & Texture': 'audio/v1218/feel-texture-6baa27.m4a',
+    'Speed & Strength': 'audio/v1218/speed-strength-018033.m4a',
+    'State & Condition': 'audio/v1218/state-condition-c00582.m4a',
+    'Quality & Opinion': 'audio/v1218/quality-opinion-28d664.m4a',
+    'Numbers & Amounts': 'audio/v1218/numbers-amounts-149afc.m4a',
+    'Words for counting and amounts': 'audio/v1218/words-for-counting-and-amounts-300383.m4a',
+    'Counting & Numbers': 'audio/v1218/counting-numbers-9a43a1.m4a',
+    'Quantity & Amount': 'audio/v1218/quantity-amount-7f23af.m4a',
+    'Compare & Order': 'audio/v1218/compare-order-c8fbd2.m4a',
+    'Parts & Fractions': 'audio/v1218/parts-fractions-fa4b5d.m4a',
+    'Groups & Patterns': 'audio/v1218/groups-patterns-e76208.m4a',
+    'Words about when things happen': 'audio/v1218/words-about-when-things-happen-f6c10d.m4a',
+    'Position & Direction': 'audio/v1218/position-direction-d067e8.m4a',
+    'Words about where things are': 'audio/v1218/words-about-where-things-are-279c9c.m4a',
+    'People & Family': 'audio/v1218/people-family-355fd8.m4a',
+    'Words about people and families': 'audio/v1218/words-about-people-and-families-38ac73.m4a',
+    'Body & Senses': 'audio/v1218/body-senses-0497fe.m4a',
+    'Words about our bodies and senses': 'audio/v1218/words-about-our-bodies-and-senses-46b24d.m4a',
+    'Health & Care': 'audio/v1218/health-care-e1055d.m4a',
+    'Words about staying well and caring': 'audio/v1218/words-about-staying-well-and-caring-3c338f.m4a',
+    'Food & Drink': 'audio/v1218/food-drink-a9704a.m4a',
+    'Words about things we eat and drink': 'audio/v1218/words-about-things-we-eat-and-drink-aff2ab.m4a',
+    'Meals & Snacks': 'audio/v1218/meals-snacks-07d40d.m4a',
+    'Ingredients & Cooking': 'audio/v1218/ingredients-cooking-8dabb3.m4a',
+    'Table Things': 'audio/v1218/table-things-368e74.m4a',
+    'Words about things we wear': 'audio/v1218/words-about-things-we-wear-9161c3.m4a',
+    'Words about home and rooms': 'audio/v1218/words-about-home-and-rooms-2eaa14.m4a',
+    'Words about learning and school': 'audio/v1218/words-about-learning-and-school-5fdb18.m4a',
+    'Words about places we go': 'audio/v1218/words-about-places-we-go-770464.m4a',
+    'Jobs & Helpers': 'audio/v1218/jobs-helpers-490d7b.m4a',
+    'Words about people who help and work': 'audio/v1218/words-about-people-who-help-and-work-b3d809.m4a',
+    'Toys & Games': 'audio/v1218/toys-games-e3d1a9.m4a',
+    'Words about toys and playing': 'audio/v1218/words-about-toys-and-playing-74c558.m4a',
+    'Sports & Movement': 'audio/v1218/sports-movement-7bf37f.m4a',
+    'Words about sport and moving': 'audio/v1218/words-about-sport-and-moving-2fdb01.m4a',
+    'Music & Art': 'audio/v1218/music-art-e6102f.m4a',
+    'Words about making music and art': 'audio/v1218/words-about-making-music-and-art-4cde01.m4a',
+    'Technology & Tools': 'audio/v1218/technology-tools-17d7d6.m4a',
+    'Words about tools and technology': 'audio/v1218/words-about-tools-and-technology-121d9a.m4a',
+    'Words about ways to travel': 'audio/v1218/words-about-ways-to-travel-800d18.m4a',
+    'Words about animals': 'audio/v1218/words-about-animals-a8caf2.m4a',
+    'Pets & Farm': 'audio/v1218/pets-farm-d4ab50.m4a',
+    'Bugs & Minibeasts': 'audio/v1218/bugs-minibeasts-b7cb21.m4a',
+    'Water Animals': 'audio/v1218/water-animals-951642.m4a',
+    'Reptiles & Amphibians': 'audio/v1218/reptiles-amphibians-5c145f.m4a',
+    'Babies, Bodies & Groups': 'audio/v1218/babies-bodies-groups-2633a4.m4a',
+    'Nature & Plants': 'audio/v1218/nature-plants-767b5d.m4a',
+    'Words about plants and the outdoors': 'audio/v1218/words-about-plants-and-the-outdoors-8add03.m4a',
+    'Words about weather': 'audio/v1218/words-about-weather-cb51f0.m4a',
+    'Words about space and the sky': 'audio/v1218/words-about-space-and-the-sky-2a6f0b.m4a',
+    'Materials & Textures': 'audio/v1218/materials-textures-07a7fd.m4a',
+    'Words about what things are made of and feel like': 'audio/v1218/words-about-what-things-are-made-of-and-0b4cb2.m4a',
+    'Bugs and little creatures': 'audio/v1218/bugs-and-little-creatures-410edf.m4a',
+    'My body': 'audio/v1218/my-body-c59e19.m4a',
+    'Rooms in our house': 'audio/v1218/rooms-in-our-house-86c734.m4a',
+    'First to tenth': 'audio/v1218/first-to-tenth-22ef70.m4a',
+    'Months of the year': 'audio/v1218/months-of-the-year-d08851.m4a',
+    'Days of the week': 'audio/v1218/days-of-the-week-a11e1f.m4a',
+    'Rainbow order': 'audio/v1218/rainbow-order-0d94d6.m4a',
+    'Meals through the day': 'audio/v1218/meals-through-the-day-693c24.m4a',
+    'Small time to big time': 'audio/v1218/small-time-to-big-time-15d794.m4a',
+    'Small to big': 'audio/v1218/small-to-big-d5d207.m4a',
+    'Growing up': 'audio/v1218/growing-up-ac4b76.m4a',
+    'A story has an order': 'audio/v1218/a-story-has-an-order-0a0fbe.m4a',
+    'The fruit stall': 'audio/v1218/the-fruit-stall-d61c96.m4a',
+    'More fruits': 'audio/v1218/more-fruits-a133f6.m4a',
+    'The vegetable garden': 'audio/v1218/the-vegetable-garden-ef95b3.m4a',
+    'More vegetables': 'audio/v1218/more-vegetables-6764c0.m4a',
+    'How do they feel?': 'audio/v1218/how-do-they-feel-8ab469.m4a',
+    'My school desk': 'audio/v1218/my-school-desk-0d08a8.m4a',
+    'In my pencil case': 'audio/v1218/in-my-pencil-case-894064.m4a',
+    'Clothes on the washing line': 'audio/v1218/clothes-on-the-washing-line-d07023.m4a',
+    'The dressing-up box': 'audio/v1218/the-dressing-up-box-e67334.m4a',
+    'People who help us': 'audio/v1218/people-who-help-us-fc04ed.m4a',
+    'Things that go': 'audio/v1218/things-that-go-2e8f84.m4a',
+    'Opposite pairs': 'audio/v1218/opposite-pairs-669e5c.m4a',
+    'The animal band': 'audio/v1218/the-animal-band-4164bc.m4a',
+    'Sparkling gems': 'audio/v1218/sparkling-gems-160fd8.m4a',
+    'Word Groups': 'audio/v1218/word-groups-7e5bd0.m4a',
+    'Letter 1': 'audio/v1218/letter-1-352a8d.m4a'
+  };
+  /* Title, then the one description, through the player render() just hushed.
+     A line with no clip is skipped. The next line starts when this one ends,
+     on the same element, so a later tap still cuts it off. */
+  function speakShown() {
+    var clips = [], i, clip;
+    for (i = 0; i < arguments.length; i++) {
+      clip = UI_LINES[arguments[i]];
+      if (clip) clips.push(clip);
+    }
+    if (!clips.length) return;
+    var generation = audioGeneration;
+    function step() {
+      if (generation !== audioGeneration || !clips.length) return;
+      playOwned(clips.shift(), generation, step, step);
+    }
+    step();
   }
   function say(btn) {
     var clip = btn.getAttribute('data-clip');
@@ -1804,7 +2316,14 @@
     var findTargetHit = e.target.closest('[data-find-target]');
     if (findTargetHit) { answerFind(findTargetHit.getAttribute('data-find-target')); return; }
     var posterChoice = e.target.closest('[data-poster]');
-    if (posterChoice) { selectedPoster = posterChoice.getAttribute('data-poster'); render(); saveState(); scrollTopNow(); return; }
+    if (posterChoice) {
+      selectedPoster = posterChoice.getAttribute('data-poster');
+      render(); saveState(); scrollTopNow();
+      var openedPoster = null, pi;
+      for (pi = 0; pi < posters.length; pi++) if (posters[pi].id === selectedPoster) openedPoster = posters[pi];
+      if (openedPoster) speakShown(openedPoster.title);
+      return;
+    }
     var posterViewSwitch = e.target.closest('[data-poster-view]');
     if (posterViewSwitch) { choosePosterView(posterViewSwitch.getAttribute('data-poster-view')); return; }
     if (e.target.closest('[data-all-posters]')) { selectedPoster = null; render(); saveState(); scrollTopNow(); return; }

@@ -31,6 +31,25 @@
     var t=$('voiceToggle');if(t){t.setAttribute('aria-pressed',on?'true':'false');t.setAttribute('aria-label',on?'Voice on':'Voice off');t.innerHTML=on?SPEAKER_ICON:SPEAKER_OFF_ICON;}
     if(!on){queueRun++;try{audio.pause();}catch(e){}}
   }
+  // UI LINES (2026-12-22). The same element as the questions. A new line bumps
+  // queueRun so a praise or question queue cannot resume over it. Voice off,
+  // and a missing clip, stay silent. Play() is caught: a block is not an error.
+  var UI_CLIP={
+    'Build sentences, spot word jobs and help every sentence shine.':'build-sentences-spot-word-jobs-and-help-407fbd',
+    'Let\u2019s learn it':'let-s-learn-it-09aab7',
+    'Next sentence':'next-sentence-a4392a',
+    'Sentence star!':'sentence-star-9d863e'
+  };
+  function speakUi(text){
+    var id=UI_CLIP[text]||(text?UI_CLIP[String(text).replace(/'/g,'\u2019')]:null);
+    if(!id||!voiceOn)return;
+    queueRun++;try{audio.pause();}catch(e){}
+    audio.onended=null;audio.onerror=null;
+    audio.src='./audio/v1218/'+id+'.m4a';
+    var p;try{p=audio.play();}catch(e){return;}
+    if(p&&p.catch)p.catch(function(){});
+  }
+  function stopSpoken(){queueRun++;try{audio.pause();}catch(e){}audio.onended=null;audio.onerror=null;}
 
   function sound(kind){
     var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
@@ -102,6 +121,7 @@
     $('lessonTitle').textContent=title;$('lessonText').textContent=text;$('lessonFace').innerHTML=face;
     $('listen').hidden=!clip;$('listen').onclick=function(){if(clip){queueRun++;audio.src='./audio/grammar/'+clip.file;audio.currentTime=0;audio.play().catch(function(){});}};
     $('lesson').hidden=false;
+    speakUi(title);
   }
   function answer(q,value,btn){
     if(cheering)return;
@@ -130,14 +150,24 @@
     $('continue').textContent='Next sentence';
     showLesson('Here is the answer',q.explanation+' The answer is: '+expected+'.',STAR_ICON,clip);
   }
-  function next(){index++;if(index>=10){game.hidden=true;finish.hidden=false;$('finishCopy').textContent='You collected '+stars+' sentence stars.';return;}showQuestion();}
+  function next(){index++;if(index>=10){game.hidden=true;finish.hidden=false;$('finishCopy').textContent='You collected '+stars+' sentence stars.';stopSpoken();speakUi('Sentence star!');return;}showQuestion();}
   $('check').addEventListener('click',function(){var q=run[run.length-1];if(placed.length)answer(q,placed);});
-  $('continue').addEventListener('click',function(){$('lesson').hidden=true;if(lessonStage==='reveal')next();});
+  $('continue').addEventListener('click',function(){var label=$('continue').textContent;$('lesson').hidden=true;if(lessonStage==='reveal')next();});
   function begin(){run=[];index=0;level=1;streak=0;stars=0;start.hidden=true;finish.hidden=true;game.hidden=false;showQuestion();}
   $('voiceToggle').addEventListener('click',function(){setVoice(!voiceOn);if(voiceOn)speakQuestion(run[run.length-1],true);});
   $('hearQuestion').addEventListener('click',function(){speakQuestion(run[run.length-1],true);});
   setVoice(voiceOn);
+  var startHeard=false;
+  // A tap on the start panel, other than Play. Play begins the question at once;
+  // holding it for this line would delay the game. The first such tap is enough.
+  start.addEventListener('pointerdown',function(e){
+    if(start.hidden||startHeard)return;
+    if(e.target&&e.target.closest&&e.target.closest('#play'))return;
+    startHeard=true;speakUi('Build sentences, spot word jobs and help every sentence shine.');
+  });
   $('play').addEventListener('click',begin);$('again').addEventListener('click',begin);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stopSpoken();});
+  window.addEventListener('pagehide',stopSpoken);
   Promise.all([fetch('./data/grammar-questions.json').then(function(r){return r.json();}),fetch('./audio/grammar/rendered.json').then(function(r){return r.json();})]).then(function(all){data=all[0];rendered=all[1];$('play').disabled=false;}).catch(function(){$('play').textContent='Please try again';$('play').disabled=true;});
   $('play').disabled=true;
   if('serviceWorker'in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('./service-worker.js').catch(function(){});});

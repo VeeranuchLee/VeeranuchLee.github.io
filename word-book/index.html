@@ -462,15 +462,94 @@
          hidden Grammar Game) are items, so a landmark that is not there has no label. */
       window.RoomLabel.attach(frame, items, { avoid: ['.hub-btn', '.view-toggle', '.music-btn'] });
     }
+    /* UI LINES (2026-12-22). One player for the words on this page, separate
+       from the music bed. Cards speaks its heading, subtitle and footer when
+       that view opens, then the one card line that was tapped. The room
+       heading is painted only in portrait. A spot, the view switch and the
+       music button do not speak. Nothing speaks on load. */
+    var line = null, lineToken = 0, cardsSpoken = false, roomSpoken = false;
+    function roomTitleOnScreen() {
+      return !!(window.matchMedia && window.matchMedia('(max-aspect-ratio: 1/1)').matches);
+    }
+    function hushLine() {
+      lineToken += 1;
+      if (!line) return;
+      try { line.pause(); } catch (e) {}
+      line.onended = null;
+      line.onerror = null;
+    }
+    function speakIds(ids) {
+      if (typeof Audio === 'undefined') return;
+      var queue = [], i;
+      for (i = 0; i < ids.length; i++) if (ids[i]) queue.push(ids[i]);
+      if (!queue.length) return;
+      if (!line) {
+        try { line = new Audio(); } catch (e) { return; }
+        line.preload = 'none';
+      }
+      var token = ++lineToken;
+      try { line.pause(); } catch (e) {}
+      function step() {
+        if (token !== lineToken || !queue.length) return;
+        var id = queue.shift(), settled = false;
+        function advance() {
+          if (settled || token !== lineToken) return;
+          settled = true;
+          step();
+        }
+        line.onended = null;
+        line.onerror = null;
+        line.src = './audio/v1218/' + id + '.m4a';
+        line.onended = advance;
+        line.onerror = advance;
+        var p;
+        try { p = line.play(); } catch (e) { advance(); return; }
+        if (p && typeof p.catch === 'function') p.catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          advance();
+        });
+      }
+      step();
+    }
+    function speakCardsIntro() {
+      if (cardsSpoken) return;
+      cardsSpoken = true;
+      speakIds(['our-word-book-3036bd', 'read-spell-write-and-discover-words-468f87', 'made-with-love-for-little-learners-fdebaf']);
+    }
+    function speakRoomTitle() {
+      if (roomSpoken || !roomTitleOnScreen()) return;
+      roomSpoken = true;
+      speakIds(['our-word-book-3036bd']);
+    }
     function setView(v) {
+      var prev = document.documentElement.getAttribute('data-view');
       document.documentElement.setAttribute('data-view', v);
       ['room', 'cards'].forEach(function (k) {
         document.getElementById(k === 'room' ? 'viewRoom' : 'viewCards').setAttribute('aria-pressed', k === v ? 'true' : 'false');
       });
       try { localStorage.setItem('wb_view', v); } catch (e) {}
+      if (v === prev) return;
+      if (v === 'cards') { roomSpoken = false; speakCardsIntro(); }
+      else { cardsSpoken = false; speakRoomTitle(); }
     }
     document.getElementById('viewRoom').addEventListener('click', function () { setView('room'); });
     document.getElementById('viewCards').addEventListener('click', function () { setView('cards'); });
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('.spot') || t.closest('.view-btn') || t.closest('#musicBtn')) return;
+      var view = document.documentElement.getAttribute('data-view');
+      if (view === 'cards') {
+        var card = t.closest('a.card');
+        if (!card || card.hidden) return;
+        // A card tap opens another page at once, so its line would be cut off: cards stay quiet.
+        return;
+      }
+      if (view !== 'room' || t.closest('a')) return;
+      speakRoomTitle();
+    }, true);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) hushLine(); });
+    window.addEventListener('pagehide', hushLine);
     var cur = document.documentElement.getAttribute('data-view') === 'cards' ? 'cards' : 'room';
     document.getElementById('viewRoom').setAttribute('aria-pressed', cur === 'room' ? 'true' : 'false');
     document.getElementById('viewCards').setAttribute('aria-pressed', cur === 'cards' ? 'true' : 'false');
