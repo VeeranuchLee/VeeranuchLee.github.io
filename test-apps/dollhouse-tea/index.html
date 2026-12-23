@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dollhouse — Tea for Teddy</title>
+<link rel="stylesheet" href="styles.css?v=7764bd64e-20261223184721">
+<meta name="theme-color" content="#FDF7F9">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=7764bd64e-20261223184721">
+  <link rel="stylesheet" href="./cg-back.css?v=7764bd64e-20261223184721" />
+    <script src="./cg-update.js?v=7764bd64e-20261223184721" defer></script>
+</head>
+<body>
+
+<main id="house">
+  <header id="tools">
+    <span class="cg-back-slot" aria-hidden="true"></span><a id="back" class="cg-back" href="https://veeranuchlee.github.io/children-apps/" aria-label="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button id="undo" aria-label="Undo"></button>
+    <nav id="rooms" aria-label="Rooms"></nav>
+    <button id="atmos" aria-label="Day or night"></button>
+    <button id="sound" aria-label="Sound"></button>
+  </header>
+  <section id="stageWrap"><div id="stage"></div></section>
+  <aside id="cupboard">
+    <nav id="trayTabs"></nav>
+    <div id="tray"></div>
+    <div id="pages">
+      <button id="prev" aria-label="Previous"></button>
+      <button id="next" aria-label="Next"></button>
+    </div>
+    <div id="store" hidden>
+      <svg viewBox="0 0 100 90" fill="none" stroke="#78402d" stroke-width="4" stroke-linejoin="round">
+        <path d="M15 34L30 13H70L85 34V78H15Z" fill="#db9f67"/>
+        <path d="M15 34H85L70 53H30Z" fill="#80482e"/>
+        <path d="M15 34L5 49H39L50 34L61 49H95L85 34Z" fill="#ffdf99"/>
+        <path d="M39 63H61"/>
+      </svg>Put away
+    </div>
+  </aside>
+</main>
+<main id="maker" hidden>
+  <header id="makerTools">
+    <span class="cg-back-slot" aria-hidden="true"></span><a id="cancel" class="cg-back" href="./index.html" aria-label="Back to the house"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button id="makerTitle">Make a doll</button>
+    <button id="done">✓ Done</button>
+  </header>
+  <section id="mirror"><div id="dollStage"></div></section>
+  <section id="options"></section>
+</main>
+<div id="unsaved" role="status" hidden>Can’t save</div>
+<script src="./tap-zoom-guard.js?v=7764bd64e-20261223184721"></script>
+<script src="assets/kit.js?v=7764bd64e-20261223184721"></script>
+<script src="voice.js?v=7764bd64e-20261223184721"></script>
+<script src="character.js?v=7764bd64e-20261223184721"></script>
+<script src="home.js?v=7764bd64e-20261223184721"></script>
+<script src="wardrobe.js?v=7764bd64e-20261223184721"></script>
+<script src="app.js?v=7764bd64e-20261223184721"></script>
+<script>
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !location.pathname.includes("/test-apps/")) {
+    addEventListener("load", () => Promise.resolve() /* Test Hub staging: no service worker */);
+  }
+</script>
+</body>
+</html>
