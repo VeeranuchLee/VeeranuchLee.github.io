@@ -334,6 +334,13 @@
     }
   }
 
+  function backArrow(show) {
+    var b = document.querySelector && document.querySelector(".cg-back");
+    if (!b || !b.style) return;
+    b.style.visibility = show ? "" : "hidden";
+    b.style.pointerEvents = show ? "" : "none";
+  }
+
   function showPanel(on) {
     buildShell();
     if (on) {
@@ -342,10 +349,14 @@
       scrim.hidden = false;
       panel.hidden = false;
       setBackgroundInert(true);
+      /* The page's round back arrow stays drawn over the panel's header but the
+         panel takes its taps (review, 2026-12-23): hide it while a panel is up. */
+      backArrow(false);
     } else {
       scrim.hidden = true;
       panel.hidden = true;
       setBackgroundInert(false);
+      backArrow(true);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
       lastFocus = null;
     }
@@ -1213,6 +1224,34 @@
       factPanel.lastChild.textContent = m.fact;
       factPanel.hidden = false;
       playDirectClip(button, m.fact, m.factAudio);
+      keepClear(button);
+    }
+
+    /* The fact box is pinned to the bottom of the scrolling list, so it used to
+       cover the moon just tapped when that moon sat in the last row (Phoebe on
+       Saturn; review, 2026-12-23). The box is the list's last child, so the
+       list already holds its height at the end: scroll the tapped moon, its
+       name and its Explore button up to clear the box. */
+    function keepClear(button) {
+      if (!button.closest || !button.getBoundingClientRect || typeof getComputedStyle !== "function") return;
+      var cell = button.closest(".dd-moon-cell") || button;
+      var box = factPanel;
+      var scroller = box.parentElement;
+      while (scroller && scroller !== document.body) {
+        var ov = getComputedStyle(scroller).overflowY;
+        if ((ov === "auto" || ov === "scroll") && scroller.scrollHeight > scroller.clientHeight) break;
+        scroller = scroller.parentElement;
+      }
+      if (!scroller || scroller === document.body) return;
+      var fix = function () {
+        var c = cell.getBoundingClientRect(), b = box.getBoundingClientRect(),
+          v = scroller.getBoundingClientRect();
+        var under = c.bottom - (b.top - 8);
+        if (under > 0) scroller.scrollTop += under;
+        else if (c.top < v.top + 4) scroller.scrollTop -= (v.top + 4 - c.top);
+      };
+      fix();
+      if (window.requestAnimationFrame) requestAnimationFrame(fix);
     }
 
     function moonCell(m, more) {

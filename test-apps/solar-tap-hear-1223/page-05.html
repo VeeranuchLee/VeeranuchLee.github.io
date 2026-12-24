@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="audio-wake.js?v=1df32e732-20261223014239"></script>
+<script src="audio-wake.js?v=808e0df10-20261224084419"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ari &amp; Dot · Page 5 — Venus: Earth's Almost-Twin</title>
@@ -266,10 +266,21 @@ border-radius:50%;background:#ffd76a;color:#07152d;font-weight:1000;font-size:16
   body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
   input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
   </style>
-  <link rel="stylesheet" href="./cg-back.css?v=1df32e732-20261223014239" />
-  <link rel="stylesheet" href="app/book-chrome.css?v=1df32e732-20261223014239">
-    <script src="./cg-update.js?v=1df32e732-20261223014239" defer></script>
-<script src="./tap-zoom-guard.js?v=1df32e732-20261223014239"></script>
+  <link rel="stylesheet" href="./cg-back.css?v=808e0df10-20261224084419" />
+  <link rel="stylesheet" href="app/book-chrome.css?v=808e0df10-20261224084419">
+    <script src="./cg-update.js?v=808e0df10-20261224084419" defer></script>
+<script src="./tap-zoom-guard.js?v=808e0df10-20261224084419"></script>
+<style id="r2-type">/* Round 2 review (2026-12-23): labels, hints and buttons read at no less
+   than 13px on screen, in both orientations. Specificity, not order, so the
+   page's own portrait rules below it cannot shrink them again. */
+html body .feature,html body .hint,html body .speech,html body .demo-caption,html body .steps button,html body .visitor-note,html body .tool,html body .status,html body .story-actions button,html body .story-back{font-size:13px}
+/* "Replay" wrapped under its icon: a grid put the icon and the word in
+   separate rows. One row, icon then word. */
+html body .tools .tool{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+html body .tools .tool[hidden]{display:none}
+/* portrait: the 13px "West sunrise" label now reaches the glider's star */
+@media(max-aspect-ratio:4/5){html body .visitor:nth-child(3){top:39%}}
+</style>
 </head>
 <body>
 <main class="book"><section class="stage" id="stage">
@@ -278,12 +289,12 @@ border-radius:50%;background:#ffd76a;color:#07152d;font-weight:1000;font-size:16
 <!-- /NAMEPLATES:HTML -->
 <!-- SECRETS:HTML -->
 <button type="button" class="sf-star" data-friend="sf5-rock-fire-comet" data-sticker="rock-fire-comet" data-say="Hi! I'm Flick." aria-label="A tiny sparkling star hiding a space friend"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.7 5.8 1.4 6.5 7.2 7.2-5.8.7-6.5 1.4-7.2 7.2-.7-5.8-1.4-6.5-7.2-7.2 5.8-.7 6.5-1.4 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 16.5c.25 2 .5 2.25 2.5 2.5-2 .25-2.25.5-2.5 2.5-.25-2-.5-2.25-2.5-2.5 2-.25 2.25-.5 2.5-2.5Z" fill="currentColor"/></svg></button>
-<div class="sf-friend" id="sf5-rock-fire-comet"><div class="sf-pop"><img src="assets-runtime/standard/shared/space-friends/rock-fire-comet.webp?v=1df32e732-20261223014239" alt="Flick, a space friend"></div></div>
+<div class="sf-friend" id="sf5-rock-fire-comet"><div class="sf-pop"><img src="assets-runtime/standard/shared/space-friends/rock-fire-comet.webp?v=808e0df10-20261224084419" alt="Flick, a space friend"></div></div>
 <button type="button" class="sf-star" data-friend="sf5-friend-orange-waver" data-sticker="friend-orange-waver" data-say="Hello! I'm Tango." aria-label="A tiny sparkling star hiding a space friend"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.7 5.8 1.4 6.5 7.2 7.2-5.8.7-6.5 1.4-7.2 7.2-.7-5.8-1.4-6.5-7.2-7.2 5.8-.7 6.5-1.4 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 16.5c.25 2 .5 2.25 2.5 2.5-2 .25-2.25.5-2.5 2.5-.25-2-.5-2.25-2.5-2.5 2-.25 2.25-.5 2.5-2.5Z" fill="currentColor"/></svg></button>
-<div class="sf-friend" id="sf5-friend-orange-waver"><div class="sf-pop"><img src="assets-runtime/standard/shared/space-friends/friend-orange-waver.webp?v=1df32e732-20261223014239" alt="Tango, a space friend"></div></div>
+<div class="sf-friend" id="sf5-friend-orange-waver"><div class="sf-pop"><img src="assets-runtime/standard/shared/space-friends/friend-orange-waver.webp?v=808e0df10-20261224084419" alt="Tango, a space friend"></div></div>
 <button type="button" class="sf-star" data-friend="sf5-rock-gold-crystal-rock" data-sticker="rock-gold-crystal-rock" data-say="Hi there! I'm Nugget." aria-label="A tiny sparkling star hiding a space friend"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.7 5.8 1.4 6.5 7.2 7.2-5.8.7-6.5 1.4-7.2 7.2-.7-5.8-1.4-6.5-7.2-7.2 5.8-.7 6.5-1.4 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 16.5c.25 2 .5 2.25 2.5 2.5-2 .25-2.25.5-2.5 2.5-.25-2-.5-2.25-2.5-2.5 2-.25 2.25-.5 2.5-2.5Z" fill="currentColor"/></svg></button>
-<div class="sf-friend" id="sf5-rock-gold-crystal-rock"><div class="sf-pop"><img src="assets-runtime/standard/shared/space-friends/rock-gold-crystal-rock.webp?v=1df32e732-20261223014239" alt="Nugget, a space friend"></div></div>
-<button type="button" class="sf-book" aria-label="Open the sticker book"><img src="assets-runtime/standard/shared/space-friends/star-happy-gold.webp?v=1df32e732-20261223014239" alt=""><span>Stickers</span><span class="sf-tally">0 / 0</span></button>
+<div class="sf-friend" id="sf5-rock-gold-crystal-rock"><div class="sf-pop"><img src="assets-runtime/standard/shared/space-friends/rock-gold-crystal-rock.webp?v=808e0df10-20261224084419" alt="Nugget, a space friend"></div></div>
+<button type="button" class="sf-book" aria-label="Open the sticker book"><img src="assets-runtime/standard/shared/space-friends/star-happy-gold.webp?v=808e0df10-20261224084419" alt=""><span>Stickers</span><span class="sf-tally">0 / 0</span></button>
 <section class="sf-panel" role="dialog" aria-modal="true" aria-label="Sticker book"><button type="button" class="sf-close" aria-label="Close the sticker book"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>My sticker book</h2><p>Tap a sparkling star on any page to meet a space friend and keep their sticker.</p><div class="sf-grid"></div></section>
 <!-- NARRATION:JS -->
 <script>
@@ -398,29 +409,29 @@ window.__NARRATION_BASE = "assets-runtime/narration/";
     <div class="story-actions"><button class="primary" id="aboutVenus" type="button">About Venus</button><button id="listen" type="button">Listen</button></div>
   </section>
   <button class="planet" id="planet" type="button" aria-pressed="false" aria-label="Scan through Venus's clouds with radar">
-    <img class="surface" src="assets-runtime/standard/page-05/venus-surface-base.webp?v=1df32e732-20261223014239" alt="">
-    <img class="radar" src="assets-runtime/standard/page-05/venus-radar-surface.webp?v=1df32e732-20261223014239" alt="">
-    <img class="cloud" src="assets-runtime/standard/page-05/venus-cloud-base.webp?v=1df32e732-20261223014239" alt="Golden cloud-covered Venus">
-    <img class="cloud cloud-detail" src="assets-runtime/standard/page-05/venus-cloud-detail-front.webp?v=1df32e732-20261223014239" alt="">
-    <img class="cloud cloud-detail detail2" src="assets-runtime/standard/page-05/venus-cloud-detail-high.webp?v=1df32e732-20261223014239" alt="">
+    <img class="surface" src="assets-runtime/standard/page-05/venus-surface-base.webp?v=808e0df10-20261224084419" alt="">
+    <img class="radar" src="assets-runtime/standard/page-05/venus-radar-surface.webp?v=808e0df10-20261224084419" alt="">
+    <img class="cloud" src="assets-runtime/standard/page-05/venus-cloud-base.webp?v=808e0df10-20261224084419" alt="Golden cloud-covered Venus">
+    <img class="cloud cloud-detail" src="assets-runtime/standard/page-05/venus-cloud-detail-front.webp?v=808e0df10-20261224084419" alt="">
+    <img class="cloud cloud-detail detail2" src="assets-runtime/standard/page-05/venus-cloud-detail-high.webp?v=808e0df10-20261224084419" alt="">
   </button>
   <div class="hint" id="hint">Tap Venus to scan beneath the clouds</div>
   <section class="bubble" aria-label="Ari and Dot">
-    <img id="poseObserve" class="active" src="assets-runtime/standard/page-05/ari-dot-venus-observe.webp?v=1df32e732-20261223014239" alt="Ari and Dot observing Venus">
-    <img id="poseHeat" src="assets-runtime/standard/page-05/ari-dot-venus-heat-reaction.webp?v=1df32e732-20261223014239" alt="Ari and Dot reacting to Venus's heat">
-    <img id="poseRadar" src="assets-runtime/standard/page-05/ari-dot-venus-radar-scan.webp?v=1df32e732-20261223014239" alt="Ari and Dot using radar">
+    <img id="poseObserve" class="active" src="assets-runtime/standard/page-05/ari-dot-venus-observe.webp?v=808e0df10-20261224084419" alt="Ari and Dot observing Venus">
+    <img id="poseHeat" src="assets-runtime/standard/page-05/ari-dot-venus-heat-reaction.webp?v=808e0df10-20261224084419" alt="Ari and Dot reacting to Venus's heat">
+    <img id="poseRadar" src="assets-runtime/standard/page-05/ari-dot-venus-radar-scan.webp?v=808e0df10-20261224084419" alt="Ari and Dot using radar">
     <div class="speech" id="speech" hidden>Almost Earth’s twin… but much too hot!</div>
   </section>
   <section class="features" aria-label="Venus discoveries">
-    <button class="feature" data-feature="greenhouse" type="button"><img src="assets-runtime/standard/page-05/effects/venus-thermometer.svg?v=1df32e732-20261223014239" alt="">Heat trap</button>
-    <button class="feature" data-feature="turn" type="button"><img src="assets-runtime/standard/page-05/orbit/venus-retrograde-arrow.svg?v=1df32e732-20261223014239" alt="">Backward turn</button>
-    <button class="feature" data-feature="sunrise" type="button"><img src="assets-runtime/standard/page-05/orbit/venus-sunrise-west.svg?v=1df32e732-20261223014239" alt="">West sunrise</button>
+    <button class="feature" data-feature="greenhouse" type="button"><img src="assets-runtime/standard/page-05/effects/venus-thermometer.svg?v=808e0df10-20261224084419" alt="">Heat trap</button>
+    <button class="feature" data-feature="turn" type="button"><img src="assets-runtime/standard/page-05/orbit/venus-retrograde-arrow.svg?v=808e0df10-20261224084419" alt="">Backward turn</button>
+    <button class="feature" data-feature="sunrise" type="button"><img src="assets-runtime/standard/page-05/orbit/venus-sunrise-west.svg?v=808e0df10-20261224084419" alt="">West sunrise</button>
   </section>
   <aside class="panel" id="panel" aria-live="polite"></aside>
   <section class="visitors" aria-label="Secret visiting machines">
-    <button class="visitor" data-visitor="magellan" type="button" aria-label="Secret star: reveal Magellan-inspired radar mapper"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.7 5.8 1.4 6.5 7.2 7.2-5.8.7-6.5 1.4-7.2 7.2-.7-5.8-1.4-6.5-7.2-7.2 5.8-.7 6.5-1.4 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 16.5c.25 2 .5 2.25 2.5 2.5-2 .25-2.25.5-2.5 2.5-.25-2-.5-2.25-2.5-2.5 2-.25 2.25-.5 2.5-2.5Z" fill="currentColor"/></svg><img class="hidden" src="assets-runtime/standard/page-05/magellan-hidden.webp?v=1df32e732-20261223014239" alt=""><img class="revealed" src="assets-runtime/standard/page-05/magellan-revealed.webp?v=1df32e732-20261223014239" alt="Magellan-inspired radar mapper"><img class="visitor-effect" src="assets-runtime/standard/page-05/effects/magellan-radar-beam.svg?v=1df32e732-20261223014239" alt=""></button>
-    <button class="visitor" data-visitor="venera" type="button" aria-label="Secret star: reveal Venera-inspired lander"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.7 5.8 1.4 6.5 7.2 7.2-5.8.7-6.5 1.4-7.2 7.2-.7-5.8-1.4-6.5-7.2-7.2 5.8-.7 6.5-1.4 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 16.5c.25 2 .5 2.25 2.5 2.5-2 .25-2.25.5-2.5 2.5-.25-2-.5-2.25-2.5-2.5 2-.25 2.25-.5 2.5-2.5Z" fill="currentColor"/></svg><img class="hidden" src="assets-runtime/standard/page-05/venera-hidden.webp?v=1df32e732-20261223014239" alt=""><img class="revealed" src="assets-runtime/standard/page-05/venera-revealed.webp?v=1df32e732-20261223014239" alt="Venera-inspired protected lander"><img class="visitor-effect" src="assets-runtime/standard/page-05/effects/venera-descent-pulse.svg?v=1df32e732-20261223014239" alt=""></button>
-    <button class="visitor" data-visitor="glider" type="button" aria-label="Secret star: reveal imaginary cloud glider"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.7 5.8 1.4 6.5 7.2 7.2-5.8.7-6.5 1.4-7.2 7.2-.7-5.8-1.4-6.5-7.2-7.2 5.8-.7 6.5-1.4 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 16.5c.25 2 .5 2.25 2.5 2.5-2 .25-2.25.5-2.5 2.5-.25-2-.5-2.25-2.5-2.5 2-.25 2.25-.5 2.5-2.5Z" fill="currentColor"/></svg><img class="hidden" src="assets-runtime/standard/page-05/cloud-glider-hidden.webp?v=1df32e732-20261223014239" alt=""><img class="revealed" src="assets-runtime/standard/page-05/cloud-glider-revealed.webp?v=1df32e732-20261223014239" alt="Imaginary high-cloud glider"><img class="visitor-effect" src="assets-runtime/standard/page-05/effects/cloud-glider-wind-streams.svg?v=1df32e732-20261223014239" alt=""></button>
+    <button class="visitor" data-visitor="magellan" type="button" aria-label="Secret star: reveal Magellan-inspired radar mapper"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.7 5.8 1.4 6.5 7.2 7.2-5.8.7-6.5 1.4-7.2 7.2-.7-5.8-1.4-6.5-7.2-7.2 5.8-.7 6.5-1.4 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 16.5c.25 2 .5 2.25 2.5 2.5-2 .25-2.25.5-2.5 2.5-.25-2-.5-2.25-2.5-2.5 2-.25 2.25-.5 2.5-2.5Z" fill="currentColor"/></svg><img class="hidden" src="assets-runtime/standard/page-05/magellan-hidden.webp?v=808e0df10-20261224084419" alt=""><img class="revealed" src="assets-runtime/standard/page-05/magellan-revealed.webp?v=808e0df10-20261224084419" alt="Magellan-inspired radar mapper"><img class="visitor-effect" src="assets-runtime/standard/page-05/effects/magellan-radar-beam.svg?v=808e0df10-20261224084419" alt=""></button>
+    <button class="visitor" data-visitor="venera" type="button" aria-label="Secret star: reveal Venera-inspired lander"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.7 5.8 1.4 6.5 7.2 7.2-5.8.7-6.5 1.4-7.2 7.2-.7-5.8-1.4-6.5-7.2-7.2 5.8-.7 6.5-1.4 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 16.5c.25 2 .5 2.25 2.5 2.5-2 .25-2.25.5-2.5 2.5-.25-2-.5-2.25-2.5-2.5 2-.25 2.25-.5 2.5-2.5Z" fill="currentColor"/></svg><img class="hidden" src="assets-runtime/standard/page-05/venera-hidden.webp?v=808e0df10-20261224084419" alt=""><img class="revealed" src="assets-runtime/standard/page-05/venera-revealed.webp?v=808e0df10-20261224084419" alt="Venera-inspired protected lander"><img class="visitor-effect" src="assets-runtime/standard/page-05/effects/venera-descent-pulse.svg?v=808e0df10-20261224084419" alt=""></button>
+    <button class="visitor" data-visitor="glider" type="button" aria-label="Secret star: reveal imaginary cloud glider"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.7 5.8 1.4 6.5 7.2 7.2-5.8.7-6.5 1.4-7.2 7.2-.7-5.8-1.4-6.5-7.2-7.2 5.8-.7 6.5-1.4 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 16.5c.25 2 .5 2.25 2.5 2.5-2 .25-2.25.5-2.5 2.5-.25-2-.5-2.25-2.5-2.5 2-.25 2.25-.5 2.5-2.5Z" fill="currentColor"/></svg><img class="hidden" src="assets-runtime/standard/page-05/cloud-glider-hidden.webp?v=808e0df10-20261224084419" alt=""><img class="revealed" src="assets-runtime/standard/page-05/cloud-glider-revealed.webp?v=808e0df10-20261224084419" alt="Imaginary high-cloud glider"><img class="visitor-effect" src="assets-runtime/standard/page-05/effects/cloud-glider-wind-streams.svg?v=808e0df10-20261224084419" alt=""></button>
   </section>
   <div class="visitor-note" id="visitorNote" aria-live="polite"></div>
   <section class="facts" aria-label="Venus facts">
@@ -561,11 +572,11 @@ $$(".feature").forEach(b=>b.addEventListener("click",()=>{
   clearVisitor();
   $$(".feature").forEach(x=>x.classList.toggle("active",x===b));const d=featureData[b.dataset.feature];
   if(b.dataset.feature==="greenhouse"){
-    panel.innerHTML=`<h2>${d.title}</h2><div class="visual-demo step-0"><img class="sunlight" src="assets-runtime/standard/page-05/effects/greenhouse-sunlight.svg?v=1df32e732-20261223014239" alt=""><img class="warm" src="assets-runtime/standard/page-05/effects/greenhouse-heat-rise.svg?v=1df32e732-20261223014239" alt=""><img class="trapped" src="assets-runtime/standard/page-05/effects/greenhouse-heat-trapped.svg?v=1df32e732-20261223014239" alt=""></div><div class="demo-caption">${d.captions[0]}</div><div class="steps">${d.captions.map((x,i)=>`<button type="button" data-step="${i}" aria-label="${x}">${i+1}</button>`).join("")}</div>`;
+    panel.innerHTML=`<h2>${d.title}</h2><div class="visual-demo step-0"><img class="sunlight" src="assets-runtime/standard/page-05/effects/greenhouse-sunlight.svg?v=808e0df10-20261224084419" alt=""><img class="warm" src="assets-runtime/standard/page-05/effects/greenhouse-heat-rise.svg?v=808e0df10-20261224084419" alt=""><img class="trapped" src="assets-runtime/standard/page-05/effects/greenhouse-heat-trapped.svg?v=808e0df10-20261224084419" alt=""></div><div class="demo-caption">${d.captions[0]}</div><div class="steps">${d.captions.map((x,i)=>`<button type="button" data-step="${i}" aria-label="${x}">${i+1}</button>`).join("")}</div>`;
   }else if(b.dataset.feature==="turn"){
-    panel.innerHTML=`<h2>${d.title}</h2><div class="visual-demo duo"><img src="assets-runtime/standard/page-05/orbit/venus-retrograde-arrow.svg?v=1df32e732-20261223014239" alt="Venus turning backward"><img src="assets-runtime/standard/page-05/orbit/venus-earth-comparison.svg?v=1df32e732-20261223014239" alt="Venus beside Earth"></div><div class="demo-caption">243 Earth days per turn</div>`;
+    panel.innerHTML=`<h2>${d.title}</h2><div class="visual-demo duo"><img src="assets-runtime/standard/page-05/orbit/venus-retrograde-arrow.svg?v=808e0df10-20261224084419" alt="Venus turning backward"><img src="assets-runtime/standard/page-05/orbit/venus-earth-comparison.svg?v=808e0df10-20261224084419" alt="Venus beside Earth"></div><div class="demo-caption">243 Earth days per turn</div>`;
   }else{
-    panel.innerHTML=`<h2>${d.title}</h2><div class="visual-demo single"><img src="assets-runtime/standard/page-05/orbit/venus-sunrise-west.svg?v=1df32e732-20261223014239" alt="Sun rising in the west"></div><div class="demo-caption">About 117 Earth days, sunrise to sunrise</div>`;
+    panel.innerHTML=`<h2>${d.title}</h2><div class="visual-demo single"><img src="assets-runtime/standard/page-05/orbit/venus-sunrise-west.svg?v=808e0df10-20261224084419" alt="Sun rising in the west"></div><div class="demo-caption">About 117 Earth days, sunrise to sunrise</div>`;
   }
   panel.classList.add("open");pose(b.dataset.feature==="greenhouse"?"Heat":"Observe");$("#speech").textContent=b.dataset.feature==="greenhouse"?"Wow… so hot!":"Venus keeps surprising us!";
   say(d.voice);
@@ -685,27 +696,49 @@ if(under&&under!==el)under.click();return}
 go()});
 el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 /* --- each painted body's name sits right by it, clear of everything else --- */
-const big=plates.filter(p=>p.dataset.art&&!p.dataset.pin);
+const pinnedNow=p=>p.dataset.pin==='1'||(p.dataset.pin==='portrait'&&matchMedia(p.dataset.pq).matches);
+let big=[];
 const hit=(a,b)=>a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2;
-const placeLabels=()=>{if(!big.length)return;const sr=stage.getBoundingClientRect();
-const keep=[...document.querySelectorAll('.stage button,.stage a[href],.stage [role=button],.story,.facts,.fact-box,.fact-rack,.page-controls,.tools,.page-nav,.cg-back,.np-hot')]
-.filter(e=>!e.closest('.np')&&getComputedStyle(e).visibility!=='hidden'&&e.offsetParent!==null);
+const placeLabels=()=>{
+plates.filter(p=>p.dataset.pin==='portrait'&&pinnedNow(p)).forEach(p=>{p.style.left=p.style.top=p.style.right=p.style.bottom=p.style.transform=''});
+big=plates.filter(p=>p.dataset.art&&!pinnedNow(p));if(!big.length)return;const sr=stage.getBoundingClientRect();
+const keep=[...document.querySelectorAll('button,a[href],[role=button],.story,.facts,.fact-box,.fact-rack,.page-controls,.tools,.toolbar,.page-nav,.cg-back,.np-hot,.status,.bubble')]
+.filter(e=>{if(e.closest('.np'))return false;for(let a=e;a;a=a.parentElement){const c=getComputedStyle(a);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.05)return false}
+const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&!(e.matches('[data-np-art]')||e.querySelector('[data-np-art]'))});
 const placed=[...document.querySelectorAll('.np:not(.np-big)')].map(e=>e.getBoundingClientRect());
+/* Ari, Dot and their ship are never a place for a name (orchestrator review,
+   2026-12-23: "Ceres" sat on Ari's helmet, "Saturn" on Dot). */
+const chars=[...document.querySelectorAll('.stage img')].filter(im=>(/\b(Ari|Dot)\b/.test(im.alt||'')||im.matches('.ari,.dot,.crew,.ari img,.dot img'))
+&&im.offsetParent!==null&&getComputedStyle(im).opacity>.05&&(()=>{const r=im.getBoundingClientRect();return r.width*r.height<innerWidth*innerHeight*.5&&r.width>4})()).map(extent);
+const ell=b=>({cx:(b.left+b.right)/2,cy:(b.top+b.bottom)/2,rx:Math.max(1,(b.right-b.left)/2),ry:Math.max(1,(b.bottom-b.top)/2)});
+const inE=(e,x,y)=>((x-e.cx)/e.rx)**2+((y-e.cy)/e.ry)**2<1;
+const inR=(r,x,y)=>x>r.left&&x<r.right&&y>r.top&&y<r.bottom;
 big.forEach(p=>{const el=document.querySelector(p.dataset.art);if(!el)return;
-const own=el.getBoundingClientRect(),b=extent(el);
+const b=extent(el);
 const body={left:Math.max(b.left,sr.left),right:Math.min(b.right,sr.right),top:Math.max(b.top,sr.top),bottom:Math.min(b.bottom,sr.bottom)};
-p.style.right='auto';p.style.bottom='auto';p.style.transform='none';const lr=p.getBoundingClientRect(),w=lr.width,h=lr.height,cx=(body.left+body.right)/2,g=6;
-const cands=[[cx-w/2,body.bottom+g],[cx-w/2,body.bottom-h-g*2],[cx-w/2,body.top-h-g],[cx-w/2,body.top+g*2],
-[body.right+g,(body.top+body.bottom)/2-h/2],[body.left-w-g,(body.top+body.bottom)/2-h/2],
-[body.right+g,body.bottom+g],[body.left-w-g,body.bottom+g],[body.right+g,body.top-h-g],[body.left-w-g,body.top-h-g]];
-const others=keep.filter(e=>e!==el&&!el.contains(e)&&!e.contains(el)).map(e=>e.getBoundingClientRect())
-.concat(big.filter(q=>q!==p).map(q=>{const o=document.querySelector(q.dataset.art);return o?extent(o):null}).filter(Boolean),placed);
-let best=null,bestCost=1e9;cands.forEach(([x,y],i)=>{x=Math.min(Math.max(x,sr.left+4),sr.right-w-4);y=Math.min(Math.max(y,sr.top+4),sr.bottom-h-4);
-/* covering a SMALL body with its own name is the worst outcome: the child
-   cannot see what the name is for (independent review, 2026-12-23) */
-const r={left:x,top:y,right:x+w,bottom:y+h};const cost=others.filter(o=>hit(r,o)).length*100+i+(body.bottom-body.top<h*4&&hit(r,body)?250:0);
-if(cost<bestCost){bestCost=cost;best=r}});
-p.style.left=(best.left-sr.left)+'px';p.style.top=(best.top-sr.top)+'px';placed.push(best)})};
+p.style.right='auto';p.style.bottom='auto';p.style.transform='none';
+/* place the NAME, not the plate box: the plate can hold room above its name */
+const pr=p.getBoundingClientRect(),lab=p.querySelector('.np-label')||p,lr=lab.getBoundingClientRect(),w=lr.width,h=lr.height,ox=lr.left-pr.left,oy=lr.top-pr.top;
+const me=ell(b);
+const grow=r=>({left:r.left-4,top:r.top-4,right:r.right+4,bottom:r.bottom+4});
+const ctrls=keep.filter(e=>e!==el&&!el.contains(e)&&!e.contains(el)).map(e=>grow(e.getBoundingClientRect())).concat(placed.map(grow));
+const bodies=big.filter(q=>q!==p).map(q=>{const o=document.querySelector(q.dataset.art);return o?ell(extent(o)):null}).filter(Boolean);
+/* candidates all round the body, just outside its outline, near and a little
+   further out; the cost is counted over 15 points of the name itself */
+const cands=[];for(let k=0;k<16;k++){const a=k*Math.PI/8+Math.PI/2;for(const d of [6,30,60]){
+const x=me.cx+Math.cos(a)*(me.rx+w/2+d),y=me.cy+Math.sin(a)*(me.ry+h/2+d);cands.push([x-w/2,y-h/2,d])}}
+cands.push([me.cx-w/2,me.cy+me.ry*.55-h/2,0]);
+let best=null,bestCost=1e9;cands.forEach(([x,y,d],i)=>{
+let cost=d/8+i/100;const r0={left:x,top:y,right:x+w,bottom:y+h};
+for(let u=0;u<5;u++)for(let v=0;v<3;v++){const px=x+2+(w-4)*u/4,py=y+2+(h-4)*v/2;
+if(px<sr.left+2||px>sr.right-2||py<sr.top+2||py>sr.bottom-2){cost+=20;continue}
+if(ctrls.some(o=>inR(o,px,py)))cost+=40;
+if(chars.some(o=>inR(o,px,py)))cost+=25;
+if(inE(me,px,py))cost+=7;
+if(bodies.some(o=>inE(o,px,py)))cost+=7}
+if(cost<bestCost){bestCost=cost;best=r0}});
+best={left:Math.min(Math.max(best.left,sr.left+4),sr.right-w-4),top:Math.min(Math.max(best.top,sr.top+4),sr.bottom-h-4)};best.right=best.left+w;best.bottom=best.top+h;
+p.style.left=(best.left-ox-sr.left)+'px';p.style.top=(best.top-oy-sr.top)+'px';placed.push(best)})};
 /* The way-out button (cg-back.css, fixed 56px in the corner) must not sit on the
    story card's words: the lines it would cover start past it instead. */
 const clearBack=()=>{const bk=document.querySelector('.cg-back'),card=document.querySelector('.story');if(!bk||!card)return;
@@ -729,7 +762,7 @@ const layout=()=>{clearRow();clearBack();placeHots();placeLabels()};
 let raf;const again=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(layout)};
 addEventListener('resize',again);addEventListener('load',again);
 document.querySelectorAll('img').forEach(i=>{if(!i.complete)i.addEventListener('load',again,{once:true})});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);again();setTimeout(again,600)})();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);again();setTimeout(again,600);setTimeout(again,1500)})();
 /* /NAMEPLATES:JS */
 /* SECRETS:JS */
 /* Sparkling stars and the sticker book. Speech goes through the page's own

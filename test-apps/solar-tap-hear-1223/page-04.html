@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="audio-wake.js?v=1df32e732-20261223014239"></script>
+<script src="audio-wake.js?v=808e0df10-20261224084419"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ari &amp; Dot · Page 4 — Mercury</title>
@@ -113,8 +113,8 @@ justify-items:center;align-items:end}
 @media(prefers-reduced-motion:reduce){.np.np-on .np-av{animation:none}}
 @media(max-width:560px){.np-roster{--np-cols:2}}
 
-[data-np="p4-mercury"]{left:63%;top:59%}[data-np="p4-sun"]{right:1.5%;top:50%}
-@media(max-width:700px),(max-aspect-ratio:1/1){[data-np="p4-mercury"]{inset:auto;left:62%;top:50.5%;transform:translateX(-50%)}[data-np="p4-sun"]{inset:auto;right:1%;top:33%}}/* /NAMEPLATES:CSS */
+[data-np="p4-mercury"]{left:63%;top:59%}[data-np="p4-sun"]{right:2%;top:42%}
+@media(max-width:700px),(max-aspect-ratio:1/1){[data-np="p4-mercury"]{inset:auto;left:43%;top:1.5%}[data-np="p4-sun"]{inset:auto;right:1%;top:13.5%}}/* /NAMEPLATES:CSS */
 
 /* Ari and Dot are 20% smaller (owner, 2026-08-19), to leave the pages more room
    for everything else. Done with the standalone `scale` property about
@@ -139,21 +139,31 @@ justify-items:center;align-items:end}
   body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
   input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
   </style>
-  <link rel="stylesheet" href="./cg-back.css?v=1df32e732-20261223014239" />
-  <link rel="stylesheet" href="app/book-chrome.css?v=1df32e732-20261223014239">
-    <script src="./cg-update.js?v=1df32e732-20261223014239" defer></script>
-<script src="./tap-zoom-guard.js?v=1df32e732-20261223014239"></script>
+  <link rel="stylesheet" href="./cg-back.css?v=808e0df10-20261224084419" />
+  <link rel="stylesheet" href="app/book-chrome.css?v=808e0df10-20261224084419">
+    <script src="./cg-update.js?v=808e0df10-20261224084419" defer></script>
+<script src="./tap-zoom-guard.js?v=808e0df10-20261224084419"></script>
+<style id="r2-type">/* Round 2 review (2026-12-23): labels, hints and buttons read at no less
+   than 13px on screen, in both orientations. Specificity, not order, so the
+   page's own portrait rules below it cannot shrink them again. */
+html body .feature,html body .hint,html body .discoveries,html body .status,html body .toolbar button,html body .story button,html body .story-back,html body .detail p,html body .orbit-action,html body .orbit-copy p{font-size:13px}
+/* Portrait: the story card covered both faces in the ship. The ship is
+   drawn smaller in the strip between the card and the settings row. */
+@media(max-width:700px),(max-aspect-ratio:1/1){html body .bubble{height:15%;bottom:29%}
+/* Mercury's name now sits in the sky above the planet, where Dash's clue was */
+html body .secret.dash{left:44%;top:50%}}
+</style>
 </head>
 <body>
 <main class="book"><section class="stage" id="stage" aria-label="Interactive storybook page about Mercury">
 <!-- NAMEPLATES:HTML -->
-<div class="np np-big" data-np="p4-mercury" data-art="#mercury" data-say="Mercury. The smallest planet, and the closest one to the Sun." data-own="1" data-pin="1"><button type="button" class="np-label" data-say="Mercury" aria-label="Hear the name Mercury"><span class="np-name">Mercury</span><svg class="np-ear" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#15365f"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#15365f" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="np np-big" data-np="p4-mercury" data-art="#mercury" data-say="Mercury. The smallest planet, and the closest one to the Sun." data-own="1" data-pin="portrait" data-pq="(max-width:700px),(max-aspect-ratio:1/1)"><button type="button" class="np-label" data-say="Mercury" aria-label="Hear the name Mercury"><span class="np-name">Mercury</span><svg class="np-ear" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#15365f"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#15365f" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 <div class="np np-big" data-np="p4-sun" data-art="#sun-edge-image" data-say="Sun. Our own star, a giant ball of hot glowing gas." data-pin="1"><button type="button" class="np-label" data-say="Sun" aria-label="Hear the name Sun"><span class="np-name">Sun</span><svg class="np-ear" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#15365f"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#15365f" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 <!-- /NAMEPLATES:HTML -->
 
 
 
-  <img class="bg" src="assets-runtime/standard/page-04/mercury-space-background.webp?v=1df32e732-20261223014239" alt=""><div class="warm-wash"></div>
+  <img class="bg" src="assets-runtime/standard/page-04/mercury-space-background.webp?v=808e0df10-20261224084419" alt=""><div class="warm-wash"></div>
   <article class="story">
     <a class="story-back" id="back-page-3" href="page-03.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em;vertical-align:-.15em;margin-right:.3em"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>The busy Sun</a>
     <h1>Mercury</h1><h2>The speedy little planet</h2>
@@ -169,9 +179,9 @@ justify-items:center;align-items:end}
     <a href="page-03.html" aria-label="Previous page" title="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="page-jump" type="button" aria-label="Page 4 of 20. Press and hold to go to a page">4 / 20</button><a href="page-05.html" aria-label="Next page" title="Next page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <form class="page-goto" hidden><label>Go to <input type="number" min="1" max="20" value="4" inputmode="numeric" aria-label="Page number"></label><button type="submit">Go</button></form>
   </nav>
-  <div class="sun-edge"><img id="sun-edge-image" src="assets-runtime/standard/page-03/sun-main-frame-01.webp?v=1df32e732-20261223014239" alt=""></div>
+  <div class="sun-edge"><img id="sun-edge-image" src="assets-runtime/standard/page-03/sun-main-frame-01.webp?v=808e0df10-20261224084419" alt=""></div>
   <div class="mercury-area">
-    <button class="mercury-button" id="mercury" aria-label="Hear about Mercury"><img id="mercury-image" src="assets-runtime/standard/page-04/mercury-main-frame-01.webp?v=1df32e732-20261223014239" alt=""><img class="temp-overlay hot" id="hot-overlay" src="assets-runtime/standard/page-04/mercury-hot-side-overlay.webp?v=1df32e732-20261223014239" alt=""><img class="temp-overlay" id="cold-overlay" src="assets-runtime/standard/page-04/mercury-cold-side-overlay.webp?v=1df32e732-20261223014239" alt=""></button>
+    <button class="mercury-button" id="mercury" aria-label="Hear about Mercury"><img id="mercury-image" src="assets-runtime/standard/page-04/mercury-main-frame-01.webp?v=808e0df10-20261224084419" alt=""><img class="temp-overlay hot" id="hot-overlay" src="assets-runtime/standard/page-04/mercury-hot-side-overlay.webp?v=808e0df10-20261224084419" alt=""><img class="temp-overlay" id="cold-overlay" src="assets-runtime/standard/page-04/mercury-cold-side-overlay.webp?v=808e0df10-20261224084419" alt=""></button>
     <button class="feature craters" data-feature="craters" aria-pressed="false">Craters</button><button class="feature cold" data-feature="cold" aria-pressed="false">Cold night</button><button class="feature hot" data-feature="hot" aria-pressed="false">Hot daylight</button>
     <button class="orbit-action" id="orbit-action">See Mercury race</button>
   </div>
@@ -179,24 +189,24 @@ justify-items:center;align-items:end}
     <div class="orbit-card">
       <button class="orbit-close" id="orbit-close" type="button" aria-label="Close Mercury orbit demonstration"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="orbit-copy"><h3 id="orbit-title">Mercury orbits the Sun</h3><p id="orbit-description">Mercury completes one trip around the Sun in only <strong>88 Earth days</strong>.</p></div>
-      <div class="orbit-system" aria-hidden="true"><div class="orbit-track"></div><img class="orbit-sun" src="assets-runtime/standard/page-03/sun-main-frame-01.webp?v=1df32e732-20261223014239" alt=""><div class="orbit-runner"><img src="assets-runtime/standard/page-04/orbit/mercury-orbit-mini.svg?v=1df32e732-20261223014239" alt=""></div></div>
+      <div class="orbit-system" aria-hidden="true"><div class="orbit-track"></div><img class="orbit-sun" src="assets-runtime/standard/page-03/sun-main-frame-01.webp?v=808e0df10-20261224084419" alt=""><div class="orbit-runner"><img src="assets-runtime/standard/page-04/orbit/mercury-orbit-mini.svg?v=808e0df10-20261224084419" alt=""></div></div>
     </div>
   </div>
-  <div class="bubble active" data-pose="rest"><img src="assets-runtime/standard/page-04/ari-dot-mercury-rest.webp?v=1df32e732-20261223014239" alt="Ari and Dot observing Mercury"></div><div class="bubble" data-pose="heat"><img src="assets-runtime/standard/page-04/ari-dot-mercury-heat-reaction.webp?v=1df32e732-20261223014239" alt=""></div><div class="bubble" data-pose="crater"><img src="assets-runtime/standard/page-04/ari-dot-mercury-crater-reaction.webp?v=1df32e732-20261223014239" alt=""></div>
+  <div class="bubble active" data-pose="rest"><img src="assets-runtime/standard/page-04/ari-dot-mercury-rest.webp?v=808e0df10-20261224084419" alt="Ari and Dot observing Mercury"></div><div class="bubble" data-pose="heat"><img src="assets-runtime/standard/page-04/ari-dot-mercury-heat-reaction.webp?v=808e0df10-20261224084419" alt=""></div><div class="bubble" data-pose="crater"><img src="assets-runtime/standard/page-04/ari-dot-mercury-crater-reaction.webp?v=808e0df10-20261224084419" alt=""></div>
   <button class="secret dash" data-visitor="dash" aria-label="A glowing clue hiding Dash"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.7 5.8 1.4 6.5 7.2 7.2-5.8.7-6.5 1.4-7.2 7.2-.7-5.8-1.4-6.5-7.2-7.2 5.8-.7 6.5-1.4 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 16.5c.25 2 .5 2.25 2.5 2.5-2 .25-2.25.5-2.5 2.5-.25-2-.5-2.25-2.5-2.5 2-.25 2.25-.5 2.5-2.5Z" fill="currentColor"/></svg></button><button class="secret crater" data-visitor="crater" aria-label="A glowing clue hiding Crater rover"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.7 5.8 1.4 6.5 7.2 7.2-5.8.7-6.5 1.4-7.2 7.2-.7-5.8-1.4-6.5-7.2-7.2 5.8-.7 6.5-1.4 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 16.5c.25 2 .5 2.25 2.5 2.5-2 .25-2.25.5-2.5 2.5-.25-2-.5-2.25-2.5-2.5 2-.25 2.25-.5 2.5-2.5Z" fill="currentColor"/></svg></button><button class="secret shade" data-visitor="shade" aria-label="A glowing clue hiding Shade"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.7 5.8 1.4 6.5 7.2 7.2-5.8.7-6.5 1.4-7.2 7.2-.7-5.8-1.4-6.5-7.2-7.2 5.8-.7 6.5-1.4 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 16.5c.25 2 .5 2.25 2.5 2.5-2 .25-2.25.5-2.5 2.5-.25-2-.5-2.25-2.5-2.5 2-.25 2.25-.5 2.5-2.5Z" fill="currentColor"/></svg></button>
-  <div class="visitor dash" id="dash"><img class="visitor-effect" src="assets-runtime/standard/page-04/effects/dash-speed-trail.svg?v=1df32e732-20261223014239" alt=""><img class="visitor-pose" src="assets-runtime/standard/page-04/dash-hidden.webp?v=1df32e732-20261223014239" alt="Dash, a friendly orbit-mapping probe"></div>
-  <div class="visitor crater" id="crater"><img class="visitor-effect" src="assets-runtime/standard/page-04/effects/crater-scan-rings.svg?v=1df32e732-20261223014239" alt=""><img class="visitor-pose" src="assets-runtime/standard/page-04/crater-rover-hidden.webp?v=1df32e732-20261223014239" alt="Crater, a friendly surface rover"></div>
-  <div class="visitor shade" id="shade"><img class="visitor-effect" src="assets-runtime/standard/page-04/effects/shade-shield-glow.svg?v=1df32e732-20261223014239" alt=""><img class="visitor-pose" src="assets-runtime/standard/page-04/shade-hidden.webp?v=1df32e732-20261223014239" alt="Shade, a friendly heat-shield robot"></div>
+  <div class="visitor dash" id="dash"><img class="visitor-effect" src="assets-runtime/standard/page-04/effects/dash-speed-trail.svg?v=808e0df10-20261224084419" alt=""><img class="visitor-pose" src="assets-runtime/standard/page-04/dash-hidden.webp?v=808e0df10-20261224084419" alt="Dash, a friendly orbit-mapping probe"></div>
+  <div class="visitor crater" id="crater"><img class="visitor-effect" src="assets-runtime/standard/page-04/effects/crater-scan-rings.svg?v=808e0df10-20261224084419" alt=""><img class="visitor-pose" src="assets-runtime/standard/page-04/crater-rover-hidden.webp?v=808e0df10-20261224084419" alt="Crater, a friendly surface rover"></div>
+  <div class="visitor shade" id="shade"><img class="visitor-effect" src="assets-runtime/standard/page-04/effects/shade-shield-glow.svg?v=808e0df10-20261224084419" alt=""><img class="visitor-pose" src="assets-runtime/standard/page-04/shade-hidden.webp?v=808e0df10-20261224084419" alt="Shade, a friendly heat-shield robot"></div>
   <div class="discoveries" id="discoveries">Mercury visitors: 0 of 3</div>
-  <aside class="detail" id="detail" aria-live="polite"><div class="detail-head"><h3>Mercury’s craters</h3><button class="detail-close" id="detail-close" aria-label="Close crater detail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><img class="detail-view" id="detail-image" src="assets-runtime/standard/page-04/mercury-crater-closeup-frame-01.webp?v=1df32e732-20261223014239" alt="Magnified Mercury crater"><p>Mercury’s old surface is covered with impact craters. With almost no atmosphere, incoming rocks do not burn up first.</p></aside>
+  <aside class="detail" id="detail" aria-live="polite"><div class="detail-head"><h3>Mercury’s craters</h3><button class="detail-close" id="detail-close" aria-label="Close crater detail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><img class="detail-view" id="detail-image" src="assets-runtime/standard/page-04/mercury-crater-closeup-frame-01.webp?v=808e0df10-20261224084419" alt="Magnified Mercury crater"><p>Mercury’s old surface is covered with impact craters. With almost no atmosphere, incoming rocks do not burn up first.</p></aside>
   <div class="status" id="status" role="status" aria-live="polite"></div>
   <section class="fact-box" aria-label="Six facts about Mercury">
-    <button class="fact-card" data-fact="diameter" aria-pressed="false"><img src="assets-runtime/standard/page-04/icons/diameter-ruler.svg?v=1df32e732-20261223014239" alt=""><span>Diameter:<br><strong>4,879 km</strong><br>smallest planet</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="say"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="fact-card" data-fact="temperature" aria-pressed="false"><img src="assets-runtime/standard/page-04/icons/day-night-temperature.svg?v=1df32e732-20261223014239" alt=""><span>Day: <strong>430°C</strong><br>Night: <strong>−180°C</strong></span><svg class="say" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-    <button class="fact-card" data-fact="year" aria-pressed="false"><img src="assets-runtime/standard/page-04/icons/mercury-year.svg?v=1df32e732-20261223014239" alt=""><span>Year:<br><strong>88 Earth days</strong></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="say"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="fact-card" data-fact="rotation" aria-pressed="false"><img src="assets-runtime/standard/page-04/icons/mercury-rotation.svg?v=1df32e732-20261223014239" alt=""><span>One turn:<br><strong>59 Earth days</strong></span><svg class="say" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-    <button class="fact-card" data-fact="moons" aria-pressed="false"><img src="assets-runtime/standard/page-04/icons/no-moons.svg?v=1df32e732-20261223014239" alt=""><span>Moons:<br><strong>None</strong></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="say"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="fact-card" data-fact="atmosphere" aria-pressed="false"><img src="assets-runtime/standard/page-04/icons/thin-atmosphere.svg?v=1df32e732-20261223014239" alt=""><span>Atmosphere:<br><strong>almost none</strong></span><svg class="say" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <button class="fact-card" data-fact="diameter" aria-pressed="false"><img src="assets-runtime/standard/page-04/icons/diameter-ruler.svg?v=808e0df10-20261224084419" alt=""><span>Diameter:<br><strong>4,879 km</strong><br>smallest planet</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="say"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="fact-card" data-fact="temperature" aria-pressed="false"><img src="assets-runtime/standard/page-04/icons/day-night-temperature.svg?v=808e0df10-20261224084419" alt=""><span>Day: <strong>430°C</strong><br>Night: <strong>−180°C</strong></span><svg class="say" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <button class="fact-card" data-fact="year" aria-pressed="false"><img src="assets-runtime/standard/page-04/icons/mercury-year.svg?v=808e0df10-20261224084419" alt=""><span>Year:<br><strong>88 Earth days</strong></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="say"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="fact-card" data-fact="rotation" aria-pressed="false"><img src="assets-runtime/standard/page-04/icons/mercury-rotation.svg?v=808e0df10-20261224084419" alt=""><span>One turn:<br><strong>59 Earth days</strong></span><svg class="say" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <button class="fact-card" data-fact="moons" aria-pressed="false"><img src="assets-runtime/standard/page-04/icons/no-moons.svg?v=808e0df10-20261224084419" alt=""><span>Moons:<br><strong>None</strong></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="say"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="fact-card" data-fact="atmosphere" aria-pressed="false"><img src="assets-runtime/standard/page-04/icons/thin-atmosphere.svg?v=808e0df10-20261224084419" alt=""><span>Atmosphere:<br><strong>almost none</strong></span><svg class="say" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </section>
   <div class="toolbar"><button id="sound" aria-pressed="true">Sound on</button><button id="motion" aria-pressed="false" title="Stop everything on the page from moving (reduced motion)">Calm mode</button><button id="reset">Replay</button><button id="fullscreen" type="button" aria-label="Full screen">Full screen</button><button id="quality" type="button" aria-pressed="false">Standard art</button></div>
 </section></main>
@@ -467,27 +477,49 @@ if(under&&under!==el)under.click();return}
 go()});
 el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 /* --- each painted body's name sits right by it, clear of everything else --- */
-const big=plates.filter(p=>p.dataset.art&&!p.dataset.pin);
+const pinnedNow=p=>p.dataset.pin==='1'||(p.dataset.pin==='portrait'&&matchMedia(p.dataset.pq).matches);
+let big=[];
 const hit=(a,b)=>a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2;
-const placeLabels=()=>{if(!big.length)return;const sr=stage.getBoundingClientRect();
-const keep=[...document.querySelectorAll('.stage button,.stage a[href],.stage [role=button],.story,.facts,.fact-box,.fact-rack,.page-controls,.tools,.page-nav,.cg-back,.np-hot')]
-.filter(e=>!e.closest('.np')&&getComputedStyle(e).visibility!=='hidden'&&e.offsetParent!==null);
+const placeLabels=()=>{
+plates.filter(p=>p.dataset.pin==='portrait'&&pinnedNow(p)).forEach(p=>{p.style.left=p.style.top=p.style.right=p.style.bottom=p.style.transform=''});
+big=plates.filter(p=>p.dataset.art&&!pinnedNow(p));if(!big.length)return;const sr=stage.getBoundingClientRect();
+const keep=[...document.querySelectorAll('button,a[href],[role=button],.story,.facts,.fact-box,.fact-rack,.page-controls,.tools,.toolbar,.page-nav,.cg-back,.np-hot,.status,.bubble')]
+.filter(e=>{if(e.closest('.np'))return false;for(let a=e;a;a=a.parentElement){const c=getComputedStyle(a);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.05)return false}
+const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&!(e.matches('[data-np-art]')||e.querySelector('[data-np-art]'))});
 const placed=[...document.querySelectorAll('.np:not(.np-big)')].map(e=>e.getBoundingClientRect());
+/* Ari, Dot and their ship are never a place for a name (orchestrator review,
+   2026-12-23: "Ceres" sat on Ari's helmet, "Saturn" on Dot). */
+const chars=[...document.querySelectorAll('.stage img')].filter(im=>(/\b(Ari|Dot)\b/.test(im.alt||'')||im.matches('.ari,.dot,.crew,.ari img,.dot img'))
+&&im.offsetParent!==null&&getComputedStyle(im).opacity>.05&&(()=>{const r=im.getBoundingClientRect();return r.width*r.height<innerWidth*innerHeight*.5&&r.width>4})()).map(extent);
+const ell=b=>({cx:(b.left+b.right)/2,cy:(b.top+b.bottom)/2,rx:Math.max(1,(b.right-b.left)/2),ry:Math.max(1,(b.bottom-b.top)/2)});
+const inE=(e,x,y)=>((x-e.cx)/e.rx)**2+((y-e.cy)/e.ry)**2<1;
+const inR=(r,x,y)=>x>r.left&&x<r.right&&y>r.top&&y<r.bottom;
 big.forEach(p=>{const el=document.querySelector(p.dataset.art);if(!el)return;
-const own=el.getBoundingClientRect(),b=extent(el);
+const b=extent(el);
 const body={left:Math.max(b.left,sr.left),right:Math.min(b.right,sr.right),top:Math.max(b.top,sr.top),bottom:Math.min(b.bottom,sr.bottom)};
-p.style.right='auto';p.style.bottom='auto';p.style.transform='none';const lr=p.getBoundingClientRect(),w=lr.width,h=lr.height,cx=(body.left+body.right)/2,g=6;
-const cands=[[cx-w/2,body.bottom+g],[cx-w/2,body.bottom-h-g*2],[cx-w/2,body.top-h-g],[cx-w/2,body.top+g*2],
-[body.right+g,(body.top+body.bottom)/2-h/2],[body.left-w-g,(body.top+body.bottom)/2-h/2],
-[body.right+g,body.bottom+g],[body.left-w-g,body.bottom+g],[body.right+g,body.top-h-g],[body.left-w-g,body.top-h-g]];
-const others=keep.filter(e=>e!==el&&!el.contains(e)&&!e.contains(el)).map(e=>e.getBoundingClientRect())
-.concat(big.filter(q=>q!==p).map(q=>{const o=document.querySelector(q.dataset.art);return o?extent(o):null}).filter(Boolean),placed);
-let best=null,bestCost=1e9;cands.forEach(([x,y],i)=>{x=Math.min(Math.max(x,sr.left+4),sr.right-w-4);y=Math.min(Math.max(y,sr.top+4),sr.bottom-h-4);
-/* covering a SMALL body with its own name is the worst outcome: the child
-   cannot see what the name is for (independent review, 2026-12-23) */
-const r={left:x,top:y,right:x+w,bottom:y+h};const cost=others.filter(o=>hit(r,o)).length*100+i+(body.bottom-body.top<h*4&&hit(r,body)?250:0);
-if(cost<bestCost){bestCost=cost;best=r}});
-p.style.left=(best.left-sr.left)+'px';p.style.top=(best.top-sr.top)+'px';placed.push(best)})};
+p.style.right='auto';p.style.bottom='auto';p.style.transform='none';
+/* place the NAME, not the plate box: the plate can hold room above its name */
+const pr=p.getBoundingClientRect(),lab=p.querySelector('.np-label')||p,lr=lab.getBoundingClientRect(),w=lr.width,h=lr.height,ox=lr.left-pr.left,oy=lr.top-pr.top;
+const me=ell(b);
+const grow=r=>({left:r.left-4,top:r.top-4,right:r.right+4,bottom:r.bottom+4});
+const ctrls=keep.filter(e=>e!==el&&!el.contains(e)&&!e.contains(el)).map(e=>grow(e.getBoundingClientRect())).concat(placed.map(grow));
+const bodies=big.filter(q=>q!==p).map(q=>{const o=document.querySelector(q.dataset.art);return o?ell(extent(o)):null}).filter(Boolean);
+/* candidates all round the body, just outside its outline, near and a little
+   further out; the cost is counted over 15 points of the name itself */
+const cands=[];for(let k=0;k<16;k++){const a=k*Math.PI/8+Math.PI/2;for(const d of [6,30,60]){
+const x=me.cx+Math.cos(a)*(me.rx+w/2+d),y=me.cy+Math.sin(a)*(me.ry+h/2+d);cands.push([x-w/2,y-h/2,d])}}
+cands.push([me.cx-w/2,me.cy+me.ry*.55-h/2,0]);
+let best=null,bestCost=1e9;cands.forEach(([x,y,d],i)=>{
+let cost=d/8+i/100;const r0={left:x,top:y,right:x+w,bottom:y+h};
+for(let u=0;u<5;u++)for(let v=0;v<3;v++){const px=x+2+(w-4)*u/4,py=y+2+(h-4)*v/2;
+if(px<sr.left+2||px>sr.right-2||py<sr.top+2||py>sr.bottom-2){cost+=20;continue}
+if(ctrls.some(o=>inR(o,px,py)))cost+=40;
+if(chars.some(o=>inR(o,px,py)))cost+=25;
+if(inE(me,px,py))cost+=7;
+if(bodies.some(o=>inE(o,px,py)))cost+=7}
+if(cost<bestCost){bestCost=cost;best=r0}});
+best={left:Math.min(Math.max(best.left,sr.left+4),sr.right-w-4),top:Math.min(Math.max(best.top,sr.top+4),sr.bottom-h-4)};best.right=best.left+w;best.bottom=best.top+h;
+p.style.left=(best.left-ox-sr.left)+'px';p.style.top=(best.top-oy-sr.top)+'px';placed.push(best)})};
 /* The way-out button (cg-back.css, fixed 56px in the corner) must not sit on the
    story card's words: the lines it would cover start past it instead. */
 const clearBack=()=>{const bk=document.querySelector('.cg-back'),card=document.querySelector('.story');if(!bk||!card)return;
@@ -511,7 +543,7 @@ const layout=()=>{clearRow();clearBack();placeHots();placeLabels()};
 let raf;const again=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(layout)};
 addEventListener('resize',again);addEventListener('load',again);
 document.querySelectorAll('img').forEach(i=>{if(!i.complete)i.addEventListener('load',again,{once:true})});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);again();setTimeout(again,600)})();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);again();setTimeout(again,600);setTimeout(again,1500)})();
 /* /NAMEPLATES:JS */
 })();
 </script>
