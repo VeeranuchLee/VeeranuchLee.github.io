@@ -125,19 +125,6 @@
     "staged": true
   },
   {
-    "path": "voice1218/toy-guitar-app",
-    "title": "Toy Guitar: spoken words, with a Voice switch",
-    "side": "experiment",
-    "status": "retired",
-    "note": "Your answer: \"add voice to toy guitar with switch to able to turn off.\" Alice now speaks the Record/Play messages (\"Record a song first!\", \"Your song — press Play\", \"Finished! press Play again\", \"New song — the old one goes away!\") and \"Effects: ON\". A Voice button sits between Effects and Mute: on to start, it remembers your choice, and Off or Mute stops a line. The guitars and drums are unchanged, and guitar and pad names are not spoken, so nothing talks over the music.",
-    "entry": "index.html",
-    "ready_for_you": "2026-12-22",
-    "staged": true,
-    "answered": "2026-12-23",
-    "answer": "\"tested. ok.\" Live in Toy Guitar v8 since 2026-12-23.",
-    "archived": true
-  },
-  {
     "path": "chess-handbook-voice",
     "title": "Kingdom Chess: the handbook read aloud",
     "side": "candidate",
@@ -179,8 +166,9 @@
     "path": "gold-free-book",
     "title": "Book: What If Gold Were Free? (new story, 16 pages)",
     "side": "candidate",
-    "status": "your-turn",
-    "ask": "Read the new story with her: is it different enough from the money-rain book now, and is any picture wrong?",
+    "status": "answered",
+    "answered": "2026-12-26",
+    "answer": "\"i still don't like the story\" and \"vanilla is not vanilla.\" New story ideas first, then all pictures again.",
     "note": "Your answer: \"too similar to the rain money book.\" This is the new story you said OK to: a true tale about aluminium, then a gold bicycle, a gold roof and a gold soup pot that all go funnily wrong. 14 new pictures by Grok, 2 kept. The new words are not recorded yet, so the read-aloud voice has gaps: read it yourself for now.",
     "entry": "reader/?book=what-if-gold-were-free&page=0",
     "ready_for_you": "2026-12-23",
@@ -2276,11 +2264,13 @@
     "path": "small-toy-book",
     "title": "Book: Can a Small Toy Save Money? (all 16 pictures, full voice)",
     "side": "candidate",
-    "status": "your-turn",
-    "ask": "Read it with her once: is every picture right, and can it go on the Bookshelf?",
-    "note": "Your answer: \"small toy -> most pic not show.\" All 16 pages now have a picture. Grok drew them, richer than before and in the same family as the other money books; Claude counted the coins on every page. The whole book is read aloud, and every word can be tapped. It is still a draft and not on the live Bookshelf.",
+    "status": "retired",
+    "answered": "2026-12-26",
+    "answer": "\"small toy approved.\" Live on the Bookshelf (reading v24) since 2026-12-26.",
+    "note": "Your answer: \"small toy -> most pic not show.\" All 16 pages now have a picture. Grok drew them, richer than before and in the same family as the other money books; Claude counted the coins on every page. The whole book is read aloud, and every word can be tapped. It is now on the live Bookshelf.",
     "entry": "reader/?book=can-a-small-toy-save-money&page=0",
     "ready_for_you": "2026-12-23",
-    "staged": true
+    "staged": true,
+    "archived": true
   }
 ]
