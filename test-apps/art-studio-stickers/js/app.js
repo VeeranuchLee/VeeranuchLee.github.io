@@ -23,8 +23,8 @@ import {
   animationLoops,
   shouldCancelPinchStroke,
   stickerSize,
-} from './core.js?v=e4af45f63-20261223230907';
-import { createMusic } from './music.js?v=e4af45f63-20261223230907';
+} from './core.js?v=1c2bd7378-20261228005313';
+import { createMusic } from './music.js?v=1c2bd7378-20261228005313';
 import {
   FONTS,
   blendOver,
@@ -41,13 +41,13 @@ import {
   hexToRgba,
   normalizeHex,
   pencilWidth,
-} from './draw.js?v=e4af45f63-20261223230907';
-import { STICKERS, STICKER_GROUPS, stickerSrc } from './stickers.js?v=e4af45f63-20261223230907';
-import { openLibrary } from './store.js?v=e4af45f63-20261223230907';
-import { createHelper } from './helper.js?v=e4af45f63-20261223230907';
-import { createVoice } from './voice.js?v=e4af45f63-20261223230907';
-import { createGuide } from './guide.js?v=e4af45f63-20261223230907';
-import { MAIN_SWATCHES, createTouch, sheetName } from './touch.js?v=e4af45f63-20261223230907';
+} from './draw.js?v=1c2bd7378-20261228005313';
+import { STICKERS, STICKER_GROUPS, stickerSrc } from './stickers.js?v=1c2bd7378-20261228005313';
+import { openLibrary } from './store.js?v=1c2bd7378-20261228005313';
+import { createHelper } from './helper.js?v=1c2bd7378-20261228005313';
+import { createVoice } from './voice.js?v=1c2bd7378-20261228005313';
+import { createGuide } from './guide.js?v=1c2bd7378-20261228005313';
+import { MAIN_SWATCHES, createTouch, sheetName } from './touch.js?v=1c2bd7378-20261228005313';
 import {
   isSoundOn,
   setSoundOn,
@@ -59,7 +59,7 @@ import {
   playUndo,
   playChime,
   playFrame,
-} from './sound.js?v=e4af45f63-20261223230907';
+} from './sound.js?v=1c2bd7378-20261228005313';
 
 const W = 960;
 const H = 540;

@@ -5,7 +5,7 @@
  * mouse screen everything goes back exactly where index.html put it. The look is in
  * styles.css under `@media (pointer: coarse)`. */
 
-import { STICKERS, stickerSrc } from './stickers.js?v=e4af45f63-20261223230907';
+import { STICKERS, stickerSrc } from './stickers.js?v=1c2bd7378-20261228005313';
 
 /** Words a child reads on a touch screen. The computer layout keeps the words in index.html. */
 export const TOUCH_WORDS = [

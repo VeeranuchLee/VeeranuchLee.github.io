@@ -5,8 +5,8 @@
  * waits for the child. It hears what she did through `tell`, and never does it for her.
  * It opens only when Show me is tapped. */
 
-import { DEMOS, DEMO_STICKERS, H, PAGE, W, createKit, drawDemo } from './guide-scenes.js?v=e4af45f63-20261223230907';
-import { STICKERS } from './stickers.js?v=e4af45f63-20261223230907';
+import { DEMOS, DEMO_STICKERS, H, PAGE, W, createKit, drawDemo } from './guide-scenes.js?v=1c2bd7378-20261228005313';
+import { STICKERS } from './stickers.js?v=1c2bd7378-20261228005313';
 
 const GLOW_KEY = 'art-studio-guide-glow';
 const SCALE = 1.5;
