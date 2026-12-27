@@ -256,16 +256,21 @@ const cgMagicBrushKit = (() => {
     ctx.restore();
   }
 
+  // Each entry also carries `colours` (the fixed art colours its drawing
+  // functions actually lay) and `usesColor` (whether it also paints with the
+  // palette's colour). These name the page's own ink for the ink record
+  // below (owner brief, 2026-12-28); blank-competition-core.js mirrors the
+  // same two tables and tools/check-blank-competition.mjs keeps them equal.
   const brushes = [
-    { id: "rainbow", label: "Rainbow", message: "Rainbow magic!", spacing: 42, stroke: rainbowStripes, stamp: rainbowStar },
-    { id: "sparkle", label: "Sparkle", message: "Sparkle magic!", spacing: 30, stroke: sparkleLine, stamp: twinkle },
-    { id: "stars", label: "Stars", message: "Star magic!", spacing: 40, stamp: starStamp },
-    { id: "hearts", label: "Hearts", message: "Heart magic!", spacing: 42, stamp: heartStamp },
-    { id: "bubbles", label: "Bubbles", message: "Bubble magic!", spacing: 30, stamp: bubbleStamp },
-    { id: "glow", label: "Glow", message: "Glow magic!", stroke: glowLine },
-    { id: "confetti", label: "Confetti", message: "Confetti magic!", spacing: 30, stamp: confettiStamp },
-    { id: "flowers", label: "Flowers", message: "Flower magic!", spacing: 46, stamp: flowerStamp },
-    { id: "snow", label: "Snow", message: "Snow magic!", spacing: 36, stamp: snowStamp },
+    { id: "rainbow", label: "Rainbow", message: "Rainbow magic!", spacing: 42, stroke: rainbowStripes, stamp: rainbowStar, colours: [...BRIGHT, "#fff7a8", "#7b5bd6"], usesColor: false },
+    { id: "sparkle", label: "Sparkle", message: "Sparkle magic!", spacing: 30, stroke: sparkleLine, stamp: twinkle, colours: ["#ffd23f", "#fffbe0"], usesColor: true },
+    { id: "stars", label: "Stars", message: "Star magic!", spacing: 40, stamp: starStamp, colours: [...BRIGHT], usesColor: false },
+    { id: "hearts", label: "Hearts", message: "Heart magic!", spacing: 42, stamp: heartStamp, colours: [...PINKS], usesColor: false },
+    { id: "bubbles", label: "Bubbles", message: "Bubble magic!", spacing: 30, stamp: bubbleStamp, colours: ["#589eff"], usesColor: false },
+    { id: "glow", label: "Glow", message: "Glow magic!", stroke: glowLine, colours: [], usesColor: true },
+    { id: "confetti", label: "Confetti", message: "Confetti magic!", spacing: 30, stamp: confettiStamp, colours: [...BRIGHT], usesColor: false },
+    { id: "flowers", label: "Flowers", message: "Flower magic!", spacing: 46, stamp: flowerStamp, colours: ["#ffd23f", "#e8960c"], usesColor: true },
+    { id: "snow", label: "Snow", message: "Snow magic!", spacing: 36, stamp: snowStamp, colours: ["#a9d7ff", "#ffffff"], usesColor: false },
   ];
 
   return { brushes, stampsAlong, defaultId: "rainbow" };
@@ -533,6 +538,64 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
   // state: saved with the page, carried by every history entry, reset by Clear.
   let paperId = "white";
 
+  // ---- The page's own ink, in words the Art Show can check (owner brief,
+  // 2026-12-28). `pageStats` is the smallest honest record of what the child's
+  // own tools put on the page: the colours laid by the brush, fill and drawn
+  // shapes; the magic brushes used; how many drawn shapes landed. Placed
+  // picture stickers are art that came out of a pack, not the child's ink, so
+  // they count for their own goals and never as colours. The record rides with
+  // every history entry and every save, so Undo/Redo and reloads step it back
+  // and forth with the page; a page saved before this record existed simply
+  // has none yet, and new marks rebuild it.
+  let pageStats = freshStats(null);
+
+  // The Art Show's page slot: while the show is on, saves go to its own key.
+  // `showKept` is true once this show picture is in My Art, false again after
+  // any change; `freePage` holds the free page itself until the show ends.
+  const SHOW_KEY = "little-color-garden:blank-show-page-v1";
+  let showSlotActive = false;
+  let showTheme = "";
+  let showKept = true;
+  let freePage = null;
+  let pageLoading = false;
+  let pageLoadSeq = 0;
+  let pageReady = Promise.resolve();
+
+  function pagePayload() {
+    const page = { image: snapshot(), stickers: stickers.map((sticker) => ({ ...sticker })), w: canvas.width, h: canvas.height, paper: paperId, stats: statsSnapshot() };
+    if (showSlotActive) { page.theme = showTheme; page.kept = showKept; }
+    return page;
+  }
+
+  function freshStats(saved) {
+    const colours = Array.isArray(saved && saved.colours) ? saved.colours.filter((value) => typeof value === "string" && value.length <= 9) : [];
+    const magic = Array.isArray(saved && saved.magic) ? saved.magic.filter((value) => typeof value === "string" && value.length <= 12) : [];
+    return {
+      colours: [...new Set(colours)].slice(0, 48),
+      magic: [...new Set(magic)].slice(0, 9),
+      shapes: saved && Number.isFinite(saved.shapes) && saved.shapes > 0 ? Math.min(999, Math.floor(saved.shapes)) : 0
+    };
+  }
+  function statsSnapshot() { return { colours: [...pageStats.colours], magic: [...pageStats.magic], shapes: pageStats.shapes }; }
+  function noteColour(value) {
+    if (typeof value !== "string" || !/^#[0-9a-f]{6}$/i.test(value)) return;
+    pageStats.colours.push(value.toLowerCase());
+    if (pageStats.colours.length > 64) pageStats.colours = pageStats.colours.slice(-48);
+  }
+  function noteMagic() {
+    const brush = magicBrush();
+    if (!brush) return;
+    pageStats.magic.push(brush.id);
+    if (pageStats.magic.length > 16) pageStats.magic = pageStats.magic.slice(-9);
+    // A magic stroke also lays the brush's own art colours, and the palette's
+    // colour where the brush paints with it.
+    for (const fixed of brush.colours || []) noteColour(fixed);
+    if (brush.usesColor) noteColour(color);
+  }
+  // Every page change a judge might care about ends in commit() or an undo or
+  // a slot load: one event announces the page as it stands now.
+  function notifyPageChange() { if (typeof CustomEvent === "function") document.dispatchEvent(new CustomEvent("blank-page-change")); }
+
   // ---- Placed stickers (owner brief, 2026-10-05, section 1) ----------------
   // Each sticker: { id, kind: "image"|"tile"|"shape", theme?, value, color?,
   // x, y, scale }. x/y are the centre as a fraction of the canvas (so a page
@@ -568,12 +631,15 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
   function stickerSnapshot() { return JSON.stringify(stickers); }
 
   // One undo entry is the whole page: the paper bitmap plus every sticker,
-  // the paper's own size, and the chosen paper, so a step back restores the
-  // page's shape and its background together.
-  function captureState() { return { image: snapshot(), stickers: stickerSnapshot(), w: canvas.width, h: canvas.height, paper: paperId }; }
+  // the paper's own size, the chosen paper, and the ink record, so a step back
+  // restores the page's shape, its background and its goals together.
+  function captureState() { return { image: snapshot(), stickers: stickerSnapshot(), w: canvas.width, h: canvas.height, paper: paperId, stats: statsSnapshot() }; }
 
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ image: snapshot(), stickers, w: canvas.width, h: canvas.height, paper: paperId })); } catch (_) {}
+    if (pageLoading) return; // never write a page that is still coming in
+    // During the Art Show the page in hand belongs to the show: its saves go
+    // to the show's own key, so the free page's saved copy is never touched.
+    try { localStorage.setItem(showSlotActive ? SHOW_KEY : STORAGE_KEY, JSON.stringify(pagePayload())); } catch (_) {}
   }
 
   function updateHistoryButtons() {
@@ -585,11 +651,13 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     // Callers that only touch the paper pass a bare image; the stickers (and
     // the paper choice) ride along unchanged. Sticker gestures and paper
     // changes pass a full captureState().
-    undoStack.push(typeof before === "string" ? { image: before, stickers: stickerSnapshot(), w: canvas.width, h: canvas.height, paper: paperId } : before);
+    undoStack.push(typeof before === "string" ? { image: before, stickers: stickerSnapshot(), w: canvas.width, h: canvas.height, paper: paperId, stats: statsSnapshot() } : before);
     if (undoStack.length > MAX_HISTORY) undoStack.shift();
     redoStack = [];
+    showKept = false;
     updateHistoryButtons();
     saveState();
+    notifyPageChange();
   }
 
   async function undo() {
@@ -604,11 +672,14 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     // history transition, before the bitmap's Image decode yields, so no old
     // restore can leave or re-add live DOM objects after the click handler.
     setStickers(entry.stickers);
+    pageStats = freshStats(entry.stats);
     updateHistoryButtons();
-    await restore(entry.image);
+    await (pageReady = restore(entry.image));
     historyBusy = false;
     updateHistoryButtons();
+    showKept = false;
     saveState();
+    notifyPageChange();
     pop(300, 0.06);
   }
 
@@ -620,11 +691,14 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     setPaperShape(entry.w, entry.h);
     applyPaper(entry.paper);
     setStickers(entry.stickers);
+    pageStats = freshStats(entry.stats);
     updateHistoryButtons();
-    await restore(entry.image);
+    await (pageReady = restore(entry.image));
     historyBusy = false;
     updateHistoryButtons();
+    showKept = false;
     saveState();
+    notifyPageChange();
     pop(440, 0.06);
   }
 
@@ -1082,8 +1156,13 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     const sticker = { id: stickerSeq++, kind: selectedStamp.kind, theme: selectedStamp.theme, value: selectedStamp.value, x: point.x / canvas.width, y: point.y / canvas.height, scale: 1, rot: 0, flip: false };
     // A shape takes the palette's colour at the moment it lands and keeps it
     // (owner idea, 2026-11-15). `color` is the current choice, or the last one
-    // when the eraser has the palette cleared.
-    if (selectedStamp.kind === "shape") sticker.color = color;
+    // when the eraser has the palette cleared. It is the child's own ink too,
+    // so it counts for the colour and shape goals.
+    if (selectedStamp.kind === "shape") {
+      sticker.color = color;
+      noteColour(color);
+      pageStats.shapes += 1;
+    }
     stickers.push(sticker);
     const element = buildStickerElement(sticker);
     stickerElements.set(sticker.id, element);
@@ -1343,6 +1422,7 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
   }
 
   function begin(event) {
+    if (pageLoading) { event.preventDefault(); return; }
     event.preventDefault();
     disarmClear();
     const point = pointFrom(event);
@@ -1350,9 +1430,9 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
       const before = captureState();
       selectSticker(null);
       if (tool === "fill") {
-        if (fillAt(point)) { commit(before); pop(280, .05); }
+        if (fillAt(point)) { noteColour(color); commit(before); pop(280, .05); }
       } else if (tool === "shape") {
-        drawShape(point); commit(before); pop(440, .05);
+        drawShape(point); noteColour(color); pageStats.shapes += 1; commit(before); pop(440, .05);
       } else {
         placeSticker(point, before);
       }
@@ -1385,6 +1465,11 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     if (!drawing || event.pointerId !== pointerId) return;
     stopAirHold();
     event.preventDefault(); drawing = false; pointerId = null; previousPoint = null;
+    // The stroke is the child's own ink: remember its colour, or the magic
+    // brush and the art colours it laid, before the page is committed. The
+    // eraser records nothing -- it lays white, not a colour.
+    if (tool === "brush") noteColour(color);
+    else if (tool === "magic") noteMagic();
     commit(beforeGesture); beforeGesture = null;
   }
 
@@ -1418,6 +1503,8 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     // handler. The bitmap clear follows, and both halves share `before` as
     // one history entry for Undo/Redo.
     replaceStickerState([]);
+    // A cleared page is a fresh page for the ink record as well.
+    pageStats = freshStats(null);
     context.fillStyle = "#fff"; context.fillRect(0, 0, canvas.width, canvas.height);
     // A cleared page is a fresh page: it fills the screen as the iPad is held
     // now, on plain white paper again. Undo brings back the old picture in its
@@ -1752,8 +1839,10 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     context.restore();
   }
 
-  async function saveToArt() {
-    if (!window.cgArtAlbum) return;
+  // Compose the page as one picture (paper + ink + stickers), frozen at the
+  // moment of the call. saveToArt() saves it to My Art; the Art Show borrows
+  // it to hang the child's page on the show wall.
+  async function composePage() {
     // Freeze the page at this tap -- the bitmap into a canvas at once, the
     // stickers' state and their live <img> pictures with it -- so nothing
     // drawn while a paper's picture decodes can change the saved page.
@@ -1781,11 +1870,26 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     context.drawImage(shot, 0, 0);
     context.globalCompositeOperation = "source-over";
     for (const item of frozen) await paintSticker(context, item.sticker, item.element);
-    await window.cgArtAlbum.save(compose, { mode: "blank", title: "my blank page" });
+    return compose;
+  }
+
+  async function saveToArt(meta) {
+    if (!window.cgArtAlbum) return null;
+    // The Art Show names its own pictures; a tap on the toolbar button keeps
+    // the ordinary title. The album shows its own toast and returns the
+    // result.
+    const details = meta || (showSlotActive ? { mode: "blank", title: "my art show picture" } : { mode: "blank", title: "my blank page" });
+    const theme = showSlotActive ? showTheme : "";
+    const result = await window.cgArtAlbum.save(await composePage(), details);
+    if (theme && theme === showTheme && result && result.kept !== undefined && (result.ok || result.kept === "full")) {
+      showKept = true;
+      saveState();
+    }
+    return result;
   }
 
   const artSaveButton = document.querySelector("#blankArtSave");
-  if (artSaveButton) artSaveButton.addEventListener("click", saveToArt);
+  if (artSaveButton) artSaveButton.addEventListener("click", () => saveToArt());
   const rotateStickerButton = document.querySelector("#blankStickerRotate");
   const flipStickerButton = document.querySelector("#blankStickerFlip");
   if (rotateStickerButton && holdTurn) {
@@ -1829,52 +1933,76 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     }
     if (window.stopMenuMusic) window.stopMenuMusic();
     document.querySelector("#galleryScreen").hidden = true; screen.hidden = false;
-    let savedImage = null;
-    let savedStickers = [];
-    let savedSize = null;
-    let savedPaper = "white";
+    let parsed = null;
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        if (saved.startsWith("data:")) savedImage = saved; // a page saved before stickers existed
-        else {
-          try {
-            const parsed = JSON.parse(saved);
-            if (parsed && typeof parsed.image === "string") savedImage = parsed.image;
-            if (parsed && Array.isArray(parsed.stickers)) savedStickers = parsed.stickers;
-            if (parsed && Number.isFinite(parsed.w) && Number.isFinite(parsed.h)) savedSize = { w: parsed.w, h: parsed.h };
-            // A page saved before papers existed (or an unknown id) is white.
-            if (parsed && typeof parsed.paper === "string" && paperById.has(parsed.paper)) savedPaper = parsed.paper;
-          } catch (_) {}
-        }
-      }
+      if (saved && saved.startsWith("data:")) parsed = { image: saved }; // a page saved before stickers existed
+      else if (saved) parsed = JSON.parse(saved);
     } catch (_) {}
-    undoStack = []; redoStack = []; historyBusy = false; updateHistoryButtons(); disarmClear(); setTool("brush");
+    if (freePage) { parsed = freePage; freePage = null; } // left from inside the show
+    setTool("brush");
     if (!speakLabel(label)) speak("blank.open");
-    applyPaper(savedPaper);
+    loadPage(parsed);
+  }
+
+  // One page load, whichever slot it comes from. Nothing may be drawn or saved
+  // until the picture is in, and a page that has been replaced while its
+  // picture was decoding never lands.
+  function loadPage(parsed) {
+    const ticket = ++pageLoadSeq;
+    const page = parsed && typeof parsed === "object" ? parsed : {};
+    const image = typeof page.image === "string" ? page.image : null;
+    // A page saved before papers existed (or an unknown id) is white, and one
+    // saved before the ink record existed simply has none yet.
+    const savedStickers = JSON.stringify(Array.isArray(page.stickers) ? page.stickers : []);
+    drawing = false; undoStack = []; redoStack = []; historyBusy = Boolean(image); pageLoading = Boolean(image);
+    updateHistoryButtons(); disarmClear();
+    applyPaper(typeof page.paper === "string" && paperById.has(page.paper) ? page.paper : "white");
+    pageStats = freshStats(page.stats);
     replaceStickerState([]);
-    if (!savedImage) {
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    if (!image) {
       fitEmptyPaperToScreen();
-      setStickers(JSON.stringify(savedStickers));
-      return;
+      setStickers(savedStickers);
+      notifyPageChange();
+      pageReady = Promise.resolve();
+      return pageReady;
     }
     // The saved page comes back in its own shape. Its stickers are laid out
     // once that shape is known, so keep-on-page never measures the wrong paper.
-    if (savedSize && setPaperShape(savedSize.w, savedSize.h)) {
-      restore(savedImage);
-      setStickers(JSON.stringify(savedStickers));
-      return;
-    }
-    historyBusy = true; updateHistoryButtons();
-    restore(savedImage).then(() => {
-      sizeFrameToPaper();
-      setStickers(JSON.stringify(savedStickers));
-      historyBusy = false; updateHistoryButtons();
+    if (Number.isFinite(page.w) && Number.isFinite(page.h)) setPaperShape(page.w, page.h);
+    pageReady = new Promise((resolve) => {
+      const picture = new Image();
+      const finish = (loaded) => {
+        if (ticket === pageLoadSeq) {
+          if (loaded) {
+            setPaperShape(picture.naturalWidth, picture.naturalHeight);
+            context.fillStyle = "#fff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(picture, 0, 0, canvas.width, canvas.height);
+          }
+          sizeFrameToPaper();
+          setStickers(savedStickers);
+          historyBusy = false; pageLoading = false; updateHistoryButtons();
+          notifyPageChange();
+        }
+        resolve();
+      };
+      picture.onload = () => finish(true);
+      picture.onerror = () => finish(false);
+      picture.src = image;
     });
+    return pageReady;
   }
 
   function closeBlankPage() {
+    // Closing from inside the Art Show saves the show page under its own key.
+    // The free page is untouched in storage, and freePage hands it back on the
+    // next opening even if the browser refused to store it.
     saveState();
+    showSlotActive = false;
+    pageLoadSeq += 1; pageLoading = false; historyBusy = false;
     disarmClear(); drawing = false; stickerGesture = null; stickerPointers.clear(); screen.hidden = true; if (window.showColoringGallery) window.showColoringGallery();
   }
 
@@ -1894,5 +2022,63 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     fitCanvasToPage.timer = window.setTimeout(refitPaper, 160);
   });
   window.addEventListener("keydown", (event) => { if (event.key === "Escape" && !screen.hidden) closeBlankPage(); });
+
+  // ---- The Art Show's own page (owner brief, 2026-12-28) -------------------
+  // The show runs inside Blank Page and never touches the child's free page:
+  // its picture has its own saved page. One picture per theme is resumed; when
+  // another theme (or a fresh start) needs the page, a picture that is not in
+  // My Art yet goes there first, so no picture is ever dropped.
+  function readShowPage() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(SHOW_KEY));
+      return parsed && typeof parsed.image === "string" ? parsed : null;
+    } catch (_) { return null; }
+  }
+
+  async function enterShowPage(theme, fresh) {
+    if (screen.hidden) return;
+    await pageReady;
+    if (showSlotActive && showTheme === theme.id && !fresh) return;
+    let waiting = null;
+    if (!showSlotActive) {
+      saveState();
+      freePage = pagePayload();
+      waiting = readShowPage();
+      showSlotActive = true;
+      showTheme = (waiting && waiting.theme) || theme.id;
+      showKept = !waiting || waiting.kept === true;
+      await loadPage(waiting);
+    }
+    if (waiting && waiting.theme === theme.id && !fresh) return;
+    if (!showKept && !pageIsEmpty()) await saveToArt();
+    showTheme = theme.id;
+    showKept = true;
+    await loadPage(null);
+    saveState();
+  }
+
+  async function leaveShowPage() {
+    if (!showSlotActive) return;
+    await pageReady;
+    saveState();
+    showSlotActive = false;
+    const page = freePage;
+    freePage = null;
+    await loadPage(page);
+  }
+
+  // The door blank-competition.js uses.
+  window.cgBlankShowKit = {
+    enter: enterShowPage,
+    leave: leaveShowPage,
+    active: () => showSlotActive,
+    state: () => ({ stickers: [...stickers], paper: paperId, stats: statsSnapshot() }),
+    compose: composePage,
+    saveToArt,
+    papers: BLANK_PAPERS,
+    paintPaper,
+    paperImage
+  };
+
   window.openBlankPage = openBlankPage;
 })();

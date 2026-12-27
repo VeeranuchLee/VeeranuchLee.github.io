@@ -10,12 +10,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Little Color Garden" />
     <title>Little Color Garden</title>
-    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png?v=1c2bd7378-20261228005304" />
-    <link rel="stylesheet" href="./styles.css?v=1c2bd7378-20261228005304" />
-    <link rel="stylesheet" href="./cg-back.css?v=1c2bd7378-20261228005304" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png?v=f11211404-20261228014757" />
+    <link rel="stylesheet" href="./styles.css?v=f11211404-20261228014757" />
+    <link rel="stylesheet" href="./cg-back.css?v=f11211404-20261228014757" />
     <script>/* Test Hub staging: saves stay apart from the live app */
 (function(){try{var P=Storage.prototype,k="album-test:";["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(a,b){return m==="setItem"?o.call(this,k+a,b):o.call(this,k+a)}})}catch(e){}})();</script>
-<script src="./cg-update.js?v=1c2bd7378-20261228005304" defer></script>
+<script src="./cg-update.js?v=f11211404-20261228014757" defer></script>
 </head>
   <body>
     <main class="app-shell">
@@ -71,26 +71,26 @@
                canvas preview (rendered live by pixel-mode.js) is retired in
                favor of the same icon treatment as the other four cards. -->
           <button class="mode-card" id="modePixel" type="button" aria-label="Pixel. Copy pictures with little tiles.">
-            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-pixel.webp?v=1c2bd7378-20261228005304" alt="" draggable="false" /></span>
+            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-pixel.webp?v=f11211404-20261228014757" alt="" draggable="false" /></span>
             <b class="mode-name">Pixel</b>
             <span class="mode-tag">Copy pictures with little tiles</span>
           </button>
           <button class="mode-card" id="modeColoring" type="button" aria-label="Colouring. Colour a picture, or draw your own.">
-            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-coloring.webp?v=1c2bd7378-20261228005304" alt="" draggable="false" /></span>
+            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-coloring.webp?v=f11211404-20261228014757" alt="" draggable="false" /></span>
             <b class="mode-name">Coloring</b>
             <span class="mode-tag">Colour a picture, or draw your own</span>
           </button>
           <button class="mode-card" id="modeMosaic" type="button" aria-label="Mosaic. Tap the shapes to fill them with colour.">
-            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-mosaic.webp?v=1c2bd7378-20261228005304" alt="" draggable="false" /></span>
+            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-mosaic.webp?v=f11211404-20261228014757" alt="" draggable="false" /></span>
             <b class="mode-name">Mosaic</b>
             <span class="mode-tag">Tap the shapes to fill them with color</span>
           </button>
           <button class="mode-card" id="modeCbn" type="button" aria-label="Color by Number. Match each number to its color.">
-            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-cbn.webp?v=1c2bd7378-20261228005304" alt="" draggable="false" /></span>
+            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-cbn.webp?v=f11211404-20261228014757" alt="" draggable="false" /></span>
             <b class="mode-name">Color by Number</b><span class="mode-tag">Match numbers and colors</span>
           </button>
           <button class="mode-card" id="modeStamp" type="button" aria-label="Stamping. Make a picture with stamps.">
-            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-stamping.webp?v=1c2bd7378-20261228005304" alt="" draggable="false" /></span>
+            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-stamping.webp?v=f11211404-20261228014757" alt="" draggable="false" /></span>
             <b class="mode-name">Stamping</b><span class="mode-tag">Make a picture with stamps</span>
           </button>
         </div>
@@ -259,6 +259,11 @@
           </div>
         </header>
 
+        <!-- The Art Show's goals (blank-competition.js): a row above the page
+             while a show picture is being made, ticking live. A row of its own,
+             so it never covers the drawing. Hidden the rest of the time. -->
+        <aside id="blankShowGoal" class="blank-show-goal" aria-label="Art show goals" hidden></aside>
+
         <div class="canvas-stage">
           <div class="paper-frame">
             <!-- The chosen paper (owner idea, 2026-11-15) sits directly behind
@@ -292,6 +297,13 @@
             <button class="primary-tool" data-blank-tool="stamp" type="button"><span aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2c.7 6.2 3.8 9.3 10 10-6.2.7-9.3 3.8-10 10-.7-6.2-3.8-9.3-10-10 6.2-.7 9.3-3.8 10-10z" fill="currentColor"/></svg></span><b>Stickers</b></button>
             <button class="primary-tool" data-blank-tool="magic" type="button"><span aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 20.2 12.8 11.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16.7 3.3l1 3.3 3.3 1-3.3 1-1 3.3-1-3.3-3.3-1 3.3-1z" fill="currentColor"/><circle cx="20.7" cy="14" r="1.4" fill="currentColor"/><circle cx="12" cy="5.2" r="1.4" fill="currentColor"/></svg></span><b>Magic</b></button>
             <button class="primary-tool" data-blank-tool="eraser" type="button"><span aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.1 20.6 2.9 16.4a1.9 1.9 0 0 1 0-2.7l9.4-9.4a1.9 1.9 0 0 1 2.7 0l5.3 5.3a1.9 1.9 0 0 1 0 2.7l-8.5 8.3"/><path d="M21.4 20.6H7.1"/><path d="M5.6 11.2l7.3 7.3"/></svg></span><b>Eraser</b></button>
+            <!-- The Art Show (owner brief, 2026-12-28): an optional picture
+                 competition beside free drawing, run by Luma and Pip from the
+                 Nail Salon show. One more tile in this strip, not a drawing
+                 tool; a child who never taps it sees nothing else change.
+                 blank-competition.js owns it, and the show's picture lives in
+                 its own saved page, never over the free one. -->
+            <button class="primary-tool blank-show-entry" id="blankShowEntry" type="button" aria-label="Art show"><span aria-hidden="true"><img src="./assets/blank-competition/judge-luma.webp?v=f11211404-20261228014757" alt=""></span><b>Art show</b></button>
           </div>
           <!-- The Brush picker (owner, 2026-11-02: "I don't see how to change brush
                size anywhere"; "many size of brush ... many styles of brush ...
@@ -318,6 +330,14 @@
 
         <div id="blankPalette" class="color-palette" role="group" aria-label="Colors"></div>
       </section>
+
+      <!-- The Art Show (owner brief, 2026-12-28): the competition screens --
+           hello, the theme picker, the reveal with Pip's curtain, the prize
+           and the shelf. blank-competition.js builds their contents; the
+           drawing itself happens on the ordinary Blank Page with the goal
+           card above. The characters are the Nail Salon's Luma and Pip; their
+           portraits are copied into assets/blank-competition/. -->
+      <section id="blankShowScreen" class="screen blank-show-screen" aria-label="Art show" hidden></section>
 
       <!-- Mosaic gallery, card 3 of the hub (owner decision, 2026-09-15).
            Choosing a sheet works exactly like Coloring's gallery; the board
@@ -532,20 +552,22 @@
       </div>
     </main>
 
-    <script src="./tap-zoom-guard.js?v=1c2bd7378-20261228005304"></script>
-    <script src="./safe-storage.js?v=1c2bd7378-20261228005304"></script>
-    <script src="./audio-wake.js?v=1c2bd7378-20261228005304"></script>
-    <script src="./colour-field.js?v=1c2bd7378-20261228005304"></script>
-    <script src="./app.js?v=1c2bd7378-20261228005304"></script>
-    <script src="./pixel-cards.js?v=1c2bd7378-20261228005304"></script>
-    <script src="./pixel-mode.js?v=1c2bd7378-20261228005304"></script>
-    <script src="./sticker-kit.js?v=1c2bd7378-20261228005304"></script>
-    <script src="./blank-shapes.js?v=1c2bd7378-20261228005304"></script>
-    <script src="./blank-page.js?v=1c2bd7378-20261228005304"></script>
-    <script src="./mosaic-mode.js?v=1c2bd7378-20261228005304"></script>
-    <script src="./cbn-mode.js?v=1c2bd7378-20261228005304"></script>
-    <script src="./stamp-mode.js?v=1c2bd7378-20261228005304"></script>
-  <script src="./art-album.js?v=1c2bd7378-20261228005304"></script>
+    <script src="./tap-zoom-guard.js?v=f11211404-20261228014757"></script>
+    <script src="./safe-storage.js?v=f11211404-20261228014757"></script>
+    <script src="./audio-wake.js?v=f11211404-20261228014757"></script>
+    <script src="./colour-field.js?v=f11211404-20261228014757"></script>
+    <script src="./app.js?v=f11211404-20261228014757"></script>
+    <script src="./pixel-cards.js?v=f11211404-20261228014757"></script>
+    <script src="./pixel-mode.js?v=f11211404-20261228014757"></script>
+    <script src="./sticker-kit.js?v=f11211404-20261228014757"></script>
+    <script src="./blank-shapes.js?v=f11211404-20261228014757"></script>
+    <script src="./blank-page.js?v=f11211404-20261228014757"></script>
+    <script src="./blank-competition-core.js?v=f11211404-20261228014757"></script>
+    <script src="./blank-competition.js?v=f11211404-20261228014757"></script>
+    <script src="./mosaic-mode.js?v=f11211404-20261228014757"></script>
+    <script src="./cbn-mode.js?v=f11211404-20261228014757"></script>
+    <script src="./stamp-mode.js?v=f11211404-20261228014757"></script>
+  <script src="./art-album.js?v=f11211404-20261228014757"></script>
     <!-- Do NOT re-add a document-level "gesturestart" preventDefault here. It blocks
          every pinch, so a double-tap zoom (which iPadOS Safari still allows even with
          touch-action: manipulation -- observed live on v19) becomes a trap with no way

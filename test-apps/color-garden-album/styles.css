@@ -72,7 +72,7 @@ button:disabled {
     radial-gradient(circle at 82% 10%, rgba(255,255,255,.7) 0 4px, transparent 5px),
     radial-gradient(circle at 70% 32%, rgba(255,255,255,.45) 0 3px, transparent 4px),
     linear-gradient(150deg, rgba(126,91,220,.34), rgba(82,56,184,.52)),
-    url("./assets/backgrounds/rainbow-castle.jpg?v=1c2bd7378-20261228005304");
+    url("./assets/backgrounds/rainbow-castle.jpg?v=f11211404-20261228014757");
   background-position: center, center, center, center, center;
   background-repeat: no-repeat;
   background-size: auto, auto, auto, cover, cover;
@@ -843,7 +843,7 @@ button > span > svg { width: 1em; height: 1em; display: block; }
     radial-gradient(circle at 12% 16%, rgba(255,255,255,.55) 0 3px, transparent 4px),
     radial-gradient(circle at 82% 10%, rgba(255,255,255,.7) 0 4px, transparent 5px),
     radial-gradient(circle at 70% 32%, rgba(255,255,255,.45) 0 3px, transparent 4px),
-    url("./assets/menu/menu-bg-portrait.webp?v=1c2bd7378-20261228005304");
+    url("./assets/menu/menu-bg-portrait.webp?v=f11211404-20261228014757");
   background-position: center;
   background-repeat: no-repeat;
   background-size: auto, auto, auto, cover;
@@ -855,7 +855,7 @@ button > span > svg { width: 1em; height: 1em; display: block; }
       radial-gradient(circle at 12% 16%, rgba(255,255,255,.55) 0 3px, transparent 4px),
       radial-gradient(circle at 82% 10%, rgba(255,255,255,.7) 0 4px, transparent 5px),
       radial-gradient(circle at 70% 32%, rgba(255,255,255,.45) 0 3px, transparent 4px),
-      url("./assets/menu/menu-bg-landscape.webp?v=1c2bd7378-20261228005304");
+      url("./assets/menu/menu-bg-landscape.webp?v=f11211404-20261228014757");
   }
 }
 
@@ -1709,6 +1709,174 @@ button > span > svg { width: 1em; height: 1em; display: block; }
 .blank-paper-tray[hidden] { display: none; }
 .blank-paper-choice { flex: 0 0 76px; width: 76px; height: 76px; border: 3px solid rgba(96,67,155,.35); border-radius: 16px; box-shadow: 0 4px 0 rgba(75,48,121,.18); }
 .blank-paper-choice.is-selected { outline: 5px solid #ffe26a; outline-offset: 1px; }
+
+/* ==========================================================================
+   The Art Show (owner brief, 2026-12-28) — a picture competition beside free
+   drawing, adapted from the Nail Salon show. One tile in the Blank Page tool
+   strip opens it; the free page is never touched (the show keeps its own page
+   in its own storage key). Luma and Pip speak in bubbles only — this app has
+   no recorded lines for them — so nothing here calls speak(). Controls are at
+   least 64px, text at least 18px, and nothing sets touch-action: the show is
+   all taps, so the app's tap-zoom rules are untouched. No emoji anywhere.
+   ========================================================================== */
+.blank-show-entry > span:first-child { display: grid; place-items: center; }
+.blank-show-entry img { display: block; width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 0 rgba(75,48,121,.25); object-fit: cover; background: #ffe9f4; }
+
+/* The goals: a row of their own between the tools and the page while a show
+   picture is being made. Portrait: name, idea and "I'm ready" on one line, the
+   three goals under it. Landscape: the goals and "I'm ready" in one line. */
+.blank-screen { grid-template-rows: auto auto minmax(0, 1fr) auto auto; grid-template-areas: "tools" "goals" "canvas" "studio" "palette"; }
+.blank-show-goal {
+  grid-area: goals;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 10px;
+  padding: 4px 8px;
+}
+.blank-show-goal[hidden] { display: none; }
+.blank-show-goal .blank-show-goals { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.blank-show-goal .blank-show-goal-pictures img:nth-child(n + 3) { display: none; }
+.blank-show-goal .blank-show-ready { width: auto; padding: 8px 16px; white-space: nowrap; }
+@media (orientation: landscape) {
+  .blank-screen { grid-template-rows: auto auto minmax(0, 1fr) auto auto; grid-template-areas: "tools" "goals" "canvas" "studio" "palette"; }
+  .blank-show-goal-heading { display: none; }
+  .blank-show-goal .blank-show-goals { grid-column: 1; grid-row: 1; }
+}
+.blank-show-goal-title { margin: 0; font-size: 20px; line-height: 1.25; color: #4c3e72; }
+.blank-show-goal-idea { margin: 0; font-size: 18px; line-height: 1.35; color: #6a5a94; }
+.blank-show-goals { display: grid; gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.blank-show-tile {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px;
+  width: 100%; min-height: 64px; padding: 8px 10px;
+  border: 3px solid #fff; border-radius: 18px;
+  background: linear-gradient(#fff, #f4ebff);
+  box-shadow: 0 4px 0 rgba(75,48,121,.14);
+}
+.blank-show-goal-pictures { display: flex; align-items: center; gap: 5px; }
+.blank-show-goal-pictures img { display: block; width: 34px; height: 34px; object-fit: contain; }
+.blank-show-goal-pictures { color: #7a55d0; }
+.blank-show-goal-pictures svg { display: block; width: 34px; height: 34px; }
+.blank-show-goal-pictures i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 0 rgba(75,48,121,.18); }
+.blank-show-goal-pictures .blank-show-chip { width: 24px; height: 30px; border-radius: 7px; }
+.blank-show-goal-label { font-size: 18px; line-height: 1.25; color: #4c3e72; }
+.blank-show-goal-mark { position: relative; width: 40px; height: 40px; border-radius: 50%; background: #efe9fb; border: 3px solid #fff; box-shadow: 0 3px 0 rgba(75,48,121,.14); }
+.blank-show-goal-mark::after { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 8px; border-left: 5px solid #b9a8e6; border-bottom: 5px solid #b9a8e6; transform: rotate(-45deg) translate(1px, -3px); opacity: 0; }
+.blank-show-tile.is-met { background: linear-gradient(#f4ffea, #e8fbdc); }
+.blank-show-tile.is-met .blank-show-goal-mark { background: #b8f08e; }
+.blank-show-tile.is-met .blank-show-goal-mark::after { border-color: #3e9e14; opacity: 1; }
+.blank-show-tile.goal-pop .blank-show-goal-mark { animation: blankShowGoalPop .4s ease; }
+@keyframes blankShowGoalPop { 40% { transform: scale(1.25); } }
+
+/* The show's own screens. */
+.blank-show-screen {
+  position: relative; overflow: hidden auto;
+  display: grid; grid-template-rows: auto 1fr; gap: 0;
+  padding: max(14px, env(safe-area-inset-top)) clamp(10px, 3vw, 26px) max(20px, env(safe-area-inset-bottom));
+  background-color: #f7bfce;
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(255,255,255,.5) 0 3px, transparent 4px),
+    radial-gradient(circle at 80% 8%, rgba(255,255,255,.6) 0 4px, transparent 5px),
+    linear-gradient(rgba(255,240,250,.12), rgba(255,240,250,.12)),
+    url("./assets/blank-competition/stage-portrait.webp?v=f11211404-20261228014757");
+  background-repeat: no-repeat; background-size: auto, auto, cover, cover; background-position: 0 0, 0 0, center, center bottom;
+}
+@media (orientation: landscape) {
+  .blank-show-screen {
+    background-image:
+      radial-gradient(circle at 15% 12%, rgba(255,255,255,.5) 0 3px, transparent 4px),
+      radial-gradient(circle at 80% 8%, rgba(255,255,255,.6) 0 4px, transparent 5px),
+      linear-gradient(rgba(255,240,250,.12), rgba(255,240,250,.12)),
+      url("./assets/blank-competition/stage-landscape.webp?v=f11211404-20261228014757");
+  }
+}
+.blank-show-header { display: grid; grid-template-columns: 72px 1fr 72px; align-items: center; gap: 10px; width: min(960px, 100%); margin: 0 auto 10px; }
+.blank-show-header h1 { margin: 0; justify-self: center; padding: 8px 26px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 5px 0 rgba(150,70,110,.22); font-size: clamp(22px, 4vw, 30px); line-height: 1.2; color: #60439b; text-align: center; outline: none; }
+.blank-show-header .blank-show-back { justify-self: start; border-color: #fff; background: #fff; color: #60439b; }
+.blank-show-body { display: grid; gap: 14px; align-content: start; width: min(960px, 100%); margin: 0 auto; }
+
+.blank-show-button {
+  min-width: 64px; min-height: 64px; padding: 10px 20px;
+  border: 4px solid rgba(255,255,255,.9); border-radius: 22px;
+  background: linear-gradient(145deg, #8f6ff0, #6a48d6);
+  color: #fff; font: 800 19px/1.15 system-ui, sans-serif;
+  box-shadow: 0 6px 0 rgba(58,36,118,.4);
+}
+.blank-show-button.primary { background: linear-gradient(145deg, #3fc774, #1f9a50); color: #fff; text-shadow: 0 1px 2px rgba(20,90,50,.55); }
+.blank-show-button:disabled { background: rgba(255,255,255,.5); color: #4c3e72; box-shadow: none; }
+.blank-show-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+.blank-show-luma { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; width: 100%; }
+.blank-show-portrait { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; border: 4px solid #fff; background: #ffe9f4; box-shadow: 0 4px 0 rgba(58,36,118,.35); display: grid; place-items: center; }
+.blank-show-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.blank-show-bubble {
+  position: relative; margin: 0; padding: 12px 16px;
+  background: #fff; color: #4c3e72; border-radius: 18px;
+  font-size: 19px; line-height: 1.35; font-weight: 600;
+  box-shadow: 0 5px 0 rgba(58,36,118,.25);
+}
+.blank-show-bubble::before { content: ""; position: absolute; left: -10px; top: 50%; width: 16px; height: 16px; background: #fff; border-radius: 3px; transform: translateY(-50%) rotate(45deg); }
+
+/* The first screen: Luma and Pip, big, in the middle of the stage. */
+.blank-show-friends { display: flex; justify-content: center; gap: clamp(18px, 5vw, 48px); margin-top: clamp(10px, 5vh, 70px); }
+.blank-show-friend { display: grid; justify-items: center; gap: 8px; }
+.blank-show-friend img { display: block; width: clamp(170px, 30vmin, 280px); aspect-ratio: 1; border: 6px solid #fff; border-radius: 34px; box-shadow: 0 8px 0 rgba(150,70,110,.22); }
+.blank-show-friend strong { padding: 4px 18px; border-radius: 999px; background: rgba(255,255,255,.94); font-size: 20px; color: #60439b; }
+.blank-show-hello-line { justify-self: center; text-align: center; }
+.blank-show-hello-line::before { display: none; }
+
+/* Theme cards: a pastel cover, the emblem friend, the name, the trophy mark. */
+.blank-show-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
+@media (orientation: landscape) { .blank-show-themes { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.blank-show-theme { display: grid; justify-items: center; gap: 6px; padding: 10px 8px 12px; border: 4px solid rgba(255,255,255,.9); border-radius: 22px; background: linear-gradient(#fff, #f2ecff); box-shadow: 0 6px 0 rgba(58,36,118,.35); min-height: 64px; }
+.blank-show-cover { display: block; width: 100%; max-width: 168px; aspect-ratio: 1; object-fit: cover; border: 3px solid #fff; border-radius: 14px; box-shadow: 0 3px 0 rgba(75,48,121,.18); }
+.blank-show-theme strong { font-size: 18px; line-height: 1.2; color: #4c3e72; text-align: center; }
+
+/* The reveal: two pictures side by side, Pip's behind his curtain. */
+.blank-show-contenders { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
+.blank-show-contender { position: relative; display: grid; gap: 8px; justify-items: center; padding: 10px; border: 4px solid rgba(255,255,255,.9); border-radius: 22px; background: rgba(255,255,255,.94); box-shadow: 0 6px 0 rgba(58,36,118,.3); }
+.blank-show-contender-name { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0; font-size: 19px; color: #4c3e72; }
+.blank-show-pip-face { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 0 rgba(75,48,121,.25); }
+.blank-show-picture { display: block; width: 100%; border: 3px solid #fff; border-radius: 12px; box-shadow: 0 4px 0 rgba(75,48,121,.16); background: #fff; }
+.blank-show-curtain {
+  position: absolute; inset: 0; z-index: 5;
+  display: grid; place-items: center;
+  border: none; border-radius: 18px;
+  font: 800 20px/1.2 system-ui, sans-serif; color: #fff; text-shadow: 0 2px 0 rgba(70,45,130,.4);
+  background: repeating-linear-gradient(90deg, #b04fd6 0 26px, #8f3fc0 26px 52px, #d18ff0 52px 78px);
+  box-shadow: inset 0 0 0 5px rgba(255,255,255,.5);
+}
+.blank-show-curtain.opening { animation: blankShowCurtain .5s ease forwards; }
+@keyframes blankShowCurtain { to { transform: scaleY(.06); opacity: 0; } }
+.blank-show-clap { display: flex; align-items: center; gap: 10px; margin: 0; padding: 4px 18px 4px 6px; border-radius: 999px; background: rgba(255,255,255,.94); font-size: 19px; font-weight: 700; color: #60439b; }
+.blank-show-reveal-footer { display: grid; gap: 12px; justify-items: center; }
+
+@media (orientation: landscape) {
+  .blank-show-reveal-footer { grid-template-columns: auto auto; justify-content: center; align-items: center; }
+  .blank-show-reveal-footer .blank-show-luma { grid-column: 1 / -1; }
+}
+
+/* The prize and the shelf. */
+.blank-show-prize-display { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.blank-show-prize-stand { display: grid; justify-items: center; gap: 8px; min-width: 140px; min-height: 64px; padding: 12px; border-radius: 20px; background: rgba(255,255,255,.94); border: 4px solid #fff; box-shadow: 0 6px 0 rgba(58,36,118,.3); }
+.blank-show-prize-stand strong { font-size: 18px; color: #4c3e72; }
+.blank-show-cup { position: relative; width: 74px; height: 74px; display: grid; place-items: center; color: #cfc2f2; background: rgba(255,255,255,.55); border-radius: 50%; border: 4px solid #fff; }
+.blank-show-cup svg { width: 46px; height: 46px; }
+.blank-show-cup.earned { color: #b8860b; background: color-mix(in srgb, var(--trophy-colour, #f268a4) 22%, #ffd25a); }
+.blank-show-emblem { position: absolute; right: -6px; bottom: -6px; width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; background: #fff; box-shadow: 0 2px 0 rgba(75,48,121,.25); }
+.blank-show-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.blank-show-pearl { display: inline-block; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 18%, #e9f1ff 40%, #b9cbe8 75%, #8fa7cc); box-shadow: 0 4px 0 rgba(58,36,118,.3), inset 0 -6px 10px rgba(120,140,180,.45); }
+.blank-show-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
+@media (orientation: landscape) { .blank-show-shelf { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.blank-show-shelf-slot { display: grid; justify-items: center; gap: 8px; min-height: 64px; padding: 12px 10px; border: 4px solid rgba(255,255,255,.9); border-radius: 20px; background: rgba(255,255,255,.88); box-shadow: 0 5px 0 rgba(150,70,110,.2); }
+.blank-show-shelf-slot strong { font-size: 18px; color: #4c3e72; text-align: center; }
+.blank-show-shelf-slot:disabled { opacity: .75; }
+.blank-show-photo-status { margin: 0; min-height: 24px; text-align: center; font-size: 18px; font-weight: 700; color: #60439b; }
+
+@media (max-width: 640px) {
+  .blank-show-contenders { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blank-show-tile.goal-pop .blank-show-goal-mark { animation: none; }
+  .blank-show-curtain.opening { animation: none; }
+}
 
 /* ==========================================================================
    Pixel Mosaic mode — a pegboard-style tile toy (owner concept, 2026-08-27).
