@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Animal Book: pick the voices</title>
+<style>
+html,body{touch-action:manipulation}
+*{box-sizing:border-box}
+body{margin:0;background:#eef5e4;color:#24361f;font:600 18px/1.35 ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:12px}
+h1{font-size:24px;margin:4px 0 2px}p{margin:4px 0 10px;font-weight:500}
+.stage{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #2b4a1c33;width:min(100%,calc((100vh - 300px)*1.3333));min-width:min(100%,560px);margin:auto}
+.stage>img{display:block;width:100%}
+.alive{position:absolute;pointer-events:none}
+.alive[hidden]{display:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.tap{position:absolute;border:0;padding:0;background:none;border-radius:20px}
+.tap:focus-visible,.visitor:focus-visible{outline:4px solid #fff;box-shadow:0 0 0 7px #24361f}
+.visitor{position:absolute;left:28.4%;top:67.5%;width:7.4%;border:0;background:none;padding:0;transform-origin:50% 100%}
+.visitor img{display:block;width:100%;filter:drop-shadow(0 5px 4px #0005)}
+.visitor.talk{animation:hop .5s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-6%) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.visitor.talk{animation:none}}
+fieldset{border:0;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+legend{padding:0;margin-bottom:6px;float:left;width:100%}
+.pick{min-height:52px;border:3px solid #b9cfa6;border-radius:16px;background:#fff;padding:6px 16px;display:flex;align-items:center;gap:8px}
+.pick[aria-pressed=true]{border-color:#2f7d32;background:#dff3d2}
+.pick img{height:46px}
+small{display:block;font-weight:500;font-size:15px;margin-top:12px}
+</style></head><body><main>
+<h1>Pick the voices</h1>
+<p>Tap an animal: it moves a little and the storyteller talks. Tap the space visitor to hear them.</p>
+<div class="stage" id="stage"><img id="art" alt="A sunny park with animals" src="page.webp?v=af5fd30e4-20261228074825"><button class="visitor" id="visitor" aria-label="Space visitor"><img id="body" alt=""></button></div>
+<fieldset id="tellers"><legend>Storyteller</legend></fieldset>
+<fieldset id="visitors"><legend>Space visitor</legend></fieldset>
+<small>Every voice here is AI-generated. None is a recording of a real person.</small>
+</main>
+<script src="alive.js?v=af5fd30e4-20261228074825"></script><script src="moves.js?v=af5fd30e4-20261228074825"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const TELLERS = [["storybook", "1 Bedtime storyteller"], ["host", "2 Lively host"], ["music", "3 Music Book teacher"]];
+  const VISITORS = [["bouncy", "A Teal", "friend-suited-teal.webp"], ["calm", "B Green", "friend-astronaut-green.webp"], ["funny", "C Purple", "friend-winged-violet.webp"]];
+  const SPOTS = { "guide-dog": [366, 374, 204, 234], "peacock": [630, 325, 322, 236], "grey-squirrel": [22, 474, 188, 190], "rat": [40, 795, 280, 112], "canada-goose": [1056, 748, 312, 150], "fallow-deer": [1160, 266, 208, 226] };
+  let teller = "storybook", visitor = "bouncy", said = 0, queue = [], alive = null;
+  /* One player for everything, so a phone or iPad keeps the permission the first tap gave. */
+  const player = new Audio();
+  const next = () => { const id = queue.shift(); if (!id) { $("visitor").classList.remove("talk"); return; } player.src = `voice/${id}.m4a`; player.play().catch(() => $("visitor").classList.remove("talk")); };
+  player.addEventListener("ended", next);
+  const say = (ids, isVisitor) => { queue = ids; $("visitor").classList.toggle("talk", isVisitor); next(); };
+  const hello = () => { said = 0; talk(); };
+  const talk = () => { say([`${visitor}-${said % 3 + 1}`], true); said += 1; };
+  const tell = (name) => say([`${teller}-name-${name}`, `${teller}-${name}`], false);
+  for (const [name, [x, y, w, h]] of Object.entries(SPOTS)) {
+    const b = document.createElement("button"); b.className = "tap"; b.dataset.name = name; b.setAttribute("aria-label", name.replace("-", " "));
+    Object.assign(b.style, { left: x / 14.48 + "%", top: y / 10.86 + "%", width: w / 14.48 + "%", height: h / 10.86 + "%" });
+    /* Owner, 2026-12-28: an animal moves only when it is tapped. */
+    b.onclick = () => { if (alive) alive.play(name); tell(name); }; $("stage").append(b);
+  }
+  const row = (box, list, get, set) => {
+    const paint = () => box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === get())));
+    for (const [id, label, art] of list) {
+      const b = document.createElement("button"); b.className = "pick"; b.dataset.id = id;
+      if (art) { const i = new Image(); i.src = art; i.alt = ""; b.append(i); }
+      b.append(label); b.onclick = () => { set(id, art); paint(); }; box.append(b);
+    }
+    paint();
+  };
+  row($("tellers"), TELLERS, () => teller, (id) => { teller = id; tell("peacock"); });
+  row($("visitors"), VISITORS, () => visitor, (id, art) => { visitor = id; $("body").src = art; hello(); });
+  $("body").src = VISITORS[0][2]; $("visitor").onclick = talk;
+  const ready = () => { try { alive = makeAlive($("stage"), $("art"), MOVES); } catch (error) { console.warn(error); } };
+  if ($("art").complete) ready(); else $("art").addEventListener("load", ready, { once: true });
+})();
+</script></body></html>
