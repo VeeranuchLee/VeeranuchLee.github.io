@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reading Tree</title>
-<link rel="stylesheet" href="./reader.css?v=757137408-20261227220020">
-<link rel="stylesheet" href="../cg-back.css?v=757137408-20261227220020">
-<script src="./js/tap-zoom-guard.js?v=757137408-20261227220020"></script>
-  <script src="../cg-update.js?v=757137408-20261227220020" defer></script>
+<link rel="stylesheet" href="./reader.css?v=6b672298d-20261228215728">
+<link rel="stylesheet" href="../cg-back.css?v=6b672298d-20261228215728">
+<script src="./js/tap-zoom-guard.js?v=6b672298d-20261228215728"></script>
+  <script src="../cg-update.js?v=6b672298d-20261228215728" defer></script>
 </head>
 <body>
 <main class="book" id="book" aria-live="off">
@@ -15,6 +15,7 @@
     <a class="cg-back" id="shelf-back" href="../index.html" aria-label="Back to the bookshelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="frame" id="frame">
       <img id="art-img" alt="" decoding="async">
+      <div class="bubbles" id="bubbles" hidden></div>
       <div class="picture-words" id="picture-words" aria-label="Picture word labels" hidden></div>
       <div class="discoveries" id="discoveries" aria-label="Picture discoveries" hidden></div>
       <div class="discovery-card" id="discovery-card" role="status" aria-live="polite" hidden></div>
@@ -53,9 +54,9 @@
   </section>
 </main>
 <p class="load-error" id="load-error" hidden>This book could not be opened.</p>
-<script src="./js/narration-mode.js?v=757137408-20261227220020"></script>
-<script src="./js/word-clip-routing.js?v=757137408-20261227220020"></script>
-<script src="./reader.js?v=757137408-20261227220020"></script>
+<script src="./js/narration-mode.js?v=6b672298d-20261228215728"></script>
+<script src="./js/word-clip-routing.js?v=6b672298d-20261228215728"></script>
+<script src="./reader.js?v=6b672298d-20261228215728"></script>
 <script>
 // Offline worker, published copy only: a Test Hub copy has it stripped (testhub-service-worker.py).
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {

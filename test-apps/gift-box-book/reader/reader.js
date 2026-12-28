@@ -35,6 +35,7 @@
     discoveries: document.getElementById("discoveries"),
     discoveryCard: document.getElementById("discovery-card"),
     text: document.getElementById("text"),
+    bubbles: document.getElementById("bubbles"),
     readingMid: document.getElementById("reading-mid"),
     quickWords: document.getElementById("quick-words"),
     speaker: document.getElementById("speaker"),
@@ -353,6 +354,10 @@
     var isCover = page.kind === "cover";
     var source = pageText(page);
     var silent = page.narrate === false;
+    var comic = isComic(page);
+    el.book.classList.toggle("comic", comic);
+    el.bubbles.textContent = "";
+    el.bubbles.hidden = !comic;
     el.text.className = "text" + (isCover ? " title" : "") + (silent ? " reference-text" : "");
     el.text.textContent = "";
     wordButtons = [];
@@ -364,11 +369,104 @@
       el.text.appendChild(reference);
       return;
     }
+    if (comic) renderBubbles(page);
+    else fillWords(el.text, source);
+  }
+
+  // Graphic-novel pages (2026-12-27, The Book of Beasts): the words sit over the picture, in
+  // narrator boxes and speech bubbles. page.bubbles joined with spaces is exactly page.text, so
+  // narration, highlighting and tap-a-word work as on every other page. x, y and w are
+  // percentages of the square picture; tip is the point a speech tail reaches towards.
+  function isComic(page) { return Array.isArray(page.bubbles) && page.bubbles.length > 0; }
+
+  function renderBubbles(page) {
+    page.bubbles.forEach(function (item) {
+      var box = document.createElement("div");
+      box.className = "bubble " + (item.tip ? "speech" : "caption");
+      box.style.left = item.x + "%";
+      box.style.top = item.y + "%";
+      box.style.width = item.w + "%";
+      fillWords(box, item.text);
+      el.bubbles.appendChild(box);
+    });
+    layoutBubbles();
+  }
+
+  // Each bubble shrinks to the narrowest width that keeps its number of lines, centred in its
+  // slot. (CSS text-wrap: balance breaks these word buttons too early in WebKit.)
+  function layoutBubbles() {
+    var page = book && book.pages[index];
+    if (!page || !isComic(page)) return;
+    var W = el.bubbles.clientWidth;
+    el.bubbles.querySelectorAll(".bubble").forEach(function (b, i) {
+      var item = page.bubbles[i];
+      if (!item || !W) return;
+      var full = item.w * W / 100;
+      b.style.left = item.x + "%";
+      b.style.width = full + "px";
+      var tall = b.offsetHeight;
+      var css = getComputedStyle(b);
+      var edge = b.offsetWidth - b.clientWidth + parseFloat(css.paddingLeft) + parseFloat(css.paddingRight);
+      var lo = 0;
+      b.querySelectorAll(".chunk").forEach(function (c) { lo = Math.max(lo, c.offsetWidth + edge); });
+      var hi = full;
+      while (hi - lo > 2) {
+        var mid = (lo + hi) / 2;
+        b.style.width = mid + "px";
+        if (b.offsetHeight > tall) lo = mid; else hi = mid;
+      }
+      var fit = Math.min(full, Math.ceil(hi) + 2);
+      b.style.width = fit + "px";
+      b.style.left = item.x * W / 100 + (full - fit) / 2 + "px";
+    });
+    drawTails();
+  }
+
+  // Tails are drawn from the laid-out boxes, so they stay joined at every screen size.
+  function drawTails() {
+    var page = book && book.pages[index];
+    if (!page || !isComic(page)) return;
+    var old = el.bubbles.querySelector("svg");
+    if (old) old.remove();
+    var W = el.bubbles.clientWidth;
+    var H = el.bubbles.clientHeight;
+    if (!W || !H) return;
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("aria-hidden", "true");
+    var boxes = el.bubbles.querySelectorAll(".bubble");
+    page.bubbles.forEach(function (item, i) {
+      if (!item.tip || !boxes[i]) return;
+      var b = boxes[i];
+      var tx = item.tip[0] * W / 100;
+      var ty = item.tip[1] * H / 100;
+      var half = W * 0.013;
+      var gap = W * 0.03;
+      var L = b.offsetLeft;
+      var T = b.offsetTop;
+      var R = L + b.offsetWidth;
+      var B = T + b.offsetHeight;
+      if (tx > L && tx < R && ty > T && ty < B) return;
+      var upDown = ty > B || ty < T;
+      // The tail opens on the edge nearest the speaker; its fill hides the border there.
+      var cx = upDown ? Math.max(L + gap, Math.min(R - gap, tx)) : (tx < L ? L + 2.5 : R - 2.5);
+      var cy = upDown ? (ty > B ? B - 2.5 : T + 2.5) : Math.max(T + gap * .7, Math.min(B - gap * .7, ty));
+      var px = upDown ? half : 0;
+      var py = upDown ? 0 : half;
+      var tail = document.createElementNS(NS, "path");
+      tail.setAttribute("d", "M" + (cx + px) + " " + (cy + py) + "L" + tx + " " + ty + "L" + (cx - px) + " " + (cy - py));
+      svg.appendChild(tail);
+    });
+    el.bubbles.appendChild(svg);
+  }
+
+  function fillWords(target, source) {
     // Split on spaces into chunks ("planets.", "moons,"). A chunk never breaks across a
     // line, so a full stop or comma is never orphaned at a line start; lines break only
     // at the spaces between chunks. Punctuation stays visible but is never spoken.
     source.split(/\s+/).filter(Boolean).forEach(function (chunk, ci) {
-      if (ci > 0) el.text.appendChild(document.createTextNode(" "));
+      if (ci > 0) target.appendChild(document.createTextNode(" "));
       var wrap = document.createElement("span");
       wrap.className = "chunk";
       var last = 0;
@@ -386,7 +484,7 @@
         last = m.index + m[0].length;
       }
       if (last < chunk.length) wrap.appendChild(punct(chunk.slice(last)));
-      el.text.appendChild(wrap);
+      target.appendChild(wrap);
     });
   }
 
@@ -400,6 +498,7 @@
       el.text.classList.remove("text-compact", "is-scrollable");
       el.readingMid.classList.remove("has-more-text");
       el.text.scrollTop = 0;
+      if (el.book.classList.contains("comic")) { layoutBubbles(); return; }
       if (el.text.classList.contains("reference-text") || el.text.classList.contains("title")) return;
 
       function overflows() { return el.text.scrollHeight > el.text.clientHeight + 1; }
@@ -627,11 +726,13 @@
     updatePictureWordsToggle();
     if (book) renderPictureWords(book.pages[index]);
   });
-  el.text.addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest(".word") : null;
-    if (!b) return;
-    unlock();
-    readOne(b);
+  [el.text, el.bubbles].forEach(function (area) {
+    area.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".word") : null;
+      if (!b) return;
+      unlock();
+      readOne(b);
+    });
   });
   el.text.addEventListener("scroll", updateScrollCue, { passive: true });
   addEventListener("resize", fitTextPanel);
