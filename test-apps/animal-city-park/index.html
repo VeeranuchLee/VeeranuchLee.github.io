@@ -14,7 +14,7 @@ html,body{margin:0;min-height:100%;background:#6fa32c;
    has a box in each, written by tools/build-front.py from data/zones.json. */
 :root{--sw:min(100vw,133.333vh);--sw:min(100vw,133.333dvh);--fs:calc(var(--sw)*.0205)}
 body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden;color:#22370f;
-  background:linear-gradient(#5db4ea,#1d7fd0)}
+  background:linear-gradient(#b9dcf5,#5fa9d8)}
 .page{position:relative;width:var(--sw);aspect-ratio:4/3}
 .view{position:absolute;inset:0}
 .view[hidden]{display:none}
@@ -29,6 +29,9 @@ body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow
 .soon .label{border-color:#7a7f6e;color:#4c5444;background:#f3f0e2}
 .label small{font-size:.72em;font-weight:700;margin-left:.6em}
 .soon .label small{display:block;margin:.1em 0 0}
+button.soon{margin:0;padding:0;border:0;background:none;font:inherit;-webkit-appearance:none}
+button.soon .label small{display:none}
+button.soon.told .label small{display:block}
 header{position:absolute;z-index:3;left:0;right:0;top:1%;text-align:center;pointer-events:none}
 h1,h2{display:inline-block;margin:0;padding:.18em .8em .24em;border:3px solid #2d4a1c;border-radius:999px;
   background:linear-gradient(#fffdf3f5,#ffeec9f5);font-size:calc(var(--sw)*.036);line-height:1.05;box-shadow:0 6px 20px #10200970}
@@ -96,8 +99,8 @@ h3{margin:0 0 8px;font-size:clamp(17px,2.9vmin,22px)}
   body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
   input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
   </style>
-  <link rel="stylesheet" href="./cg-back.css?v=71f5e1c1d-20261228084031" />
-    <script src="./cg-update.js?v=71f5e1c1d-20261228084031" defer></script>
+  <link rel="stylesheet" href="./cg-back.css?v=d07205cd0-20261228085540" />
+    <script src="./cg-update.js?v=d07205cd0-20261228085540" defer></script>
 </head>
 <body>
 <main class="page" data-view="world">
@@ -105,63 +108,63 @@ h3{margin:0 0 8px;font-size:clamp(17px,2.9vmin,22px)}
   <!-- MAP: written by tools/build-front.py -->
   <section class="view" id="world" aria-label="Animal world: choose a place">
     <header><h1>Our Animal Book</h1></header>
-    <picture><source media="(orientation:portrait)" srcset="assets/landing/world-port.webp"><img class="floor" src="assets/landing/world-land.webp?v=71f5e1c1d-20261228084031" alt=""></picture>
-    <a class="zone spot" href="#near-home" style="--lx:0.76%;--ly:8.75%;--lw:30.11%;--lh:38.95%;--px:2.76%;--py:8.36%;--pw:44.75%;--ph:23.90%" aria-label="Visit Near Home: a dog, a cat and a mole"><span class="label">Near Home<small>2 rooms</small></span></a>
-    <a class="zone spot" href="#town-and-farm" style="--lx:29.70%;--ly:7.18%;--lw:38.67%;--lh:19.80%;--px:52.49%;--py:8.36%;--pw:44.75%;--ph:24.17%" aria-label="Visit Town &amp; Farm: a cow, a sheep and a peacock"><span class="label">Town &amp; Farm<small>2 rooms</small></span></a>
-    <div class="soon spot" style="--lx:68.37%;--ly:8.20%;--lw:31.22%;--lh:36.92%;--px:0.00%;--py:33.49%;--pw:34.07%;--ph:27.07%" role="img" aria-label="Woods &amp; Mountains: a yak and a deer. Opens later."><span class="label">Woods &amp; Mountains<small>opens later</small></span></div>
-    <div class="soon spot" style="--lx:0.00%;--ly:48.43%;--lw:26.66%;--lh:41.44%;--px:68.14%;--py:36.88%;--pw:31.31%;--ph:24.31%" role="img" aria-label="The Sea: a dolphin and a sea turtle. Opens later."><span class="label">The Sea<small>opens later</small></span></div>
-    <a class="zone spot" href="#far-away" style="--lx:30.87%;--ly:61.79%;--lw:40.19%;--lh:29.83%;--px:1.66%;--py:62.02%;--pw:46.41%;--ph:24.72%" aria-label="Visit Far-Away Lands: a jaguar, an elephant and a macaw"><span class="label">Far-Away Lands<small>1 room</small></span></a>
-    <div class="soon spot" style="--lx:69.48%;--ly:49.45%;--lw:30.11%;--lh:33.24%;--px:51.93%;--py:62.85%;--pw:45.86%;--ph:25.14%" role="img" aria-label="Long Ago &amp; Legends: a long-necked dinosaur and a dragon. Opens later."><span class="label">Long Ago &amp; Legends<small>opens later</small></span></div>
-    <button class="visitor spot idle" data-v="astronaut-green" data-voice="calm" style="--lx:39.50%;--ly:37.29%;--lw:3.31%;--lh:9.02%;--px:36.19%;--py:36.33%;--pw:4.60%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/astronaut-green-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/astronaut-green-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:114.7%"></button>
-    <button class="visitor spot idle" data-v="cheer-pink" data-voice="bouncy" style="--lx:43.72%;--ly:36.83%;--lw:5.80%;--lh:9.02%;--px:45.30%;--py:35.64%;--pw:8.10%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/cheer-pink-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/cheer-pink-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:105.3%"></button>
-    <button class="visitor spot idle" data-v="book-reader" data-voice="calm" style="--lx:50.35%;--ly:36.83%;--lw:4.01%;--lh:9.02%;--px:57.27%;--py:36.33%;--pw:5.52%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/book-reader-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/book-reader-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:94.9%"></button>
-    <button class="visitor spot idle" data-v="suited-teal" data-voice="bouncy" style="--lx:55.73%;--ly:37.29%;--lw:4.28%;--lh:9.02%;--px:34.62%;--py:43.92%;--pw:5.89%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/suited-teal-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/suited-teal-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:80.8%"></button>
-    <button class="visitor spot idle" data-v="fluffy-gold" data-voice="bouncy" style="--lx:37.98%;--ly:47.61%;--lw:6.91%;--lh:9.02%;--px:44.01%;--py:43.51%;--pw:9.58%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/fluffy-gold-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/fluffy-gold-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:76.7%"></button>
-    <button class="visitor spot idle" data-v="winged-violet" data-voice="funny" style="--lx:27.28%;--ly:6.17%;--lw:4.83%;--lh:9.02%;--px:91.53%;--py:8.29%;--pw:6.63%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/winged-violet-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/winged-violet-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:107.3%"></button>
-    <button class="visitor spot idle" data-v="orange-waver" data-voice="funny" style="--lx:45.72%;--ly:48.80%;--lw:5.80%;--lh:9.02%;--px:56.26%;--py:43.92%;--pw:8.10%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/orange-waver-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/orange-waver-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:85.8%"></button>
-    <button class="visitor spot idle" data-v="hoodie-teal" data-voice="funny" style="--lx:52.49%;--ly:47.61%;--lw:5.11%;--lh:9.02%;--px:39.78%;--py:51.38%;--pw:7.00%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/hoodie-teal-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/hoodie-teal-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:116.5%"></button>
-    <button class="visitor spot idle" data-v="star-antenna-gold" data-voice="calm" style="--lx:58.15%;--ly:46.87%;--lw:5.25%;--lh:9.02%;--px:50.83%;--py:51.38%;--pw:7.37%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/star-antenna-gold-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/star-antenna-gold-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:75.1%"></button>
-    <button class="visitor spot idle" data-v="saucer-peek-green" data-voice="calm" style="--lx:67.89%;--ly:6.81%;--lw:6.77%;--lh:9.02%;--px:80.94%;--py:89.50%;--pw:9.39%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/saucer-peek-green-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/saucer-peek-green-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:99.4%"></button>
+    <picture><source media="(orientation:portrait)" srcset="assets/landing/world-port.webp"><img class="floor" src="assets/landing/world-land.webp?v=d07205cd0-20261228085540" alt=""></picture>
+    <a class="zone spot" href="#near-home" style="--lx:0.55%;--ly:12.98%;--lw:32.11%;--lh:32.04%;--px:1.10%;--py:9.88%;--pw:43.92%;--ph:25.41%" aria-label="Visit Near Home: a dog and a cottage"><span class="label">Near Home</span></a>
+    <a class="zone spot" href="#town-and-farm" style="--lx:24.65%;--ly:7.64%;--lw:45.79%;--lh:24.77%;--px:48.34%;--py:9.88%;--pw:50.55%;--ph:24.72%" aria-label="Visit Town &amp; Farm: a cow and a barn"><span class="label">Town &amp; Farm</span></a>
+    <button class="soon spot" style="--lx:62.98%;--ly:8.38%;--lw:36.67%;--lh:33.61%;--px:0.46%;--py:35.43%;--pw:32.97%;--ph:24.59%" aria-label="Woods &amp; Mountains: a yak and a snowy mountain. Opens later."><span class="label">Woods &amp; Mountains<small>opens later</small></span></button>
+    <button class="soon spot" style="--lx:0.55%;--ly:47.33%;--lw:32.67%;--lh:37.94%;--px:66.57%;--py:34.60%;--pw:32.97%;--ph:23.41%" aria-label="The Sea: a dolphin. Opens later."><span class="label">The Sea<small>opens later</small></span></button>
+    <a class="zone spot" href="#far-away" style="--lx:25.76%;--ly:61.05%;--lw:45.86%;--lh:32.69%;--px:1.10%;--py:62.64%;--pw:46.13%;--ph:28.38%" aria-label="Visit Far-Away Lands: an elephant"><span class="label">Far-Away Lands</span></a>
+    <button class="soon spot" style="--lx:64.16%;--ly:50.37%;--lw:35.50%;--lh:34.90%;--px:48.34%;--py:62.64%;--pw:50.55%;--ph:28.38%" aria-label="Long Ago &amp; Legends: a long-necked dinosaur. Opens later."><span class="label">Long Ago &amp; Legends<small>opens later</small></span></button>
+    <button class="visitor spot idle" data-v="astronaut-green" data-voice="calm" style="--lx:39.50%;--ly:37.29%;--lw:3.31%;--lh:9.02%;--px:36.19%;--py:37.71%;--pw:4.60%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/astronaut-green-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/astronaut-green-b.webp?v=d07205cd0-20261228085540" alt="" style="width:114.7%"></button>
+    <button class="visitor spot idle" data-v="cheer-pink" data-voice="bouncy" style="--lx:43.72%;--ly:36.83%;--lw:5.80%;--lh:9.02%;--px:45.30%;--py:37.02%;--pw:8.10%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/cheer-pink-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/cheer-pink-b.webp?v=d07205cd0-20261228085540" alt="" style="width:105.3%"></button>
+    <button class="visitor spot idle" data-v="book-reader" data-voice="calm" style="--lx:50.35%;--ly:36.83%;--lw:4.01%;--lh:9.02%;--px:57.27%;--py:37.71%;--pw:5.52%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/book-reader-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/book-reader-b.webp?v=d07205cd0-20261228085540" alt="" style="width:94.9%"></button>
+    <button class="visitor spot idle" data-v="suited-teal" data-voice="bouncy" style="--lx:55.73%;--ly:37.29%;--lw:4.28%;--lh:9.02%;--px:34.62%;--py:45.30%;--pw:5.89%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/suited-teal-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/suited-teal-b.webp?v=d07205cd0-20261228085540" alt="" style="width:80.8%"></button>
+    <button class="visitor spot idle" data-v="fluffy-gold" data-voice="bouncy" style="--lx:37.98%;--ly:47.61%;--lw:6.91%;--lh:9.02%;--px:44.01%;--py:44.89%;--pw:9.58%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/fluffy-gold-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/fluffy-gold-b.webp?v=d07205cd0-20261228085540" alt="" style="width:76.7%"></button>
+    <button class="visitor spot idle" data-v="winged-violet" data-voice="funny" style="--lx:27.28%;--ly:6.17%;--lw:4.83%;--lh:9.02%;--px:91.53%;--py:8.29%;--pw:6.63%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/winged-violet-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/winged-violet-b.webp?v=d07205cd0-20261228085540" alt="" style="width:107.3%"></button>
+    <button class="visitor spot idle" data-v="orange-waver" data-voice="funny" style="--lx:45.72%;--ly:48.80%;--lw:5.80%;--lh:9.02%;--px:56.26%;--py:45.30%;--pw:8.10%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/orange-waver-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/orange-waver-b.webp?v=d07205cd0-20261228085540" alt="" style="width:85.8%"></button>
+    <button class="visitor spot idle" data-v="hoodie-teal" data-voice="funny" style="--lx:52.49%;--ly:47.61%;--lw:5.11%;--lh:9.02%;--px:39.78%;--py:52.76%;--pw:7.00%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/hoodie-teal-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/hoodie-teal-b.webp?v=d07205cd0-20261228085540" alt="" style="width:116.5%"></button>
+    <button class="visitor spot idle" data-v="star-antenna-gold" data-voice="calm" style="--lx:57.18%;--ly:46.50%;--lw:5.25%;--lh:9.02%;--px:50.83%;--py:52.76%;--pw:7.37%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/star-antenna-gold-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/star-antenna-gold-b.webp?v=d07205cd0-20261228085540" alt="" style="width:75.1%"></button>
+    <button class="visitor spot idle" data-v="saucer-peek-green" data-voice="calm" style="--lx:67.89%;--ly:6.81%;--lw:6.77%;--lh:9.02%;--px:44.84%;--py:89.99%;--pw:9.39%;--ph:7.04%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/saucer-peek-green-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/saucer-peek-green-b.webp?v=d07205cd0-20261228085540" alt="" style="width:99.4%"></button>
   </section>
   <section class="view" id="near-home" aria-label="Near Home: choose a room" hidden>
     <a class="cg-back" href="#world" aria-label="Back to the animal world"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <header><h2>Near Home</h2></header>
-    <picture><source media="(orientation:portrait)" srcset="assets/landing/near-home-port.webp"><img class="floor" src="assets/landing/near-home-land.webp?v=71f5e1c1d-20261228084031" alt="" loading="lazy"></picture>
+    <picture><source media="(orientation:portrait)" srcset="assets/landing/near-home-port.webp"><img class="floor" src="assets/landing/near-home-land.webp?v=d07205cd0-20261228085540" alt="" loading="lazy"></picture>
     <a class="room spot" href="home-and-pets/" style="--lx:7.04%;--ly:2.67%;--lw:31.63%;--lh:39.96%;--px:0.00%;--py:2.21%;--pw:48.90%;--ph:33.91%" aria-label="Visit Home &amp; pets: a dog and a cat"><span class="label">Home &amp; pets</span></a>
     <div class="soon spot" style="--lx:59.32%;--ly:8.01%;--lw:37.15%;--lh:39.41%;--px:55.52%;--py:4.42%;--pw:43.74%;--ph:35.01%" role="img" aria-label="Garden &amp; hedgerow: a robin, a blue tit and a hedgehog. Opens later."><span class="label">Garden &amp; hedgerow<small>opens later</small></span></div>
     <a class="room spot" href="underground-leaf-litter/" style="--lx:0.00%;--ly:44.20%;--lw:39.71%;--lh:44.94%;--px:0.00%;--py:50.00%;--pw:43.00%;--ph:29.42%" aria-label="Visit Underground &amp; leaf litter: a mole and an earthworm"><span class="label">Underground &amp; leaf litter</span></a>
     <div class="soon spot" style="--lx:47.24%;--ly:54.97%;--lw:52.76%;--lh:44.57%;--px:31.12%;--py:46.69%;--pw:68.14%;--ph:47.03%" role="img" aria-label="Tiny &amp; hidden: a ladybird, a snail and a caterpillar. Opens later."><span class="label">Tiny &amp; hidden<small>opens later</small></span></div>
-    <button class="visitor spot" data-v="star-antenna-gold" data-voice="calm" style="--lx:44.61%;--ly:47.42%;--lw:8.84%;--lh:15.19%;--px:42.91%;--py:36.26%;--pw:11.79%;--ph:11.40%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/star-antenna-gold-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/star-antenna-gold-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:75.1%"></button>
+    <button class="visitor spot" data-v="star-antenna-gold" data-voice="calm" style="--lx:44.61%;--ly:47.42%;--lw:8.84%;--lh:15.19%;--px:42.91%;--py:36.26%;--pw:11.79%;--ph:11.40%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/star-antenna-gold-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/star-antenna-gold-b.webp?v=d07205cd0-20261228085540" alt="" style="width:75.1%"></button>
   </section>
   <section class="view" id="town-and-farm" aria-label="Town &amp; Farm: choose a room" hidden>
     <a class="cg-back" href="#world" aria-label="Back to the animal world"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <header><h2>Town &amp; Farm</h2></header>
-    <picture><source media="(orientation:portrait)" srcset="assets/landing/town-and-farm-port.webp"><img class="floor" src="assets/landing/town-and-farm-land.webp?v=71f5e1c1d-20261228084031" alt="" loading="lazy"></picture>
+    <picture><source media="(orientation:portrait)" srcset="assets/landing/town-and-farm-port.webp"><img class="floor" src="assets/landing/town-and-farm-land.webp?v=d07205cd0-20261228085540" alt="" loading="lazy"></picture>
     <a class="room spot" href="city-park/" style="--lx:1.04%;--ly:5.99%;--lw:38.67%;--lh:34.90%;--px:1.47%;--py:14.43%;--pw:39.23%;--ph:23.34%" aria-label="Visit City &amp; park: a peacock and a squirrel"><span class="label">City &amp; park</span></a>
     <a class="room spot" href="farm/" style="--lx:49.72%;--ly:2.67%;--lw:49.24%;--lh:36.83%;--px:47.42%;--py:4.42%;--pw:51.84%;--ph:34.46%" aria-label="Visit Farm: a cow, her calf and a sheep"><span class="label">Farm</span></a>
     <div class="soon spot" style="--lx:46.20%;--ly:40.24%;--lw:52.76%;--lh:47.88%;--px:23.66%;--py:55.52%;--pw:71.18%;--ph:36.53%" role="img" aria-label="Market: a hen and baskets of vegetables and eggs. Opens later."><span class="label">Market<small>opens later</small></span></div>
-    <button class="visitor spot" data-v="suited-teal" data-voice="bouncy" style="--lx:19.20%;--ly:67.68%;--lw:7.18%;--lh:15.19%;--px:10.87%;--py:58.36%;--pw:9.58%;--ph:11.40%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/suited-teal-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/suited-teal-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:80.8%"></button>
+    <button class="visitor spot" data-v="suited-teal" data-voice="bouncy" style="--lx:19.20%;--ly:67.68%;--lw:7.18%;--lh:15.19%;--px:10.87%;--py:58.36%;--pw:9.58%;--ph:11.40%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/suited-teal-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/suited-teal-b.webp?v=d07205cd0-20261228085540" alt="" style="width:80.8%"></button>
   </section>
   <section class="view" id="far-away" aria-label="Far-Away Lands: choose a room" hidden>
     <a class="cg-back" href="#world" aria-label="Back to the animal world"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <header><h2>Far-Away Lands</h2></header>
-    <picture><source media="(orientation:portrait)" srcset="assets/landing/far-away-port.webp"><img class="floor" src="assets/landing/far-away-land.webp?v=71f5e1c1d-20261228084031" alt="" loading="lazy"></picture>
+    <picture><source media="(orientation:portrait)" srcset="assets/landing/far-away-port.webp"><img class="floor" src="assets/landing/far-away-land.webp?v=d07205cd0-20261228085540" alt="" loading="lazy"></picture>
     <div class="soon spot" style="--lx:56.28%;--ly:51.57%;--lw:43.23%;--lh:39.96%;--px:51.10%;--py:53.31%;--pw:48.16%;--ph:31.01%" role="img" aria-label="Polar &amp; ice: a polar bear. Opens later."><span class="label">Polar &amp; ice<small>opens later</small></span></div>
     <div class="soon spot" style="--lx:54.28%;--ly:2.67%;--lw:45.23%;--lh:41.90%;--px:48.90%;--py:6.70%;--pw:50.37%;--ph:35.36%" role="img" aria-label="Savanna &amp; grassland: an elephant and a giraffe. Opens later."><span class="label">Savanna &amp; grassland<small>opens later</small></span></div>
     <div class="soon spot" style="--lx:1.04%;--ly:50.92%;--lw:39.16%;--lh:40.61%;--px:0.00%;--py:48.90%;--pw:39.96%;--ph:35.43%" role="img" aria-label="Desert &amp; scrub: a camel and a fennec fox. Opens later."><span class="label">Desert &amp; scrub<small>opens later</small></span></div>
     <a class="room spot" href="rainforest/" style="--lx:1.04%;--ly:1.38%;--lw:49.24%;--lh:40.79%;--px:0.00%;--py:4.42%;--pw:43.00%;--ph:36.12%" aria-label="Visit Rainforest: a jaguar, a toucan and a macaw"><span class="label">Rainforest</span></a>
-    <button class="visitor spot" data-v="cheer-pink" data-voice="bouncy" style="--lx:44.48%;--ly:52.95%;--lw:9.81%;--lh:15.19%;--px:43.65%;--py:43.16%;--pw:13.08%;--ph:11.40%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/cheer-pink-a.webp?v=71f5e1c1d-20261228084031" alt=""><img class="other" src="assets/visitors/cheer-pink-b.webp?v=71f5e1c1d-20261228084031" alt="" style="width:105.3%"></button>
+    <button class="visitor spot" data-v="cheer-pink" data-voice="bouncy" style="--lx:44.48%;--ly:52.95%;--lw:9.81%;--lh:15.19%;--px:43.65%;--py:43.16%;--pw:13.08%;--ph:11.40%" aria-label="Space visitor - press to say hello"><img class="rest" src="assets/visitors/cheer-pink-a.webp?v=d07205cd0-20261228085540" alt=""><img class="other" src="assets/visitors/cheer-pink-b.webp?v=d07205cd0-20261228085540" alt="" style="width:105.3%"></button>
   </section>
   <section class="view" id="all-rooms" aria-label="All the rooms" hidden>
     <a class="cg-back" href="#world" aria-label="Back to the animal world"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <header><h2>All the rooms</h2></header>
     <div class="directory">
       <section><h3>Near Home</h3>
-        <div class="cards"><a class="card" href="home-and-pets/"><img src="assets/landing/home-and-pets.webp?v=71f5e1c1d-20261228084031" alt="" loading="lazy"><span>Home &amp; pets</span></a><a class="card" href="underground-leaf-litter/"><img src="assets/landing/underground-leaf-litter.webp?v=71f5e1c1d-20261228084031" alt="" loading="lazy"><span>Underground &amp; leaf litter</span></a></div>
+        <div class="cards"><a class="card" href="home-and-pets/"><img src="assets/landing/home-and-pets.webp?v=d07205cd0-20261228085540" alt="" loading="lazy"><span>Home &amp; pets</span></a><a class="card" href="underground-leaf-litter/"><img src="assets/landing/underground-leaf-litter.webp?v=d07205cd0-20261228085540" alt="" loading="lazy"><span>Underground &amp; leaf litter</span></a></div>
         <p class="later"><b>Opens later:</b> Garden &amp; hedgerow &middot; Tiny &amp; hidden</p>
       </section>
       <section><h3>Town &amp; Farm</h3>
-        <div class="cards"><a class="card" href="city-park/"><img src="assets/landing/city-park.webp?v=71f5e1c1d-20261228084031" alt="" loading="lazy"><span>City &amp; park</span></a><a class="card" href="farm/"><img src="assets/landing/farm.webp?v=71f5e1c1d-20261228084031" alt="" loading="lazy"><span>Farm</span></a></div>
+        <div class="cards"><a class="card" href="city-park/"><img src="assets/landing/city-park.webp?v=d07205cd0-20261228085540" alt="" loading="lazy"><span>City &amp; park</span></a><a class="card" href="farm/"><img src="assets/landing/farm.webp?v=d07205cd0-20261228085540" alt="" loading="lazy"><span>Farm</span></a></div>
         <p class="later"><b>Opens later:</b> Market</p>
       </section>
       <section><h3>Woods &amp; Mountains</h3>
@@ -171,7 +174,7 @@ h3{margin:0 0 8px;font-size:clamp(17px,2.9vmin,22px)}
         <p class="later"><b>Opens later:</b> Coast &amp; rockpool &middot; Coral reef &middot; Open ocean &amp; the deep</p>
       </section>
       <section><h3>Far-Away Lands</h3>
-        <div class="cards"><a class="card" href="rainforest/"><img src="assets/landing/rainforest.webp?v=71f5e1c1d-20261228084031" alt="" loading="lazy"><span>Rainforest</span></a></div>
+        <div class="cards"><a class="card" href="rainforest/"><img src="assets/landing/rainforest.webp?v=d07205cd0-20261228085540" alt="" loading="lazy"><span>Rainforest</span></a></div>
         <p class="later"><b>Opens later:</b> Polar &amp; ice &middot; Savanna &amp; grassland &middot; Desert &amp; scrub</p>
       </section>
       <section><h3>Long Ago &amp; Legends</h3>
@@ -191,7 +194,7 @@ h3{margin:0 0 8px;font-size:clamp(17px,2.9vmin,22px)}
      INTERACTION-DIRECTION.md. Each room page carries its own byte-identical sibling copy,
      because a room is published one directory shallower than it lives in the source tree;
      see tools/room-page.py. -->
-<script src="./tap-zoom-guard.js?v=71f5e1c1d-20261228084031"></script>
+<script src="./tap-zoom-guard.js?v=d07205cd0-20261228085540"></script>
 
 <script>
 /* World, zone or directory: the one named in the address. Real links and the address do the work, so
@@ -212,6 +215,14 @@ h3{margin:0 0 8px;font-size:clamp(17px,2.9vmin,22px)}
   });
   show();
 })();
+/* A closed zone says so only when it is tapped. */
+for (const zone of document.querySelectorAll("button.soon")) {
+  let timer = 0;
+  zone.addEventListener("click", () => {
+    zone.classList.add("told"); clearTimeout(timer);
+    timer = setTimeout(() => zone.classList.remove("told"), 2500);
+  });
+}
 /* A visitor hops into its other pose and says one of its three short lines. One player for all of
    them, so an iPad keeps the permission the first tap gave. Nothing speaks before a tap. */
 (() => {
