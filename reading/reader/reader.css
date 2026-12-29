@@ -472,7 +472,11 @@ button { font: inherit; }
 }
 .bubble.caption { z-index: 2; background: #fff6d6; border-radius: .35em; }
 .bubble.speech { background: #fff; border-radius: 1.35em; }
-.bubble .word { pointer-events: auto; }
+/* The whole bubble is the tap target (tap reads that bubble), with a margin for small fingers. */
+.bubble { pointer-events: auto; cursor: pointer; -webkit-touch-callout: none; }
+.bubble::after { content: ""; position: absolute; inset: -10px; }
+.bubble .word { position: relative; z-index: 1; }
+.bubble.bubble-reading { border-color: #d98a00; box-shadow: 0 0 0 4px rgba(255, 205, 92, .75); }
 
 /* Page turn: a short fade so prev/next visibly answers the tap. */
 .book.turning .frame img, .book.turning .bubbles, .book.turning .text { opacity: .25; transition: opacity .12s ease; }
