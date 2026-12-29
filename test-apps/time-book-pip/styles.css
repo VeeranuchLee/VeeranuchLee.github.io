@@ -30,6 +30,8 @@ h2,.instruction {font-size:30px}
 .spread,.pair {flex:1;width:100%;gap:18px}
 .day {--size:min(47.6vw,calc(100dvh - 268px),660px)}
 .picture,.dial {width:var(--size, min(43vw,480px));aspect-ratio:1;flex:none}
+/* Stars rise out of these, so they position their own children. */
+.dial,.answer-choice,.trip {position:relative}
 .picture {position:relative;border-radius:32px;overflow:hidden;box-shadow:0 7px 20px #65381829;background:#f5dfbd}
 .picture img {position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 180ms}
 .picture .show {opacity:1}
@@ -118,23 +120,81 @@ dialog {width:min(480px,94vw);padding:24px;border:0;border-radius:32px;color:inh
 dialog::backdrop {background:#16213e77}
 dialog[open] {display:grid;gap:18px}
 dialog>.row:first-child {justify-content:space-between}
-.shelf {width:min(610px,94vw);grid-template-columns:1fr 1fr}
-.shelf .row {grid-column:1/-1}
-.shelf button:not(.row button) {min-height:74px;font-size:20px}
-.shelf>button:nth-child(-n+5) {background:#fce1a0}
-.pair>.column,.stage {width:min(48vw,550px)}
-.example {width:240px}
+.pair>.column,.stage {width:min(47vw,540px)}
+.example {width:min(30vw,310px)}
+.duo {display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;width:100%}
 .instruction {max-width:100%}
 .mystery {font:400 42px 'Fredoka One';color:var(--minute)}
-.tiles {display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:18px;flex:1;width:min(100%,770px)}
-.tiles.seven {width:min(100%,960px)}
-.tile {width:min(25vw,220px);height:228px;flex-direction:column;font-size:20px;padding:10px}
-.seven .tile {width:min(22vw,210px)}
-.preview {width:156px}
-.digital {color:#fff6e3;background:var(--ink);padding:24px 16px;border-radius:20px;font-size:64px}
-.preview.digital {font-size:34px;margin:31px 0}
-.preview .clock-numeral,.journey .clock-numeral,.faces .clock-numeral {font-size:21px}
+
+/* ------------------------------------------------------------------ *
+ * All clocks. Nineteen picture cards, one screen, no scrolling: five
+ * columns across, four upright. Four calm colours carry the grouping;
+ * a finished card carries a small gold star.
+ * ------------------------------------------------------------------ */
+.cards {display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:10px;
+  flex:1;width:100%;padding:2px 0}
+.card {min-width:0;min-height:0;padding:6px 4px 7px;gap:2px;display:flex;flex-direction:column;
+  justify-content:center;font-size:17.5px;font-weight:800;line-height:1.16;border-radius:18px}
+.card.g1 {background:#dfe9f6;border-color:#b7cbe6;box-shadow:0 4px 0 #b7cbe6}
+.card.g2 {background:#d7eee1;border-color:#a8d2bd;box-shadow:0 4px 0 #a8d2bd}
+.card.g3 {background:#f8e6d3;border-color:#dfc0a1;box-shadow:0 4px 0 #dfc0a1}
+.card.g4 {background:#e8e3f3;border-color:#c3bae0;box-shadow:0 4px 0 #c3bae0}
+.card .done-star {position:absolute;top:5px;right:7px;width:21px;height:21px;color:#e5a611}
+.card .done-star .ui-icon {width:21px;height:21px}
+.preview {flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.card .wc-map-svg {width:88%;height:auto;flex:none}
+.preview.digital {font-size:24px;padding:12px 10px;margin:0;border-radius:14px}
+.preview .clock-numeral,.journey .clock-numeral,.faces .clock-numeral {font-size:22px}
 .preview .clock-numeral--roman {font-size:20.6px;letter-spacing:-1.6px;font-family:Nunito,sans-serif}
+.digital {color:#fff6e3;background:var(--ink);padding:24px 16px;border-radius:20px;font-size:64px}
+
+/* ------------------------------------------------------------------ *
+ * The painted room, and Pip's round window.
+ * ------------------------------------------------------------------ */
+.room {position:fixed;inset:-14px;z-index:0;pointer-events:none;
+  background:no-repeat center/cover;filter:blur(6px) brightness(1.07);transform:scale(1.05)}
+.room::after {content:"";position:absolute;inset:0;background:rgba(255,246,227,.32)}
+#screen.has-room {background:none}
+.has-room header,.board {position:relative;z-index:1}
+.has-room h1 {text-shadow:0 1px 0 #fffdf7}
+.board {flex:1;width:100%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,253,247,.92);border-radius:26px;padding:10px 12px;box-shadow:0 10px 26px #26345126}
+.pip {flex:none;width:140px;height:140px;border-radius:50%;border:5px solid #fffdf7;
+  background-color:#f5dfbd;background-repeat:no-repeat;background-size:cover;background-position:center;
+  box-shadow:0 6px 16px #65381838}
+.pip.wake {background-size:200%;background-position:30% 60%}
+.pip.school {background-size:125%;background-position:50% 72%}
+.pip.home {background-size:160%;background-position:52% 58%}
+.pip.snack {background-size:170%;background-position:50% 100%}
+.pip.bath {background-size:215%;background-position:12% 100%}
+.pip.story {background-size:170%;background-position:48% 58%}
+.pip.sleep {background-size:190%;background-position:0 63%}
+.ask {display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+@keyframes pip-hop {0%,100% {transform:none}35% {transform:translateY(-18px) rotate(-5deg)}70% {transform:translateY(0) rotate(3deg)}}
+.pip.hop {animation:pip-hop .7s ease}
+@keyframes pip-tilt {0%,100% {transform:none}45% {transform:rotate(-10deg)}}
+.pip.tilt {animation:pip-tilt .6s ease}
+
+/* Stars, rising from the clock (700 ms) or twinkling at the celebration. */
+.star {position:absolute;width:26px;height:26px;color:#e5a611;pointer-events:none;z-index:6;
+  animation:star-rise .7s ease-out both}
+.star .ui-icon {width:100%;height:100%}
+@keyframes star-rise {0% {transform:translateY(0) scale(.4);opacity:0}25% {opacity:1}
+  100% {transform:translateY(-120px) scale(1.05);opacity:0}}
+.party {position:fixed;inset:0;z-index:40;background:no-repeat center/cover #f5dfbd;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:20px 20px calc(30px + env(safe-area-inset-bottom))}
+.party .star {width:34px;height:34px;animation:star-twinkle 1.5s ease-in-out infinite}
+@keyframes star-twinkle {0%,100% {transform:scale(.7);opacity:.5}50% {transform:scale(1.15);opacity:1}}
+.party .row.big {gap:22px;position:relative;z-index:1}
+.party .row.big button {min-height:78px;min-width:180px;font-size:27px;padding:10px 26px}
+
+/* The goal hand on Hands' target clock, glowing softly after four quiet
+   seconds. Which hand carries it follows the step; see app.js. */
+@keyframes goal-pulse {0%,100% {filter:drop-shadow(0 0 2px rgba(38,76,135,.5))}
+  50% {filter:drop-shadow(0 0 8px rgba(38,76,135,.95))}}
+.glow-h .clock-hand--hour,.glow-m .clock-hand--minute {animation:goal-pulse 1.7s ease-in-out infinite}
+
 .choices {width:100%;display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
 .choices button {min-height:100px;padding:10px;font-size:23px;overflow-wrap:anywhere}
 .setting {display:block;color:var(--hour)}
@@ -146,16 +206,16 @@ dialog>.row:first-child {justify-content:space-between}
 .feedback,.hint {font-size:21px}
 .feedback svg {vertical-align:middle}
 .plain .clock {--hour:#222;--minute:#222;filter:grayscale(1)}
-.journey>div:not(.arrow) {width:178px}
+.journey>div:not(.arrow) {width:185px}
 .journey {gap:8px}
 .trip {flex-direction:column;width:100%;padding:10px}
 .activity {text-transform:capitalize}
-.practice .dial {width:min(42vw,430px)}
+.practice .dial {width:min(46vw,calc(100dvh - 170px),540px)}
 .practice .stage:has(.digital) {width:36vw}
 .practice:has(.digital) .answers {width:56vw}
-.world .dial {padding:0;background:none;border:none;box-shadow:none;width:min(37vw,420px)}
-.world .column:first-child {width:38vw}
-.world .column:last-child {width:min(55vw,750px);gap:28px}
+.world .dial {padding:0;background:none;border:none;box-shadow:none;width:min(46vw,calc(100dvh - 210px),470px)}
+.world .column:first-child {width:auto}
+.world .column:last-child {width:min(50vw,480px);gap:18px}
 .map {width:100%;position:relative;margin:14px 0}
 .wc-map-svg {width:100%;display:block}
 .wc-ocean {fill:#b9e6f2}
@@ -165,7 +225,6 @@ dialog>.row:first-child {justify-content:space-between}
 .pin svg {fill:#ffdf7e}
 .pin[aria-pressed=true] svg {fill:var(--hour)}
 .info {font-size:20px;width:100%}
-.picker {min-height:440px}
 .picker .column {width:100px}
 .cities>button {min-height:60px}
 @media (orientation:portrait) {
@@ -177,25 +236,47 @@ dialog>.row:first-child {justify-content:space-between}
   .controls button:not(.readout) {font-size:18px;padding:5px 10px}
   .controls .words {max-width:240px}
   .pair>.column,.stage,.practice:has(.digital) .answers,.world .column:first-child,.world .column:last-child {width:min(92vw,700px)}
-  .tiles {gap:12px}
-  .tile {width:29vw;height:258px;padding:3px}
-  .seven .tile {width:22vw;font-size:18px}
   .goal {max-width:214px}
   .controls .words {font-size:19px}
-  .lesson .dial,.practice .dial {width:min(58vw,40dvh)}
-  .example {width:190px}
-  .world .dial {width:32dvh}
+  .example {width:min(46vw,210px)}
+  .lesson .dial,.practice .dial {width:min(68vw,calc(100dvh - 462px))}
+  .world .dial {width:min(68vw,52dvh)}
+  .world .map {width:min(58vw,430px);margin:8px 0}
   .world .column {gap:10px}
   .world .column:last-child {gap:12px}
-  .world .map {width:62dvh;max-width:88vw}
   .journey>div:not(.arrow) {width:185px}
   .compare .stage {gap:16px}
   .faces button {width:194px}
   .practice .stage:has(.digital) {width:auto}
+  /* Games with a painted room: a tighter stack so the big clock, the
+     choices and the celebration all fit without scrolling. */
+  .has-room header {min-height:56px;padding-top:0}
+  .board {padding:6px 10px;border-radius:22px}
+  .pip {width:120px;height:120px}
+  .ask {gap:10px}
+  .practice .pair,.lesson .pair {gap:10px}
+  .practice .column,.lesson .column {gap:8px}
+  .practice .stage,.lesson .stage {gap:8px}
+  .practice .choices:not(.faces) button {min-height:72px}
+  .practice .feedback {font-size:22px}
+  .practice .hint,.elapsed .hint {font-size:16px}
+  .cards {grid-template-columns:repeat(4,1fr);gap:9px}
+  .elapsed.time .dial {width:40dvh}
+  .elapsed .stage,.elapsed .answers {gap:10px}
+  .elapsed .choices button {font-size:22px}
+  .elapsed .hint {max-width:680px}
+  .elapsed .instruction {font-size:28px}
+  .elapsed.time {gap:12px}
+  .practice .answers {gap:14px}
+  .practice .setting .instruction {font-size:38px}
 }
 @media(prefers-reduced-motion:reduce) {
   * {transition:none!important}
   button:active:not(.pin) {transform:none}
+  /* No hop, no tilt; the stars simply appear. */
+  .pip.hop,.pip.tilt,.star,.party .star {animation:none}
+  .star {opacity:1}
+  .glow-h .clock-hand--hour,.glow-m .clock-hand--minute {animation:none;filter:drop-shadow(0 0 5px rgba(38,76,135,.75))}
 }
 
 .guide .clock-sweep-layer {pointer-events:none}
@@ -213,15 +294,7 @@ dialog>.row:first-child {justify-content:space-between}
 .clock--draggable.guide .clock-sweep {stroke-width:3}
 .clock--draggable .clock-sweep-end {stroke:var(--jade)}
 @media (orientation:portrait) {
-  .elapsed.time .dial {width:31dvh}
   .elapsed .stage,.elapsed .answers {gap:10px}
-  .elapsed .choices button {font-size:21px}
-  .elapsed .hint {max-width:680px}
-  .elapsed .instruction {font-size:26px}
-  .elapsed.time {gap:12px}
-  .practice .answers {gap:14px}
-  .practice .choices:not(.faces) button {min-height:86px}
-  .practice .setting .instruction {font-size:38px}
 }
 
 /* Controller fixes, 2026-12-23 */
@@ -232,9 +305,32 @@ dialog>.row:first-child {justify-content:space-between}
 /* A finger or mouse on the clock must not leave a focus box around it; the keyboard still gets one. */
 .by-touch .clock:focus,.by-touch .clock:focus-visible {outline:none}
 @media (orientation:landscape) {
-  .lesson .dial {width:min(48vw,calc(100dvh - 130px),560px)}
-  .practice .dial {width:min(46vw,calc(100dvh - 150px),520px)}
+  .lesson .dial {width:min(46vw,calc(100dvh - 160px),560px)}
+  .practice .dial {width:min(46vw,calc(100dvh - 170px),540px)}
   .compare.compare {flex-direction:column-reverse;justify-content:center;gap:34px}
   .compare .stage {flex-direction:row;width:100%;gap:18px}
   .compare .trip {flex:1}
+}
+
+/* [hidden] wins over every display rule in this file, whatever comes later. */
+[hidden] {display:none!important}
+
+/* Controller fixes, 2026-12-30: every card on one screen, and Hands and World fit upright. */
+.all-clocks {height:100vh;height:100dvh}
+.cards {min-height:0;grid-auto-rows:minmax(0,1fr)}
+.card {overflow:hidden;position:relative}
+.preview {container-type:size}
+.preview>.clock {width:min(94cqw,96cqh);height:min(94cqw,96cqh);flex:none}
+.card .preview.digital {font-size:34px}
+.card .wc-map-svg {width:auto;max-width:96%;height:auto;max-height:96%}
+@media (orientation:landscape) {
+  .journey>div:not(.arrow) {width:min(21vw,230px)}
+}
+@media (orientation:portrait) {
+  .has-room header {min-height:74px;padding-top:8px}
+  .has-room.lesson .dial {width:min(62vw,calc(100dvh - 590px))}
+  .journey>div:not(.arrow) {width:min(38vw,290px)}
+  .compare .journey>div:not(.arrow) {width:min(27vw,205px)}
+  .has-room.practice .stage>.dial {width:min(66vw,calc(100dvh - 524px))}
+  .has-room.world .dial {width:min(56vw,calc(100dvh - 640px))}
 }

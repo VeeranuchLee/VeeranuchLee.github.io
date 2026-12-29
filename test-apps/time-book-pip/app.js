@@ -85,6 +85,11 @@
       ['path', { d: 'M9.8 18.9h4.4' }],
       ['path', { d: 'M10.6 21.1h2.8' }]
     ],
+    /* The gold star a finished card carries, and the ones that rise from the
+       clock when she is right. Drawn, like every glyph a child can see. */
+    star: [
+      ['path', { d: 'M12 2.9l2.6 5.4 5.9.8-4.3 4.2 1.1 5.9L12 16.4l-5.3 2.8 1.1-5.9-4.3-4.2 5.9-.8z', fill: 'currentColor', stroke: 'none' }]
+    ],
     /* c5's scenarios, one drawing per DOINGS row in elapsed.js. */
     car: [
       ['path', { d: 'M3.6 16.4v-3.1a1.6 1.6 0 0 1 1.3-1.6l2.7-.5 1.9-3A2 2 0 0 1 11.2 7h3a2 2 0 0 1 1.7.9l1.9 3 2.6.5a1.6 1.6 0 0 1 1.3 1.6v3.4H3.6z' }],
@@ -322,32 +327,32 @@
   ];
 
   function digitalOptions(target) {
-      var hour = Math.floor(target / 60) % 12;
-      var minute = target % 60;
+    var hour = Math.floor(target / 60) % 12;
+    var minute = target % 60;
 
-      /* Each option must sit at least MIN_GAP from every other, or two dials look
-         the same. The hand swap is the reason this guard exists: near 3:15 the two
-         hands are almost symmetric, so swapping them lands on 3:16 -- a one-minute
-         difference, indistinguishable at this size. When the swap is too close it
-         is dropped and an hour-out takes its place. */
-      var MIN_GAP = 25;
-      var wrong = [];
-      function farEnough(value) {
-        return [target].concat(wrong).every(function (other) {
-          var d = Math.abs(value - other);
-          return Math.min(d, 720 - d) >= MIN_GAP;
-        });
-      }
-
-      [
-        (Math.round(minute / 5) % 12) * 60 + ((hour === 0 ? 12 : hour) * 5) % 60,  // hands swapped
-        CLOCK.clampMinutes(target + 60),                                          // an hour late
-        CLOCK.clampMinutes(target - 60),                                          // an hour early
-        CLOCK.clampMinutes(target + 30),                                          // half an hour out
-        CLOCK.clampMinutes(target + 150)                                          // a last resort
-      ].forEach(function (value) {
-        if (wrong.length < 2 && farEnough(value)) wrong.push(value);
+    /* Each option must sit at least MIN_GAP from every other, or two dials look
+       the same. The hand swap is the reason this guard exists: near 3:15 the two
+       hands are almost symmetric, so swapping them lands on 3:16 -- a one-minute
+       difference, indistinguishable at this size. When the swap is too close it
+       is dropped and an hour-out takes its place. */
+    var MIN_GAP = 25;
+    var wrong = [];
+    function farEnough(value) {
+      return [target].concat(wrong).every(function (other) {
+        var d = Math.abs(value - other);
+        return Math.min(d, 720 - d) >= MIN_GAP;
       });
+    }
+
+    [
+      (Math.round(minute / 5) % 12) * 60 + ((hour === 0 ? 12 : hour) * 5) % 60,  // hands swapped
+      CLOCK.clampMinutes(target + 60),                                          // an hour late
+      CLOCK.clampMinutes(target - 60),                                          // an hour early
+      CLOCK.clampMinutes(target + 30),                                          // half an hour out
+      CLOCK.clampMinutes(target + 150)                                          // a last resort
+    ].forEach(function (value) {
+      if (wrong.length < 2 && farEnough(value)) wrong.push(value);
+    });
     return shuffle(wrong.concat([target]));
   }
   const P = window.Pip, W = window.TimeBookWorld, E = window.TimeBookElapsed;
@@ -359,7 +364,7 @@
   const dial = (host,minutes,face='numbers') => new CLOCK.Clock(host,{minutes,face});
   const path = name => window.pipPictures?.[name] || 'assets/pip/'+name+'.webp';
   const span = n => n+' minute'+(n===1?'':'s');
-  let timer, peek, context, lastTick = -Infinity, sequence=0;
+  let timer, peek, quiet, context, lastTick = -Infinity, sequence=0;
   const clips = location.protocol==='file:' ? {} : {'Which clock is showing this time?':'assets/voice/v1218b/which-clock-is-showing-this-time-66922a.m4a'};
   const player = new Audio();
   const soundOn = () => progress.speech !== false;
@@ -428,12 +433,13 @@
   function page(title,back,style) {
     clearInterval(timer);
     clearTimeout(peek);
+    clearTimeout(quiet);
     stop();
     refresh=()=>{};
     screen.replaceChildren();
     screen.className=style;
     const header=h('header'), heading=h('h1',{text:title});
-    const exit=back?button('',back,'cg-back'):h('a',{class:'cg-back',href:'https://veeranuchlee.github.io/children-apps/'});
+    const exit=back?button('',back,'cg-back'):h('a',{class:'cg-back',href:'../'});
     exit.innerHTML=CG.back;
     exit.setAttribute('aria-label',back?'Back':'Back to Children Games');
     const mute=button('',()=>{
@@ -468,20 +474,105 @@
     d.showModal();
     return d;
   }
-  function more() {
-    stop();
-    const d=popup('More clocks','shelf');
-    for (const [name,symbol,action] of [
-      ['Hands','clockface',()=>hands()],['Read','book',()=>choose('read')],
-      ['How long?','train',()=>choose('long')],['World','pin',world],
-      ['Every minute','clockface',()=>round('read',STAGES[4])],
-      ['Past and to','clockface',()=>round('read',STAGES[5])],
-      ['Any time at all','dice',()=>round('read',STAGES[6])],
-      ['Which is longer?','train',()=>round('long',E.STEPS[4])]
-    ]) {
-      const b=button(name,action);
-      b.prepend(icon(symbol)); d.append(b);
+
+  /* ------------------------------------------------------------------ *
+   * All clocks -- the one menu. Every activity is a picture card on a
+   * single screen with no scrolling: Hands, the seven Read steps, the
+   * five Faces, the five How long? games and World. Grouped by card
+   * colour, nothing locked, and a small gold star on anything the
+   * existing progress already says is done.
+   * ------------------------------------------------------------------ */
+  function clocks() {
+    page('All clocks',home,'all-clocks');
+    const grid=box('cards');
+    const entries=[
+      {label:'Hands',key:'c1:free',colour:'g1',time:210,open:()=>hands()},
+      ...STAGES.map(s=>({label:s.name,key:'c2:'+s.key,colour:'g2',time:s.show,open:()=>round('read',s)})),
+      ...FACES.map(f=>({label:f.label,key:'c3:'+f.key,colour:'g3',time:205,face:f.key,open:()=>round('face',f)})),
+      ...E.STEPS.map(s=>({label:s.name,key:'c5:'+s.key,colour:'g4',time:s.show.at,sweep:s.show.lasting,open:()=>round('long',s)})),
+      {label:'World',colour:'g1',map:true,open:world}
+    ];
+    for (const e of entries) {
+      const card=button('',e.open,'card '+e.colour+(e.key&&progress[e.key]?' done':''));
+      const preview=box('preview');
+      if (e.map) {
+        const map=W.buildMap(()=>{});
+        map.root.querySelector('.wc-pins').remove();
+        preview.append(map.root);
+      } else if (e.face==='digital'||e.face==='h24') {
+        preview.classList.add('digital');
+        preview.textContent=e.face==='digital'?'3:25':'15:25';
+      } else {
+        const c=dial(preview,e.time,e.face||'numbers');
+        if (e.sweep) c.setSweep(e.time,e.sweep);
+      }
+      card.append(preview,e.label);
+      if (e.key&&progress[e.key]) {
+        const gold=box('done-star');
+        gold.append(icon('star'));
+        card.append(gold);
+      }
+      grid.append(card);
     }
+    screen.append(grid);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * The painted room. The scene's own painting fills the screen behind
+   * a soft panel, softly blurred and lightened; Pip looks in through a
+   * sharp round window beside the question. Only the seven existing
+   * pictures are ever used.
+   * ------------------------------------------------------------------ */
+  function room(scene) {
+    screen.classList.add('has-room');
+    const wall=h('div',{class:'room'});
+    wall.style.backgroundImage='url("'+path(scene)+'")';
+    screen.append(wall);
+  }
+  function pipWin(scene) {
+    const win=h('div',{class:'pip '+scene});
+    win.style.backgroundImage='url("'+path(scene)+'")';
+    return win;
+  }
+  function askRow(scene,node) {
+    const row=box('ask');
+    row.append(pipWin(scene),node);
+    return row;
+  }
+  /* Pip answers. One hop when she is right, one head tilt when she is
+     not; never a cross, never red, and no score anywhere. */
+  function react(win,ok) {
+    if(!win) return;
+    win.classList.remove('hop');win.classList.remove('tilt');
+    void win.offsetWidth;
+    win.classList.add(ok?'hop':'tilt');
+    setTimeout(()=>{win.classList.remove('hop');win.classList.remove('tilt');},760);
+  }
+  function sparkle(host) {
+    if(!host) return;
+    [[12,18],[34,8],[56,22],[78,10],[24,46]].forEach((at,i)=>{
+      const s=h('div',{class:'star'});
+      s.style.left=at[0]+'%';s.style.top=at[1]+'%';s.style.animationDelay=(i*90)+'ms';
+      s.append(icon('star'));
+      host.append(s);
+      setTimeout(()=>s.remove(),980);
+    });
+  }
+  /* After six turns the sharp painting comes forward full size, with
+     stars and the two ways on. */
+  function party(scene,again) {
+    const over=h('div',{class:'party'});
+    over.style.backgroundImage='url("'+path(scene)+'")';
+    [[8,16],[78,12],[22,58],[68,50],[44,24],[88,70],[6,76]].forEach((at,i)=>{
+      const s=h('div',{class:'star'});
+      s.style.left=at[0]+'%';s.style.top=at[1]+'%';s.style.animationDelay=(i*150)+'ms';
+      s.append(icon('star'));
+      over.append(s);
+    });
+    const actions=box('row big');
+    actions.append(button('Again',again,'primary'),button('All clocks',clocks,'primary'));
+    over.append(actions);
+    screen.append(over);
   }
   const art = {
     sleep:'Pip sleeps under stars.',wake:'Two bright eyes peek out!',school:'Who packed a kitten?',
@@ -496,7 +587,7 @@
     const {header}=page('Pip’s day',null,'day');
     const target=box('goal',name+' · '+stamp(goal));
     header.insertBefore(target,header.lastChild);
-    const menu=button('More clocks',more,'more');
+    const menu=button('More clocks',clocks,'more');
     menu.prepend(icon('clockface'));
     header.insertBefore(menu,header.lastChild);
     const spread=box('spread'), picture=box('picture'), host=box('dial');
@@ -576,9 +667,10 @@
     const lesson=MECHANISM_STEPS[i], free=i===4;
     const step=[60,30,1,5,1][i];
     time=Math.round(time/step)*step;
-    page(free?'My clock':'Hands',i?()=>hands(i-1,time):home,'lesson');
+    page(free?'My clock':'Hands',clocks,'lesson');
+    room('school');
     markDone('c1:'+lesson.key);
-    const area=box('pair'), side=box('column'), host=box('dial'), example=box('example');
+    const board=box('board'), area=box('pair'), side=box('column'), host=box('dial'), example=box('example');
     const clock=dial(host,time);
     const model=dial(example,[180,210,195,200,220][i]);
     if(i<2) model.svg.classList.add('clock--hour-only');
@@ -590,6 +682,7 @@
       'Take the long hand all the way around.', 'Count by fives to 20.',
       'Copy a clock near you.'
     ][i]);
+    const ask=askRow('school',line);
     const read=button('',()=>{words=!words; draw(); say(lines());},'readout');
     const lines=()=>hidden?[]:[W.register(wrap(time),words?'past-to':'digital')];
     const row=box('row');
@@ -601,6 +694,15 @@
       else {time=pin; pin=null;}
       draw();
     },'primary');
+    /* The goal hand on the target clock glows after four quiet seconds.
+       Any touch of the working clock settles it and restarts the wait. */
+    const glow=free?'':(i<2?'glow-h':'glow-m');
+    function arm() {
+      clearTimeout(quiet);
+      if(!glow) return;
+      model.svg.classList.remove('glow-h');model.svg.classList.remove('glow-m');
+      quiet=setTimeout(()=>model.svg.classList.add(glow),4000);
+    }
     function draw() {
       clock.set(time);
       clock.setSweep(pin??0,pin===null?0:time-pin);
@@ -616,71 +718,63 @@
       refresh();
     }
     P.wind(clock,step,delta=>{
-      stop();
+      stop(); arm();
       const was=time;
       time=pin===null?time+delta:Math.max(pin,Math.min(pin+55,time+delta));
       if (Math.floor(was/5)!==Math.floor(time/5)) note();
       draw();
     },i<2);
-    side.append(example,line,row);
+    const duo=box('duo');
+    duo.append(example,ask);
+    side.append(duo,row);
     if(free) {
       example.className='mystery';
       const tools=box('row');
       tools.append(reveal,until);
       side.append(tools);
     } else side.append(button(i===3?'My clock':'Next',()=>hands(i+1,time),'primary'));
-    area.append(host,side); screen.append(area); draw();
-  }
-
-  function choose(type) {
-    const duration=type==='long', faces=type==='face';
-    page(duration?'How long?':'Read',home,'chooser');
-    if(!duration) {
-      const tabs=box('row');
-      tabs.append(button('Steps',()=>choose('read'),faces?'':'primary'),
-        button('Faces',()=>choose('face'),faces?'primary':''));
-      screen.append(tabs);
-    }
-    const grid=box('tiles'+(!faces&&!duration?' seven':''));
-    for (const level of duration?E.STEPS:faces?FACES:STAGES) {
-      const tile=button('',()=>round(type,level),'tile');
-      const preview=box('preview');
-      if (['digital','h24'].includes(level.key)) {
-        preview.classList.add('digital');
-        preview.textContent=level.key==='digital'?'3:25':'15:25';
-      } else {
-        const c=dial(preview,duration?level.show.at:faces?205:level.show,faces?level.key:'numbers');
-        if(duration) c.setSweep(level.show.at,level.show.lasting);
-      }
-      tile.append(preview,level.name||level.label);
-      grid.append(tile);
-    }
-    screen.append(grid);
+    area.append(host,side); board.append(area); screen.append(board); arm(); draw();
   }
 
   function round(type,level) {
     const duration=type==='long', face=type==='face', key=level.key;
-    const chooseAgain=()=>choose(type);
     let misses=0, turn=0;
     function ask() {
       const last=++turn===ROUND_LENGTH;
-      page((level.name||level.label)+'  ·  '+turn+' / 6',chooseAgain,'practice'+(last?' plain':''));
-      const area=box('pair'), stage=box('stage'), side=box('column answers');
-      const prompt=box('instruction'), choices=box('choices'), feedback=box('feedback'), actions=box('row');
+      /* The question is drawn before the page, because the room's painting
+         follows the time in it. */
+      const forward=turn%2===1;
+      let q=null, target=0, scene='school';
+      if (duration) {
+        q=E.question(level,forward);
+        scene=P.scene(q.shown??q.start??q.cards[0].start);
+      } else {
+        target=face?(['ticks','bare'].includes(key)?everyFive():everyMinute()):level.pool();
+        scene=P.scene(target);
+      }
+      page((level.name||level.label)+'  ·  '+turn+' / 6',clocks,'practice'+(last?' plain':''));
+      room(scene);
+      const board=box('board'), area=box('pair'), stage=box('stage'), side=box('column answers');
+      const asking=box('ask'), prompt=box('instruction'), choices=box('choices'), feedback=box('feedback'), actions=box('row');
+      const pip=pipWin(scene);
+      asking.append(pip,prompt);
       const hint=box('hint',duration && misses>=2?level.hint:'');
-      side.append(prompt,choices,feedback,hint,actions);
+      side.append(asking,choices,feedback,hint,actions);
       area.append(stage,side);
-      screen.append(area);
+      board.append(area); screen.append(board);
       let locked=false, correct, answer, lines=[], reveal=()=>{};
       function judge(b,ok) {
         if(locked) return;
         locked=true;
         for (const choice of area.querySelectorAll('.answer-choice')) choice.disabled=true;
-        if (!ok) {misses++; b.classList.add('wrong');}
+        if (!ok) {misses++; b.classList.add('wrong'); react(pip,false);}
         if(correct) correct.classList.add('right');
         reveal(ok);
         feedback.textContent=answer;
-        if(ok) {feedback.prepend(document.createTextNode(' '));feedback.insertAdjacentHTML('afterbegin',CG.check); note(true);}
+        if(ok) {
+          feedback.prepend(document.createTextNode(' '));feedback.insertAdjacentHTML('afterbegin',CG.check);
+          note(true); react(pip,true); sparkle(correct||stage.querySelector('.dial'));
+        }
         if (duration && misses>=2) hint.append(' '+level.hint);
         actions.replaceChildren();
         if (!duration) {
@@ -689,7 +783,9 @@
         }
         if(last) {
           markDone(({long:'c5:',face:'c3:',read:'c2:'})[type]+key);
-          actions.append(button('Again',()=>round(type,level),'primary'),button('Choose',chooseAgain));
+          /* The sixth answer lands first; then the celebration. */
+          const anchor=area, encore=()=>round(type,level);
+          setTimeout(()=>{if(anchor.isConnected) party(scene,encore);},900);
         } else actions.append(button('Next',ask,'primary'));
       }
       function option(label,ok) {
@@ -704,8 +800,6 @@
         return dial(host,t,kind);
       }
       if (duration) {
-        const forward=turn%2===1;
-        const q=E.question(level,forward);
         area.classList.add('elapsed',q.kind);
         prompt.textContent=q.ask;
         answer=q.answerLabel;
@@ -750,7 +844,6 @@
         };
         return;
       }
-      const target=face?(['ticks','bare'].includes(key)?everyFive():everyMinute()):level.pool();
       answer=optionLabel(target,level);
       prompt.textContent='What time is this?';
       if(!face && [2,4,5].includes(turn)) {
@@ -797,8 +890,10 @@
   function world() {
     const zone=W.deviceZone(), local=W.cityForZone(zone);
     let instant=new Date(), live=true, city=local, words=false, lines=[], details=[];
-    page('World',home,'world');
-    const area=box('pair'), left=box('column'), right=box('column');
+    const nowHome=W.readZone(zone,instant);
+    page('World',clocks,'world');
+    room(P.scene(nowHome.hour24*60+nowHome.minute));
+    const board=box('board'), area=box('pair'), left=box('column'), right=box('column');
     const map=W.buildMap(visit), chart=box('map');
     map.root.querySelector('.wc-pins').remove();
     chart.append(map.root);
@@ -814,7 +909,7 @@
     row.append(time,replay(()=>lines));
     left.append(host,row,part);
     right.append(place,chart,info,tools);
-    area.append(left,right); screen.append(area);
+    area.append(left,right); board.append(area); screen.append(board);
 
     // Keep all group centres a finger width apart at the narrowest map.
     const groups=[];
@@ -887,7 +982,9 @@
         button('Surprise',()=>start(false,Math.floor(Math.random()*288)*5)));
       d.append(row,actions);
     }
-    paint(); picker();
+    // Opens straight on the map, at the time now, ready to touch. Change
+    // brings the picker up.
+    paint();
     timer=setInterval(()=>{
       if(live && Math.floor(Date.now()/60000)!==Math.floor(instant.getTime()/60000)) {
         instant=new Date(); paint();

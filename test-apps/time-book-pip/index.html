@@ -10,11 +10,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Time Book" />
     <title>Time Book</title>
-    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png?v=f3d763c84-20261223174518" />
-    <link rel="stylesheet" href="./fonts.css?v=f3d763c84-20261223174518" />
-    <link rel="stylesheet" href="./styles.css?v=f3d763c84-20261223174518" />
-    <link rel="stylesheet" href="./cg-back.css?v=f3d763c84-20261223174518" />
-    <script src="./cg-update.js?v=f3d763c84-20261223174518" defer></script>
+    <link rel="manifest" href="./manifest.webmanifest?v=91b4619b4-20261230010114" />
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png?v=91b4619b4-20261230010114" />
+    <link rel="stylesheet" href="./fonts.css?v=91b4619b4-20261230010114" />
+    <link rel="stylesheet" href="./styles.css?v=91b4619b4-20261230010114" />
+    <link rel="stylesheet" href="./cg-back.css?v=91b4619b4-20261230010114" />
 </head>
   <body>
     <main id="screen"></main>
@@ -24,22 +24,14 @@
          in place before anything handles a tap. It stops the ZOOM of a second quick tap
          and re-delivers that tap; a multi-finger pinch is never touched, so a child who
          is zoomed in over a full-width clock can always pinch back out. -->
-    <script src="./tap-zoom-guard.js?v=f3d763c84-20261223174518"></script>
+    <script src="./tap-zoom-guard.js?v=91b4619b4-20261230010114"></script>
 
     <!-- The clock engine loads first: app.js reads window.TimeBookClock at startup. -->
-    <script src="./clock.js?v=f3d763c84-20261223174518"></script>
-    <script src="./worldclock.js?v=f3d763c84-20261223174518"></script>
-    <script src="./elapsed.js?v=f3d763c84-20261223174518"></script>
-    <script src="./day.js?v=f3d763c84-20261223174518"></script>
-    <script src="./app.js?v=f3d763c84-20261223174518"></script>
-    <script>
-      /* Offline support. Best-effort on purpose: opened straight off the filesystem
-         the browser refuses to register a worker, and the book must still work. */
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () {
-          Promise.resolve() /* Test Hub staging: no service worker */.catch(function () {});
-        });
-      }
-    </script>
+    <script src="./clock.js?v=91b4619b4-20261230010114"></script>
+    <script src="./worldclock.js?v=91b4619b4-20261230010114"></script>
+    <script src="./elapsed.js?v=91b4619b4-20261230010114"></script>
+    <script src="./day.js?v=91b4619b4-20261230010114"></script>
+    <script src="./app.js?v=91b4619b4-20261230010114"></script>
+    
   </body>
 </html>

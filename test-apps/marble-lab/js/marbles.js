@@ -1,5 +1,5 @@
 /* marbles.js — deterministic marble motion along samplePath. No three.js. */
-import { route, samplePath } from './track.js?v=432914944-20261229234717';
+import { route, samplePath } from './track.js?v=91b4619b4-20261230010113';
 
 const DT = 1 / 120, G = 9.8, R = 0.15, SPACING = 0.33, FLOOR = -0.62 + R, QUEUE_GAP = 0.45;
 
