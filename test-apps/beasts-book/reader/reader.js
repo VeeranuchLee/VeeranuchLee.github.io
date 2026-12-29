@@ -192,6 +192,7 @@
     wordButtons.forEach(function (b) { b.classList.remove("reading-now"); });
     el.pictureWords.querySelectorAll(".picture-word").forEach(function (b) { b.classList.remove("reading-now"); });
     el.text.classList.remove("page-reading");
+    el.bubbles.querySelectorAll(".bubble-reading").forEach(function (b) { b.classList.remove("bubble-reading"); });
   }
 
   function stopAll() {
@@ -203,13 +204,14 @@
 
   function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
 
-  function readWordsPage(myRun) {
+  function readWordsPage(myRun, from, to) {
     if (!wordButtons.length || myRun !== run) return Promise.resolve(false);
-    var i = 0;
+    var i = from || 0;
+    var stop = to === undefined ? wordButtons.length : to;
     return new Promise(function (finish) {
       function step() {
         if (myRun !== run) { finish(false); return; }
-        if (i >= wordButtons.length) { clearHighlight(); finish(true); return; }
+        if (i >= stop) { clearHighlight(); finish(true); return; }
         var b = wordButtons[i];
         clearHighlight();
         b.classList.add("reading-now");
@@ -238,7 +240,8 @@
     return timingCache[path];
   }
 
-  function followTiming(a, timing, myRun) {
+  // `offset`: where in the page recording this clip begins (a bubble's own clip), else 0.
+  function followTiming(a, timing, myRun, offset) {
     var words = timing && Array.isArray(timing.words) ? timing.words : [];
     if (!words.length) return;
     // Between words the active index is -1. Clearing on every frame made the highlight
@@ -249,7 +252,7 @@
     var shown = -1;             // what is actually marked right now
     function frame() {
       if (myRun !== run || current !== a || a.paused) return;
-      var t = a.currentTime;
+      var t = a.currentTime + (offset || 0);
       for (var i = 0; i < words.length; i++) {
         if (t >= words[i].start && t < words[i].end) { held = i; break; }
       }
@@ -265,7 +268,7 @@
     frame();
   }
 
-  function playPageClip(narration, myRun) {
+  function playPageClip(narration, myRun, offset) {
     return new Promise(function (done) {
       var a = new Audio();
       a.preload = "auto";
@@ -274,10 +277,14 @@
       function finish(ok) {
         if (settled) return;
         settled = true;
-        clearStall();
+        // A clip that was stopped early also ends here, a moment later. By then another tap may
+        // be reading, and its glow and stall guard are not this clip's to clear.
+        if (myRun === run) {
+          clearStall();
+          clearHighlight();
+        }
         if (current === a) current = null;
         if (pageAudio === a) pageAudio = null;
-        clearHighlight();
         done(ok);
       }
       a.onended = function () { finish(true); };
@@ -300,7 +307,7 @@
       el.text.classList.add("page-reading");
       loadTiming(narration.timing).then(function (timing) {
         if (myRun === run && current === a && timing && timing.text === pageText(book.pages[index])) {
-          followTiming(a, timing, myRun);
+          followTiming(a, timing, myRun, offset);
         }
       });
       var p;
@@ -381,15 +388,45 @@
 
   function renderBubbles(page) {
     page.bubbles.forEach(function (item) {
+      var from = wordButtons.length;
       var box = document.createElement("div");
       box.className = "bubble " + (item.tip ? "speech" : "caption");
       box.style.left = item.x + "%";
       box.style.top = item.y + "%";
       box.style.width = item.w + "%";
       fillWords(box, item.text);
+      box.setAttribute("data-bubble", el.bubbles.children.length);
+      box.setAttribute("data-from", from);
+      box.setAttribute("data-to", wordButtons.length);
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", item.text);
       el.bubbles.appendChild(box);
     });
     layoutBubbles();
+  }
+
+  // Tap a bubble to hear only that bubble (owner, 2026-12-29). Its clip is that bubble's own part
+  // of the page recording (tools/build-bubble-clips.py), so the voice is the same as the full
+  // page. Press and hold a word to hear that word alone.
+  var HOLD_MS = 450;
+
+  function readBubble(box) {
+    stopAll();
+    var myRun = run;
+    var from = Number(box.getAttribute("data-from")), to = Number(box.getAttribute("data-to"));
+    var narration = book.pages[index].narration || {};
+    var part = (narration.bubbles || [])[Number(box.getAttribute("data-bubble"))];
+    var light = function () { box.classList.add("bubble-reading"); };
+    var heard = part
+      ? playPageClip({ clip: part.clip, timing: narration.timing }, myRun, part.start)
+      : Promise.resolve(false);
+    light();
+    heard
+      .then(function (ok) {
+        if (ok || myRun !== run) return ok;
+        return readWordsPage(myRun, from, to);
+      })
+      .then(function () { if (myRun === run) clearHighlight(); });
   }
 
   // Each bubble shrinks to the narrowest width that keeps its number of lines, centred in its
@@ -726,13 +763,25 @@
     updatePictureWordsToggle();
     if (book) renderPictureWords(book.pages[index]);
   });
-  [el.text, el.bubbles].forEach(function (area) {
-    area.addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest(".word") : null;
-      if (!b) return;
-      unlock();
-      readOne(b);
-    });
+  el.text.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".word") : null;
+    if (!b) return;
+    unlock();
+    readOne(b);
+  });
+  // A tap reads the bubble; holding a finger on a word reads that word when it lifts, inside
+  // the tap itself, which is the only place iPadOS lets sound start.
+  var pressedAt = 0;
+  el.bubbles.addEventListener("pointerdown", function (e) { pressedAt = e.timeStamp; });
+  el.bubbles.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  el.bubbles.addEventListener("click", function (e) {
+    var box = e.target.closest ? e.target.closest(".bubble") : null;
+    if (!box) return;
+    var word = e.target.closest(".word");
+    var held = pressedAt && e.timeStamp - pressedAt >= HOLD_MS;
+    pressedAt = 0;
+    unlock();
+    if (word && held) readOne(word); else readBubble(box);
   });
   el.text.addEventListener("scroll", updateScrollCue, { passive: true });
   addEventListener("resize", fitTextPanel);

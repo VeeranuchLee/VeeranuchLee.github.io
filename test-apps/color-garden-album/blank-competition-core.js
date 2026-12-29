@@ -22,17 +22,60 @@
 
   // The show's kind words (Luma and Pip speak in bubbles only: this app has
   // no recorded lines for them, so nothing here speaks).
+  // Everything the show says (owner, 2026-12-29: "the theme is not announced such that users
+  // understand. Need more voice guide"). The bubbles show these same words, so what a child hears
+  // is what is written. tools/check-voice-lines.py holds this block equal to voice/lines.json.
+  const SAY = {
+    "show.curtain": "Here is your picture! Tap the curtain to see what Pip made.",
+    "show.extras.butterfly-garden": "What else is in the garden? Tap one!",
+    "show.extras.castle-hill": "What else is by the castle? Tap one!",
+    "show.extras.meadow-picnic": "What do we eat at the picnic? Tap one!",
+    "show.extras.pet-party": "What do we eat at the party? Tap one!",
+    "show.extras.rocket-trip": "What else is in space? Tap one!",
+    "show.extras.under-the-sea": "What else is in the sea? Tap one!",
+    "show.friends.butterfly-garden": "Who lives in the garden? Tap a friend!",
+    "show.friends.castle-hill": "Who lives at the castle? Tap one!",
+    "show.friends.meadow-picnic": "Who comes to the picnic? Tap a friend!",
+    "show.friends.pet-party": "Who comes to the party? Tap a friend!",
+    "show.friends.rocket-trip": "What flies in space? Tap one!",
+    "show.friends.under-the-sea": "Who lives in the sea? Tap a friend!",
+    "show.magic.butterfly-garden": "Now draw magic flowers with your finger!",
+    "show.magic.castle-hill": "Now draw magic stars with your finger!",
+    "show.magic.meadow-picnic": "Now draw magic flowers with your finger!",
+    "show.magic.pet-party": "Now throw magic confetti with your finger!",
+    "show.magic.rocket-trip": "Now draw magic stars with your finger!",
+    "show.magic.under-the-sea": "Now draw magic bubbles with your finger!",
+    "show.more-tools": "Here are all the tools. Tap Simple to come back.",
+    "show.move": "There it is! You can slide it with your finger.",
+    "show.name.butterfly-garden": "A garden for a butterfly!",
+    "show.name.castle-hill": "A magic castle on a hill!",
+    "show.name.meadow-picnic": "A picnic in the meadow!",
+    "show.name.pet-party": "A party for the animals!",
+    "show.name.rocket-trip": "A rocket trip!",
+    "show.name.under-the-sea": "Under the sea!",
+    "show.nudge-next": "Tap more pictures, or tap the green Next button.",
+    "show.nudge-show": "When you love your picture, tap the green button. Show it!",
+    "show.nudge-tap": "Tap a picture up here, and it jumps onto your page!",
+    "show.pick": "Welcome to the Art Show! Which picture shall we make? Tap the one you like.",
+    "show.result": "Two lovely pictures! You win a trophy, and Pip claps for you!",
+    "show.shelf": "Here are your trophies! Tap one to hear its picture.",
+    "show.theme.butterfly-garden": "Today, let's make a garden for a butterfly! We'll put in some animal friends, some pretty things, and then a little magic.",
+    "show.theme.castle-hill": "Today, let's make a magic castle on a hill! We'll choose the castle, who lives there, and then a little magic.",
+    "show.theme.meadow-picnic": "Today, let's make a picnic in the meadow! We'll invite some friends, bring some food, and then a little magic.",
+    "show.theme.pet-party": "Today, let's make a party for the animals! We'll invite some friends, bring some yummy food, and then a little magic.",
+    "show.theme.rocket-trip": "Today, let's go on a rocket trip, way up in space! We'll put in a rocket, some planets, and then a little magic.",
+    "show.theme.under-the-sea": "Today, let's make a picture under the sea! We'll put in some sea friends, some treasure, and then a little magic."
+  };
+
   const LINES = {
-    pick: "Which picture shall we make?",
-    shelf: "Here's your prize shelf.",
+    pick: SAY["show.pick"],
+    shelf: SAY["show.shelf"],
     clap: "Pip claps for you!",
     twoPictures: "Two lovely pictures!",
     next: "Next",
     show: "Show it!"
   };
 
-  // The guide bar's three lines, one step at a time.
-  const STEP_LINES = ["Who is in your picture?", "What else is there?", "Now draw with magic!"];
 
   // The rewards, in SafeStorage's own shape (little-color-garden
   // /blank-show-v1(:@testSlot)/id/kind). Every picture shown earns the
@@ -289,5 +332,5 @@
     return (PIP_PLANS[theme.id] || []).filter((op) => op.op !== "stamp" && op.op !== "magic");
   }
 
-  return { themes, LINES, STEP_LINES, pipRecipe, backdropOps, rewardsFor };
+  return { themes, LINES, SAY, pipRecipe, backdropOps, rewardsFor };
 }));

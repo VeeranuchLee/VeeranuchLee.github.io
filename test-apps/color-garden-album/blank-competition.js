@@ -12,9 +12,13 @@
 // puts a sticker on the page, and every picture shown wins the trophy.
 //
 // Luma and Pip are the Salon's own judges; their portraits are copied from
-// nail-salon-app/assets/competition/ into assets/blank-competition/. No
-// recorded voice lines exist for this app's show, so they speak in bubbles
-// only: nothing here calls speak() or speech synthesis.
+// nail-salon-app/assets/competition/ into assets/blank-competition/.
+//
+// Luma talks (owner, 2026-12-29: "the theme is not announced such that users
+// understand. Need more voice guide"): a page announces the picture first,
+// every step asks about that picture, and a quiet moment brings one hint.
+// The words are rules.SAY, recorded in the app's own narrator; tapping Luma
+// says the line again. The app's sound switch silences her like every line.
 //
 // No emoji anywhere; every control is at least 64px and every text at least
 // 18px (styles.css, "The Art Show" section); nothing sets touch-action -- the
@@ -74,6 +78,7 @@
     return node;
   };
   const ICONS = {
+    speaker: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>',
     trophy: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9H4v6c0 6 5 10 12 10m20-16h8v6c0 6-5 10-12 10" stroke-width="3"/><path d="M10 5h28l-2 12c-1 7-5 12-10 13v8h8l3 6H11l3-6h8v-8c-5-1-9-6-10-13Z" stroke-width="2"/></svg>'
   };
 
@@ -85,8 +90,31 @@
   let revealTimer = null;
   let revealing = false;
 
+  // One hint per step, only when she has gone quiet: any touch starts the wait again.
+  const QUIET_MS = 9000;
+  // Long enough to hear "tap the curtain" before it opens by itself.
+  const CURTAIN_MS = 6500;
+  let hintTimer = null;
+  let hint = null;
+  let toldToMove = false;
+  function waitForQuiet() {
+    window.clearTimeout(hintTimer);
+    if (!hint) return;
+    hintTimer = window.setTimeout(() => {
+      const tell = hint;
+      hint = null;
+      if (tell && screen === "design" && !blankScreen.hidden && blankScreen.classList.contains("is-guided")) tell();
+    }, QUIET_MS);
+  }
+  function stopHints() {
+    window.clearTimeout(hintTimer);
+    hint = null;
+  }
+  for (const name of ["pointerdown", "pointerup"]) blankScreen.addEventListener(name, waitForQuiet, true);
+
   function changeScreen(next) {
     window.clearTimeout(revealTimer);
+    stopHints();
     screen = next;
     const inBlank = next === "free" || next === "design";
     blankScreen.hidden = !inBlank;
@@ -105,6 +133,7 @@
   new MutationObserver(() => {
     if (blankScreen.hidden && screen === "design" && !kit().active()) {
       window.clearTimeout(revealTimer);
+      stopHints();
       screen = "free";
       stage.hidden = true;
       guideCard.hidden = true;
@@ -115,12 +144,23 @@
     }
   }).observe(blankScreen, { attributes: true, attributeFilter: ["hidden"] });
 
-  function luma(text) {
-    const line = make("div", "blank-show-luma");
-    const portrait = make("div", "blank-show-portrait");
+  // `again` says the line once more; with it, Luma is a button with a speaker on her.
+  function luma(text, again) {
+    const line = make(again ? "button" : "div", "blank-show-luma" + (again ? " can-repeat" : ""));
+    if (again) {
+      line.type = "button";
+      line.setAttribute("aria-label", text + " Hear it again");
+      line.addEventListener("click", () => again());
+    }
+    const portrait = make("span", "blank-show-portrait");
     portrait.setAttribute("aria-hidden", "true");
     portrait.append(image(art("judge-luma.webp")));
-    const bubble = make("p", "blank-show-bubble", text);
+    if (again) {
+      const badge = make("span", "blank-show-speaker");
+      badge.innerHTML = ICONS.speaker;
+      line.append(badge);
+    }
+    const bubble = make("span", "blank-show-bubble", text);
     bubble.setAttribute("role", "status");
     line.append(portrait, bubble);
     return line;
@@ -144,6 +184,7 @@
   }
 
   function leaveShow() {
+    stopVoice();
     // On screen first, so the free page can be measured, then handed back.
     changeScreen("free");
     kit().leave();
@@ -164,7 +205,8 @@
   function picker() {
     changeScreen("picker");
     const { body } = stagePage("Pick a picture", leaveShow, "My page");
-    const ask = luma(rules.LINES.pick);
+    speak("show.pick");
+    const ask = luma(rules.LINES.pick, () => speak("show.pick"));
     ask.classList.add("blank-show-ask");
     const pipFace = image(art("rival-pip.webp"), "blank-show-pip-face");
     pipFace.setAttribute("aria-hidden", "true");
@@ -172,23 +214,41 @@
     const row = make("div", "blank-show-themes");
     for (const item of themes) {
       const won = rewards.has(item.id, "trophy");
-      const card = button("", () => design(item, shown === item.id), "blank-show-theme");
+      const card = button("", () => announce(item), "blank-show-theme");
       card.setAttribute("aria-label", item.name + (won ? ", trophy earned" : ", trophy to collect"));
-      card.append(image(art(item.cover), "blank-show-cover"), make("strong", "", item.name), trophy(item, won));
+      card.append(exampleImage(item, "blank-show-cover"), make("strong", "", item.name), trophy(item, won));
       row.append(card);
     }
     body.append(ask, row, actions(button("See the prize shelf", showShelf)));
   }
 
+  // The picture is announced before anything has to be done: its cover, its
+  // name, what goes in it, and one big button.
+  function announce(item) {
+    changeScreen("announce");
+    const { body } = stagePage("Today's picture", picker, "Pick another picture");
+    speak(`show.theme.${item.id}`);
+    pop(560, .05);
+    const card = make("div", "blank-show-announce");
+    card.append(exampleImage(item, "blank-show-announce-cover"), make("strong", "blank-show-announce-name", item.name));
+    const words = make("div", "blank-show-announce-words");
+    const go = button("Let's make it!", () => design(item, shown === item.id), "blank-show-button primary blank-show-go");
+    words.append(luma(rules.SAY[`show.theme.${item.id}`], () => speak(`show.theme.${item.id}`)), go);
+    const page = make("div", "blank-show-announcement");
+    page.append(card, words);
+    body.append(page);
+  }
+
   function showShelf() {
     changeScreen("shelf");
     const { body } = stagePage("The prize shelf", picker, "Back");
+    speak("show.shelf");
     const judge = luma(rules.LINES.shelf);
     const slots = make("div", "blank-show-shelf");
     for (const item of themes) {
       const won = rewards.has(item.id, "trophy");
       const hasPearl = rewards.has(item.id, "pearl");   // earned before this change
-      const slot = button("", () => { judge.querySelector(".blank-show-bubble").textContent = item.name; pop(520, .05); }, "blank-show-shelf-slot");
+      const slot = button("", () => { judge.querySelector(".blank-show-bubble").textContent = item.name; pop(520, .05); speak(`show.name.${item.id}`); }, "blank-show-shelf-slot");
       slot.disabled = !won && !hasPearl;
       slot.setAttribute("aria-label", item.name + (won ? ", trophy earned" : hasPearl ? ", pearl earned" : ", waiting for your picture"));
       slot.append(trophy(item, won), make("strong", "", item.name));
@@ -244,6 +304,9 @@
       spotTaps.set(choice.card, taps + 1);
       kit().place({ theme: pack, value, ratio: picture.naturalWidth ? picture.naturalHeight / picture.naturalWidth : 1 }, shiftSpot(choice.spots[taps % choice.spots.length], Math.floor(taps / choice.spots.length)));
       pop(520, .05);
+      hint = () => speak("show.nudge-next");
+      waitForQuiet();
+      if (!toldToMove) { toldToMove = true; speak("show.move"); }
     }, "blank-show-choice");
     node.setAttribute("aria-label", value.replaceAll("-", " "));
     node.append(picture);
@@ -268,10 +331,20 @@
     return node;
   }
 
+  function tellStep() {
+    if (step === 1) speak(`show.friends.${theme.id}`);
+    else if (step === 2) speak(`show.extras.${theme.id}`);
+    else speak(`show.magic.${theme.id}`);
+  }
+
   function buildBar() {
+    const line = ["friends", "extras", "magic"][step - 1];
+    tellStep();
+    hint = step === 3 ? () => speak("show.nudge-show") : () => speak("show.nudge-tap");
+    waitForQuiet();
     blankScreen.classList.toggle("is-magic", step === 3);   // magic draws past the stickers, it never drags one
     const bar = make("div", "blank-show-guide");
-    bar.append(luma(rules.STEP_LINES[step - 1]));
+    bar.append(luma(rules.SAY[`show.${line}.${theme.id}`], tellStep));
     const choices = make("div", "blank-show-guide-choices");
     if (step < 3) {
       const list = step === 1 ? theme.friends : theme.extras;
@@ -300,6 +373,8 @@
   }
 
   function moreTools() {
+    stopHints();
+    speak("show.more-tools");
     blankScreen.classList.remove("is-guided", "is-magic");
     blankScreen.classList.add("is-more");
     guideCard.hidden = true;
@@ -315,6 +390,7 @@
     kit().guide(guidedBrush);
     kit().refit();
     pop(520, .04);
+    tellStep();
   }
 
   // A picture begun for this theme always comes back as she left it; the
@@ -326,6 +402,7 @@
     shown = "";
     step = 1;
     spotTaps.clear();
+    toldToMove = false;
     guidedBrush = item.brushes[0];
     changeScreen("design");
     buildBar();
@@ -531,6 +608,31 @@
     return picture;
   }
 
+  // ---- What the picture could look like --------------------------------------
+
+  // The card for a theme is that theme made: its own scene with its own
+  // friends and things, each at its first spot. The painted covers it
+  // replaces showed a moon for the rocket and a rainbow for the castle, so
+  // nobody could tell what the picture was going to be (owner, 2026-12-29).
+  const examples = new Map();
+  function example(item) {
+    if (!examples.has(item.id)) {
+      const ops = [...rules.backdropOps(item)];
+      for (const choice of [...item.extras, ...item.friends]) {
+        const [pack, value] = choice.card.split("/");
+        ops.push({ op: "stamp", pack, value, ...choice.spots[0] });
+      }
+      examples.set(item.id, renderPip({ paper: "white", ops }, 720, 720).then((canvas) => canvas.toDataURL("image/png")).catch(() => { examples.delete(item.id); return ""; }));
+    }
+    return examples.get(item.id);
+  }
+  function exampleImage(item, className) {
+    const picture = make("img", className);
+    picture.alt = "";
+    example(item).then((src) => { if (src) picture.src = src; });
+    return picture;
+  }
+
   // ---- The reveal and the prizes (the Salon's, picture for picture) --------
 
   function contender(name, pictureCanvas, isPip) {
@@ -567,6 +669,7 @@
       hands.lastElementChild.append(curtain);
       curtain.focus({ preventScroll: true });
       pop(440, .12);
+      speak("show.curtain");
       let finished = false;
       const finishReveal = () => {
         if (screen !== "reveal" || finished) return;
@@ -584,7 +687,7 @@
         }
         heading.focus({ preventScroll: true });
         footer.append(
-          luma(rules.LINES.twoPictures),
+          luma(rules.LINES.twoPictures, () => speak("show.result")),
           clap(),
           actions(
             button("Draw more", () => design(theme)),
@@ -593,9 +696,10 @@
           )
         );
         pop(660, .12);
+        speak("show.result");
       };
       curtain.addEventListener("click", finishReveal);
-      revealTimer = window.setTimeout(finishReveal, reducedMotion.matches ? 250 : 1650);
+      revealTimer = window.setTimeout(finishReveal, CURTAIN_MS);
     } finally {
       revealing = false;
     }
@@ -610,7 +714,8 @@
     if (blankScreen.hidden) return;
     watcher.disconnect();
     const wide = window.matchMedia && window.matchMedia("(orientation: landscape)").matches;
-    for (const name of [wide ? "stage-landscape.webp" : "stage-portrait.webp", "judge-luma.webp", "rival-pip.webp", ...themes.map((item) => item.cover)]) new Image().src = art(name);
+    for (const name of [wide ? "stage-landscape.webp" : "stage-portrait.webp", "judge-luma.webp", "rival-pip.webp"]) new Image().src = art(name);
+    for (const item of themes) example(item);
   }).observe(blankScreen, { attributes: true, attributeFilter: ["hidden"] });
 
   entryButton.addEventListener("click", () => {
