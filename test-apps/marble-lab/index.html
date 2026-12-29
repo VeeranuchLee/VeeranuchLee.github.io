@@ -12,9 +12,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Marble Lab" />
     <title>Marble Lab</title>
-    <link rel="stylesheet" href="./styles.css?v=83ba02839-20261229231232" />
-    <link rel="stylesheet" href="./cg-back.css?v=83ba02839-20261229231232" />
-    <script src="./safe-storage.js?v=83ba02839-20261229231232"></script>
+    <link rel="stylesheet" href="./styles.css?v=432914944-20261229234717" />
+    <link rel="stylesheet" href="./cg-back.css?v=432914944-20261229234717" />
+    <script src="./safe-storage.js?v=432914944-20261229234717"></script>
     <script type="importmap">
       { "imports": { "three": "./vendor/three.module.min.js" } }
     </script>
@@ -38,9 +38,6 @@
         <button id="ml-undo" class="ml-tool" type="button" aria-label="Undo" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h9a6 6 0 010 12h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
         </button>
-        <button id="ml-redo" class="ml-tool" type="button" aria-label="Redo" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 9h-9a6 6 0 000 12h3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-        </button>
         <button id="ml-turn" class="ml-tool" type="button" aria-label="Turn the table">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 3v4h-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -49,7 +46,15 @@
         </button>
       </div>
 
-      <div id="ml-tray" class="ml-tray" role="toolbar" aria-label="Pieces"></div>
+      <div id="ml-tray" class="ml-tray" role="toolbar" aria-label="Pieces">
+        <button id="ml-new" class="ml-new" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+          <span>New track</span>
+        </button>
+        <button id="ml-all" class="ml-all" type="button" aria-label="Show all the pieces" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="5" r="2.4"/><circle cx="12" cy="5" r="2.4"/><circle cx="19" cy="5" r="2.4"/><circle cx="5" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="12" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="12" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/></g></svg>
+        </button>
+      </div>
 
       <div id="ml-piece-menu" class="ml-piece-menu" hidden>
         <button id="ml-piece-turn" class="ml-menu-btn" type="button" aria-label="Turn this piece">
@@ -65,7 +70,7 @@
     </main>
 
     <!-- Guard first (zoom fix C), then storage, then the module app. -->
-    <script src="./tap-zoom-guard.js?v=83ba02839-20261229231232"></script>
-    <script type="module" src="./js/app.js?v=83ba02839-20261229231232"></script>
+    <script src="./tap-zoom-guard.js?v=432914944-20261229234717"></script>
+    <script type="module" src="./js/app.js?v=432914944-20261229234717"></script>
   </body>
 </html>

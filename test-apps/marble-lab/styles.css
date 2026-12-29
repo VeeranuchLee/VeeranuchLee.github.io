@@ -73,7 +73,7 @@ html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
 .ml-rail {
   position: fixed;
   right: calc(10px + env(safe-area-inset-right, 0px));
-  bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(154px + env(safe-area-inset-bottom, 0px));
   z-index: 15;
   display: flex;
   flex-direction: column;
@@ -156,6 +156,18 @@ html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
   touch-action: pinch-zoom;
 }
 .ml-slot img { width: 100%; height: auto; aspect-ratio: 1; pointer-events: none; display: block; }
+[hidden] { display: none !important; }
+/* Three big pieces, each of which works. */
+.ml-tray.is-few { justify-content: center; gap: 22px; min-height: 134px; }
+.ml-tray.is-few .ml-slot { flex: 0 0 118px; max-width: 118px; border: 3px solid #ffc94d; box-shadow: 0 5px 0 #e2a92f; }
+.ml-tray.is-few .ml-slot:active { transform: translateY(4px); box-shadow: 0 1px 0 #e2a92f; }
+.ml-all { width: 56px; height: 56px; flex: 0 0 56px; border-radius: 50%; border: 2px solid #e6cfa9; background: #fffaf0; color: #b48f5c; padding: 0; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; }
+.ml-all svg { width: 26px; height: 26px; }
+.ml-all[aria-pressed="true"] { background: #ffc94d; color: #6b4a16; }
+.ml-tray.is-few .ml-all { position: absolute; right: 18px; }
+.ml-new { min-height: 92px; padding: 0 40px 0 30px; border-radius: 30px; border: 4px solid #fff; background: #35b779; color: #fff; box-shadow: 0 6px 0 #238a58; font: inherit; font-size: 30px; font-weight: 800; display: flex; align-items: center; gap: 14px; cursor: pointer; touch-action: manipulation; }
+.ml-new svg { width: 44px; height: 44px; }
+.ml-new:active { transform: translateY(4px); box-shadow: 0 2px 0 #238a58; }
 .ml-slot.is-pale { opacity: 0.45; filter: saturate(0.5); }
 .ml-slot.is-lifted { opacity: 0.4; }
 .ml-slot.is-shake { animation: ml-shake 0.32s ease; }

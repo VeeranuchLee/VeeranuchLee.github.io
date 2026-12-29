@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f4d8ba">
 <title>Soroban Garden</title>
-  <link rel="stylesheet" href="cg-back.css">
-<link rel="stylesheet" href="styles.css">
-<script src="tap-zoom-guard.js">
+  <link rel="stylesheet" href="cg-back.css?v=432914944-20261229234717">
+<link rel="stylesheet" href="styles.css?v=432914944-20261229234717">
+<script src="tap-zoom-guard.js?v=432914944-20261229234717">
 </script>
 </head>
 <body>
 <main id="app">
-<a class="cg-back" id="back" href="../" aria-label="Back to Test Apps">
+  <a class="cg-back" id="back" href="../" aria-label="Back to Children Games">
 <svg viewBox="0 0 48 48" aria-hidden="true">
 <path d="M29 11 16 24l13 13M17 24h21"/>
 </svg>
@@ -36,19 +36,7 @@
 </button>
 </header>
   <section id="home" class="screen active">
-<div class="welcome">
-<h2>Learn the real soroban</h2>
-<p>Only beads touching the bar count.</p>
-<div id="lesson-grid" class="lesson-grid">
-</div>
-<button id="free-play" class="wide">
-<svg viewBox="0 0 48 48" aria-hidden="true">
-<circle cx="24" cy="24" r="6"/>
-<path d="M24 17c-8-1-9-10-3-12 5-2 8 5 3 12Zm7 7c1-8 10-9 12-3 2 5-5 8-12 3Zm-7 7c8 1 9 10 3 12-5 2-8-5-3-12Zm-7-7c-1 8-10 9-12 3-2-5 5-8 12-3Z"/>
-</svg>Free play</button>
-</div>
-</section>
-  <section id="play" class="screen">
+<div id="lesson-rig" hidden>
 <div class="play-top">
 <button id="lesson-back" class="icon" aria-label="Back to lessons">
 <svg viewBox="0 0 48 48">
@@ -67,52 +55,82 @@
 </svg>
 </button>
 </div>
-    <div id="read-choices" class="read-choices" hidden>
-</div>
 <div id="board" class="board" aria-label="Soroban">
 </div>
-    <footer>
+<footer>
 <div id="feedback" role="status" aria-live="polite">Tap a bead.</div>
+<div id="read-choices" class="read-choices" hidden>
+</div>
 <button id="check" class="primary">Check</button>
 </footer>
-  </section>
-  <section id="free" class="screen">
-<div class="play-top">
-<button id="free-back" class="icon" aria-label="Back to lessons">
-<svg viewBox="0 0 48 48">
-<path d="M29 11 16 24l13 13M17 24h21"/>
-</svg>
-</button>
-<div>
-<div class="step-name">Free play</div>
-<div class="prompt">Make any number</div>
 </div>
-<button id="free-reset" class="icon" aria-label="Reset soroban">
-<svg viewBox="0 0 48 48">
-<path d="M13 14a16 16 0 1 1-3 18M7 13h10v10"/>
-</svg>
-</button>
+<div id="free-rig">
+<div id="big-number" class="big-number">0</div>
+<div id="home-board" class="board" aria-label="Soroban">
 </div>
-<div class="free-tools">
+<div id="home-tools" class="free-tools">
 <label>Rods <select id="rod-count" aria-label="Number of rods">
 <option>3</option>
 <option>4</option>
-<option>5</option>
+<option selected>5</option>
 <option>6</option>
 <option>7</option>
 </select>
 </label>
 <button id="hide-numbers" aria-pressed="false">Hide numbers</button>
+<button id="home-reset" aria-label="Reset soroban">
+<svg viewBox="0 0 48 48">
+<path d="M13 14a16 16 0 1 1-3 18M7 13h10v10"/>
+</svg>
+</button>
 </div>
-<div id="free-board" class="board">
 </div>
-</section>
+<div class="modes">
+<button id="mode-play" class="mode active">
+<svg viewBox="0 0 48 48" aria-hidden="true">
+<path d="M10 12h28M10 36h28M16 12v24M24 12v24M32 12v24"/>
+<circle cx="16" cy="21" r="3.4"/>
+<circle cx="24" cy="29" r="3.4"/>
+<circle cx="32" cy="21" r="3.4"/>
+</svg>
+<span>Play</span>
+</button>
+<button id="mode-learn" class="mode">
+<svg viewBox="0 0 48 48" aria-hidden="true">
+<circle cx="24" cy="24" r="6"/>
+<path d="M24 17c-8-1-9-10-3-12 5-2 8 5 3 12Zm7 7c1-8 10-9 12-3 2 5-5 8-12 3Zm-7 7c8 1 9 10 3 12-5 2-8-5-3-12Zm-7-7c-1 8-10 9-12 3-2-5 5-8 12-3Z"/>
+</svg>
+<span>Learn</span>
+</button>
+<button id="mode-make" class="mode">
+<svg viewBox="0 0 48 48" aria-hidden="true">
+<path d="M24 7v34M7 24h34"/>
+<circle cx="24" cy="24" r="11"/>
+</svg>
+<span>Make</span>
+</button>
+</div>
+  </section>
+  <section id="learn" class="screen">
+<div class="learn-top">
+<button id="learn-back" class="icon" aria-label="Back to the abacus">
+<svg viewBox="0 0 48 48">
+<path d="M29 11 16 24l13 13M17 24h21"/>
+</svg>
+</button>
+<h2>Lessons</h2>
+<span class="cg-back-slot">
+</span>
+</div>
+<div id="stones" class="stones">
+</div>
+  </section>
 </main>
-<script src="js/rod-logic.js">
+<script src="js/rod-logic.js?v=432914944-20261229234717">
 </script>
-<script src="app.js">
+<script src="app.js?v=432914944-20261229234717">
 </script>
-<script src="cg-update.js">
+<script src="cg-update.js?v=432914944-20261229234717">
 </script>
 <script>if('serviceWorker' in navigator)Promise.resolve() /* Test Hub staging: no service worker */;</script>
 </body>

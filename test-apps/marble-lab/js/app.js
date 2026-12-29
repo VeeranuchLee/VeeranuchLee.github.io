@@ -1,11 +1,13 @@
 /* app.js — the screen and all handling. */
-import * as track from './track.js?v=83ba02839-20261229231232';
-import { createScene } from './scene.js?v=83ba02839-20261229231232';
-import { createSim } from './marbles.js?v=83ba02839-20261229231232';
-import { createSound } from './sound.js?v=83ba02839-20261229231232';
+import * as track from './track.js?v=432914944-20261229234717';
+import { createScene } from './scene.js?v=432914944-20261229234717';
+import { createSim } from './marbles.js?v=432914944-20261229234717';
+import { createSound } from './sound.js?v=432914944-20261229234717';
+import { choices } from './helper.js?v=432914944-20261229234717';
 
 const KEY_BUILD = 'marblelab.build.v1';
 const KEY_SEEN = 'marblelab.visited.v1';
+const KEY_ALL = 'marblelab.allpieces.v1';
 const TRAY = ['STRAIGHT', 'LEFT', 'RIGHT', 'SLOPE', 'DROP', 'FUNNEL', 'SPIRAL', 'SPLIT', 'BASKET'];
 const LABELS = { START: 'Start', STRAIGHT: 'Straight', LEFT: 'Curve left', RIGHT: 'Curve right', SLOPE: 'Slope', DROP: 'Drop tube', FUNNEL: 'Funnel', SPIRAL: 'Spiral', SPLIT: 'Splitter', BASKET: 'Basket' };
 const TUTORIAL = `MR1
@@ -44,6 +46,8 @@ let chosen = null;            // chosen open end (key)
 let selectedId = null;        // piece chosen for its little menu
 let tutorial = false;
 let clearArmed = 0;
+let allPieces = SafeStorage.local.getItem(KEY_ALL) === '1'; // the older child's switch: every piece, fitting or not
+const offers = new Map();     // end + build -> the pieces offered there, so they never change under her finger
 
 const sim = createSim({
   getBuild: () => game.build,
@@ -82,6 +86,7 @@ if (!booted) {
 
 const trayEl = $('#ml-tray');
 const buttons = new Map();
+const newBtn = $('#ml-new'), allBtn = $('#ml-all');
 requestAnimationFrame(() => {
   for (const t of TRAY) {
     const b = document.createElement('button');
@@ -93,7 +98,7 @@ requestAnimationFrame(() => {
     img.src = scene3.snapshot(t);
     b.appendChild(img);
     b.addEventListener('pointerdown', (e) => onTrayPointerDown(e, t, b));
-    trayEl.appendChild(b);
+    trayEl.insertBefore(b, allBtn);
     buttons.set(t, b);
   }
   refresh();
@@ -102,6 +107,30 @@ requestAnimationFrame(() => {
 /* --- build state <-> view ------------------------------------------------------ */
 
 function ends() { return track.openEnds(game.build).filter((e) => e.fits); } // an end over the edge or against a track takes nothing, so it is not offered
+
+/* Three pieces, and each of them works (helper.js). */
+function offered(e) {
+  if (!e) return [];
+  const k = track.encode(game.build) + endKey(e);
+  if (!offers.has(k)) { if (offers.size > 200) offers.clear(); offers.set(k, choices(game.build, e)); }
+  return offers.get(k);
+}
+
+function syncTray(es) {
+  const e = es.find((x) => endKey(x) === chosen);
+  const three = offered(e);
+  const done = !es.length;
+  for (const [t, b] of buttons) {
+    const fits = Boolean(e) && track.canPlace(game.build, t, e);
+    b.hidden = done || !(allPieces || three.includes(t));
+    b.classList.toggle('is-pale', !fits);
+    b.classList.toggle('is-hint', Boolean(tutorial && t === 'STRAIGHT' && chosen === endKey(MISSING)));
+  }
+  trayEl.classList.toggle('is-few', !allPieces || done);
+  newBtn.hidden = !done;
+  allBtn.hidden = done;
+  allBtn.setAttribute('aria-pressed', String(allPieces));
+}
 
 function refresh(keepChosen = true) {
   const es = ends();
@@ -114,14 +143,9 @@ function refresh(keepChosen = true) {
     sim.drop(); // marble 2 goes through the gap she filled
   }
   scene3.setBuild(game.build, es, es.find((e) => endKey(e) === chosen));
-  for (const [t, b] of buttons) {
-    const fits = chosen ? track.canPlace(game.build, t, es.find((e) => endKey(e) === chosen)) : false;
-    b.classList.toggle('is-pale', !fits);
-    b.classList.toggle('is-hint', Boolean(tutorial && t === 'STRAIGHT' && chosen === endKey(MISSING)));
-  }
+  syncTray(es);
   $('#ml-undo').disabled = !game.past.length;
   $('#ml-undo').classList.toggle('is-nudge', !es.length && !game.build.pieces.some((p) => p.type === 'BASKET'));
-  $('#ml-redo').disabled = !game.future.length;
   hidePieceMenu();
   save();
 }
@@ -217,7 +241,10 @@ function placeAt(end, type) {
   const next = track.place(game.build, type, end);
   if (next === game.build) { sound.shake(); return; }
   sound.click();
+  const wasTutorial = tutorial;
   applyEdit(next, new Set(), next.pieces.at(-1).id);
+  // Every piece answers at once: a marble rolls to it. A finished track gets three.
+  if (!wasTutorial) for (let i = ends().length ? 1 : 3; i > 0 && sim.count() < 6; i--) sim.drop();
 }
 
 /* --- canvas taps: rings, pieces, piece menu --------------------------------------- */
@@ -230,10 +257,7 @@ canvas.addEventListener('pointerdown', (e) => {
   if (hit.kind === 'ring') {
     chosen = hit.key;
     scene3.setChosen(chosen);
-    for (const [t, b] of buttons) {
-      const ee = ends().find((x) => endKey(x) === chosen);
-      b.classList.toggle('is-pale', !(ee && track.canPlace(game.build, t, ee)));
-    }
+    syncTray(ends());
     sound.tock();
     return;
   }
@@ -290,7 +314,6 @@ dropBtn.addEventListener('pointercancel', cancelHold);
 dropBtn.addEventListener('pointerleave', cancelHold);
 
 $('#ml-undo').addEventListener('click', () => { game = track.undo(game); sim.resetAfterEdit(new Set()); refresh(); });
-$('#ml-redo').addEventListener('click', () => { game = track.redo(game); sim.resetAfterEdit(new Set()); refresh(); });
 $('#ml-turn').addEventListener('click', () => { scene3.turnNext(); sound.tock(); });
 
 const clearBtn = $('#ml-clear');
@@ -304,10 +327,23 @@ clearBtn.addEventListener('click', () => {
   }
   clearArmed = 0;
   clearBtn.classList.remove('is-armed');
+  newTrack();
+});
+
+function newTrack() {
+  tutorial = false;
   const pieces = [{ id: 1, type: 'START', x: 0, z: 2, level: 8, dir: 'E' }]; // mid-board: room to build every way
   sim.clearAll();
   sound.click();
   applyEdit({ pieces, seq: 2 });
+}
+newBtn.addEventListener('click', newTrack); // undo brings the old track back
+allBtn.addEventListener('click', () => {
+  allPieces = !allPieces;
+  SafeStorage.local.setItem(KEY_ALL, allPieces ? '1' : '0');
+  sound.tock();
+  syncTray(ends());
+  layout();
 });
 
 const soundBtn = $('#toy-sound');

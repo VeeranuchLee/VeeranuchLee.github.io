@@ -1,6 +1,6 @@
 /* scene.js — the three.js view: table, pieces, posts, rings, marbles, picking, camera. */
 import * as THREE from 'three';
-import { exitsOf, pieceRange, samplePath, LEVEL_H } from './track.js?v=83ba02839-20261229231232';
+import { exitsOf, pieceRange, samplePath, LEVEL_H } from './track.js?v=432914944-20261229234717';
 
 const OFF = [-3.5, 0.62, -2.5]; // cell frame -> table centre frame
 const COLORS = {
