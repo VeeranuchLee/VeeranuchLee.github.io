@@ -10,12 +10,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Little Color Garden" />
     <title>Little Color Garden</title>
-    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png?v=f11211404-20261228014757" />
-    <link rel="stylesheet" href="./styles.css?v=f11211404-20261228014757" />
-    <link rel="stylesheet" href="./cg-back.css?v=f11211404-20261228014757" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png?v=31130a00f-20261229201241" />
+    <link rel="stylesheet" href="./styles.css?v=31130a00f-20261229201241" />
+    <link rel="stylesheet" href="./cg-back.css?v=31130a00f-20261229201241" />
     <script>/* Test Hub staging: saves stay apart from the live app */
 (function(){try{var P=Storage.prototype,k="album-test:";["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(a,b){return m==="setItem"?o.call(this,k+a,b):o.call(this,k+a)}})}catch(e){}})();</script>
-<script src="./cg-update.js?v=f11211404-20261228014757" defer></script>
+<script src="./cg-update.js?v=31130a00f-20261229201241" defer></script>
 </head>
   <body>
     <main class="app-shell">
@@ -71,26 +71,26 @@
                canvas preview (rendered live by pixel-mode.js) is retired in
                favor of the same icon treatment as the other four cards. -->
           <button class="mode-card" id="modePixel" type="button" aria-label="Pixel. Copy pictures with little tiles.">
-            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-pixel.webp?v=f11211404-20261228014757" alt="" draggable="false" /></span>
+            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-pixel.webp?v=31130a00f-20261229201241" alt="" draggable="false" /></span>
             <b class="mode-name">Pixel</b>
             <span class="mode-tag">Copy pictures with little tiles</span>
           </button>
           <button class="mode-card" id="modeColoring" type="button" aria-label="Colouring. Colour a picture, or draw your own.">
-            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-coloring.webp?v=f11211404-20261228014757" alt="" draggable="false" /></span>
+            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-coloring.webp?v=31130a00f-20261229201241" alt="" draggable="false" /></span>
             <b class="mode-name">Coloring</b>
             <span class="mode-tag">Colour a picture, or draw your own</span>
           </button>
           <button class="mode-card" id="modeMosaic" type="button" aria-label="Mosaic. Tap the shapes to fill them with colour.">
-            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-mosaic.webp?v=f11211404-20261228014757" alt="" draggable="false" /></span>
+            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-mosaic.webp?v=31130a00f-20261229201241" alt="" draggable="false" /></span>
             <b class="mode-name">Mosaic</b>
             <span class="mode-tag">Tap the shapes to fill them with color</span>
           </button>
           <button class="mode-card" id="modeCbn" type="button" aria-label="Color by Number. Match each number to its color.">
-            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-cbn.webp?v=f11211404-20261228014757" alt="" draggable="false" /></span>
+            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-cbn.webp?v=31130a00f-20261229201241" alt="" draggable="false" /></span>
             <b class="mode-name">Color by Number</b><span class="mode-tag">Match numbers and colors</span>
           </button>
           <button class="mode-card" id="modeStamp" type="button" aria-label="Stamping. Make a picture with stamps.">
-            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-stamping.webp?v=f11211404-20261228014757" alt="" draggable="false" /></span>
+            <span class="mode-art mode-art--icon"><img src="./assets/menu/icon-stamping.webp?v=31130a00f-20261229201241" alt="" draggable="false" /></span>
             <b class="mode-name">Stamping</b><span class="mode-tag">Make a picture with stamps</span>
           </button>
         </div>
@@ -259,10 +259,12 @@
           </div>
         </header>
 
-        <!-- The Art Show's goals (blank-competition.js): a row above the page
-             while a show picture is being made, ticking live. A row of its own,
-             so it never covers the drawing. Hidden the rest of the time. -->
-        <aside id="blankShowGoal" class="blank-show-goal" aria-label="Art show goals" hidden></aside>
+        <!-- The Art Show's guide bar (blank-competition.js): while a show
+             picture is being made it replaces the whole tool area -- Luma, one
+             short line, four big picture buttons, three dots and one big green
+             button. A row of its own, so it never covers the drawing. Hidden
+             the rest of the time. -->
+        <aside id="blankShowGoal" class="blank-show-goal" aria-label="Art show guide" hidden></aside>
 
         <div class="canvas-stage">
           <div class="paper-frame">
@@ -286,6 +288,11 @@
         <div class="studio-tools" aria-label="Drawing tools">
           <p class="studio-message" id="blankMessage" aria-live="polite"></p>
           <div class="primary-tools blank-tools" role="group" aria-label="Choose a tool">
+            <!-- The Art Show's "Simple" button (owner brief, 2026-12-29): while
+                 the show's ordinary tools are out (class is-more on #blankScreen)
+                 it brings the three-step guide bar back. Hidden the rest of the
+                 time; never a drawing tool. -->
+            <button class="primary-tool blank-show-simple" id="blankShowSimple" type="button" aria-label="Back to the simple buttons"><span aria-hidden="true"><img src="./assets/blank-competition/judge-luma.webp?v=31130a00f-20261229201241" alt=""></span><b>Simple</b></button>
             <!-- Icon tiles (owner brief, 2026-10-28): one drawn style and weight
                  for all six -- rounded 2.4-weight strokes, pictures from the
                  shared icon set where one exists (pencil, star, sparkle) and
@@ -303,7 +310,7 @@
                  tool; a child who never taps it sees nothing else change.
                  blank-competition.js owns it, and the show's picture lives in
                  its own saved page, never over the free one. -->
-            <button class="primary-tool blank-show-entry" id="blankShowEntry" type="button" aria-label="Art show"><span aria-hidden="true"><img src="./assets/blank-competition/judge-luma.webp?v=f11211404-20261228014757" alt=""></span><b>Art show</b></button>
+            <button class="primary-tool blank-show-entry" id="blankShowEntry" type="button" aria-label="Art show"><span aria-hidden="true"><img src="./assets/blank-competition/judge-luma.webp?v=31130a00f-20261229201241" alt=""></span><b>Art show</b></button>
           </div>
           <!-- The Brush picker (owner, 2026-11-02: "I don't see how to change brush
                size anywhere"; "many size of brush ... many styles of brush ...
@@ -331,12 +338,12 @@
         <div id="blankPalette" class="color-palette" role="group" aria-label="Colors"></div>
       </section>
 
-      <!-- The Art Show (owner brief, 2026-12-28): the competition screens --
-           hello, the theme picker, the reveal with Pip's curtain, the prize
-           and the shelf. blank-competition.js builds their contents; the
-           drawing itself happens on the ordinary Blank Page with the goal
-           card above. The characters are the Nail Salon's Luma and Pip; their
-           portraits are copied into assets/blank-competition/. -->
+      <!-- The Art Show (owner brief, 2026-12-28): the show's own screens --
+           the theme picker, the reveal with Pip's curtain and the trophy
+           shelf. blank-competition.js builds their contents; the drawing
+           itself happens on the ordinary Blank Page with the guide bar in
+           place of the tools. The characters are the Nail Salon's Luma and
+           Pip; their portraits are copied into assets/blank-competition/. -->
       <section id="blankShowScreen" class="screen blank-show-screen" aria-label="Art show" hidden></section>
 
       <!-- Mosaic gallery, card 3 of the hub (owner decision, 2026-09-15).
@@ -552,22 +559,22 @@
       </div>
     </main>
 
-    <script src="./tap-zoom-guard.js?v=f11211404-20261228014757"></script>
-    <script src="./safe-storage.js?v=f11211404-20261228014757"></script>
-    <script src="./audio-wake.js?v=f11211404-20261228014757"></script>
-    <script src="./colour-field.js?v=f11211404-20261228014757"></script>
-    <script src="./app.js?v=f11211404-20261228014757"></script>
-    <script src="./pixel-cards.js?v=f11211404-20261228014757"></script>
-    <script src="./pixel-mode.js?v=f11211404-20261228014757"></script>
-    <script src="./sticker-kit.js?v=f11211404-20261228014757"></script>
-    <script src="./blank-shapes.js?v=f11211404-20261228014757"></script>
-    <script src="./blank-page.js?v=f11211404-20261228014757"></script>
-    <script src="./blank-competition-core.js?v=f11211404-20261228014757"></script>
-    <script src="./blank-competition.js?v=f11211404-20261228014757"></script>
-    <script src="./mosaic-mode.js?v=f11211404-20261228014757"></script>
-    <script src="./cbn-mode.js?v=f11211404-20261228014757"></script>
-    <script src="./stamp-mode.js?v=f11211404-20261228014757"></script>
-  <script src="./art-album.js?v=f11211404-20261228014757"></script>
+    <script src="./tap-zoom-guard.js?v=31130a00f-20261229201241"></script>
+    <script src="./safe-storage.js?v=31130a00f-20261229201241"></script>
+    <script src="./audio-wake.js?v=31130a00f-20261229201241"></script>
+    <script src="./colour-field.js?v=31130a00f-20261229201241"></script>
+    <script src="./app.js?v=31130a00f-20261229201241"></script>
+    <script src="./pixel-cards.js?v=31130a00f-20261229201241"></script>
+    <script src="./pixel-mode.js?v=31130a00f-20261229201241"></script>
+    <script src="./sticker-kit.js?v=31130a00f-20261229201241"></script>
+    <script src="./blank-shapes.js?v=31130a00f-20261229201241"></script>
+    <script src="./blank-page.js?v=31130a00f-20261229201241"></script>
+    <script src="./blank-competition-core.js?v=31130a00f-20261229201241"></script>
+    <script src="./blank-competition.js?v=31130a00f-20261229201241"></script>
+    <script src="./mosaic-mode.js?v=31130a00f-20261229201241"></script>
+    <script src="./cbn-mode.js?v=31130a00f-20261229201241"></script>
+    <script src="./stamp-mode.js?v=31130a00f-20261229201241"></script>
+  <script src="./art-album.js?v=31130a00f-20261229201241"></script>
     <!-- Do NOT re-add a document-level "gesturestart" preventDefault here. It blocks
          every pinch, so a double-tap zoom (which iPadOS Safari still allows even with
          touch-action: manipulation -- observed live on v19) becomes a trap with no way

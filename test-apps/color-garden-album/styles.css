@@ -72,7 +72,7 @@ button:disabled {
     radial-gradient(circle at 82% 10%, rgba(255,255,255,.7) 0 4px, transparent 5px),
     radial-gradient(circle at 70% 32%, rgba(255,255,255,.45) 0 3px, transparent 4px),
     linear-gradient(150deg, rgba(126,91,220,.34), rgba(82,56,184,.52)),
-    url("./assets/backgrounds/rainbow-castle.jpg?v=f11211404-20261228014757");
+    url("./assets/backgrounds/rainbow-castle.jpg?v=31130a00f-20261229201241");
   background-position: center, center, center, center, center;
   background-repeat: no-repeat;
   background-size: auto, auto, auto, cover, cover;
@@ -843,7 +843,7 @@ button > span > svg { width: 1em; height: 1em; display: block; }
     radial-gradient(circle at 12% 16%, rgba(255,255,255,.55) 0 3px, transparent 4px),
     radial-gradient(circle at 82% 10%, rgba(255,255,255,.7) 0 4px, transparent 5px),
     radial-gradient(circle at 70% 32%, rgba(255,255,255,.45) 0 3px, transparent 4px),
-    url("./assets/menu/menu-bg-portrait.webp?v=f11211404-20261228014757");
+    url("./assets/menu/menu-bg-portrait.webp?v=31130a00f-20261229201241");
   background-position: center;
   background-repeat: no-repeat;
   background-size: auto, auto, auto, cover;
@@ -855,7 +855,7 @@ button > span > svg { width: 1em; height: 1em; display: block; }
       radial-gradient(circle at 12% 16%, rgba(255,255,255,.55) 0 3px, transparent 4px),
       radial-gradient(circle at 82% 10%, rgba(255,255,255,.7) 0 4px, transparent 5px),
       radial-gradient(circle at 70% 32%, rgba(255,255,255,.45) 0 3px, transparent 4px),
-      url("./assets/menu/menu-bg-landscape.webp?v=f11211404-20261228014757");
+      url("./assets/menu/menu-bg-landscape.webp?v=31130a00f-20261229201241");
   }
 }
 
@@ -1711,59 +1711,77 @@ button > span > svg { width: 1em; height: 1em; display: block; }
 .blank-paper-choice.is-selected { outline: 5px solid #ffe26a; outline-offset: 1px; }
 
 /* ==========================================================================
-   The Art Show (owner brief, 2026-12-28) — a picture competition beside free
-   drawing, adapted from the Nail Salon show. One tile in the Blank Page tool
-   strip opens it; the free page is never touched (the show keeps its own page
-   in its own storage key). Luma and Pip speak in bubbles only — this app has
-   no recorded lines for them — so nothing here calls speak(). Controls are at
-   least 64px, text at least 18px, and nothing sets touch-action: the show is
-   all taps, so the app's tap-zoom rules are untouched. No emoji anywhere.
+   The Art Show (owner brief, 2026-12-29: "art show still too hard for users")
+   — a picture show beside free drawing, adapted from the Nail Salon show. One
+   tile in the Blank Page tool strip opens the picker of six picture cards
+   directly; the free page is never touched (the show keeps its own page in
+   its own storage key). While a show picture is being made, ONE guide bar
+   takes the place of the whole tool area. Luma and Pip speak in bubbles only
+   — this app has no recorded lines for them — so nothing here speaks.
+   Controls are at least 64px (the guide bar's picture buttons at least 96px),
+   text at least 18px, and nothing sets touch-action: the show is all taps, so
+   the app's tap-zoom rules are untouched. No emoji anywhere.
    ========================================================================== */
 .blank-show-entry > span:first-child { display: grid; place-items: center; }
 .blank-show-entry img { display: block; width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 0 rgba(75,48,121,.25); object-fit: cover; background: #ffe9f4; }
 
-/* The goals: a row of their own between the tools and the page while a show
-   picture is being made. Portrait: name, idea and "I'm ready" on one line, the
-   three goals under it. Landscape: the goals and "I'm ready" in one line. */
+/* The guided page: while the bar is up (class is-guided on #blankScreen) the
+   ordinary tools, the palette and the header's voice, clear, paper and redo
+   buttons are hidden; Back, Undo, Save to My Art and the sticker turn/flip
+   buttons remain. */
 .blank-screen { grid-template-rows: auto auto minmax(0, 1fr) auto auto; grid-template-areas: "tools" "goals" "canvas" "studio" "palette"; }
-.blank-show-goal {
-  grid-area: goals;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 10px;
-  padding: 4px 8px;
-}
+.blank-screen.is-guided > .studio-tools,
+.blank-screen.is-guided > #blankPalette,
+.blank-screen.is-guided #blankVoice,
+.blank-screen.is-guided #blankRedo,
+.blank-screen.is-guided #blankClear,
+.blank-screen.is-guided #blankPaperButton { display: none; }
+/* Step 3: a finger that starts on a sticker still draws. */
+.blank-screen.is-magic .blank-sticker { pointer-events: none; }
+/* "More tools": the ordinary strip and palette come back, without the eraser,
+   the paper chooser and clear — they would rub out the scene — and with a
+   Simple button that brings the guide bar back. */
+.blank-screen.is-more [data-blank-tool="eraser"],
+.blank-screen.is-more #blankClear,
+.blank-screen.is-more #blankPaperButton,
+.blank-screen.is-more #blankVoice,
+.blank-screen.is-more #blankRedo { display: none; }
+.blank-show-simple { display: none; }
+.blank-screen.is-more .blank-show-simple { display: grid; place-content: center; justify-items: center; gap: 3px; padding: 8px 4px; }
+.blank-show-simple img { display: block; width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 0 rgba(75,48,121,.25); object-fit: cover; background: #ffe9f4; }
+
+/* The guide bar: Luma's portrait and one short line, four big picture
+   buttons, three progress dots and one big green button — about 130px tall in
+   landscape; in portrait the four pictures sit in a row under the line. */
+.blank-show-goal { grid-area: goals; display: grid; align-content: center; padding: 4px 8px; }
 .blank-show-goal[hidden] { display: none; }
-.blank-show-goal .blank-show-goals { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.blank-show-goal .blank-show-goal-pictures img:nth-child(n + 3) { display: none; }
-.blank-show-goal .blank-show-ready { width: auto; padding: 8px 16px; white-space: nowrap; }
-@media (orientation: landscape) {
-  .blank-screen { grid-template-rows: auto auto minmax(0, 1fr) auto auto; grid-template-areas: "tools" "goals" "canvas" "studio" "palette"; }
-  .blank-show-goal-heading { display: none; }
-  .blank-show-goal .blank-show-goals { grid-column: 1; grid-row: 1; }
-}
-.blank-show-goal-title { margin: 0; font-size: 20px; line-height: 1.25; color: #4c3e72; }
-.blank-show-goal-idea { margin: 0; font-size: 18px; line-height: 1.35; color: #6a5a94; }
-.blank-show-goals { display: grid; gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
-.blank-show-tile {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px;
-  width: 100%; min-height: 64px; padding: 8px 10px;
+.blank-show-guide { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ask side" "choices choices"; gap: 5px 10px; align-items: center; }
+.blank-show-guide .blank-show-luma { grid-area: ask; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; }
+.blank-show-guide .blank-show-portrait { width: 56px; height: 56px; border-width: 3px; }
+.blank-show-guide .blank-show-bubble { padding: 7px 10px; border-radius: 14px; font-size: 18px; }
+.blank-show-guide .blank-show-bubble::before { display: none; }
+.blank-show-guide-choices { grid-area: choices; display: flex; gap: 10px; justify-content: center; }
+.blank-show-choice {
+  flex: 0 1 106px; min-width: 96px; min-height: 96px;
+  display: grid; place-items: center; padding: 6px;
   border: 3px solid #fff; border-radius: 18px;
   background: linear-gradient(#fff, #f4ebff);
-  box-shadow: 0 4px 0 rgba(75,48,121,.14);
+  box-shadow: 0 4px 0 rgba(75,48,121,.18);
 }
-.blank-show-goal-pictures { display: flex; align-items: center; gap: 5px; }
-.blank-show-goal-pictures img { display: block; width: 34px; height: 34px; object-fit: contain; }
-.blank-show-goal-pictures { color: #7a55d0; }
-.blank-show-goal-pictures svg { display: block; width: 34px; height: 34px; }
-.blank-show-goal-pictures i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 0 rgba(75,48,121,.18); }
-.blank-show-goal-pictures .blank-show-chip { width: 24px; height: 30px; border-radius: 7px; }
-.blank-show-goal-label { font-size: 18px; line-height: 1.25; color: #4c3e72; }
-.blank-show-goal-mark { position: relative; width: 40px; height: 40px; border-radius: 50%; background: #efe9fb; border: 3px solid #fff; box-shadow: 0 3px 0 rgba(75,48,121,.14); }
-.blank-show-goal-mark::after { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 8px; border-left: 5px solid #b9a8e6; border-bottom: 5px solid #b9a8e6; transform: rotate(-45deg) translate(1px, -3px); opacity: 0; }
-.blank-show-tile.is-met { background: linear-gradient(#f4ffea, #e8fbdc); }
-.blank-show-tile.is-met .blank-show-goal-mark { background: #b8f08e; }
-.blank-show-tile.is-met .blank-show-goal-mark::after { border-color: #3e9e14; opacity: 1; }
-.blank-show-tile.goal-pop .blank-show-goal-mark { animation: blankShowGoalPop .4s ease; }
-@keyframes blankShowGoalPop { 40% { transform: scale(1.25); } }
+.blank-show-choice.is-selected { outline: 5px solid #ffe26a; outline-offset: 1px; background: #fff8c8; }
+.blank-show-choice img { display: block; max-width: 82px; max-height: 78px; object-fit: contain; }
+.blank-show-choice canvas { display: block; width: 96px; height: 48px; }
+.blank-show-guide-side { grid-area: side; display: grid; gap: 5px; justify-items: center; align-content: center; }
+.blank-show-guide-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.blank-show-guide-back { min-width: 64px; min-height: 64px; border-color: #fff; background: #fff; color: #60439b; }
+.blank-show-guide-dots { display: flex; gap: 6px; }
+.blank-show-dot { width: 12px; height: 12px; border-radius: 50%; background: #d9cdf2; border: 2px solid #fff; }
+.blank-show-dot.is-on { background: #6a48d6; }
+.blank-show-guide-more { min-width: 64px; min-height: 64px; padding: 6px 14px; border: 3px solid #fff; border-radius: 16px; background: rgba(255,255,255,.72); color: #60439b; font: 700 18px/1.15 system-ui, sans-serif; box-shadow: 0 3px 0 rgba(75,48,121,.14); }
+.blank-show-next { padding: 10px 22px; white-space: nowrap; }
+@media (orientation: landscape) {
+  .blank-show-guide { grid-template-columns: minmax(150px, 1fr) auto auto; grid-template-areas: "ask choices side"; min-height: 128px; }
+}
 
 /* The show's own screens. */
 .blank-show-screen {
@@ -1775,7 +1793,7 @@ button > span > svg { width: 1em; height: 1em; display: block; }
     radial-gradient(circle at 15% 12%, rgba(255,255,255,.5) 0 3px, transparent 4px),
     radial-gradient(circle at 80% 8%, rgba(255,255,255,.6) 0 4px, transparent 5px),
     linear-gradient(rgba(255,240,250,.12), rgba(255,240,250,.12)),
-    url("./assets/blank-competition/stage-portrait.webp?v=f11211404-20261228014757");
+    url("./assets/blank-competition/stage-portrait.webp?v=31130a00f-20261229201241");
   background-repeat: no-repeat; background-size: auto, auto, cover, cover; background-position: 0 0, 0 0, center, center bottom;
 }
 @media (orientation: landscape) {
@@ -1784,7 +1802,7 @@ button > span > svg { width: 1em; height: 1em; display: block; }
       radial-gradient(circle at 15% 12%, rgba(255,255,255,.5) 0 3px, transparent 4px),
       radial-gradient(circle at 80% 8%, rgba(255,255,255,.6) 0 4px, transparent 5px),
       linear-gradient(rgba(255,240,250,.12), rgba(255,240,250,.12)),
-      url("./assets/blank-competition/stage-landscape.webp?v=f11211404-20261228014757");
+      url("./assets/blank-competition/stage-landscape.webp?v=31130a00f-20261229201241");
   }
 }
 .blank-show-header { display: grid; grid-template-columns: 72px 1fr 72px; align-items: center; gap: 10px; width: min(960px, 100%); margin: 0 auto 10px; }
@@ -1814,13 +1832,9 @@ button > span > svg { width: 1em; height: 1em; display: block; }
 }
 .blank-show-bubble::before { content: ""; position: absolute; left: -10px; top: 50%; width: 16px; height: 16px; background: #fff; border-radius: 3px; transform: translateY(-50%) rotate(45deg); }
 
-/* The first screen: Luma and Pip, big, in the middle of the stage. */
-.blank-show-friends { display: flex; justify-content: center; gap: clamp(18px, 5vw, 48px); margin-top: clamp(10px, 5vh, 70px); }
-.blank-show-friend { display: grid; justify-items: center; gap: 8px; }
-.blank-show-friend img { display: block; width: clamp(170px, 30vmin, 280px); aspect-ratio: 1; border: 6px solid #fff; border-radius: 34px; box-shadow: 0 8px 0 rgba(150,70,110,.22); }
-.blank-show-friend strong { padding: 4px 18px; border-radius: 999px; background: rgba(255,255,255,.94); font-size: 20px; color: #60439b; }
-.blank-show-hello-line { justify-self: center; text-align: center; }
-.blank-show-hello-line::before { display: none; }
+/* The picker: Luma asks, and Pip is there. */
+.blank-show-ask { grid-template-columns: 64px minmax(0, 1fr) 64px; }
+.blank-show-ask .blank-show-pip-face { width: 64px; height: 64px; }
 
 /* Theme cards: a pastel cover, the emblem friend, the name, the trophy mark. */
 .blank-show-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
@@ -1853,8 +1867,7 @@ button > span > svg { width: 1em; height: 1em; display: block; }
   .blank-show-reveal-footer .blank-show-luma { grid-column: 1 / -1; }
 }
 
-/* The prize and the shelf. */
-.blank-show-prize-display { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+/* The trophies and the shelf. */
 .blank-show-prize-stand { display: grid; justify-items: center; gap: 8px; min-width: 140px; min-height: 64px; padding: 12px; border-radius: 20px; background: rgba(255,255,255,.94); border: 4px solid #fff; box-shadow: 0 6px 0 rgba(58,36,118,.3); }
 .blank-show-prize-stand strong { font-size: 18px; color: #4c3e72; }
 .blank-show-cup { position: relative; width: 74px; height: 74px; display: grid; place-items: center; color: #cfc2f2; background: rgba(255,255,255,.55); border-radius: 50%; border: 4px solid #fff; }
@@ -1868,13 +1881,11 @@ button > span > svg { width: 1em; height: 1em; display: block; }
 .blank-show-shelf-slot { display: grid; justify-items: center; gap: 8px; min-height: 64px; padding: 12px 10px; border: 4px solid rgba(255,255,255,.9); border-radius: 20px; background: rgba(255,255,255,.88); box-shadow: 0 5px 0 rgba(150,70,110,.2); }
 .blank-show-shelf-slot strong { font-size: 18px; color: #4c3e72; text-align: center; }
 .blank-show-shelf-slot:disabled { opacity: .75; }
-.blank-show-photo-status { margin: 0; min-height: 24px; text-align: center; font-size: 18px; font-weight: 700; color: #60439b; }
 
 @media (max-width: 640px) {
   .blank-show-contenders { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .blank-show-tile.goal-pop .blank-show-goal-mark { animation: none; }
   .blank-show-curtain.opening { animation: none; }
 }
 

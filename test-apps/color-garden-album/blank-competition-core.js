@@ -1,161 +1,43 @@
 "use strict";
 
-// The Art Show -- pure rules and data (owner brief, 2026-12-28: "Add an art
-// competition mode to Blank Page, similar to the nail artist opponent feature
-// already in the Nail Salon app ... Keep ordinary free-form Blank Page
-// creation available alongside the competition mode"). This file is the Blank
-// Page twin of the Nail Salon's competition-core.js: no DOM, no storage side
-// effects, no randomness at call time. The UI half is blank-competition.js.
+// The Art Show -- pure rules and data, the Blank Page twin of the Nail
+// Salon's competition-core.js. Owner brief, 2026-12-29: "art show still too
+// hard for users." No DOM, no storage side effects, no randomness at call
+// time; the UI half is blank-competition.js and the checks live in
+// tools/check-blank-competition.mjs.
 //
-// A "page" as the judge reads it (blank-page.js produces it):
-//   { stickers: [{ kind, theme?, value, ... }], paper: "white",
-//     stats: { colours: [hex...], magic: [brushId...], shapes: number },
-//     coverage: 0..1 }
-// Every goal kind names the exact variable it is computed from:
-//   colours -> page.stats.colours  (distinct colour families, familyOf below)
-//   sticker -> page.stickers      (a picture sticker from any pack the goal names)
-//   fill    -> page.coverage      (share of the page that is inked or stickered)
-//   shape   -> page.stats.shapes, or a "shape"-kind sticker on page.stickers
-//   paper   -> page.paper         (anything but "white")
-//   magic   -> page.stats.magic   (at least one magic brush stroke committed)
+// A theme is a picture a child of 6 to 8 can make without reading. The page
+// opens on a scene that is already painted (backdropOps: Pip's own recipe
+// with his stickers and magic left out), and three steps each offer four
+// picture choices. Every choice is a real sticker from the app's own packs
+// with its own two or three spots for this scene: x is a fraction of the
+// page's width; base or y a fraction of its height (base: feet on that
+// line, y: flying or swimming there); scale a multiple of the usual sticker
+// size. Nothing is required and nothing is judged: every picture shown
+// earns the theme's trophy.
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.BlankCompetitionRules = factory();
 }(globalThis, function () {
 
-  // The app's own 12 colour families, copied shade for shade from COLOR_FAMILIES
-  // in app.js; tools/check-blank-competition.mjs re-reads app.js and fails if
-  // the two ever drift. Judging counts FAMILIES, not swatches.
-  const FAMILY_SHADES = [
-    { hue: "red",    values: ["#ffd3cc", "#ff9184", "#f04455", "#a8203e"] },
-    { hue: "orange", values: ["#ffe3c2", "#ffb877", "#ff8a35", "#d15f11"] },
-    { hue: "peach",  values: ["#ffeade", "#ffd3b3", "#f0a878", "#cf7f4e"] },
-    { hue: "yellow", values: ["#fff8c9", "#ffef9e", "#ffd93d", "#eab215"] },
-    { hue: "lime",   values: ["#edf9b8", "#d4f28a", "#b0e04f", "#84b62d"] },
-    { hue: "green",  values: ["#cff3d3", "#96e19d", "#51c86b", "#239a4d"] },
-    { hue: "teal",   values: ["#ccf4ee", "#93e6da", "#31c8c6", "#0f9b93"] },
-    { hue: "blue",   values: ["#cfe3ff", "#97bdff", "#3c83ef", "#1f4fc4"] },
-    { hue: "purple", values: ["#e7dbff", "#c1a8f7", "#8257df", "#5930a8"] },
-    { hue: "pink",   values: ["#ffdcec", "#ffa9d2", "#f46eb3", "#d63d92"] },
-    { hue: "brown",  values: ["#efe0cf", "#d9b48f", "#9b623c", "#5c3a24"] },
-    { hue: "grey",   values: ["#ffffff", "#d9dce4", "#9a9aa5", "#30313b"] }
-  ];
-  const SHADE_TABLE = new Map();
-  for (const family of FAMILY_SHADES) for (const value of family.values) SHADE_TABLE.set(value, family.hue);
-
-  // A colour's family: an exact palette swatch first (white included), then the nearest swatch
-  // by straight RGB distance (the custom "Your colour" hexes and the magic
-  // brushes' fixed art colours are not on the palette). Anything that is not a
-  // 6-digit hex has no family, and no goal ever counts it.
-  function familyOf(value) {
-    if (typeof value !== "string") return null;
-    const hex = value.toLowerCase();
-    if (!/^#[0-9a-f]{6}$/.test(hex)) return null;
-    const exact = SHADE_TABLE.get(hex);
-    if (exact) return exact;
-    const red = parseInt(hex.slice(1, 3), 16), green = parseInt(hex.slice(3, 5), 16), blue = parseInt(hex.slice(5, 7), 16);
-    if (Math.min(red, green, blue) >= 220) return null; // the magic brushes' near-white glints
-    let best = null, bestDistance = Infinity;
-    for (const family of FAMILY_SHADES) {
-      for (const shade of family.values) {
-        const distance = (parseInt(shade.slice(1, 3), 16) - red) ** 2
-          + (parseInt(shade.slice(3, 5), 16) - green) ** 2
-          + (parseInt(shade.slice(5, 7), 16) - blue) ** 2;
-        if (distance < bestDistance) { bestDistance = distance; best = family.hue; }
-      }
-    }
-    return best;
-  }
-
-  // The magic brushes' own art colours, and whether the brush also paints with
-  // the palette's colour -- mirrored from the `colours`/`usesColor` fields on
-  // the brushes list in blank-page.js (each field names the hexes that brush's
-  // drawing functions actually lay). The check tool loads the kit and fails if
-  // these two tables ever drift.
-  const MAGIC_BRUSH_COLOURS = {
-    rainbow: ["#ff5f87", "#ff9f43", "#ffe04d", "#49cf7d", "#52b7ff", "#9667ed", "#fff7a8", "#7b5bd6"],
-    sparkle: ["#ffd23f", "#fffbe0"],
-    stars: ["#ff5f87", "#ff9f43", "#ffe04d", "#49cf7d", "#52b7ff", "#9667ed"],
-    hearts: ["#ff8fb4", "#f04455", "#ff5f87", "#ffb3c9"],
-    bubbles: ["#589eff"],
-    glow: [],
-    confetti: ["#ff5f87", "#ff9f43", "#ffe04d", "#49cf7d", "#52b7ff", "#9667ed"],
-    flowers: ["#ffd23f", "#e8960c"],
-    snow: ["#a9d7ff", "#ffffff"]
-  };
-  const MAGIC_BRUSH_USES_COLOR = { rainbow: false, sparkle: true, stars: false, hearts: false, bubbles: false, glow: true, confetti: false, flowers: true, snow: false };
-
-  const GOAL_KINDS = ["colours", "sticker", "fill", "shape", "paper", "magic"];
-
-  // The show's kind words. The Nail Salon's own outcome lines are kept word
-  // for word where they were never about nails; the rest follow its tone.
-  // Every line is a kind one, whoever is ahead.
+  // The show's kind words (Luma and Pip speak in bubbles only: this app has
+  // no recorded lines for them, so nothing here speaks).
   const LINES = {
-    hello: "Let's make a picture for the show.",
     pick: "Which picture shall we make?",
     shelf: "Here's your prize shelf.",
     clap: "Pip claps for you!",
-    ahead: "You lit up every picture!",
-    tie: "You both did it!",
-    trophy: "This one is yours!",
-    pearlNew: "A pearl for your shelf!",
-    thanks: "Thank you for showing us your picture!",
-    soClose: {
-      colours: "Try one more colour.",
-      sticker: "Try a sticker like the ones on the card.",
-      fill: "Fill a little more of the page with colour.",
-      shape: "Try adding a shape.",
-      paper: "Try a different paper, any one but white.",
-      magic: "Try a magic brush."
-    }
+    twoPictures: "Two lovely pictures!",
+    next: "Next",
+    show: "Show it!"
   };
 
-  function goalMet(goal, page) {
-    if (!goal || !page) return false;
-    if (goal.kind === "colours") {
-      const families = new Set();
-      for (const value of (page.stats && page.stats.colours) || []) {
-        const hue = familyOf(value);
-        if (hue) families.add(hue);
-      }
-      return families.size >= (goal.count || 1);
-    }
-    if (goal.kind === "sticker") {
-      return (page.stickers || []).some((sticker) => sticker && sticker.kind === "image" && goal.packs.includes(sticker.theme));
-    }
-    if (goal.kind === "fill") return typeof page.coverage === "number" && page.coverage >= goal.share;
-    if (goal.kind === "shape") {
-      if (page.stats && page.stats.shapes > 0) return true;
-      return (page.stickers || []).some((sticker) => sticker && sticker.kind === "shape");
-    }
-    if (goal.kind === "paper") return typeof page.paper === "string" && page.paper !== "white";
-    if (goal.kind === "magic") return Boolean(page.stats) && Array.isArray(page.stats.magic) && page.stats.magic.length > 0;
-    return false;
-  }
+  // The guide bar's three lines, one step at a time.
+  const STEP_LINES = ["Who is in your picture?", "What else is there?", "Now draw with magic!"];
 
-  function judge(theme, page) {
-    const met = theme.goals.map((goal) => goalMet(goal, page));
-    const open = met.map((metYet, index) => (metYet ? -1 : index)).filter((index) => index >= 0);
-    return { met, count: met.filter(Boolean).length, open };
-  }
-
-  function compare(child, rival) {
-    if (child.count === rival.count) return "tie";
-    return child.count > rival.count ? "ahead" : "encourage";
-  }
-
-  // The so-close line names the first goal still open, never a fault.
-  function missingLine(theme, result) {
-    const index = result && result.open && result.open[0];
-    const goal = Number.isInteger(index) && index >= 0 ? theme.goals[index] : null;
-    return goal && LINES.soClose[goal.kind] ? LINES.soClose[goal.kind] : LINES.soClose.colours;
-  }
-
-  // Prizes follow the Nail Salon's show exactly, minus its nail-only "polish"
-  // prize: a picture the judge ranks even with or ahead of Pip's earns the
-  // theme's trophy (once); a picture still shy of Pip's earns the theme's
-  // pearl (once). One storage entry per theme and kind, and a storage that
-  // throws still leaves the rewards working for this visit.
+  // The rewards, in SafeStorage's own shape (little-color-garden
+  // /blank-show-v1(:@testSlot)/id/kind). Every picture shown earns the
+  // theme's trophy, once. Pearls are no longer handed out; a pearl earned
+  // before this change still reads, so the shelf keeps showing it.
   function rewardsFor(storage, key = "little-color-garden:blank-show-v1") {
     const earned = new Set();
     const entryFor = (id, kind) => key + ":" + id + ":" + kind;
@@ -175,94 +57,136 @@
       } catch (_) { /* keep this visit's own memory */ }
       return true;
     }
-    function award(id, child, rival) {
-      const trophy = compare(child, rival) !== "encourage";
-      if (!trophy) return { trophy: false, pearl: add(id, "pearl") };
-      add(id, "trophy");
-      return { trophy: true, pearl: false };
-    }
+    function award(id) { add(id, "trophy"); }
     return { has, award };
   }
 
-  // Six picture ideas (owner brief: "Six themes, each a short picture idea").
-  // Every theme carries a name and idea; a painted cover (a Nail Salon theme
-  // card), a prize colour and an emblem sticker; three goals, each computed
-  // from the live page as documented at the top of this file (a sticker goal
-  // takes any sticker of the packs it names; `cards` are only the pictures on
-  // the goal tile); and Pip's own picture: his paper and the ONE goal he
-  // leaves open. Every goal kind is missed by exactly one theme.
   const themes = [
     {
       id: "butterfly-garden",
       name: "A garden for a butterfly",
-      idea: "Draw flowers and grass, and invite a winged friend.",
-      cover: "theme-garden.webp", prize: "#72bd83", emblem: "bugs/luna-moth",
-      goals: [
-        { kind: "colours", count: 3, label: "Three different colours" },
-        { kind: "sticker", label: "A little garden friend", packs: ["bugs", "animals"], cards: ["bugs/luna-moth", "bugs/grasshopper", "animals/bunny"] },
-        { kind: "fill", share: .3, label: "Fill the page with colour" }
+      cover: "theme-garden.webp",
+      prize: "#72bd83",
+      emblem: "bugs/luna-moth",
+      pip: { paper: "white" },
+      brushes: ["flowers", "rainbow", "sparkle", "hearts"],
+      friends: [
+        { card: "bugs/luna-moth", spots: [{ x: .3, y: .42, scale: 1.5 }, { x: .55, y: .44, scale: 1.2 }, { x: .44, y: .2, scale: 1 }] },
+        { card: "bugs/grasshopper", spots: [{ x: .36, base: .96, scale: .9 }, { x: .58, base: .97, scale: .8 }, { x: .48, base: .94, scale: .7 }] },
+        { card: "animals/bunny", spots: [{ x: .78, base: .96, scale: 1.1 }, { x: .42, base: .97, scale: 1 }, { x: .3, base: .95, scale: .9 }] },
+        { card: "animals/duck", spots: [{ x: .56, base: .96, scale: .95 }, { x: .32, base: .97, scale: .9 }, { x: .7, base: .95, scale: .85 }] }
       ],
-      pip: { paper: "white", miss: "fill" }
+      extras: [
+        { card: "bugs/firefly", spots: [{ x: .68, y: .58, scale: .9 }, { x: .16, y: .56, scale: .75 }, { x: .5, y: .62, scale: .7 }] },
+        { card: "food/strawberry", spots: [{ x: .47, base: .97, scale: .8 }, { x: .68, base: .96, scale: .7 }, { x: .26, base: .96, scale: .75 }] },
+        { card: "effects/rainbow", spots: [{ x: .5, y: .18, scale: 1.5 }, { x: .72, y: .24, scale: 1.3 }, { x: .34, y: .16, scale: 1.1 }] },
+        { card: "vehicles/hot-air-balloon", spots: [{ x: .88, y: .36, scale: 1.1 }, { x: .22, y: .34, scale: .9 }, { x: .62, y: .18, scale: .8 }] }
+      ]
     },
     {
       id: "under-the-sea",
       name: "Under the sea",
-      idea: "Draw the sea, and everyone who lives there.",
-      cover: "theme-ocean.webp", prize: "#397cbd", emblem: "friends/reef-fish",
-      goals: [
-        { kind: "sticker", label: "A sea friend", packs: ["ocean", "mermaid", "friends"], cards: ["friends/octopus", "friends/dolphin", "ocean/whale"] },
-        { kind: "colours", count: 2, label: "Two different colours" },
-        { kind: "paper", label: "Choose a paper" }
+      cover: "theme-ocean.webp",
+      prize: "#397cbd",
+      emblem: "friends/reef-fish",
+      pip: { paper: "white" },
+      brushes: ["bubbles", "rainbow", "hearts", "stars"],
+      friends: [
+        { card: "friends/dolphin", spots: [{ x: .38, y: .26, scale: 1.4 }, { x: .6, y: .2, scale: 1.1 }, { x: .45, y: .42, scale: .9 }] },
+        { card: "friends/octopus", spots: [{ x: .57, base: .92, scale: 1.6 }, { x: .25, base: .94, scale: 1.2 }, { x: .7, base: .9, scale: 1 }] },
+        { card: "friends/clownfish", spots: [{ x: .75, y: .35, scale: .9 }, { x: .4, y: .5, scale: .8 }, { x: .65, y: .14, scale: .7 }] },
+        { card: "friends/sea-turtle", spots: [{ x: .15, y: .55, scale: 1.2 }, { x: .5, y: .62, scale: 1 }, { x: .82, y: .52, scale: .85 }] }
       ],
-      pip: { paper: "white", miss: "paper" }
+      extras: [
+        { card: "ocean/coral", spots: [{ x: .86, base: .96, scale: 1.3 }, { x: .32, base: .96, scale: 1.1 }, { x: .64, base: .95, scale: 1 }] },
+        { card: "ocean/shell", spots: [{ x: .4, base: .97, scale: .7 }, { x: .2, base: .96, scale: .7 }, { x: .55, base: .96, scale: .65 }] },
+        { card: "mermaid/treasure-chest", spots: [{ x: .2, base: .96, scale: 1 }, { x: .68, base: .95, scale: 1.2 }, { x: .5, base: .93, scale: .9 }] },
+        { card: "ocean/jellyfish", spots: [{ x: .14, y: .2, scale: 1 }, { x: .55, y: .12, scale: .85 }, { x: .8, y: .26, scale: .75 }] }
+      ]
     },
     {
       id: "rocket-trip",
       name: "A rocket trip",
-      idea: "Draw the sky, and a rocket zooming through it.",
-      cover: "theme-night.webp", prize: "#6351ac", emblem: "space/rocket",
-      goals: [
-        { kind: "sticker", label: "A space sticker", packs: ["space"], cards: ["space/rocket", "space/ringed-planet", "space/ufo"] },
-        { kind: "magic", label: "A magic brush line" },
-        { kind: "colours", count: 3, label: "Three different colours" }
+      cover: "theme-night.webp",
+      prize: "#6351ac",
+      emblem: "space/rocket",
+      pip: { paper: "white" },
+      brushes: ["stars", "rainbow", "sparkle", "snow"],
+      friends: [
+        { card: "space/rocket", spots: [{ x: .5, y: .42, scale: 1.8 }, { x: .35, y: .28, scale: 1.4 }, { x: .62, y: .56, scale: 1.1 }] },
+        { card: "space/ufo", spots: [{ x: .87, y: .2, scale: .9 }, { x: .22, y: .16, scale: .8 }, { x: .6, y: .72, scale: .7 }] },
+        { card: "space/smiling-star", spots: [{ x: .29, y: .4, scale: .7 }, { x: .68, y: .14, scale: .7 }, { x: .4, y: .6, scale: .6 }] },
+        { card: "space/crescent-moon", spots: [{ x: .12, y: .2, scale: 1 }, { x: .85, y: .42, scale: .85 }, { x: .3, y: .52, scale: .7 }] }
       ],
-      pip: { paper: "white", miss: "colours" }
+      extras: [
+        { card: "space/ringed-planet", spots: [{ x: .79, y: .74, scale: 1.6 }, { x: .18, y: .6, scale: 1.2 }, { x: .55, y: .78, scale: 1 }] },
+        { card: "space/blue-planet", spots: [{ x: .17, y: .68, scale: 1.1 }, { x: .58, y: .22, scale: .9 }, { x: .35, y: .72, scale: .8 }] },
+        { card: "space/comet", spots: [{ x: .74, y: .42, scale: .9 }, { x: .28, y: .3, scale: .85 }, { x: .8, y: .58, scale: .7 }] },
+        { card: "space/satellite", spots: [{ x: .68, y: .14, scale: .8 }, { x: .72, y: .32, scale: .8 }, { x: .25, y: .54, scale: .7 }] }
+      ]
     },
     {
       id: "castle-hill",
       name: "A magic castle on a hill",
-      idea: "Draw a big green hill, and put a castle on it.",
-      cover: "theme-rainbow.webp", prize: "#f268a4", emblem: "castle/rainbow-castle",
-      goals: [
-        { kind: "sticker", label: "A castle or royal sticker", packs: ["castle", "princess", "royal"], cards: ["castle/rainbow-castle", "castle/dragon", "castle/unicorn"] },
-        { kind: "fill", share: .3, label: "Fill the page with colour" },
-        { kind: "shape", label: "A shape" }
+      cover: "theme-rainbow.webp",
+      prize: "#f268a4",
+      emblem: "castle/rainbow-castle",
+      pip: { paper: "white" },
+      brushes: ["stars", "rainbow", "hearts", "sparkle"],
+      friends: [
+        { card: "castle/dragon", spots: [{ x: .76, base: .8, scale: 1.1 }, { x: .24, base: .9, scale: 1 }, { x: .6, base: .97, scale: .9 }] },
+        { card: "royal/little-princess", spots: [{ x: .31, base: .88, scale: 1 }, { x: .55, base: .9, scale: .9 }, { x: .7, base: .96, scale: .8 }] },
+        { card: "royal/royal-dog", spots: [{ x: .52, base: .98, scale: .75 }, { x: .2, base: .96, scale: .8 }, { x: .62, base: .94, scale: .75 }] },
+        { card: "princess/royal-pony", spots: [{ x: .66, base: .98, scale: 1 }, { x: .68, base: .92, scale: .95 }, { x: .38, base: .97, scale: .85 }] }
       ],
-      pip: { paper: "white", miss: "shape" }
+      extras: [
+        { card: "castle/rainbow-castle", spots: [{ x: .5, base: .68, scale: 2.2 }, { x: .34, base: .7, scale: 1.8 }, { x: .66, base: .7, scale: 1.6 }] },
+        { card: "effects/rainbow", spots: [{ x: .79, y: .2, scale: 1.4 }, { x: .26, y: .2, scale: 1.2 }, { x: .72, y: .14, scale: 1 }] },
+        { card: "princess/carriage", spots: [{ x: .89, base: .98, scale: 1.1 }, { x: .14, base: .97, scale: 1.1 }, { x: .6, base: .96, scale: .9 }] },
+        { card: "royal/treasure-chest", spots: [{ x: .36, base: .99, scale: .7 }, { x: .58, base: .97, scale: .8 }, { x: .3, base: .96, scale: .75 }] }
+      ]
     },
     {
       id: "pet-party",
       name: "A party for the animals",
-      idea: "Draw your animal friends at a party.",
-      cover: "theme-animals.webp", prize: "#c99eed", emblem: "animals/puppy",
-      goals: [
-        { kind: "sticker", label: "An animal friend", packs: ["animals", "friends", "ocean", "bugs"], cards: ["animals/cat", "animals/puppy", "animals/bunny"] },
-        { kind: "colours", count: 3, label: "Three different colours" },
-        { kind: "magic", label: "A magic brush line" }
+      cover: "theme-animals.webp",
+      prize: "#c99eed",
+      emblem: "animals/puppy",
+      pip: { paper: "white" },
+      brushes: ["confetti", "hearts", "rainbow", "sparkle"],
+      friends: [
+        { card: "animals/puppy", spots: [{ x: .3, base: .95, scale: 1.5 }, { x: .6, base: .9, scale: 1.2 }, { x: .45, base: .97, scale: 1 }] },
+        { card: "animals/cat", spots: [{ x: .68, base: .95, scale: 1.4 }, { x: .25, base: .88, scale: 1.1 }, { x: .5, base: .92, scale: .95 }] },
+        { card: "animals/bunny", spots: [{ x: .5, base: .82, scale: 1.1 }, { x: .75, base: .88, scale: .9 }, { x: .35, base: .85, scale: .85 }] },
+        { card: "animals/panda", spots: [{ x: .86, base: .94, scale: 1.3 }, { x: .2, base: .96, scale: 1.2 }, { x: .55, base: .97, scale: 1 }] }
       ],
-      pip: { paper: "pink", miss: "magic" }
+      extras: [
+        { card: "food/cupcake", spots: [{ x: .42, base: .97, scale: .65 }, { x: .55, base: .95, scale: .7 }, { x: .45, base: .85, scale: .6 }] },
+        { card: "food/donut", spots: [{ x: .5, base: .98, scale: .55 }, { x: .62, base: .96, scale: .65 }, { x: .52, base: .86, scale: .55 }] },
+        { card: "meals/sandwich", spots: [{ x: .15, base: .97, scale: .8 }, { x: .28, base: .95, scale: .8 }, { x: .5, base: .9, scale: .7 }] },
+        { card: "food/ice-cream", spots: [{ x: .57, base: .96, scale: .6 }, { x: .34, base: .94, scale: .7 }, { x: .44, base: .88, scale: .6 }] }
+      ]
     },
     {
       id: "meadow-picnic",
       name: "A picnic in the meadow",
-      idea: "Draw a sunny meadow, and something good to eat.",
-      cover: "theme-fruit.webp", prize: "#f57068", emblem: "fruit/apple",
-      goals: [
-        { kind: "fill", share: .3, label: "Fill the page with colour" },
-        { kind: "colours", count: 2, label: "Two different colours" },
-        { kind: "sticker", label: "Something yummy", packs: ["food", "fruit", "veg", "meals", "dishes"], cards: ["food/cupcake", "fruit/apple", "meals/sandwich"] }
+      cover: "theme-fruit.webp",
+      prize: "#f57068",
+      emblem: "fruit/apple",
+      pip: { paper: "white" },
+      brushes: ["flowers", "sparkle", "rainbow", "hearts"],
+      friends: [
+        { card: "animals/fox", spots: [{ x: .1, base: .78, scale: 1.1 }, { x: .85, base: .93, scale: 1.1 }, { x: .2, base: .64, scale: .8 }] },
+        { card: "animals/koala", spots: [{ x: .88, base: .96, scale: 1.3 }, { x: .15, base: .9, scale: 1.1 }, { x: .8, base: .63, scale: .85 }] },
+        { card: "animals/hamster", spots: [{ x: .12, base: .98, scale: .9 }, { x: .82, base: .97, scale: .9 }, { x: .3, base: .65, scale: .7 }] },
+        { card: "animals/duck", spots: [{ x: .78, base: .67, scale: .8 }, { x: .9, base: .9, scale: .9 }, { x: .75, base: .64, scale: .7 }] }
       ],
-      pip: { paper: "white", miss: "sticker" }
+      extras: [
+        { card: "fruit/apple", spots: [{ x: .4, base: .8, scale: .65 }, { x: .65, base: .7, scale: .75 }, { x: .24, base: .93, scale: .7 }] },
+        { card: "food/watermelon", spots: [{ x: .4, base: .94, scale: .75 }, { x: .4, base: .9, scale: .8 }, { x: .55, base: .8, scale: .7 }] },
+        { card: "food/cookie", spots: [{ x: .57, base: .93, scale: .6 }, { x: .58, base: .84, scale: .65 }, { x: .5, base: .72, scale: .6 }] },
+        { card: "meals/milk-carton", spots: [{ x: .6, base: .79, scale: .7 }, { x: .38, base: .78, scale: .75 }, { x: .5, base: .86, scale: .7 }] }
+      ]
     }
   ];
 
@@ -275,6 +199,8 @@
   // things are large and low, far things small and high.
   const PIP_PLANS = {
     "butterfly-garden": [
+      { op: "fill", color: "#dcecff" },
+      { op: "cloud", x: .72, y: .2, r: .05, color: "#ffffff" },
       { op: "sun", x: .13, y: .17, r: .07, color: "#ffd93d" },
       { op: "hill", y: .9, bump: .02, color: "#96e19d" },
       { op: "flower", x: .1, base: .96, h: .24, color: "#f46eb3", heart: "#ffd93d" },
@@ -323,6 +249,7 @@
       { op: "flower", x: .2, base: .99, h: .2, color: "#8257df", heart: "#ffd93d" }
     ],
     "pet-party": [
+      { op: "fill", color: "#ffe9f1" },
       { op: "hill", y: .78, bump: 0, color: "#d9b48f" },
       { op: "flags", from: [0, .06], to: [1, .06], drop: .16, colours: ["#f04455", "#ffd93d", "#3c83ef", "#51c86b"] },
       { op: "balloon", x: .09, y: .42, base: .82, r: .075, color: "#f04455" },
@@ -350,32 +277,17 @@
     ]
   };
 
+
   function pipRecipe(theme) {
     return { id: theme.id, paper: theme.pip.paper, ops: PIP_PLANS[theme.id] || [] };
   }
 
-  // Pip's page as the judge reads it: his ink is counted the way the child's
-  // is. Stickers never count as colours, and a magic brush lays its fixed art
-  // colours, plus the palette colour where the brush paints with it. How full
-  // his page is gets measured on the drawn picture (blank-competition.js).
-  function pipPage(recipe) {
-    const stats = { colours: [], magic: [], shapes: 0 };
-    const stickers = [];
-    for (const op of recipe.ops) {
-      if (op.op === "stamp") stickers.push({ kind: "image", theme: op.pack, value: op.value });
-      else if (op.op === "magic") {
-        stats.magic.push(op.brush);
-        stats.colours.push(...(MAGIC_BRUSH_COLOURS[op.brush] || []));
-        if (MAGIC_BRUSH_USES_COLOR[op.brush]) stats.colours.push(op.color);
-      } else stats.colours.push(...[op.color, op.heart, ...(op.colours || [])].filter(Boolean));
-    }
-    return { stickers, paper: recipe.paper, stats };
+  // The scene the child starts from: the non-stamp, non-magic ops of Pip's
+  // own recipe -- the same sky, ground, sun, hills, sea, flags and blanket
+  // -- drawn by blank-competition.js's INK into her page bitmap.
+  function backdropOps(theme) {
+    return (PIP_PLANS[theme.id] || []).filter((op) => op.op !== "stamp" && op.op !== "magic");
   }
 
-  return {
-    themes, GOAL_KINDS, FAMILY_SHADES, familyOf,
-    MAGIC_BRUSH_COLOURS, MAGIC_BRUSH_USES_COLOR,
-    LINES, goalMet, judge, compare, missingLine,
-    pipRecipe, pipPage, rewardsFor
-  };
+  return { themes, LINES, STEP_LINES, pipRecipe, backdropOps, rewardsFor };
 }));

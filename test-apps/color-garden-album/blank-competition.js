@@ -7,6 +7,10 @@
 // storage key (window.cgBlankShowKit), so the free page is never touched and
 // comes back exactly on the way out.
 //
+// Easier since 2026-12-29 (owner: "art show still too hard for users"): the
+// scene is already painted, one bar offers four pictures at a time, one tap
+// puts a sticker on the page, and every picture shown wins the trophy.
+//
 // Luma and Pip are the Salon's own judges; their portraits are copied from
 // nail-salon-app/assets/competition/ into assets/blank-competition/. No
 // recorded voice lines exist for this app's show, so they speak in bubbles
@@ -19,10 +23,11 @@
   const rules = window.BlankCompetitionRules;
   const stage = document.querySelector("#blankShowScreen");
   const blankScreen = document.querySelector("#blankScreen");
-  const goalCard = document.querySelector("#blankShowGoal");
+  const guideCard = document.querySelector("#blankShowGoal");
   const entryButton = document.querySelector("#blankShowEntry");
+  const simpleButton = document.querySelector("#blankShowSimple");
   const kit = () => window.cgBlankShowKit;
-  if (!rules || !stage || !blankScreen || !goalCard || !entryButton || !kit()) return;
+  if (!rules || !stage || !blankScreen || !guideCard || !entryButton || !kit()) return;
 
   const themes = rules.themes;
   const pop = window.tinyPop || (() => {});
@@ -72,17 +77,13 @@
     trophy: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9H4v6c0 6 5 10 12 10m20-16h8v6c0 6-5 10-12 10" stroke-width="3"/><path d="M10 5h28l-2 12c-1 7-5 12-10 13v8h8l3 6H11l3-6h8v-8c-5-1-9-6-10-13Z" stroke-width="2"/></svg>'
   };
 
-  // A goal that needs a tool wears that tool's own icon from the strip.
-  const toolIcon = (tool) => document.querySelector(`[data-blank-tool="${tool}"] svg`).cloneNode(true);
-
   // ---- Screens ---------------------------------------------------------------
-  // free | hello | picker | shelf | design | reveal | result | prize
+  // free | picker | shelf | design | reveal | result
   let screen = "free";
   let theme = null;
-  let lastMet = [false, false, false];
+  let shown = "";                // the picture that has just been in the show
   let revealTimer = null;
   let revealing = false;
-  let shelfBack = () => hello();
 
   function changeScreen(next) {
     window.clearTimeout(revealTimer);
@@ -91,7 +92,9 @@
     blankScreen.hidden = !inBlank;
     stage.hidden = inBlank;
     stage.replaceChildren();
-    goalCard.hidden = next !== "design";
+    blankScreen.classList.toggle("is-guided", next === "design");
+    blankScreen.classList.remove("is-more", "is-magic");
+    guideCard.hidden = next !== "design";
     entryButton.setAttribute("aria-label", next === "design" ? "Back to the Art Show pictures" : "Art show");
   }
 
@@ -104,10 +107,10 @@
       window.clearTimeout(revealTimer);
       screen = "free";
       stage.hidden = true;
-      goalCard.hidden = true;
+      guideCard.hidden = true;
+      blankScreen.classList.remove("is-guided", "is-more", "is-magic");
       theme = null;
       revealing = false;
-      lastMet = [false, false, false];
       entryButton.setAttribute("aria-label", "Art show");
     }
   }).observe(blankScreen, { attributes: true, attributeFilter: ["hidden"] });
@@ -147,25 +150,6 @@
     entryButton.focus({ preventScroll: true });
   }
 
-  function hello() {
-    changeScreen("hello");
-    const { body } = stagePage("The Art Show", leaveShow, "My page");
-    const friends = make("div", "blank-show-friends");
-    for (const [name, picture] of [["Luma", "judge-luma.webp"], ["Pip", "rival-pip.webp"]]) {
-      const friend = make("div", "blank-show-friend");
-      friend.append(image(art(picture)), make("strong", "", name));
-      friends.append(friend);
-    }
-    body.append(
-      friends,
-      make("p", "blank-show-bubble blank-show-hello-line", rules.LINES.hello),
-      actions(
-        button("Pick a picture", picker, "blank-show-button primary"),
-        button("See the prize shelf", () => showShelf(hello))
-      )
-    );
-  }
-
   function trophy(item, earned) {
     const cup = make("span", "blank-show-cup" + (earned ? " earned" : ""));
     cup.setAttribute("aria-hidden", "true");
@@ -179,27 +163,31 @@
 
   function picker() {
     changeScreen("picker");
-    const { body } = stagePage("Pick a picture", hello, "The show");
+    const { body } = stagePage("Pick a picture", leaveShow, "My page");
+    const ask = luma(rules.LINES.pick);
+    ask.classList.add("blank-show-ask");
+    const pipFace = image(art("rival-pip.webp"), "blank-show-pip-face");
+    pipFace.setAttribute("aria-hidden", "true");
+    ask.append(pipFace);
     const row = make("div", "blank-show-themes");
     for (const item of themes) {
       const won = rewards.has(item.id, "trophy");
-      const card = button("", () => design(item), "blank-show-theme");
+      const card = button("", () => design(item, shown === item.id), "blank-show-theme");
       card.setAttribute("aria-label", item.name + (won ? ", trophy earned" : ", trophy to collect"));
       card.append(image(art(item.cover), "blank-show-cover"), make("strong", "", item.name), trophy(item, won));
       row.append(card);
     }
-    body.append(luma(rules.LINES.pick), row, actions(button("See the prize shelf", () => showShelf(picker))));
+    body.append(ask, row, actions(button("See the prize shelf", showShelf)));
   }
 
-  function showShelf(back) {
-    shelfBack = back;
+  function showShelf() {
     changeScreen("shelf");
-    const { body } = stagePage("The prize shelf", back, "Back");
+    const { body } = stagePage("The prize shelf", picker, "Back");
     const judge = luma(rules.LINES.shelf);
     const slots = make("div", "blank-show-shelf");
     for (const item of themes) {
       const won = rewards.has(item.id, "trophy");
-      const hasPearl = rewards.has(item.id, "pearl");
+      const hasPearl = rewards.has(item.id, "pearl");   // earned before this change
       const slot = button("", () => { judge.querySelector(".blank-show-bubble").textContent = item.name; pop(520, .05); }, "blank-show-shelf-slot");
       slot.disabled = !won && !hasPearl;
       slot.setAttribute("aria-label", item.name + (won ? ", trophy earned" : hasPearl ? ", pearl earned" : ", waiting for your picture"));
@@ -210,110 +198,140 @@
     body.append(judge, slots);
   }
 
-  // ---- The goal card, ticking live while she draws --------------------------
+  // ---- The design page: scene, guide bar, steps ------------------------------
 
-  // The page exactly as the judge reads it (see blank-competition-core.js):
-  // stickers, paper and the ink record from blank-page.js, plus the page's
-  // colour coverage sampled here.
-  function pageState() {
-    const state = kit().state();
-    return { stickers: state.stickers, paper: state.paper, stats: state.stats, coverage: pageCoverage() };
-  }
+  let step = 1;
+  let guidedBrush = "rainbow";
+  const spotTaps = new Map();
 
-  // How much of the page carries colour: the bitmap's own non-white pixels
-  // (stride-sampled, honest whichever paper is chosen, because the bitmap is
-  // always ink on white), plus each placed sticker's live box -- generous to
-  // the child, capped at the whole page.
-  function pageCoverage() {
-    const canvas = document.querySelector("#blankCanvas");
-    if (!canvas || !canvas.width || !canvas.height) return 0;
-    const painted = canvasCoverage(canvas);
-    const layer = document.querySelector("#blankStickers");
-    let stickerShare = 0;
-    if (layer) {
-      const page = layer.getBoundingClientRect();
-      if (page.width > 0 && page.height > 0) {
-        for (const element of layer.querySelectorAll(".blank-sticker")) {
-          const box = element.getBoundingClientRect();
-          stickerShare += Math.max(0, Math.min(box.width, page.width)) * Math.max(0, Math.min(box.height, page.height)) / (page.width * page.height);
-        }
+  // The scene she starts from: the theme's own sky, ground, sun, hills, sea,
+  // flags and blanket -- Pip's recipe without his stickers and magic, drawn
+  // by the same INK functions straight into her page bitmap. It is painted
+  // onto a page that was just started fresh, saved with the page (so it
+  // survives closing and turning), and never committed: it is the state
+  // before her first step, so undo never removes it.
+  function paintScene(item) {
+    kit().scene((pen, width, height) => {
+      const short = Math.min(width, height);
+      pen.fillStyle = "#fff";
+      pen.fillRect(0, 0, width, height);
+      for (const op of rules.backdropOps(item)) {
+        pen.save();
+        pen.fillStyle = pen.strokeStyle = op.color || "#000";
+        pen.lineCap = "round";
+        pen.lineJoin = "round";
+        INK[op.op](pen, op, width, height, short);
+        pen.restore();
       }
-    }
-    return Math.min(1, painted + stickerShare);
-  }
-
-  function paintGoal(tile, label, met, animate) {
-    tile.classList.toggle("is-met", met);
-    tile.classList.toggle("goal-pop", Boolean(animate && met));
-    tile.setAttribute("aria-label", label + (met ? ", complete" : ", open"));
-  }
-
-  function goalList(item, met) {
-    const row = make("ul", "blank-show-goals");
-    item.goals.forEach((goal, index) => {
-      const tile = make("li", "blank-show-tile");
-      tile.dataset.goal = String(index);
-      const pictures = make("span", "blank-show-goal-pictures");
-      pictures.setAttribute("aria-hidden", "true");
-      if (goal.kind === "colours") {
-        for (const dot of ["#f04455", "#ffd93d", "#3c83ef"].slice(0, goal.count)) {
-          const chip = make("i", "");
-          chip.style.background = dot;
-          pictures.append(chip);
-        }
-      } else if (goal.kind === "sticker") {
-        for (const card of goal.cards.slice(0, 3)) pictures.append(image(stickerArt(card)));
-      } else if (goal.kind === "paper") {
-        for (const paper of (kit().papers || []).filter((entry) => entry.id !== "white").slice(0, 3)) {
-          const chip = make("i", "blank-show-chip");
-          chip.style.background = paper.background;
-          pictures.append(chip);
-        }
-      } else if (goal.kind === "shape") pictures.append(toolIcon("shape"));
-      else if (goal.kind === "fill") pictures.append(toolIcon("fill"));
-      else if (goal.kind === "magic") pictures.append(toolIcon("magic"));
-      tile.append(pictures, make("span", "blank-show-goal-label", goal.label));
-      const mark = make("span", "blank-show-goal-mark");
-      mark.setAttribute("aria-hidden", "true");
-      tile.append(mark);
-      paintGoal(tile, goal.label, Boolean(met[index]), false);
-      row.append(tile);
     });
-    return row;
   }
 
-  // `fresh` starts the picture over; without it a picture begun for this theme
-  // comes back. (A picture that is not in My Art yet is saved there first.)
+  // Further taps go round the spots again with a small shift, so a fourth or
+  // fifth friend still finds fresh grass.
+  function shiftSpot(spot, lap) {
+    if (!lap) return spot;
+    const next = { ...spot, x: Math.min(.9, spot.x + .06 * lap) };
+    if (spot.base !== undefined) next.base = Math.min(.98, spot.base + .015 * lap);
+    else next.y = Math.max(.12, Math.min(.88, spot.y + .05 * lap));
+    return next;
+  }
+
+  function choiceButton(choice) {
+    const [pack, value] = choice.card.split("/");
+    const picture = image(stickerArt(choice.card));
+    const node = button("", () => {
+      const taps = spotTaps.get(choice.card) || 0;
+      spotTaps.set(choice.card, taps + 1);
+      kit().place({ theme: pack, value, ratio: picture.naturalWidth ? picture.naturalHeight / picture.naturalWidth : 1 }, shiftSpot(choice.spots[taps % choice.spots.length], Math.floor(taps / choice.spots.length)));
+      pop(520, .05);
+    }, "blank-show-choice");
+    node.setAttribute("aria-label", value.replaceAll("-", " "));
+    node.append(picture);
+    return node;
+  }
+
+  function brushButton(brush, chosen) {
+    const node = button("", () => {
+      guidedBrush = brush.id;
+      kit().guide(brush.id);
+      node.parentElement.querySelectorAll(".blank-show-choice").forEach((candidate) => candidate.classList.toggle("is-selected", candidate === node));
+      pop(480, .04);
+    }, "blank-show-choice");
+    node.setAttribute("aria-label", brush.label + " magic brush");
+    const sample = document.createElement("canvas");
+    sample.width = 128;
+    sample.height = 64;
+    sample.setAttribute("aria-hidden", "true");
+    kit().drawMagicPreview(sample, brush);
+    node.append(sample);
+    if (chosen) node.classList.add("is-selected");
+    return node;
+  }
+
+  function buildBar() {
+    blankScreen.classList.toggle("is-magic", step === 3);   // magic draws past the stickers, it never drags one
+    const bar = make("div", "blank-show-guide");
+    bar.append(luma(rules.STEP_LINES[step - 1]));
+    const choices = make("div", "blank-show-guide-choices");
+    if (step < 3) {
+      const list = step === 1 ? theme.friends : theme.extras;
+      for (const choice of list) choices.append(choiceButton(choice));
+    } else {
+      const brushes = theme.brushes.map((id) => window.cgMagicBrushKit.brushes.find((brush) => brush.id === id)).filter(Boolean);
+      brushes.forEach((brush) => choices.append(brushButton(brush, brush.id === guidedBrush)));
+    }
+    const side = make("div", "blank-show-guide-side");
+    const row = make("div", "blank-show-guide-row");
+    if (step > 1) {
+      const back = backButton("Back a step", () => { step -= 1; buildBar(); pop(320, .04); });
+      back.classList.add("blank-show-guide-back");
+      row.append(back);
+    }
+    const dots = make("span", "blank-show-guide-dots");
+    dots.setAttribute("aria-hidden", "true");
+    for (let index = 1; index <= 3; index += 1) dots.append(make("i", "blank-show-dot" + (index === step ? " is-on" : "")));
+    row.append(dots, button("More tools", moreTools, "blank-show-guide-more"));
+    side.append(
+      button(step === 3 ? rules.LINES.show : rules.LINES.next, step === 3 ? reveal : () => { step += 1; buildBar(); pop(480, .05); }, "blank-show-button primary blank-show-next"),
+      row
+    );
+    bar.append(choices, side);
+    guideCard.replaceChildren(bar);
+  }
+
+  function moreTools() {
+    blankScreen.classList.remove("is-guided", "is-magic");
+    blankScreen.classList.add("is-more");
+    guideCard.hidden = true;
+    kit().refit();
+    pop(440, .04);
+  }
+
+  function simpleButtons() {
+    blankScreen.classList.remove("is-more");
+    blankScreen.classList.add("is-guided");
+    blankScreen.classList.toggle("is-magic", step === 3);
+    guideCard.hidden = false;
+    kit().guide(guidedBrush);
+    kit().refit();
+    pop(520, .04);
+  }
+
+  // A picture begun for this theme always comes back as she left it; the
+  // scene is painted only on a page that was started fresh. The guide bar is
+  // built first so the page is sized around it, not under it.
+  // `fresh` starts over: a picture that has been in the show is finished.
   async function design(item, fresh = false) {
     theme = item;
-    lastMet = [false, false, false];
-    const idea = make("div", "blank-show-goal-heading");
-    idea.append(make("h2", "blank-show-goal-title", item.name), make("p", "blank-show-goal-idea", item.idea));
-    const ready = button("I'm ready", reveal, "blank-show-button primary blank-show-ready");
-    ready.disabled = true;
-    goalCard.replaceChildren(idea, goalList(item, lastMet), ready);
-    changeScreen("design");           // the goal row first: the page is sized around it
-    await kit().enter(item, fresh);
-    ready.disabled = false;
-    tick();
+    shown = "";
+    step = 1;
+    spotTaps.clear();
+    guidedBrush = item.brushes[0];
+    changeScreen("design");
+    buildBar();
+    if (await kit().enter(item, fresh)) paintScene(item);
+    kit().guide(guidedBrush);
     pop(560, .05);
-  }
-
-  // Every page change blank-page.js commits announces itself, and the goals
-  // re-tick here, exactly the way the Salon's 'nail-design-change' did.
-  document.addEventListener("blank-page-change", tick);
-  function tick() {
-    if (screen !== "design" || !theme) return;
-    const met = rules.judge(theme, pageState()).met;
-    let gained = false;
-    met.forEach((value, index) => {
-      if (value === lastMet[index]) return;
-      const tile = goalCard.querySelector('[data-goal="' + index + '"]');
-      if (tile) paintGoal(tile, theme.goals[index].label, value, true);
-      if (value) gained = true;
-    });
-    lastMet = met;
-    if (gained) pop(660, .07);
   }
 
   // ---- Pip's picture: the recipe, rendered with this app's own things ------
@@ -458,9 +476,8 @@
     }
   };
 
-  // Draw the recipe at the child's page shape. `plain` is ink and stickers on
-  // white, the measure the child's page is judged by. `picture` is the page as
-  // it looks: the paper, the ink multiplied over it, the stickers on top.
+  // Draw the recipe at the child's page shape, as a page looks: the paper, the
+  // ink multiplied over it, the stickers on top.
   async function renderPip(recipe, width, height) {
     const short = Math.min(width, height);
     const sheet = () => {
@@ -468,7 +485,7 @@
       canvas.width = width; canvas.height = height;
       return canvas;
     };
-    const ink = sheet(), top = sheet(), plain = sheet(), picture = sheet();
+    const ink = sheet(), top = sheet(), picture = sheet();
     const pen = ink.getContext("2d");
     pen.fillStyle = "#fff"; pen.fillRect(0, 0, width, height);
     const rand = seeded(1234 + recipe.ops.length * 7);
@@ -500,8 +517,6 @@
         pen.restore();
       }
     }
-    const flat = plain.getContext("2d");
-    flat.drawImage(ink, 0, 0); flat.drawImage(top, 0, 0);
     const composed = picture.getContext("2d");
     kit().paintPaper(composed, recipe.paper, width, height);
     const paper = await kit().paperImage(recipe.paper);
@@ -513,36 +528,21 @@
     composed.drawImage(ink, 0, 0);
     composed.globalCompositeOperation = "source-over";
     composed.drawImage(top, 0, 0);
-    return { plain, picture };
-  }
-
-  function canvasCoverage(canvas) {
-    try {
-      const pen = canvas.getContext("2d", { willReadFrequently: true });
-      const data = pen.getImageData(0, 0, canvas.width, canvas.height).data;
-      const stride = 6;
-      let ink = 0, seen = 0;
-      for (let y = 0; y < canvas.height; y += stride) {
-        for (let x = 0; x < canvas.width; x += stride) {
-          const offset = (y * canvas.width + x) * 4;
-          seen += 1;
-          if (data[offset] !== 255 || data[offset + 1] !== 255 || data[offset + 2] !== 255) ink += 1;
-        }
-      }
-      return seen ? ink / seen : 0;
-    } catch (_) { return 0; }
+    return picture;
   }
 
   // ---- The reveal and the prizes (the Salon's, picture for picture) --------
 
-  function contender(name, pictureCanvas, result, isPip) {
+  function contender(name, pictureCanvas, isPip) {
     const panel = make("div", "blank-show-contender");
     const title = make("h2", "blank-show-contender-name", name);
     if (isPip) title.prepend(image(art("rival-pip.webp"), "blank-show-pip-face"));
     const shot = make("img", "blank-show-picture");
     shot.src = pictureCanvas.toDataURL("image/png");
     shot.alt = isPip ? "Pip's picture" : "Your picture";
-    panel.append(title, shot, goalList(theme, result.met));
+    const stand = make("div", "blank-show-prize-stand");
+    stand.append(trophy(theme, true), make("strong", "", isPip ? "Pip's trophy" : "Your trophy"));
+    panel.append(title, shot, stand);
     return panel;
   }
 
@@ -550,18 +550,19 @@
     if (screen !== "design" || !theme || revealing) return;
     revealing = true;
     try {
-      const recipe = rules.pipRecipe(theme);
       const childCanvas = await kit().compose();
-      const pip = await renderPip(recipe, childCanvas.width, childCanvas.height);
-      const child = rules.judge(theme, pageState());
-      const pipResult = rules.judge(theme, { ...rules.pipPage(recipe), coverage: canvasCoverage(pip.plain) });
+      // Saved to My Art by itself, once per changed version (showKept): the
+      // album shows its own toast.
+      if (!kit().kept()) {
+        try { await kit().saveToArt({ mode: "blank", title: theme.name }); } catch (_) { /* the show goes on */ }
+      }
+      const pip = await renderPip(rules.pipRecipe(theme), childCanvas.width, childCanvas.height);
       changeScreen("reveal");
       const { body, heading } = stagePage(theme.name, () => design(theme), "My picture");
       const hands = make("div", "blank-show-contenders");
-      hands.append(contender("Your picture", childCanvas, child, false), contender("Pip's picture", pip.picture, pipResult, true));
+      hands.append(contender("Your picture", childCanvas, false), contender("Pip's picture", pip, true));
       const footer = make("div", "blank-show-reveal-footer");
       body.append(hands, footer);
-      // The Salon's curtain: it peeks on its own after a moment, or on a tap.
       const curtain = button("Tap to peek", null, "blank-show-curtain");
       hands.lastElementChild.append(curtain);
       curtain.focus({ preventScroll: true });
@@ -572,6 +573,8 @@
         finished = true;
         window.clearTimeout(revealTimer);
         screen = "result";
+        shown = theme.id;
+        rewards.award(theme.id);      // every picture shown earns the trophy
         if (reducedMotion.matches) curtain.remove();
         else {
           curtain.disabled = true;
@@ -580,25 +583,16 @@
           curtain.addEventListener("animationend", () => curtain.remove(), { once: true });
         }
         heading.focus({ preventScroll: true });
-        const outcome = rules.compare(child, pipResult);
-        for (const tile of hands.querySelectorAll(".is-met")) tile.classList.add("goal-pop");
-        if (outcome === "encourage") {
-          footer.append(
-            luma(rules.missingLine(theme, child)),
-            clap(),
-            actions(
-              button("Try again", () => design(theme), "blank-show-button primary"),
-              button("Still show this", () => collectPrize(child, pipResult, childCanvas))
-            )
-          );
-        } else {
-          footer.append(
-            luma(outcome === "ahead" ? rules.LINES.ahead : rules.LINES.tie),
-            clap(),
-            actions(button("See your prize", () => collectPrize(child, pipResult, childCanvas), "blank-show-button primary"))
-          );
-        }
-        pop(outcome === "encourage" ? 320 : 660, .12);
+        footer.append(
+          luma(rules.LINES.twoPictures),
+          clap(),
+          actions(
+            button("Draw more", () => design(theme)),
+            button("New picture", picker, "blank-show-button primary"),
+            button("My trophies", showShelf)
+          )
+        );
+        pop(660, .12);
       };
       curtain.addEventListener("click", finishReveal);
       revealTimer = window.setTimeout(finishReveal, reducedMotion.matches ? 250 : 1650);
@@ -607,46 +601,6 @@
     }
   }
 
-  function collectPrize(child, rival, childCanvas) {
-    showPrize(rewards.award(theme.id, child, rival), childCanvas, true);
-  }
-
-  function showPrize(award, childCanvas, celebrate = false) {
-    changeScreen("prize");
-    const { body } = stagePage("Show prizes", picker, "All the pictures");
-    const judge = luma(award.trophy ? rules.LINES.trophy : award.pearl ? rules.LINES.pearlNew : rules.LINES.thanks);
-    const display = make("div", "blank-show-prize-display");
-    if (award.trophy) {
-      for (const name of ["Your trophy", "Pip's trophy"]) {
-        const stand = make("div", "blank-show-prize-stand");
-        stand.append(trophy(theme, true), make("strong", "", name));
-        display.append(stand);
-      }
-    } else {
-      const stand = make("div", "blank-show-prize-stand");
-      stand.append(make("span", "blank-show-pearl"), make("strong", "", theme.name + " pearl"));
-      display.append(stand);
-    }
-    const status = make("p", "blank-show-photo-status");
-    status.setAttribute("role", "status");
-    // The Salon's "Take photo" is this app's album save: the picture goes to
-    // My Art under the theme's own name, and the album shows its toast.
-    const photo = button("Save to My Art", async () => {
-      photo.disabled = true;
-      try {
-        const result = await kit().saveToArt({ mode: "blank", title: theme.name });
-        status.textContent = (result && result.message) || "";
-      } catch (_) { status.textContent = ""; }
-      finally { photo.disabled = false; }
-    }, "blank-show-button primary");
-    body.append(judge, display, actions(
-      photo,
-      button("Play again", () => design(theme, true), "blank-show-button"),
-      button("Pick another picture", picker, "blank-show-button"),
-      button("See the prize shelf", () => showShelf(() => showPrize(award, childCanvas)), "blank-show-button")
-    ), status);
-    if (celebrate && (award.trophy || award.pearl)) pop(760, .12);
-  }
 
   // ---- The one door in ------------------------------------------------------
 
@@ -661,7 +615,7 @@
 
   entryButton.addEventListener("click", () => {
     pop(520, .04);
-    if (screen === "design") picker();
-    else hello();
+    picker();
   });
+  if (simpleButton) simpleButton.addEventListener("click", simpleButtons);
 })();

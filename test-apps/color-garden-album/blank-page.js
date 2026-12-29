@@ -259,8 +259,7 @@ const cgMagicBrushKit = (() => {
   // Each entry also carries `colours` (the fixed art colours its drawing
   // functions actually lay) and `usesColor` (whether it also paints with the
   // palette's colour). These name the page's own ink for the ink record
-  // below (owner brief, 2026-12-28); blank-competition-core.js mirrors the
-  // same two tables and tools/check-blank-competition.mjs keeps them equal.
+  // below (owner brief, 2026-12-28).
   const brushes = [
     { id: "rainbow", label: "Rainbow", message: "Rainbow magic!", spacing: 42, stroke: rainbowStripes, stamp: rainbowStar, colours: [...BRIGHT, "#fff7a8", "#7b5bd6"], usesColor: false },
     { id: "sparkle", label: "Sparkle", message: "Sparkle magic!", spacing: 30, stroke: sparkleLine, stamp: twinkle, colours: ["#ffd23f", "#fffbe0"], usesColor: true },
@@ -592,9 +591,6 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     for (const fixed of brush.colours || []) noteColour(fixed);
     if (brush.usesColor) noteColour(color);
   }
-  // Every page change a judge might care about ends in commit() or an undo or
-  // a slot load: one event announces the page as it stands now.
-  function notifyPageChange() { if (typeof CustomEvent === "function") document.dispatchEvent(new CustomEvent("blank-page-change")); }
 
   // ---- Placed stickers (owner brief, 2026-10-05, section 1) ----------------
   // Each sticker: { id, kind: "image"|"tile"|"shape", theme?, value, color?,
@@ -657,7 +653,6 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     showKept = false;
     updateHistoryButtons();
     saveState();
-    notifyPageChange();
   }
 
   async function undo() {
@@ -679,7 +674,6 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     updateHistoryButtons();
     showKept = false;
     saveState();
-    notifyPageChange();
     pop(300, 0.06);
   }
 
@@ -698,7 +692,6 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     updateHistoryButtons();
     showKept = false;
     saveState();
-    notifyPageChange();
     pop(440, 0.06);
   }
 
@@ -1965,7 +1958,6 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     if (!image) {
       fitEmptyPaperToScreen();
       setStickers(savedStickers);
-      notifyPageChange();
       pageReady = Promise.resolve();
       return pageReady;
     }
@@ -1985,7 +1977,6 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
           sizeFrameToPaper();
           setStickers(savedStickers);
           historyBusy = false; pageLoading = false; updateHistoryButtons();
-          notifyPageChange();
         }
         resolve();
       };
@@ -2036,9 +2027,9 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
   }
 
   async function enterShowPage(theme, fresh) {
-    if (screen.hidden) return;
+    if (screen.hidden) return false;
     await pageReady;
-    if (showSlotActive && showTheme === theme.id && !fresh) return;
+    if (showSlotActive && showTheme === theme.id && !fresh) return false;
     let waiting = null;
     if (!showSlotActive) {
       saveState();
@@ -2049,12 +2040,13 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
       showKept = !waiting || waiting.kept === true;
       await loadPage(waiting);
     }
-    if (waiting && waiting.theme === theme.id && !fresh) return;
+    if (waiting && waiting.theme === theme.id && !fresh) return false;
     if (!showKept && !pageIsEmpty()) await saveToArt();
     showTheme = theme.id;
     showKept = true;
     await loadPage(null);
     saveState();
+    return true;   // a fresh page: the show paints its opening scene on it
   }
 
   async function leaveShowPage() {
@@ -2067,17 +2059,65 @@ if (typeof window !== "undefined" && window) window.cgMagicBrushKit = cgMagicBru
     await loadPage(page);
   }
 
+  // The show's guided helpers (owner brief, 2026-12-29) on the live page.
+
+  // Paint straight onto the page bitmap and save: the scene is the state
+  // BEFORE her first step, so it never becomes an undo entry.
+  function paintShowScene(paint) {
+    paint(context, canvas.width, canvas.height);
+    saveState();
+  }
+
+  // One tap on a guide choice lands that sticker at its own spot -- feet on
+  // the ground line for a base spot, centred at a flying spot -- placed the
+  // way the Stickers tool places one, as one undo step, then quiet again.
+  function placeShowSticker(stamp, spot) {
+    const width = Math.min(canvas.width, canvas.height) * DEFAULT_STAMP_SHARE * (spot.scale || 1);
+    const height = width * stamp.ratio;
+    const before = captureState();
+    selectedStamp = { kind: "image", theme: stamp.theme, value: stamp.value };
+    placeSticker({ x: spot.x * canvas.width, y: spot.base !== undefined ? spot.base * canvas.height - height / 2 : spot.y * canvas.height }, before);
+    // placeSticker lands at scale 1; the spot's own size is set here and
+    // saved with the same step.
+    const sticker = stickers[stickers.length - 1];
+    const element = sticker && stickerElements.get(sticker.id);
+    if (sticker && element) {
+      sticker.scale = clampScale(spot.scale || 1);
+      layoutSticker(element, sticker);
+      saveState();
+    }
+    selectSticker(null);
+  }
+
+  // The guided steps draw with a magic brush from the first touch: nothing
+  // she does is ever ignored, even before Step 3 says "magic".
+  function setShowBrush(brushId) {
+    if (magicBrushById.has(brushId)) selectedMagic = brushId;
+    setTool("magic");
+    if (magicTray) magicTray.hidden = true;
+  }
+
+  // The guide bar and the ordinary tools swap: the paper is sized again so
+  // the page keeps as much room as it can.
+  function refitShowPaper() {
+    if (!drawing && !historyBusy) fitCanvasToPage();
+  }
+
   // The door blank-competition.js uses.
   window.cgBlankShowKit = {
     enter: enterShowPage,
     leave: leaveShowPage,
     active: () => showSlotActive,
-    state: () => ({ stickers: [...stickers], paper: paperId, stats: statsSnapshot() }),
+    kept: () => showKept,
     compose: composePage,
     saveToArt,
-    papers: BLANK_PAPERS,
     paintPaper,
-    paperImage
+    paperImage,
+    scene: paintShowScene,
+    place: placeShowSticker,
+    guide: setShowBrush,
+    refit: refitShowPaper,
+    drawMagicPreview
   };
 
   window.openBlankPage = openBlankPage;

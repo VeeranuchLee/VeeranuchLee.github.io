@@ -28,14 +28,14 @@
   },
   {
     "path": "color-garden-album",
-    "title": "Color Garden: Art Show, My Art album and Sea Friends stickers",
+    "title": "Color Garden: easier Art Show, My Art album and Sea Friends stickers",
     "side": "candidate",
     "status": "your-turn",
-    "ask": "Let her open Blank Page, tap Art show and make a picture against Pip: does she enjoy it, and can she find the picture again under My Art?",
-    "note": "From your notes of 27 Dec. Art show in Blank Page: she picks one of six ideas, draws with three small goals, then the curtain opens on Pip's picture and there is a trophy or a pearl. Her ordinary page is kept as she left it. Luma and Pip have no voice yet. The orange book button saves a picture from any of the drawing modes; My Art on the first screen shows up to 60 of them. A new picture never replaces an old one, and deleting asks first. New stickers: the mermaid and ten friends from Spelling Exam Prep. Buttons that looked empty on the iPad, such as the finish star, show their pictures again. Checked in the Safari engine at iPad sizes, not on a real iPad. Pictures made on this page stay apart from the live app.",
+    "note": "You said \"art show still too hard for users\" on 29 Dec, so it was rebuilt. The scene is already painted. She taps big pictures to put friends and things in it, draws with a magic brush, then taps Show it. No goals, and every picture wins a trophy, like Pip's. Her picture is saved in My Art by itself. More tools brings the full tools back. Also on this page: the My Art album (up to 60 pictures) and the mermaid and ten friends as stickers. Tested in the Safari engine at three iPad sizes, not on a real iPad.",
     "entry": "index.html",
-    "ready_for_you": "2026-12-28",
-    "staged": true
+    "ready_for_you": "2026-12-29",
+    "staged": true,
+    "ask": "Let her open Blank Page, tap Art show and pick a picture. Can she finish one without help? Say \"art show ok\" or what is still hard."
   },
   {
     "path": "living-air",
@@ -63,12 +63,13 @@
     "path": "art-studio-stickers",
     "title": "Art Studio: Show me guide, easier iPad screen, and 351 stickers",
     "side": "candidate",
-    "status": "your-turn",
-    "ask": "Let her open Show me and try Draw behind, then pick stickers from a few packs. Does she use a tool she never used before?",
+    "status": "waiting-release",
     "note": "Everything new in Art Studio on one page. Show me asks what she wants to do, shows it in a few seconds, then lights up the real button. Guide on/off sits beside Sound and Voice. Six big tools, the rest under More tools. Stickers: 22 packs, 351 in all; new on 28 Dec, Sea Friends: the mermaid and ten friends from Spelling Exam Prep. Checked in the Safari engine at both iPad sizes, not on a real iPad.",
     "entry": "index.html",
     "ready_for_you": "2026-12-28",
-    "staged": true
+    "staged": true,
+    "answered": "2026-12-29",
+    "answer": "\"art studio -> ok\" (29 Dec). The release is being prepared."
   },
   {
     "path": "toy-box",
@@ -204,11 +205,11 @@
     "title": "Graphic novel: The Book of Beasts",
     "side": "candidate",
     "status": "your-turn",
-    "ask": "Read it once. Say \"beasts book ok\" or which page to change. There is no voice yet.",
-    "note": "E. Nesbit's classic as a 24-page graphic novel with speech bubbles, in a bright, sunny look. Little King Lionel opens a magic book, and the Red Dragon gets out. For now, read it aloud yourself.",
+    "note": "You said \"beast book ok\" and \"Record Beasts\" on 29 Dec. All 24 story pages are now read aloud in the Bookshelf reading voice, with each word lit as it is read, and every word can be tapped. E. Nesbit's classic as a graphic novel: little King Lionel opens a magic book, and the Red Dragon gets out.",
     "entry": "reader/?book=book-of-beasts&page=0",
-    "ready_for_you": "2026-12-27",
-    "staged": true
+    "ready_for_you": "2026-12-29",
+    "staged": true,
+    "ask": "Listen to two or three pages. Say \"beasts voice ok\" or which page sounds wrong."
   },
   {
     "path": "gift-box-book",
@@ -407,11 +408,12 @@
     "thumb": "thumbs/flower-book-family.webp",
     "title": "Flower book: pictures redrawn to match the space and weather books",
     "side": "candidate",
-    "status": "your-turn",
+    "status": "waiting-release",
     "note": "Your 14 Dec feedback: 14 pages approved; the anthocyanin page looked unnatural (cut flowers lined up on a ledge). It is now one garden scene: a rose bush by a pond, a lotus growing in the pond, and a butterfly pea climbing a trellis. Grok painted it, Codex refined it, and it was checked against the gem book and the approved pages. The other 14 pages are unchanged. Still hidden from the live bookshelf.",
     "ready_for_you": "2026-12-14",
     "staged": true,
-    "ask": "Do two pages look right now: the garden with the rose, lotus and butterfly pea, and the new petal under a magnifying glass?"
+    "answered": "2026-12-29",
+    "answer": "\"flower ok\" (29 Dec). Joins the Bookshelf in the next release."
   },
   {
     "path": "flower-book-gems",
