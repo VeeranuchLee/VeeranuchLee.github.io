@@ -1,0 +1,208 @@
+/* Marble Lab — warm room, honey-wood table, quiet chrome. Nothing below 18px. */
+
+:root {
+  --font: "SF Pro Rounded", ui-rounded, "Hiragino Maru Gothic ProN", "Quicksand",
+          "Comfortaa", "Varela Round", "Trebuchet MS", system-ui, sans-serif;
+  --ink: #4a3a30;
+  --panel: #fffaf2;
+  --line: #e8dcc8;
+  --accent: #226d5a;
+  --danger: #d95555;
+  --shadow: 0 6px 18px rgba(96, 74, 40, 0.18);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: #f3e3da;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation; /* zoom fix C layer 1: html AND body */
+}
+html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+
+.ml-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The 3D view owns everything behind the chrome. Pinch stays free (zoom fix C
+   layer 2): panning is suppressed, pinch is never blocked. */
+.ml-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pinch-zoom;
+  display: block;
+}
+
+.ml-sound {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  z-index: 20;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ml-sound svg { width: 26px; height: 26px; }
+.ml-sound .ic-off { display: none; }
+.ml-sound.is-off .ic-on { display: none; }
+.ml-sound.is-off .ic-off { display: block; }
+.ml-sound:active { transform: scale(0.94); }
+
+/* Right rail: big marble button, then small round tools. */
+.ml-rail {
+  position: fixed;
+  right: calc(10px + env(safe-area-inset-right, 0px));
+  bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.ml-drop {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, #cfeaff 28%, #6fb7e8 62%, #3f89c2 100%);
+  box-shadow: 0 8px 20px rgba(52, 60, 90, 0.35), inset -6px -10px 18px rgba(20, 40, 70, 0.25);
+  cursor: pointer;
+  touch-action: manipulation;
+  position: relative;
+}
+.ml-drop::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  width: 20px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  filter: blur(2px);
+}
+.ml-drop:active { transform: scale(0.93); }
+.ml-tool {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ml-tool svg { width: 26px; height: 26px; }
+.ml-tool:active { transform: scale(0.93); }
+.ml-tool[disabled] { opacity: 0.35; pointer-events: none; }
+.ml-tool.is-armed { background: var(--danger); color: #fff; }
+
+.ml-tool.is-nudge { animation: ml-bounce 1.4s ease-in-out 3; }
+
+/* Bottom tray of pieces. Scrolls sideways only when it cannot fit. */
+.ml-tray {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 10px 14px max(12px, env(safe-area-inset-bottom));
+  background: linear-gradient(#fdf3e4, #f6e4cd);
+  border-top: 2px solid #e6cfa9;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pinch-zoom; /* drag + scroll surface: pan is enough, pinch stays free */
+}
+.ml-slot {
+  flex: 1 1 0;
+  min-width: 72px;
+  max-width: 104px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 2px solid #e6cfa9;
+  background: #fffaf0;
+  box-shadow: 0 3px 0 rgba(140, 100, 50, 0.14), inset 0 3px 6px rgba(140, 100, 50, 0.08);
+  padding: 0;
+  cursor: grab;
+  touch-action: pinch-zoom;
+}
+.ml-slot img { width: 100%; height: auto; aspect-ratio: 1; pointer-events: none; display: block; }
+.ml-slot.is-pale { opacity: 0.45; filter: saturate(0.5); }
+.ml-slot.is-lifted { opacity: 0.4; }
+.ml-slot.is-shake { animation: ml-shake 0.32s ease; }
+@keyframes ml-shake {
+  20% { transform: translateX(-6px); } 40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); } 80% { transform: translateX(4px); }
+}
+/* First visit: the right piece for the gap gives one soft bounce. */
+.ml-slot.is-hint { animation: ml-bounce 1.4s ease-in-out 2; }
+@keyframes ml-bounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-9px); } }
+
+/* The three little round buttons beside a chosen piece. */
+.ml-piece-menu {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  gap: 10px;
+}
+.ml-piece-menu[hidden] { display: none; }
+.ml-menu-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ml-menu-btn svg { width: 30px; height: 30px; }
+.ml-menu-btn:active { transform: scale(0.92); }
+.ml-menu-btn#ml-piece-remove { background: var(--danger); }
+.ml-menu-btn#ml-piece-close { background: #7a8a84; }
+
+/* Portrait: keep the rail clear of the tray and shrink nothing below the floor. */
+@media (orientation: portrait) {
+  .ml-rail { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); }
+}
+@media (max-width: 860px) {
+  .ml-tray { gap: 6px; padding-left: 8px; padding-right: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-slot.is-hint, .ml-slot.is-shake, .ml-tool.is-nudge { animation: none; }
+  .ml-drop:active, .ml-tool:active, .ml-menu-btn:active, .ml-sound:active { transform: none; }
+}
