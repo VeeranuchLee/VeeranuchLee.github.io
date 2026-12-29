@@ -50,6 +50,9 @@ html,body{touch-action:manipulation}
 .tap{position:absolute;z-index:5;margin:0;padding:0;border:0;background:transparent;
   border-radius:18px;cursor:pointer;-webkit-appearance:none}
 .tap:focus-visible{outline:3px solid #ffe9a3;outline-offset:2px}
+/* the moving animal, drawn over its own still picture while it moves and hidden otherwise */
+.alive{position:absolute;z-index:2;pointer-events:none}
+.alive[hidden]{display:none}
 
 /* a tap that has no clip yet still answers, so nothing feels broken */
 @keyframes nudge{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
@@ -185,8 +188,8 @@ body.debug .tap{background:#00ff5580;outline:2px solid #00ff55}
 body.debug .patch{outline:2px dashed #ff35d8}
 body.debug .name{outline:2px solid #35c8ff}
 </style>
-<link rel="stylesheet" href="/animal-book/cg-back.css?v=8be369d16-20261228205003">
-<script src="/animal-book/cg-update.js?v=8be369d16-20261228205003" defer></script>
+<link rel="stylesheet" href="/animal-book/cg-back.css?v=1f32e479f-20261230022451">
+<script src="/animal-book/cg-update.js?v=1f32e479f-20261230022451" defer></script>
 
 <div class="stage" id="stage">
 
@@ -242,7 +245,7 @@ body.debug .name{outline:2px solid #35c8ff}
      directory resolves in the source tree and breaks on the live site. A sibling copy has
      the same relative path in both, which is the same reason the room's own assets/ is
      written that way. Keep the three copies byte-identical (sha256 4366d8b4...). -->
-<script src="./tap-zoom-guard.js?v=8be369d16-20261228205003"></script>
+<script src="./tap-zoom-guard.js?v=1f32e479f-20261230022451"></script>
 
 <script>
 const ANIMALS = {"parakeet": {"slug": "parakeet", "page_name": "parakeet", "name": "parakeet", "thai": "นกแก้ว", "scene_word": false, "thai_confidence": "established", "group": "birds", "say": "", "spot": "A parakeet is a small parrot with a long, pointed tail. This one is green with a red bill.", "tell": "It holds the branch with two toes in front and two toes behind. Its curved bill cracks seeds.", "similar": ["parrot", "budgerigar", "ring-necked parakeet", "lovebird"], "also": "", "also_names": [], "region": "British English keeps budgerigar for the pet and uses parakeet for the type and for the feral ring-necked bird. American pet speech often uses parakeet for the budgerigar.", "family": [], "script": ["parakeet.", "A parakeet is a small parrot with a long, pointed tail.", "This one is green with a red bill.", "It holds the branch with two toes in front and two toes behind.", "Its curved bill cracks seeds."], "headword": "parakeet"}, "ring-necked-parakeet": {"slug": "ring-necked-parakeet", "page_name": "ring-necked parakeet", "name": "ring-necked parakeet", "thai": "นกแก้วคอแหวนสีกุหลาบ", "scene_word": false, "thai_confidence": "established", "group": "birds", "say": "", "spot": "This green parrot has a black and pink ring around its neck. The ring shows that it is a grown-up male.", "tell": "Ring-necked parakeets first came from Africa and Asia. Now flocks of them live in some city parks in Europe.", "similar": ["parakeet", "budgerigar", "parrot"], "also": "rose-ringed parakeet;ringneck parakeet", "also_names": [{"name": "rose-ringed parakeet", "gloss": ""}, {"name": "ringneck parakeet", "gloss": ""}], "region": "Ring-necked parakeet is the usual British name. Rose-ringed parakeet is the name many field guides use for the same species.", "family": [], "script": ["ring-necked parakeet.", "This green parrot has a black and pink ring around its neck.", "The ring shows that it is a grown-up male.", "It is also called rose-ringed parakeet or ringneck parakeet.", "Ring-necked parakeets first came from Africa and Asia.", "Now flocks of them live in some city parks in Europe."], "headword": "ring-necked parakeet"}, "swift": {"slug": "swift", "page_name": "swift", "name": "swift", "thai": "นกแอ่น", "scene_word": false, "thai_confidence": "established", "group": "birds", "say": "", "spot": "A swift has long, curved wings and a short, forked tail. It catches flying insects in its mouth.", "tell": "Swifts eat, drink and even sleep while they fly. They land to nest.", "similar": ["swallow", "house martin", "nightjar"], "also": "", "also_names": [], "region": "In Britain swift means this species. Chimney swift is a different North American bird and is not this card.", "family": [], "script": ["swift.", "A swift has long, curved wings and a short, forked tail.", "It catches flying insects in its mouth.", "Swifts eat, drink and even sleep while they fly.", "They land to nest."], "headword": "swift"}, "grey-squirrel": {"slug": "grey-squirrel", "page_name": "grey squirrel", "name": "grey squirrel", "thai": "กระรอกสีเทา", "scene_word": false, "thai_confidence": "check", "group": "mammals", "say": "", "spot": "A grey squirrel has grey fur, a white tummy and a big bushy tail. Its tail helps it balance in the trees.", "tell": "It buries nuts in the ground to eat later. Some forgotten nuts grow into trees.", "similar": ["red squirrel", "squirrel", "raccoon"], "also": "gray squirrel;eastern grey squirrel", "also_names": [{"name": "gray squirrel", "gloss": ""}, {"name": "eastern grey squirrel", "gloss": ""}], "region": "Grey squirrel is the British headword. Gray squirrel is the American spelling and must stay an alternative.", "family": [], "script": ["grey squirrel.", "A grey squirrel has grey fur, a white tummy and a big bushy tail.", "Its tail helps it balance in the trees.", "It is also called gray squirrel or eastern grey squirrel.", "It buries nuts in the ground to eat later.", "Some forgotten nuts grow into trees."], "headword": "grey squirrel"}, "guide-dog": {"slug": "guide-dog", "page_name": "guide dog", "name": "guide dog", "thai": "สุนัขนำทาง", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "", "spot": "A guide dog helps a person who is blind or cannot see well. The person holds the handle on its harness.", "tell": "The dog stops at kerbs and leads the person around things in the way. When the harness is on, the dog is working, so let it do its job.", "similar": ["sheepdog", "police dog", "assistance dog", "Labrador"], "also": "seeing-eye dog;guide dog for the blind", "also_names": [{"name": "seeing-eye dog", "gloss": ""}, {"name": "guide dog for the blind", "gloss": ""}], "region": "Guide dog is the British and international headword. Seeing-eye dog is the familiar North American alternative and must stay an alternative, not the principal form.", "family": [], "script": ["guide dog.", "A guide dog helps a person who is blind or cannot see well.", "The person holds the handle on its harness.", "It is also called seeing-eye dog or guide dog for the blind.", "The dog stops at kerbs and leads the person around things in the way.", "When the harness is on, the dog is working, so let it do its job."], "headword": "guide dog"}, "pigeon": {"slug": "pigeon", "page_name": "pigeon", "name": "pigeon", "thai": "นกพิราบ", "scene_word": false, "thai_confidence": "established", "group": "birds", "say": "", "spot": "A pigeon is a plump bird with a small head, a short bill and pink-red feet. It coos and bobs its head as it walks.", "tell": "The two dark bars on this pigeon's wing are easy to spot. Its neck feathers shine green and purple.", "similar": ["dove", "woodpigeon", "feral pigeon", "collared dove"], "also": "", "also_names": [], "region": "Pigeon is the ordinary British word for the city bird and for woodpigeon. American field guides often say rock pigeon for the street bird that British English also calls a feral pigeon or rock dove.", "family": [], "script": ["pigeon.", "A pigeon is a plump bird with a small head, a short bill and pink-red feet.", "It coos and bobs its head as it walks.", "The two dark bars on this pigeon's wing are easy to spot.", "Its neck feathers shine green and purple."], "headword": "pigeon"}, "feral-pigeon": {"slug": "feral-pigeon", "page_name": "feral pigeon", "name": "feral pigeon", "thai": "นกพิราบเมือง", "scene_word": false, "thai_confidence": "check", "group": "birds", "say": "", "spot": "A feral pigeon lives wild in towns and cities. Its feathers are grey, brown, white, black or a mixture.", "tell": "This one has speckled wings. Long ago, people kept birds like this one, and some of them flew free.", "similar": ["woodpigeon", "collared dove", "rock dove"], "also": "rock dove;rock pigeon;street pigeon;town pigeon", "also_names": [{"name": "rock dove", "gloss": ""}, {"name": "rock pigeon", "gloss": ""}, {"name": "street pigeon", "gloss": ""}, {"name": "town pigeon", "gloss": ""}], "region": "Feral pigeon and street pigeon are ordinary British names for the city bird. Rock dove is the name for the wild cliff ancestor, which is the same species. Rock pigeon is the usual North American field-guide name.", "family": [], "script": ["feral pigeon.", "A feral pigeon lives wild in towns and cities.", "Its feathers are grey, brown, white, black or a mixture.", "It is also called rock dove, rock pigeon, street pigeon or town pigeon.", "This one has speckled wings.", "Long ago, people kept birds like this one, and some of them flew free."], "headword": "feral pigeon"}, "rat": {"slug": "rat", "page_name": "rat", "name": "rat", "thai": "หนู", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "", "spot": "A rat has a pointed nose, round ears and a long tail. It is bigger than a mouse.", "tell": "Its front teeth never stop growing, so it chews hard things to keep them short. Rats are good swimmers.", "similar": ["mouse", "water vole", "coypu"], "also": "", "also_names": [], "region": "In Britain an unqualified wild rat is usually the brown rat. Black rat is a different, now scarcer, species and is not given a second slot.", "family": [{"label": "a baby is", "value": "pup"}], "script": ["rat.", "A rat has a pointed nose, round ears and a long tail.", "It is bigger than a mouse.", "A baby is called a pup.", "Its front teeth never stop growing, so it chews hard things to keep them short.", "Rats are good swimmers."], "headword": "rat"}, "mistle-thrush": {"slug": "mistle-thrush", "page_name": "mistle thrush", "name": "mistle thrush", "thai": "นกเดินดงมิสเซิล", "scene_word": false, "thai_confidence": "check", "group": "birds", "say": "MISS-uhl", "spot": "A mistle thrush has a grey-brown back and a pale front with dark spots. It stands very straight.", "tell": "It eats worms, insects and berries. Mistletoe berries gave this bird its name.", "similar": ["song thrush", "fieldfare", "blackbird"], "also": "", "also_names": [], "region": "Mistle is the modern British spelling. Missel appears in older books. Stormcock is a folk name for the bird that sings in wind.", "family": [], "script": ["mistle thrush.", "A mistle thrush has a grey-brown back and a pale front with dark spots.", "It stands very straight.", "It eats worms, insects and berries.", "Mistletoe berries gave this bird its name."], "headword": "mistle thrush"}, "myna": {"slug": "myna", "page_name": "myna", "name": "myna", "thai": "นกเอี้ยง", "scene_word": false, "thai_confidence": "established", "group": "birds", "say": "MY-nuh", "spot": "This myna has a brown body, a black head and a yellow bill. The skin around its eyes is yellow too.", "tell": "Mynas belong to the starling family. They can copy sounds, and some learn to copy words.", "similar": ["starling", "blackbird", "African grey parrot"], "also": "mynah;mynah bird;Indian myna", "also_names": [{"name": "mynah", "gloss": ""}, {"name": "mynah bird", "gloss": ""}, {"name": "Indian myna", "gloss": ""}], "region": "Myna is the usual modern spelling. Mynah is a common older and variant spelling. Indian myna is a frequent Australian name for the common myna.", "family": [], "script": ["myna.", "This myna has a brown body, a black head and a yellow bill.", "The skin around its eyes is yellow too.", "It is also called mynah, mynah bird or Indian myna.", "Mynas belong to the starling family.", "They can copy sounds, and some learn to copy words."], "headword": "myna"}, "peacock": {"slug": "peacock", "page_name": "peacock", "name": "peacock", "thai": "นกยูงตัวผู้", "scene_word": false, "thai_confidence": "established", "group": "birds", "say": "", "spot": "A peacock is a male peafowl. He has a bright blue neck and a long train of feathers with spots that look like eyes.", "tell": "He lifts his train into a big fan to show the peahens. The long feathers fall out each year and new ones grow.", "similar": ["peafowl", "peahen", "pheasant", "golden pheasant"], "also": "", "also_names": [], "region": "In loose everyday English peacock often means any peafowl. The card should say the strict sense is the male.", "family": [], "script": ["peacock.", "A peacock is a male peafowl.", "He has a bright blue neck and a long train of feathers with spots that look like eyes.", "He lifts his train into a big fan to show the peahens.", "The long feathers fall out each year and new ones grow."], "headword": "peacock"}, "peafowl": {"slug": "peafowl", "page_name": "peafowl", "name": "peafowl", "thai": "นกยูง", "scene_word": false, "thai_confidence": "established", "group": "birds", "say": "PEE-fowl", "spot": "Peafowl is the name for all of them. The father is a peacock and the mother is a peahen.", "tell": "The small one on this page is a chick, called a peachick. It already has a tiny crest on its head.", "similar": ["peacock", "peahen", "pheasant", "turkey"], "also": "", "also_names": [], "region": "Children and many adults say peacock for the animal. The product keeps peafowl as the species word and records peacock as the male.", "family": [{"label": "plural", "value": "peafowl"}, {"label": "a male is", "value": "peacock"}, {"label": "a female is", "value": "peahen"}, {"label": "a baby is", "value": "peachick"}], "script": ["peafowl.", "Peafowl is the name for all of them.", "The father is a peacock and the mother is a peahen.", "Two or more are called peafowl.", "A male is called a peacock.", "A female is called a peahen.", "A baby is called a peachick.", "The small one on this page is a chick, called a peachick.", "It already has a tiny crest on its head."], "headword": "peafowl"}, "peahen": {"slug": "peahen", "page_name": "peahen", "name": "peahen", "thai": "นกยูงตัวเมีย", "scene_word": false, "thai_confidence": "established", "group": "birds", "say": "PEE-hen", "spot": "A peahen is a female peafowl. She has brown feathers, a green neck and a crest, a little crown of feathers.", "tell": "She has no long train. Her brown feathers help her hide while she sits on her eggs.", "similar": ["peacock", "peafowl", "hen", "pheasant"], "also": "", "also_names": [], "region": "", "family": [], "script": ["peahen.", "A peahen is a female peafowl.", "She has brown feathers, a green neck and a crest, a little crown of feathers.", "She has no long train.", "Her brown feathers help her hide while she sits on her eggs."], "headword": "peahen"}, "fallow-deer": {"slug": "fallow-deer", "page_name": "fallow deer", "name": "fallow deer", "thai": "กวางแฟลโลว์", "scene_word": false, "thai_confidence": "check", "group": "mammals", "say": "", "spot": "This fallow deer has a brown coat with white spots. The male has wide, flat antlers.", "tell": "His antlers fall off every year and new ones grow. A female fallow deer has no antlers.", "similar": ["red deer", "roe deer", "wapiti"], "also": "", "also_names": [], "region": "In Britain this is the classic deer-park animal. It is not native in the same sense as red deer and roe deer, but it is a long-established British word.", "family": [{"label": "a male is", "value": "buck"}, {"label": "a female is", "value": "doe"}, {"label": "a baby is", "value": "fawn"}, {"label": "a group is", "value": "herd"}], "script": ["fallow deer.", "This fallow deer has a brown coat with white spots.", "The male has wide, flat antlers.", "A male is called a buck.", "A female is called a doe.", "A baby is called a fawn.", "A group is called a herd.", "His antlers fall off every year and new ones grow.", "A female fallow deer has no antlers."], "headword": "fallow deer"}, "black-headed-gull": {"slug": "black-headed-gull", "page_name": "black-headed gull", "name": "black-headed gull", "thai": "นกนางนวลขอบปีกขาว", "scene_word": false, "thai_confidence": "established", "group": "birds", "say": "", "spot": "This gull has a red bill and red legs. Its head is dark brown in summer, not black.", "tell": "In winter its head turns white, with a dark spot behind each eye. It lives by lakes, rivers and the sea.", "similar": ["herring gull", "kittiwake", "tern", "Mediterranean gull"], "also": "", "also_names": [], "region": "Black-headed gull is the British bird. Laughing gull is a different American species and is not this animal.", "family": [], "script": ["black-headed gull.", "This gull has a red bill and red legs.", "Its head is dark brown in summer, not black.", "In winter its head turns white, with a dark spot behind each eye.", "It lives by lakes, rivers and the sea."], "headword": "black-headed gull"}, "canada-goose": {"slug": "canada-goose", "page_name": "Canada goose", "name": "Canada goose", "thai": "ห่านแคนาดา", "scene_word": false, "thai_confidence": "established", "group": "birds", "say": "", "spot": "A Canada goose has a long black neck and a white patch under its chin. It swims with webbed feet and makes a loud honk.", "tell": "It eats grass and water plants. When geese fly far together, they make a V shape in the sky.", "similar": ["greylag goose", "barnacle goose", "goose", "cackling goose"], "also": "", "also_names": [], "region": "Canada goose is the correct English name. Canadian goose is a common error and should not be promoted.", "family": [{"label": "plural", "value": "Canada geese"}, {"label": "a male is", "value": "gander"}, {"label": "a female is", "value": "goose"}, {"label": "a baby is", "value": "gosling"}, {"label": "a group is", "value": "gaggle"}], "script": ["Canada goose.", "A Canada goose has a long black neck and a white patch under its chin.", "It swims with webbed feet and makes a loud honk.", "Two or more are called Canada geese.", "A male is called a gander.", "A female is called a goose.", "A baby is called a gosling.", "A group is called a gaggle.", "It eats grass and water plants.", "When geese fly far together, they make a V shape in the sky."], "headword": "Canada goose"}};
@@ -254,6 +257,7 @@ const clipSounds = new Map();
 for (const a of stage.querySelectorAll('.clip-audio')) clipSounds.set(a.dataset.a, a);
 const pending = new Map();          // videos waiting out a fade, so a re-tap can cancel it
 let playing = null;
+let alive = null;                    // small movements, once the picture is ready
 let playingSound = null;
 
 /* ---- voice --------------------------------------------------------------------
@@ -457,7 +461,9 @@ function play(name, btn) {
   if (!v) {
     if (playing) { stop(playing, true); playing = null; }
     stopClipSound();
-    btn.classList.remove('nudge'); void btn.offsetWidth;
+    btn.classList.remove('nudge');
+    if (alive && alive.play(name)) return;
+    void btn.offsetWidth;
              btn.classList.add('nudge'); return; }
   if (playing && playing !== v) stop(playing, true);
   stopClipSound();
@@ -545,6 +551,118 @@ for (const v of clips.values()) {
 addEventListener('keydown', e => {
   if (e.key === 'd') document.body.classList.toggle('debug');
   if (e.key === 'Escape' && openFor) closeSheet();
+});
+/* Little movements for a painted animal (owner, 2026-12-28: "only move a bit. come to life for
+   few seconds"). No video: a WebGL shader bends the plate's own pixels around a few soft handles
+   (a head, a tail, an ear) and slides the lid over an eye. Every handle fades to nothing at its
+   rim and every movement starts and ends at rest, so there is no seam in space or in time.
+
+   Coordinates are plate pixels. A handle: c centre, r radii, p pivot, a degrees, d [dx,dy],
+   s swell, f cycles per second, t [start,end] in seconds, m "nod" moves one way and back. */
+(() => {
+  "use strict";
+  const MAX = 6, EYES = 2;
+  const VERTEX = "attribute vec2 q;varying vec2 v;void main(){v=vec2(q.x*.5+.5,.5-q.y*.5);gl_Position=vec4(q,0.,1.);}";
+  const FRAGMENT = `precision highp float;varying vec2 v;uniform sampler2D art;uniform vec2 plate;uniform vec4 box;
+uniform vec4 area[${MAX}];uniform vec4 move[${MAX}];uniform vec2 pivot[${MAX}];uniform vec4 eye[${EYES}];uniform float shut[${EYES}];
+void main(){vec2 p=box.xy+v*box.zw;vec2 home=p;
+for(int i=0;i<${MAX};i++){if(area[i].z<=0.)continue;float w=1.-smoothstep(.4,1.,length((p-area[i].xy)/area[i].zw));if(w<=0.)continue;
+vec2 o=p-pivot[i]-move[i].yz*w;float a=-move[i].x*w;p=pivot[i]+mat2(cos(a),sin(a),-sin(a),cos(a))*o/(1.+move[i].w*w);}
+vec3 paint=texture2D(art,p/plate).rgb;
+for(int i=0;i<${EYES};i++){if(eye[i].z<=0.||shut[i]<=0.)continue;vec2 e=(p-eye[i].xy)/eye[i].zw;float r=length(e);if(r>=1.25)continue;
+vec2 above=vec2(p.x,eye[i].y-eye[i].w*(1.75-.25*e.y));vec3 fur=texture2D(art,above/plate).rgb*(1.-.06*(e.y+1.));
+float edge0=-1.2+2.*shut[i]*1.1-.35*e.x*e.x;float lid=1.-smoothstep(edge0-.18,edge0+.18,e.y);float rim=1.-smoothstep(.7,1.25,r);
+float lash=shut[i]*(1.-smoothstep(.0,.3,abs(e.y-edge0+.1)))*(1.-smoothstep(.75,1.,abs(e.x)));
+paint=mix(paint,mix(fur,fur*.35,lash),max(lid,lash)*rim);}
+vec2 edge=min(v,1.-v)*box.zw;float soft=smoothstep(0.,10.,min(edge.x,edge.y));
+gl_FragColor=vec4(paint*soft,soft);}`;
+
+  window.makeAlive = (stage, image, animals) => {
+    const canvas = document.createElement("canvas");
+    canvas.className = "alive"; canvas.hidden = true; canvas.setAttribute("aria-hidden", "true");
+    stage.append(canvas);
+    const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false });
+    if (!gl) return { play: () => false };
+    let lost = false; canvas.addEventListener("webglcontextlost", () => { lost = true; canvas.hidden = true; });
+    const program = gl.createProgram();
+    for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+      const shader = gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program); gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const q = gl.getAttribLocation(program, "q"); gl.enableVertexAttribArray(q); gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    for (const [key, value] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+    const at = (name) => gl.getUniformLocation(program, name);
+    const W = image.naturalWidth, H = image.naturalHeight;
+    gl.uniform2f(at("plate"), W, H);
+    const ease = (x) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
+
+    function draw(plan, now) {
+      const area = [], move = [], pivot = [], eye = [], shut = [];
+      for (let i = 0; i < MAX; i += 1) {
+        const h = plan.handles[i];
+        if (!h) { area.push(0, 0, 0, 0); move.push(0, 0, 0, 0); pivot.push(0, 0); continue; }
+        const [from, to] = h.t || [0, plan.seconds];
+        const u = now - from, span = to - from;
+        const envelope = u <= 0 || u >= span ? 0 : Math.min(ease(u / Math.min(.45, span / 2)), ease((span - u) / Math.min(.6, span / 2)));
+        const phase = 2 * Math.PI * h.f * u;
+        const swing = envelope * (h.m === "nod" ? (1 - Math.cos(phase)) / 2 : Math.sin(phase));
+        area.push(...h.c, ...h.r);
+        move.push((h.a || 0) * Math.PI / 180 * swing, (h.d ? h.d[0] : 0) * swing, (h.d ? h.d[1] : 0) * swing, (h.s || 0) * swing);
+        pivot.push(...(h.p || h.c));
+      }
+      for (let i = 0; i < EYES; i += 1) {
+        const e = plan.eyes && plan.eyes[i];
+        eye.push(...(e || [0, 0, 0, 0]));
+        shut.push(e ? Math.max(0, ...plan.blinks.map((b) => ease(1 - Math.abs(now - b) / .13))) : 0);
+      }
+      gl.uniform4fv(at("area"), area); gl.uniform4fv(at("move"), move); gl.uniform2fv(at("pivot"), pivot);
+      gl.uniform4fv(at("eye"), eye); gl.uniform1fv(at("shut"), shut);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    let frame = 0;
+    function show(plan) {
+      const x0 = Math.max(0, Math.min(...plan.handles.map((h) => h.c[0] - h.r[0])) - 14), y0 = Math.max(0, Math.min(...plan.handles.map((h) => h.c[1] - h.r[1])) - 14);
+      const x1 = Math.min(W, Math.max(...plan.handles.map((h) => h.c[0] + h.r[0])) + 14), y1 = Math.min(H, Math.max(...plan.handles.map((h) => h.c[1] + h.r[1])) + 14);
+      Object.assign(canvas.style, { left: x0 / W * 100 + "%", top: y0 / H * 100 + "%", width: (x1 - x0) / W * 100 + "%", height: (y1 - y0) / H * 100 + "%" });
+      canvas.hidden = false;
+      const scale = Math.min(2, window.devicePixelRatio || 1) * stage.clientWidth / W;
+      canvas.width = Math.round((x1 - x0) * scale); canvas.height = Math.round((y1 - y0) * scale);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform4f(at("box"), x0, y0, x1 - x0, y1 - y0);
+    }
+    return {
+      /* One animal at a time; a second tap starts again. */
+      play(name) {
+        const plan = animals[name];
+        cancelAnimationFrame(frame);
+        if (lost || !plan || !stage.clientWidth || matchMedia("(prefers-reduced-motion: reduce)").matches) { canvas.hidden = true; return false; }
+        show(plan);
+        let start = null;
+        const step = (stamp) => {
+          if (start === null) start = stamp;
+          const now = (stamp - start) / 1000;
+          if (now >= plan.seconds) { canvas.hidden = true; return; }
+          draw(plan, now); frame = requestAnimationFrame(step);
+        };
+        frame = requestAnimationFrame(step);
+        return true;
+      },
+      /* For the picture checks: one still moment. */
+      hold(name, now) { cancelAnimationFrame(frame); show(animals[name]); draw(animals[name], now); gl.finish(); },
+    };
+  };
+})();
+const MOVES = {"guide-dog":{"seconds":3.4,"blinks":[1.0,2.5],"eyes":[[528.5,398,6.5,5.5],[552.5,397,5,5.5]],"handles":[{"c":[530,405],"r":[78,66],"p":[510,462],"a":5,"f":0.32,"m":"nod"},{"c":[549,431],"r":[13,14],"d":[0,2.2],"f":3,"m":"nod"},{"c":[396,592],"r":[46,22],"p":[440,592],"a":5,"f":1.8}]},"peacock":{"seconds":3.4,"blinks":[],"handles":[{"c":[884,378],"r":[48,50],"p":[880,440],"a":6,"f":0.62},{"c":[735,425],"r":[150,150],"p":[840,500],"a":1.5,"f":2.6}]},"grey-squirrel":{"seconds":3.2,"blinks":[],"handles":[{"c":[82,525],"r":[82,84],"p":[80,620],"a":6,"f":0.9},{"c":[182,555],"r":[48,46],"p":[160,580],"a":3,"f":2.4},{"c":[198,588],"r":[18,16],"d":[0,-2.6],"f":2.4,"m":"nod"}]},"rat":{"seconds":3.2,"blinks":[1.9],"eyes":[[289,857,6.5,6]],"handles":[{"c":[278,858],"r":[58,44],"p":[240,872],"a":-6,"f":0.62,"m":"nod"},{"c":[301,873],"r":[20,14],"d":[1.4,-2],"f":4,"m":"nod"},{"c":[262,842],"r":[17,18],"p":[262,854],"a":10,"f":2.2,"t":[0.4,1.4]},{"c":[66,884],"r":[62,34],"p":[130,872],"a":6,"f":0.7}]},"canada-goose":{"seconds":3.6,"blinks":[],"handles":[{"c":[1312,785],"r":[86,74],"p":[1298,850],"a":6,"f":0.3,"m":"nod"},{"c":[1200,855],"r":[185,62],"d":[0,2.5],"f":0.6},{"c":[1080,838],"r":[44,28],"p":[1120,850],"a":7,"f":2.2,"t":[1.6,2.9]}]},"fallow-deer":{"seconds":3.4,"blinks":[1.1,2.6],"eyes":[[1200,340.5,5.5,4.5]],"handles":[{"c":[1212,318],"r":[92,84],"p":[1222,392],"a":4.5,"f":0.32,"m":"nod"},{"c":[1225,333],"r":[20,17],"p":[1210,340],"a":16,"f":2.6,"t":[0.5,1.5]},{"c":[1344,386],"r":[20,28],"p":[1338,366],"a":14,"f":2.4,"t":[1.5,2.9]}]},"parakeet":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[372,86,5,5]],"handles":[{"c":[350,95],"r":[52,50],"p":[325,130],"a":5,"f":0.5},{"c":[235,265],"r":[60,75],"p":[272,205],"a":3,"f":1}]},"ring-necked-parakeet":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[851.5,89,5,5]],"handles":[{"c":[848,98],"r":[52,50],"p":[825,132],"a":5,"f":0.5},{"c":[735,262],"r":[60,75],"p":[778,200],"a":3,"f":1}]},"swift":{"seconds":3.4,"blinks":[],"handles":[{"c":[1215,65],"r":[85,75],"p":[1255,108],"a":7,"f":2.2},{"c":[1268,165],"r":[48,80],"p":[1265,115],"a":-7,"f":2.2},{"c":[1235,120],"r":[150,140],"d":[0,-5],"f":0.6}]},"pigeon":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[371.7,642,5,5]],"handles":[{"c":[370,650],"r":[48,50],"d":[5,0],"f":1.6,"m":"nod"},{"c":[240,745],"r":[52,36],"p":[290,725],"a":3,"f":1.5}]},"feral-pigeon":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[581,649,4.5,4.5]],"handles":[{"c":[578,655],"r":[46,48],"d":[5,0],"f":1.7,"m":"nod"},{"c":[455,750],"r":[48,34],"p":[505,730],"a":3,"f":1.5}]},"mistle-thrush":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[810,596,4.5,4.5]],"handles":[{"c":[808,602],"r":[48,44],"p":[790,635],"a":6,"f":0.5},{"c":[715,708],"r":[42,36],"p":[745,680],"a":5,"f":2}]},"myna":{"seconds":3.4,"blinks":[],"handles":[{"c":[1055,630],"r":[55,46],"p":[1035,665],"a":6,"f":0.6},{"c":[952,715],"r":[44,34],"p":[985,695],"a":4,"f":1.8}]},"peafowl":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[1038,499.5,4,3.5]],"handles":[{"c":[1035,497],"r":[44,48],"p":[1025,530],"a":6,"f":0.7},{"c":[950,565],"r":[42,36],"p":[975,555],"a":4,"f":1.6}]},"peahen":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[1094,437,4,3.5]],"handles":[{"c":[1095,435],"r":[46,50],"p":[1112,480],"a":5,"f":0.5},{"c":[1255,560],"r":[50,45],"p":[1215,520],"a":3,"f":1}]},"black-headed-gull":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[876,765,5,5]],"handles":[{"c":[870,772],"r":[62,50],"p":[850,805],"a":-6,"f":0.4,"m":"nod"},{"c":[725,835],"r":[50,30],"p":[775,825],"a":3,"f":1.6}]}};
+addEventListener('load', () => {
+  const art = new Image();
+  art.onload = () => { try { alive = makeAlive(stage, art, MOVES); } catch (error) { alive = null; } };
+  art.src = 'assets/page.webp';
 });
 
 // warm the clips one at a time once the page has settled, so a child's first

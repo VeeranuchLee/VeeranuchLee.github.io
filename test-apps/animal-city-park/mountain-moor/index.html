@@ -50,6 +50,9 @@ html,body{touch-action:manipulation}
 .tap{position:absolute;z-index:5;margin:0;padding:0;border:0;background:transparent;
   border-radius:18px;cursor:pointer;-webkit-appearance:none}
 .tap:focus-visible{outline:3px solid #ffe9a3;outline-offset:2px}
+/* the moving animal, drawn over its own still picture while it moves and hidden otherwise */
+.alive{position:absolute;z-index:2;pointer-events:none}
+.alive[hidden]{display:none}
 
 /* a tap that has no clip yet still answers, so nothing feels broken */
 @keyframes nudge{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
@@ -185,8 +188,8 @@ body.debug .tap{background:#00ff5580;outline:2px solid #00ff55}
 body.debug .patch{outline:2px dashed #ff35d8}
 body.debug .name{outline:2px solid #35c8ff}
 </style>
-<link rel="stylesheet" href="/animal-book/cg-back.css?v=8be369d16-20261228205003">
-<script src="/animal-book/cg-update.js?v=8be369d16-20261228205003" defer></script>
+<link rel="stylesheet" href="/animal-book/cg-back.css?v=1f32e479f-20261230022451">
+<script src="/animal-book/cg-update.js?v=1f32e479f-20261230022451" defer></script>
 
 <div class="stage" id="stage">
 
@@ -242,7 +245,7 @@ body.debug .name{outline:2px solid #35c8ff}
      directory resolves in the source tree and breaks on the live site. A sibling copy has
      the same relative path in both, which is the same reason the room's own assets/ is
      written that way. Keep the three copies byte-identical (sha256 4366d8b4...). -->
-<script src="./tap-zoom-guard.js?v=8be369d16-20261228205003"></script>
+<script src="./tap-zoom-guard.js?v=1f32e479f-20261230022451"></script>
 
 <script>
 const ANIMALS = {"condor": {"slug": "condor", "page_name": "condor", "name": "condor", "thai": "แร้งคอนดอร์", "scene_word": false, "thai_confidence": "check", "group": "birds", "say": "", "spot": "A condor is a huge black vulture with a bald head. This one has a white collar of feathers.", "tell": "It glides for a long time without flapping its wings. It eats animals that are already dead.", "similar": ["vulture", "turkey vulture", "eagle"], "also": "", "also_names": [], "region": "", "family": [], "script": ["condor.", "A condor is a huge black vulture with a bald head.", "This one has a white collar of feathers.", "It glides for a long time without flapping its wings.", "It eats animals that are already dead."], "headword": "condor"}, "raven": {"slug": "raven", "page_name": "raven", "name": "raven", "thai": "นกเรเวน", "scene_word": false, "thai_confidence": "check", "group": "birds", "say": "", "spot": "A raven is a large, shiny black bird with a thick bill. Its tail is shaped like a wedge.", "tell": "A raven is bigger than a crow and makes a deep croaking call. It is very clever.", "similar": ["crow", "rook", "bird of prey"], "also": "", "also_names": [], "region": "In Britain raven means this species, mainly of the north and west though now spreading. It is also the everyday raven of North American wild country.", "family": [], "script": ["raven.", "A raven is a large, shiny black bird with a thick bill.", "Its tail is shaped like a wedge.", "A raven is bigger than a crow and makes a deep croaking call.", "It is very clever."], "headword": "raven"}, "eagle": {"slug": "eagle", "page_name": "eagle", "name": "eagle", "thai": "นกอินทรี", "scene_word": false, "thai_confidence": "established", "group": "birds", "say": "", "spot": "An eagle is a large bird of prey with broad wings, a hooked beak and strong claws.", "tell": "It glides high in the sky and looks for food far below. It has very sharp eyes.", "similar": ["hawk", "buzzard", "vulture", "sea eagle", "golden eagle", "bald eagle"], "also": "", "also_names": [], "region": "", "family": [], "script": ["eagle.", "An eagle is a large bird of prey with broad wings, a hooked beak and strong claws.", "It glides high in the sky and looks for food far below.", "It has very sharp eyes."], "headword": "eagle"}, "red-panda": {"slug": "red-panda", "page_name": "red panda", "name": "red panda", "thai": "แพนด้าแดง", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "", "spot": "A red panda is about as big as a cat. It has red-brown fur, a white face and a long tail with rings.", "tell": "It is not a bear. It climbs trees and curls its fluffy tail around itself to keep warm.", "similar": ["giant panda", "raccoon", "fox", "kinkajou"], "also": "lesser panda", "also_names": [{"name": "lesser panda", "gloss": ""}], "region": "", "family": [{"label": "a baby is", "value": "cub"}], "script": ["red panda.", "A red panda is about as big as a cat.", "It has red-brown fur, a white face and a long tail with rings.", "A baby is called a cub.", "It is also called lesser panda.", "It is not a bear.", "It climbs trees and curls its fluffy tail around itself to keep warm."], "headword": "red panda"}, "mountain-goat": {"slug": "mountain-goat", "page_name": "mountain goat", "name": "mountain goat", "thai": "แพะภูเขา", "scene_word": false, "thai_confidence": "check", "group": "mammals", "say": "", "spot": "A mountain goat has a thick white coat, a short beard and two black horns.", "tell": "It climbs steep cliffs in North America. Its hooves have rough pads that grip the rock.", "similar": ["goat", "ibex", "sheep", "chamois"], "also": "", "also_names": [], "region": "Mountain goat is the ordinary English headword. It is not a regional name for the domestic goat.", "family": [{"label": "a male is", "value": "billy"}, {"label": "a female is", "value": "nanny"}, {"label": "a baby is", "value": "kid"}], "script": ["mountain goat.", "A mountain goat has a thick white coat, a short beard and two black horns.", "A male is called a billy.", "A female is called a nanny.", "A baby is called a kid.", "It climbs steep cliffs in North America.", "Its hooves have rough pads that grip the rock."], "headword": "mountain goat"}, "eagle-owl": {"slug": "eagle-owl", "page_name": "eagle owl", "name": "eagle owl", "thai": "นกเค้าอินทรี", "scene_word": false, "thai_confidence": "check", "group": "birds", "say": "", "spot": "An eagle owl is a very large owl with orange eyes. The long tufts on its head are feathers, not ears.", "tell": "It hunts at night and flies very quietly. In the day it rests among rocks or trees.", "similar": ["eagle", "owl", "snowy owl", "great horned owl"], "also": "", "also_names": [], "region": "", "family": [], "script": ["eagle owl.", "An eagle owl is a very large owl with orange eyes.", "The long tufts on its head are feathers, not ears.", "It hunts at night and flies very quietly.", "In the day it rests among rocks or trees."], "headword": "eagle owl"}, "snow-leopard": {"slug": "snow-leopard", "page_name": "snow leopard", "name": "snow leopard", "thai": "เสือดาวหิมะ", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "", "spot": "A snow leopard has thick, pale grey fur with dark spots and rings. Its tail is very long and thick.", "tell": "Its tail helps it balance on steep rocks. Its wide, furry paws help it walk on snow.", "similar": ["leopard", "clouded leopard", "lynx", "puma"], "also": "ounce", "also_names": [{"name": "ounce", "gloss": ""}], "region": "", "family": [{"label": "a baby is", "value": "cub"}], "script": ["snow leopard.", "A snow leopard has thick, pale grey fur with dark spots and rings.", "Its tail is very long and thick.", "A baby is called a cub.", "It is also called ounce.", "Its tail helps it balance on steep rocks.", "Its wide, furry paws help it walk on snow."], "headword": "snow leopard"}, "giant-panda": {"slug": "giant-panda", "page_name": "giant panda", "name": "giant panda", "thai": "แพนด้ายักษ์", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "", "spot": "A giant panda is a black and white bear. It has black ears and a black patch around each eye.", "tell": "It eats bamboo for many hours every day. It lives in mountain forests in China.", "similar": ["red panda", "bear", "raccoon"], "also": "panda", "also_names": [{"name": "panda", "gloss": ""}], "region": "", "family": [{"label": "a baby is", "value": "cub"}], "script": ["giant panda.", "A giant panda is a black and white bear.", "It has black ears and a black patch around each eye.", "A baby is called a cub.", "It is also called panda.", "It eats bamboo for many hours every day.", "It lives in mountain forests in China."], "headword": "giant panda"}, "puma": {"slug": "puma", "page_name": "puma", "name": "puma", "thai": "เสือพูมา", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "PYOO-muh", "spot": "A puma is a large, plain brown cat with a long tail. It has no mane and no stripes.", "tell": "A puma is also called a cougar or a mountain lion. It cannot roar, but it can purr.", "similar": ["panther", "lioness", "leopard", "jaguar"], "also": "", "also_names": [], "region": "Puma is the usual British headword. Cougar and mountain lion are the ordinary North American names and must stay alternatives, not the principal form.", "family": [{"label": "a baby is", "value": "cub"}], "script": ["puma.", "A puma is a large, plain brown cat with a long tail.", "It has no mane and no stripes.", "A baby is called a cub.", "A puma is also called a cougar or a mountain lion.", "It cannot roar, but it can purr."], "headword": "puma"}, "yak": {"slug": "yak", "page_name": "yak", "name": "yak", "thai": "จามรี", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "", "spot": "A yak is a big, shaggy relative of the cow. Its long hair hangs down near the ground.", "tell": "Its thick coat keeps it warm in the high, cold mountains of Asia. People keep yaks for milk, wool and carrying loads.", "similar": ["Highland cow", "buffalo", "cattle", "bison"], "also": "", "also_names": [], "region": "", "family": [{"label": "a male is", "value": "bull"}, {"label": "a female is", "value": "cow"}, {"label": "a baby is", "value": "calf"}, {"label": "a group is", "value": "herd"}], "script": ["yak.", "A yak is a big, shaggy relative of the cow.", "Its long hair hangs down near the ground.", "A male is called a bull.", "A female is called a cow.", "A baby is called a calf.", "A group is called a herd.", "Its thick coat keeps it warm in the high, cold mountains of Asia.", "People keep yaks for milk, wool and carrying loads."], "headword": "yak"}, "japanese-macaque": {"slug": "japanese-macaque", "page_name": "Japanese macaque", "name": "Japanese macaque", "thai": "ลิงหิมะญี่ปุ่น", "scene_word": false, "thai_confidence": "check", "group": "mammals", "say": "", "spot": "A Japanese macaque is a monkey with thick fur, a pink-red face and a short tail.", "tell": "It lives in Japan, even where there is deep snow. Some of these monkeys sit in hot springs to keep warm.", "similar": ["macaque", "baboon", "monkey"], "also": "snow monkey", "also_names": [{"name": "snow monkey", "gloss": ""}], "region": "", "family": [{"label": "a group is", "value": "troop"}], "script": ["Japanese macaque.", "A Japanese macaque is a monkey with thick fur, a pink-red face and a short tail.", "A group is called a troop.", "It is also called snow monkey.", "It lives in Japan, even where there is deep snow.", "Some of these monkeys sit in hot springs to keep warm."], "headword": "Japanese macaque"}, "marmot": {"slug": "marmot", "page_name": "marmot", "name": "marmot", "thai": "มาร์มอต", "scene_word": false, "thai_confidence": "check", "group": "mammals", "say": "MAR-muht", "spot": "A marmot is a big, stout ground squirrel. It has small ears, short legs and strong claws.", "tell": "It digs a burrow and hibernates there in winter. It whistles loudly to warn other marmots of danger.", "similar": ["groundhog", "prairie dog", "beaver", "hyrax"], "also": "", "also_names": [], "region": "In British Alpine books marmot usually means the Alpine marmot. In North America the everyday named marmot is often the groundhog.", "family": [], "script": ["marmot.", "A marmot is a big, stout ground squirrel.", "It has small ears, short legs and strong claws.", "It digs a burrow and hibernates there in winter.", "It whistles loudly to warn other marmots of danger."], "headword": "marmot"}, "kea": {"slug": "kea", "page_name": "kea", "name": "kea", "thai": "นกแก้วเคีย", "scene_word": false, "thai_confidence": "check", "group": "birds", "say": "KEE-uh", "spot": "A kea is a green parrot with a long, curved bill. It has orange feathers under its wings.", "tell": "It lives in the mountains of New Zealand. It is curious and likes to pull at things with its bill.", "similar": ["parrot", "kakapo", "kaka"], "also": "", "also_names": [], "region": "", "family": [], "script": ["kea.", "A kea is a green parrot with a long, curved bill.", "It has orange feathers under its wings.", "It lives in the mountains of New Zealand.", "It is curious and likes to pull at things with its bill."], "headword": "kea"}, "pika": {"slug": "pika", "page_name": "pika", "name": "pika", "thai": "ไพกา", "scene_word": false, "thai_confidence": "check", "group": "mammals", "say": "PY-kuh", "spot": "A pika is a small mountain animal with round ears and no tail that you can see.", "tell": "It is related to rabbits. This one is carrying grass to save as food for winter.", "similar": ["hamster", "guinea pig", "rabbit", "hyrax"], "also": "", "also_names": [], "region": "Mouse-hare and rock rabbit are older or regional names and collide with hyrax, so they stay alternatives.", "family": [], "script": ["pika.", "A pika is a small mountain animal with round ears and no tail that you can see.", "It is related to rabbits.", "This one is carrying grass to save as food for winter."], "headword": "pika"}, "ptarmigan": {"slug": "ptarmigan", "page_name": "ptarmigan", "name": "ptarmigan", "thai": "นกทาร์มิแกน", "scene_word": false, "thai_confidence": "check", "group": "birds", "say": "TAR-mi-guhn", "spot": "A ptarmigan is a plump mountain bird. In winter it is white, with black feathers in its tail.", "tell": "In summer its body turns brown and grey, like the rocks. Feathers on its feet keep them warm.", "similar": ["red grouse", "grouse", "willow grouse", "snowy owl"], "also": "", "also_names": [], "region": "In Britain ptarmigan means the rock ptarmigan of the Scottish high tops. North America also has willow and white-tailed ptarmigan.", "family": [{"label": "plural", "value": "ptarmigan"}], "script": ["ptarmigan.", "A ptarmigan is a plump mountain bird.", "In winter it is white, with black feathers in its tail.", "Two or more are called ptarmigan.", "In summer its body turns brown and grey, like the rocks.", "Feathers on its feet keep them warm."], "headword": "ptarmigan"}, "grizzly-bear": {"slug": "grizzly-bear", "page_name": "grizzly bear", "name": "grizzly bear", "thai": "หมีกริซลี", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "GRIZ-lee", "spot": "A grizzly bear is a large brown bear with a hump of muscle on its shoulders.", "tell": "It digs for roots with its long claws and catches fish in rivers. It lives in North America.", "similar": ["brown bear", "black bear", "polar bear"], "also": "", "also_names": [], "region": "Grizzly and grizzly bear are ordinary North American English. British books use both.", "family": [{"label": "a baby is", "value": "cub"}], "script": ["grizzly bear.", "A grizzly bear is a large brown bear with a hump of muscle on its shoulders.", "A baby is called a cub.", "It digs for roots with its long claws and catches fish in rivers.", "It lives in North America."], "headword": "grizzly bear"}};
@@ -254,6 +257,7 @@ const clipSounds = new Map();
 for (const a of stage.querySelectorAll('.clip-audio')) clipSounds.set(a.dataset.a, a);
 const pending = new Map();          // videos waiting out a fade, so a re-tap can cancel it
 let playing = null;
+let alive = null;                    // small movements, once the picture is ready
 let playingSound = null;
 
 /* ---- voice --------------------------------------------------------------------
@@ -457,7 +461,9 @@ function play(name, btn) {
   if (!v) {
     if (playing) { stop(playing, true); playing = null; }
     stopClipSound();
-    btn.classList.remove('nudge'); void btn.offsetWidth;
+    btn.classList.remove('nudge');
+    if (alive && alive.play(name)) return;
+    void btn.offsetWidth;
              btn.classList.add('nudge'); return; }
   if (playing && playing !== v) stop(playing, true);
   stopClipSound();
@@ -545,6 +551,118 @@ for (const v of clips.values()) {
 addEventListener('keydown', e => {
   if (e.key === 'd') document.body.classList.toggle('debug');
   if (e.key === 'Escape' && openFor) closeSheet();
+});
+/* Little movements for a painted animal (owner, 2026-12-28: "only move a bit. come to life for
+   few seconds"). No video: a WebGL shader bends the plate's own pixels around a few soft handles
+   (a head, a tail, an ear) and slides the lid over an eye. Every handle fades to nothing at its
+   rim and every movement starts and ends at rest, so there is no seam in space or in time.
+
+   Coordinates are plate pixels. A handle: c centre, r radii, p pivot, a degrees, d [dx,dy],
+   s swell, f cycles per second, t [start,end] in seconds, m "nod" moves one way and back. */
+(() => {
+  "use strict";
+  const MAX = 6, EYES = 2;
+  const VERTEX = "attribute vec2 q;varying vec2 v;void main(){v=vec2(q.x*.5+.5,.5-q.y*.5);gl_Position=vec4(q,0.,1.);}";
+  const FRAGMENT = `precision highp float;varying vec2 v;uniform sampler2D art;uniform vec2 plate;uniform vec4 box;
+uniform vec4 area[${MAX}];uniform vec4 move[${MAX}];uniform vec2 pivot[${MAX}];uniform vec4 eye[${EYES}];uniform float shut[${EYES}];
+void main(){vec2 p=box.xy+v*box.zw;vec2 home=p;
+for(int i=0;i<${MAX};i++){if(area[i].z<=0.)continue;float w=1.-smoothstep(.4,1.,length((p-area[i].xy)/area[i].zw));if(w<=0.)continue;
+vec2 o=p-pivot[i]-move[i].yz*w;float a=-move[i].x*w;p=pivot[i]+mat2(cos(a),sin(a),-sin(a),cos(a))*o/(1.+move[i].w*w);}
+vec3 paint=texture2D(art,p/plate).rgb;
+for(int i=0;i<${EYES};i++){if(eye[i].z<=0.||shut[i]<=0.)continue;vec2 e=(p-eye[i].xy)/eye[i].zw;float r=length(e);if(r>=1.25)continue;
+vec2 above=vec2(p.x,eye[i].y-eye[i].w*(1.75-.25*e.y));vec3 fur=texture2D(art,above/plate).rgb*(1.-.06*(e.y+1.));
+float edge0=-1.2+2.*shut[i]*1.1-.35*e.x*e.x;float lid=1.-smoothstep(edge0-.18,edge0+.18,e.y);float rim=1.-smoothstep(.7,1.25,r);
+float lash=shut[i]*(1.-smoothstep(.0,.3,abs(e.y-edge0+.1)))*(1.-smoothstep(.75,1.,abs(e.x)));
+paint=mix(paint,mix(fur,fur*.35,lash),max(lid,lash)*rim);}
+vec2 edge=min(v,1.-v)*box.zw;float soft=smoothstep(0.,10.,min(edge.x,edge.y));
+gl_FragColor=vec4(paint*soft,soft);}`;
+
+  window.makeAlive = (stage, image, animals) => {
+    const canvas = document.createElement("canvas");
+    canvas.className = "alive"; canvas.hidden = true; canvas.setAttribute("aria-hidden", "true");
+    stage.append(canvas);
+    const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false });
+    if (!gl) return { play: () => false };
+    let lost = false; canvas.addEventListener("webglcontextlost", () => { lost = true; canvas.hidden = true; });
+    const program = gl.createProgram();
+    for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+      const shader = gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program); gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const q = gl.getAttribLocation(program, "q"); gl.enableVertexAttribArray(q); gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    for (const [key, value] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+    const at = (name) => gl.getUniformLocation(program, name);
+    const W = image.naturalWidth, H = image.naturalHeight;
+    gl.uniform2f(at("plate"), W, H);
+    const ease = (x) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
+
+    function draw(plan, now) {
+      const area = [], move = [], pivot = [], eye = [], shut = [];
+      for (let i = 0; i < MAX; i += 1) {
+        const h = plan.handles[i];
+        if (!h) { area.push(0, 0, 0, 0); move.push(0, 0, 0, 0); pivot.push(0, 0); continue; }
+        const [from, to] = h.t || [0, plan.seconds];
+        const u = now - from, span = to - from;
+        const envelope = u <= 0 || u >= span ? 0 : Math.min(ease(u / Math.min(.45, span / 2)), ease((span - u) / Math.min(.6, span / 2)));
+        const phase = 2 * Math.PI * h.f * u;
+        const swing = envelope * (h.m === "nod" ? (1 - Math.cos(phase)) / 2 : Math.sin(phase));
+        area.push(...h.c, ...h.r);
+        move.push((h.a || 0) * Math.PI / 180 * swing, (h.d ? h.d[0] : 0) * swing, (h.d ? h.d[1] : 0) * swing, (h.s || 0) * swing);
+        pivot.push(...(h.p || h.c));
+      }
+      for (let i = 0; i < EYES; i += 1) {
+        const e = plan.eyes && plan.eyes[i];
+        eye.push(...(e || [0, 0, 0, 0]));
+        shut.push(e ? Math.max(0, ...plan.blinks.map((b) => ease(1 - Math.abs(now - b) / .13))) : 0);
+      }
+      gl.uniform4fv(at("area"), area); gl.uniform4fv(at("move"), move); gl.uniform2fv(at("pivot"), pivot);
+      gl.uniform4fv(at("eye"), eye); gl.uniform1fv(at("shut"), shut);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    let frame = 0;
+    function show(plan) {
+      const x0 = Math.max(0, Math.min(...plan.handles.map((h) => h.c[0] - h.r[0])) - 14), y0 = Math.max(0, Math.min(...plan.handles.map((h) => h.c[1] - h.r[1])) - 14);
+      const x1 = Math.min(W, Math.max(...plan.handles.map((h) => h.c[0] + h.r[0])) + 14), y1 = Math.min(H, Math.max(...plan.handles.map((h) => h.c[1] + h.r[1])) + 14);
+      Object.assign(canvas.style, { left: x0 / W * 100 + "%", top: y0 / H * 100 + "%", width: (x1 - x0) / W * 100 + "%", height: (y1 - y0) / H * 100 + "%" });
+      canvas.hidden = false;
+      const scale = Math.min(2, window.devicePixelRatio || 1) * stage.clientWidth / W;
+      canvas.width = Math.round((x1 - x0) * scale); canvas.height = Math.round((y1 - y0) * scale);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform4f(at("box"), x0, y0, x1 - x0, y1 - y0);
+    }
+    return {
+      /* One animal at a time; a second tap starts again. */
+      play(name) {
+        const plan = animals[name];
+        cancelAnimationFrame(frame);
+        if (lost || !plan || !stage.clientWidth || matchMedia("(prefers-reduced-motion: reduce)").matches) { canvas.hidden = true; return false; }
+        show(plan);
+        let start = null;
+        const step = (stamp) => {
+          if (start === null) start = stamp;
+          const now = (stamp - start) / 1000;
+          if (now >= plan.seconds) { canvas.hidden = true; return; }
+          draw(plan, now); frame = requestAnimationFrame(step);
+        };
+        frame = requestAnimationFrame(step);
+        return true;
+      },
+      /* For the picture checks: one still moment. */
+      hold(name, now) { cancelAnimationFrame(frame); show(animals[name]); draw(animals[name], now); gl.finish(); },
+    };
+  };
+})();
+const MOVES = {"condor":{"seconds":3.4,"blinks":[],"handles":[{"c":[305,70],"r":[130,105],"p":[410,110],"a":4,"f":0.9},{"c":[600,90],"r":[115,80],"p":[510,120],"a":-4,"f":0.9},{"c":[498,98],"r":[40,38],"p":[475,110],"a":5,"f":0.5}]},"raven":{"seconds":3.4,"blinks":[],"handles":[{"c":[745,160],"r":[75,65],"p":[800,205],"a":6,"f":1.4},{"c":[865,222],"r":[70,50],"p":[815,205],"a":-6,"f":1.4},{"c":[835,188],"r":[36,28],"p":[805,205],"a":4,"f":0.5}]},"eagle":{"seconds":3.4,"blinks":[],"handles":[{"c":[1055,75],"r":[120,100],"p":[1165,145],"a":4.5,"f":1},{"c":[1300,120],"r":[105,75],"p":[1215,165],"a":-4.5,"f":1},{"c":[1218,122],"r":[38,32],"p":[1190,145],"a":5,"f":0.5}]},"red-panda":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[311,319.5,5,5],[333,322,5,5]],"handles":[{"c":[322,318],"r":[72,62],"p":[310,355],"a":5,"f":0.35,"m":"nod"},{"c":[155,430],"r":[52,60],"p":[155,380],"a":5,"f":0.7},{"c":[296,292],"r":[18,20],"p":[305,305],"a":12,"f":2.4,"t":[0.6,1.5]}]},"mountain-goat":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[647.5,287,5,4.5],[669,290,3.5,4]],"handles":[{"c":[652,290],"r":[62,62],"p":[625,330],"a":5,"f":0.35,"m":"nod"},{"c":[631,276],"r":[18,16],"p":[642,282],"a":14,"f":2.4,"t":[0.6,1.6]},{"c":[660,340],"r":[26,28],"p":[655,318],"a":8,"f":1.6}]},"eagle-owl":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[872,335.5,8,7],[900,335.5,8,7]],"handles":[{"c":[886,335],"r":[62,58],"p":[888,375],"a":7,"f":0.4},{"c":[870,420],"r":[75,80],"s":0.015,"f":0.6}]},"snow-leopard":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[1131,331,5.5,5],[1160,331,5.5,5]],"handles":[{"c":[1146,332],"r":[62,56],"p":[1150,372],"a":4,"f":0.4},{"c":[1250,437],"r":[58,38],"p":[1310,440],"a":6,"f":0.8},{"c":[1112,310],"r":[16,16],"p":[1120,322],"a":10,"f":2.4,"t":[0.6,1.6]}]},"giant-panda":{"seconds":3.4,"blinks":[],"handles":[{"c":[198,550],"r":[82,72],"p":[190,600],"a":4,"f":0.35,"m":"nod"},{"c":[203,590],"r":[24,18],"d":[0,2.4],"f":2.6,"m":"nod"},{"c":[160,514],"r":[22,22],"p":[168,528],"a":10,"f":2.2,"t":[1.4,2.4]}]},"puma":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[681,576.5,4.5,4],[703,576.5,3.5,4]],"handles":[{"c":[690,578],"r":[58,52],"p":[655,600],"a":4,"f":0.4},{"c":[362,655],"r":[62,50],"p":[405,625],"a":6,"f":0.7}]},"yak":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[1038,567,5,4.5],[1086,567,4.5,4.5]],"handles":[{"c":[1062,560],"r":[100,85],"p":[1040,600],"a":3,"f":0.35,"m":"nod"},{"c":[1068,610],"r":[28,22],"d":[1.5,2],"f":1.8,"m":"nod"},{"c":[850,660],"r":[110,70],"d":[3,0],"f":0.7}]},"japanese-macaque":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[1295,568,4,3.5],[1309.6,567,3.5,3.5]],"handles":[{"c":[1295,570],"r":[62,62],"p":[1280,615],"a":4.5,"f":0.4},{"c":[1270,660],"r":[90,70],"s":0.015,"f":0.5}]},"marmot":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[154.7,773.5,4.5,4.5]],"handles":[{"c":[160,775],"r":[56,50],"p":[140,815],"a":5,"f":0.45},{"c":[183,780],"r":[16,14],"d":[0,1.8],"f":3.5,"m":"nod"},{"c":[45,952],"r":[40,28],"p":[80,950],"a":5,"f":1.2},{"c":[177,885],"r":[26,24],"d":[0,2.5],"f":1.8,"m":"nod"}]},"kea":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[458,775.5,5,5]],"handles":[{"c":[460,785],"r":[54,52],"p":[435,825],"a":6,"f":0.6},{"c":[315,920],"r":[45,45],"p":[350,880],"a":3,"f":1.4}]},"pika":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[639.6,820,5,5]],"handles":[{"c":[630,820],"r":[60,50],"p":[610,860],"a":4,"f":0.35,"m":"nod"},{"c":[680,845],"r":[60,50],"p":[655,835],"a":4,"f":2.2},{"c":[600,815],"r":[24,26],"p":[613,830],"a":9,"f":2.4,"t":[0.6,1.6]}]},"ptarmigan":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[896,765,4.5,4.5]],"handles":[{"c":[895,775],"r":[48,48],"p":[885,812],"a":6,"f":0.6},{"c":[765,875],"r":[45,30],"p":[800,865],"a":4,"f":1.6}]},"grizzly-bear":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[1262,799,4.5,4],[1290,798,4,4]],"handles":[{"c":[1262,800],"r":[85,75],"p":[1215,810],"a":4,"f":0.35,"m":"nod"},{"c":[1227,763],"r":[24,22],"p":[1235,778],"a":10,"f":2.2,"t":[0.6,1.6]},{"c":[1287,828],"r":[16,13],"d":[0,-2],"f":2.6,"m":"nod"}]}};
+addEventListener('load', () => {
+  const art = new Image();
+  art.onload = () => { try { alive = makeAlive(stage, art, MOVES); } catch (error) { alive = null; } };
+  art.src = 'assets/page.webp';
 });
 
 // warm the clips one at a time once the page has settled, so a child's first

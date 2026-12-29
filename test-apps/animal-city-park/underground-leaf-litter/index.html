@@ -50,6 +50,9 @@ html,body{touch-action:manipulation}
 .tap{position:absolute;z-index:5;margin:0;padding:0;border:0;background:transparent;
   border-radius:18px;cursor:pointer;-webkit-appearance:none}
 .tap:focus-visible{outline:3px solid #ffe9a3;outline-offset:2px}
+/* the moving animal, drawn over its own still picture while it moves and hidden otherwise */
+.alive{position:absolute;z-index:2;pointer-events:none}
+.alive[hidden]{display:none}
 
 /* a tap that has no clip yet still answers, so nothing feels broken */
 @keyframes nudge{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
@@ -185,8 +188,8 @@ body.debug .tap{background:#00ff5580;outline:2px solid #00ff55}
 body.debug .patch{outline:2px dashed #ff35d8}
 body.debug .name{outline:2px solid #35c8ff}
 </style>
-<link rel="stylesheet" href="/animal-book/cg-back.css?v=8be369d16-20261228205003">
-<script src="/animal-book/cg-update.js?v=8be369d16-20261228205003" defer></script>
+<link rel="stylesheet" href="/animal-book/cg-back.css?v=1f32e479f-20261230022451">
+<script src="/animal-book/cg-update.js?v=1f32e479f-20261230022451" defer></script>
 
 <div class="stage" id="stage">
 
@@ -241,7 +244,7 @@ body.debug .name{outline:2px solid #35c8ff}
      directory resolves in the source tree and breaks on the live site. A sibling copy has
      the same relative path in both, which is the same reason the room's own assets/ is
      written that way. Keep the three copies byte-identical (sha256 4366d8b4...). -->
-<script src="./tap-zoom-guard.js?v=8be369d16-20261228205003"></script>
+<script src="./tap-zoom-guard.js?v=1f32e479f-20261230022451"></script>
 
 <script>
 const ANIMALS = {"caecilian": {"slug": "caecilian", "page_name": "caecilian", "name": "caecilian", "thai": "เขียดงู", "scene_word": false, "thai_confidence": "established", "group": "amphibians", "say": "si-SIL-ee-uhn", "spot": "A caecilian is a legless amphibian with ringed, moist skin, a blunt head and tiny eyes. It spends much of its life in soil or water.", "tell": "It has a backbone, unlike an earthworm. Its skin is moist instead of covered with a snake's dry scales.", "similar": ["worm", "snake", "eel", "rubber eel"], "also": "", "also_names": [], "region": "", "family": [], "script": ["caecilian.", "A caecilian is a legless amphibian with ringed, moist skin, a blunt head and tiny eyes.", "It spends much of its life in soil or water.", "It has a backbone, unlike an earthworm.", "Its skin is moist instead of covered with a snake's dry scales."], "headword": "caecilian"}, "grub": {"slug": "grub", "page_name": "grub", "name": "grub", "thai": "ตัวหนอน", "scene_word": false, "thai_confidence": "established", "group": "insects", "say": "", "spot": "The grub on this page is a beetle larva. It has a pale C-shaped body, a brown head and tiny legs near its head.", "tell": "This grub lives in rotting wood. A maggot is a fly larva and has no legs.", "similar": ["maggot", "caterpillar", "mealworm", "wireworm", "woodworm", "leatherjacket"], "also": "", "also_names": [], "region": "", "family": [], "script": ["grub.", "The grub on this page is a beetle larva.", "It has a pale C-shaped body, a brown head and tiny legs near its head.", "This grub lives in rotting wood.", "A maggot is a fly larva and has no legs."], "headword": "grub"}, "mole": {"slug": "mole", "page_name": "mole", "name": "mole", "thai": "ตุ่น", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "", "spot": "A mole has dark velvet fur, tiny eyes and broad pink front feet for digging. It lives in tunnels under the ground.", "tell": "A mole digs with its front feet. A mole-rat is a rodent that digs with large front teeth.", "similar": ["shrew", "vole", "mole-rat", "golden mole"], "also": "", "also_names": [], "region": "In Britain mole means this velvet lawn-burrower. American moles are related animals and should stay inside this type rather than take extra slots.", "family": [], "script": ["mole.", "A mole has dark velvet fur, tiny eyes and broad pink front feet for digging.", "It lives in tunnels under the ground.", "A mole digs with its front feet.", "A mole-rat is a rodent that digs with large front teeth."], "headword": "mole"}, "mole-rat": {"slug": "mole-rat", "page_name": "mole-rat", "name": "mole-rat", "thai": "หนูตุ่น", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "", "spot": "The mole-rat on this page is a furry burrowing rodent with tiny eyes, short legs and large front teeth.", "tell": "A mole-rat digs mainly with its teeth. A mole digs with broad front feet.", "similar": ["mole", "naked mole-rat", "rat"], "also": "", "also_names": [], "region": "Mole-rat is the British hyphenated form used here. American texts sometimes write molerat as one word.", "family": [], "script": ["mole-rat.", "The mole-rat on this page is a furry burrowing rodent with tiny eyes, short legs and large front teeth.", "A mole-rat digs mainly with its teeth.", "A mole digs with broad front feet."], "headword": "mole-rat"}, "naked-mole-rat": {"slug": "naked-mole-rat", "page_name": "naked mole-rat", "name": "naked mole-rat", "thai": "หนูตุ่นเปลือย", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "", "spot": "A naked mole-rat is a small wrinkled rodent with pink skin, very little hair, tiny eyes and large front teeth.", "tell": "It lives with other naked mole-rats in a large tunnel colony. It is a rodent, not a mole.", "similar": ["mole-rat", "mole", "rat"], "also": "", "also_names": [], "region": "Sand puppy is a nickname, not a second animal. The hyphenated mole-rat matches the parent headword.", "family": [], "script": ["naked mole-rat.", "A naked mole-rat is a small wrinkled rodent with pink skin, very little hair, tiny eyes and large front teeth.", "It lives with other naked mole-rats in a large tunnel colony.", "It is a rodent, not a mole."], "headword": "naked mole-rat"}, "springtail": {"slug": "springtail", "page_name": "springtail", "name": "springtail", "thai": "สปริงเทล", "scene_word": false, "thai_confidence": "check", "group": "other arthropods", "say": "", "spot": "The springtail in the round window is magnified. A real springtail is only a few millimetres long and lives in damp soil, compost or leaf litter.", "tell": "It has six legs, but scientists do not classify it as an insect. Many springtails can jump with a forked spring tucked under the body.", "similar": ["flea", "insect", "mite", "silverfish"], "also": "", "also_names": [], "region": "Snow flea is a winter name for some dark springtails found on snow, not a separate animal and not a flea. It must stay an alternative, not a second headword.", "family": [], "script": ["springtail.", "The springtail in the round window is magnified.", "A real springtail is only a few millimetres long and lives in damp soil, compost or leaf litter.", "It has six legs, but scientists do not classify it as an insect.", "Many springtails can jump with a forked spring tucked under the body."], "headword": "springtail"}, "false-scorpion": {"slug": "false-scorpion", "page_name": "false scorpion", "name": "false scorpion", "thai": "แมงป่องเทียม", "scene_word": false, "thai_confidence": "established", "group": "arachnids", "say": "", "spot": "The false scorpion in the round window is magnified. A real one is only a few millimetres long and hides in leaf litter or under bark.", "tell": "It is an arachnid with pincers but no long tail and no sting. A true scorpion has a segmented tail with a sting.", "similar": ["scorpion", "mite", "tick"], "also": "pseudoscorpion", "also_names": [{"name": "pseudoscorpion", "gloss": ""}], "region": "False scorpion is the ordinary British natural-history name. Pseudoscorpion is the more scientific alternative. Book scorpion is an older name for species found among papers.", "family": [], "script": ["false scorpion.", "The false scorpion in the round window is magnified.", "A real one is only a few millimetres long and hides in leaf litter or under bark.", "It is also called pseudoscorpion.", "It is an arachnid with pincers but no long tail and no sting.", "A true scorpion has a segmented tail with a sting."], "headword": "false scorpion"}, "trapdoor-spider": {"slug": "trapdoor-spider", "page_name": "trapdoor spider", "name": "trapdoor spider", "thai": "แมงมุมประตูกล", "scene_word": false, "thai_confidence": "established", "group": "arachnids", "say": "", "spot": "A trapdoor spider lives in a silk-lined burrow with a hinged lid made from soil and silk.", "tell": "The spider waits behind the closed lid. It opens the door to catch small animals passing nearby.", "similar": ["funnel-web", "tarantula", "purse-web spider"], "also": "", "also_names": [], "region": "", "family": [{"label": "a baby is", "value": "spiderling"}], "script": ["trapdoor spider.", "A trapdoor spider lives in a silk-lined burrow with a hinged lid made from soil and silk.", "A baby is called a spiderling.", "The spider waits behind the closed lid.", "It opens the door to catch small animals passing nearby."], "headword": "trapdoor spider"}, "salamander": {"slug": "salamander", "page_name": "salamander", "name": "salamander", "thai": "ซาลาแมนเดอร์", "scene_word": false, "thai_confidence": "established", "group": "amphibians", "say": "", "spot": "A salamander is an amphibian with a long body, a tail and moist skin.", "tell": "A salamander has moist skin without scales. A lizard has dry, scaly skin and claws.", "similar": ["newt", "lizard", "axolotl", "eft"], "also": "", "also_names": [], "region": "", "family": [], "script": ["salamander.", "A salamander is an amphibian with a long body, a tail and moist skin.", "A salamander has moist skin without scales.", "A lizard has dry, scaly skin and claws."], "headword": "salamander"}, "myriapod": {"slug": "myriapod", "page_name": "myriapod", "name": "myriapod", "thai": "สัตว์กลุ่มตะขาบและกิ้งกือ", "scene_word": false, "thai_confidence": "established", "group": "other arthropods", "say": "MIRR-ee-uh-pod", "spot": "The myriapod in the round window is magnified. Myriapods are land arthropods with antennae, many body segments and many legs.", "tell": "Centipedes and millipedes are myriapods. An insect has six legs, and an arachnid has eight.", "similar": ["insect", "worm", "arachnid", "centipede", "millipede"], "also": "", "also_names": [], "region": "", "family": [], "script": ["myriapod.", "The myriapod in the round window is magnified.", "Myriapods are land arthropods with antennae, many body segments and many legs.", "Centipedes and millipedes are myriapods.", "An insect has six legs, and an arachnid has eight."], "headword": "myriapod"}, "centipede": {"slug": "centipede", "page_name": "centipede", "name": "centipede", "thai": "ตะขาบ", "scene_word": false, "thai_confidence": "established", "group": "other arthropods", "say": "", "spot": "A centipede has a flat, many-segmented body, long antennae and one pair of legs on each leg-bearing segment.", "tell": "A centipede's legs spread out to the sides, and it hunts other small animals. Many millipede body segments carry two pairs of legs.", "similar": ["millipede", "house centipede", "insect", "worm", "snake"], "also": "", "also_names": [], "region": "", "family": [], "script": ["centipede.", "A centipede has a flat, many-segmented body, long antennae and one pair of legs on each leg-bearing segment.", "A centipede's legs spread out to the sides, and it hunts other small animals.", "Many millipede body segments carry two pairs of legs."], "headword": "centipede"}, "millipede": {"slug": "millipede", "page_name": "millipede", "name": "millipede", "thai": "ตะเข็บ", "scene_word": false, "thai_confidence": "established", "group": "other arthropods", "say": "", "spot": "A millipede has a rounded body with many segments. Many of its body segments carry two pairs of short legs.", "tell": "Many millipedes curl into a coil when danger comes near. A centipede is flatter and has one pair of legs on each leg-bearing segment.", "similar": ["centipede", "pill millipede", "woodlouse", "worm"], "also": "", "also_names": [], "region": "", "family": [], "script": ["millipede.", "A millipede has a rounded body with many segments.", "Many of its body segments carry two pairs of short legs.", "Many millipedes curl into a coil when danger comes near.", "A centipede is flatter and has one pair of legs on each leg-bearing segment."], "headword": "millipede"}, "termite": {"slug": "termite", "page_name": "termite", "name": "termite", "thai": "ปลวก", "scene_word": false, "thai_confidence": "established", "group": "insects", "say": "TUR-mite", "spot": "A termite is a pale, soft-bodied insect with a thick waist and straight antennae. Termites live together in colonies.", "tell": "Some termites eat dead wood with help from tiny organisms in their gut. An ant has a pinched waist and bent antennae.", "similar": ["ant", "flying ant", "cockroach", "white ant"], "also": "white ant (misleading)", "also_names": [{"name": "white ant", "gloss": "misleading"}], "region": "White ant is an older and still-heard name, especially outside Britain. It is misleading: a termite is not an ant.", "family": [{"label": "the colony's mother is", "value": "queen"}, {"label": "a group is", "value": "colony"}], "script": ["termite.", "A termite is a pale, soft-bodied insect with a thick waist and straight antennae.", "Termites live together in colonies.", "The colony's mother is called a queen.", "A group is called a colony.", "Some termites eat dead wood with help from tiny organisms in their gut.", "An ant has a pinched waist and bent antennae."], "headword": "termite"}, "maggot": {"slug": "maggot", "page_name": "maggot", "name": "maggot", "thai": "หนอนแมลงวัน", "scene_word": false, "thai_confidence": "established", "group": "insects", "say": "MAG-uht", "spot": "The maggot on this page is a fly larva. It has a pale, soft body with no legs.", "tell": "A caterpillar has legs and a clear head. The beetle grub on this page has a brown head and tiny legs.", "similar": ["grub", "caterpillar", "worm"], "also": "", "also_names": [], "region": "", "family": [], "script": ["maggot.", "The maggot on this page is a fly larva.", "It has a pale, soft body with no legs.", "A caterpillar has legs and a clear head.", "The beetle grub on this page has a brown head and tiny legs."], "headword": "maggot"}, "meerkat": {"slug": "meerkat", "page_name": "meerkat", "name": "meerkat", "thai": "เมียร์แคต", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "MEER-kat", "spot": "A meerkat is a slim, sandy mongoose with dark eye patches, a tapered tail and long digging claws.", "tell": "Meerkats live in groups and dig burrows. One can stand upright and watch for danger while the others search for food.", "similar": ["mongoose", "prairie dog", "squirrel", "aardwolf"], "also": "suricate", "also_names": [{"name": "suricate", "gloss": ""}], "region": "Meerkat is the ordinary English headword. Suricate is a recognised alternative used in some zoos and older books.", "family": [{"label": "a baby is", "value": "pup"}, {"label": "a group is", "value": "mob"}], "script": ["meerkat.", "A meerkat is a slim, sandy mongoose with dark eye patches, a tapered tail and long digging claws.", "A baby is called a pup.", "A group is called a mob.", "It is also called suricate.", "Meerkats live in groups and dig burrows.", "One can stand upright and watch for danger while the others search for food."], "headword": "meerkat"}, "aardvark": {"slug": "aardvark", "page_name": "aardvark", "name": "aardvark", "thai": "อาร์ดวาร์ก", "scene_word": false, "thai_confidence": "established", "group": "mammals", "say": "ARD-vark", "spot": "An aardvark is a sturdy African mammal with a long snout, long ears, strong digging claws and a thick tail.", "tell": "An aardvark digs for ants and termites. An anteater lives in the Americas and does not have the aardvark's long ears.", "similar": ["anteater", "aardwolf", "pangolin", "pig"], "also": "", "also_names": [], "region": "Aardvark is the usual English headword, from Afrikaans for earth pig. Antbear is an older alternative.", "family": [], "script": ["aardvark.", "An aardvark is a sturdy African mammal with a long snout, long ears, strong digging claws and a thick tail.", "An aardvark digs for ants and termites.", "An anteater lives in the Americas and does not have the aardvark's long ears."], "headword": "aardvark"}};
@@ -253,6 +256,7 @@ const clipSounds = new Map();
 for (const a of stage.querySelectorAll('.clip-audio')) clipSounds.set(a.dataset.a, a);
 const pending = new Map();          // videos waiting out a fade, so a re-tap can cancel it
 let playing = null;
+let alive = null;                    // small movements, once the picture is ready
 let playingSound = null;
 
 /* ---- voice --------------------------------------------------------------------
@@ -456,7 +460,9 @@ function play(name, btn) {
   if (!v) {
     if (playing) { stop(playing, true); playing = null; }
     stopClipSound();
-    btn.classList.remove('nudge'); void btn.offsetWidth;
+    btn.classList.remove('nudge');
+    if (alive && alive.play(name)) return;
+    void btn.offsetWidth;
              btn.classList.add('nudge'); return; }
   if (playing && playing !== v) stop(playing, true);
   stopClipSound();
@@ -544,6 +550,118 @@ for (const v of clips.values()) {
 addEventListener('keydown', e => {
   if (e.key === 'd') document.body.classList.toggle('debug');
   if (e.key === 'Escape' && openFor) closeSheet();
+});
+/* Little movements for a painted animal (owner, 2026-12-28: "only move a bit. come to life for
+   few seconds"). No video: a WebGL shader bends the plate's own pixels around a few soft handles
+   (a head, a tail, an ear) and slides the lid over an eye. Every handle fades to nothing at its
+   rim and every movement starts and ends at rest, so there is no seam in space or in time.
+
+   Coordinates are plate pixels. A handle: c centre, r radii, p pivot, a degrees, d [dx,dy],
+   s swell, f cycles per second, t [start,end] in seconds, m "nod" moves one way and back. */
+(() => {
+  "use strict";
+  const MAX = 6, EYES = 2;
+  const VERTEX = "attribute vec2 q;varying vec2 v;void main(){v=vec2(q.x*.5+.5,.5-q.y*.5);gl_Position=vec4(q,0.,1.);}";
+  const FRAGMENT = `precision highp float;varying vec2 v;uniform sampler2D art;uniform vec2 plate;uniform vec4 box;
+uniform vec4 area[${MAX}];uniform vec4 move[${MAX}];uniform vec2 pivot[${MAX}];uniform vec4 eye[${EYES}];uniform float shut[${EYES}];
+void main(){vec2 p=box.xy+v*box.zw;vec2 home=p;
+for(int i=0;i<${MAX};i++){if(area[i].z<=0.)continue;float w=1.-smoothstep(.4,1.,length((p-area[i].xy)/area[i].zw));if(w<=0.)continue;
+vec2 o=p-pivot[i]-move[i].yz*w;float a=-move[i].x*w;p=pivot[i]+mat2(cos(a),sin(a),-sin(a),cos(a))*o/(1.+move[i].w*w);}
+vec3 paint=texture2D(art,p/plate).rgb;
+for(int i=0;i<${EYES};i++){if(eye[i].z<=0.||shut[i]<=0.)continue;vec2 e=(p-eye[i].xy)/eye[i].zw;float r=length(e);if(r>=1.25)continue;
+vec2 above=vec2(p.x,eye[i].y-eye[i].w*(1.75-.25*e.y));vec3 fur=texture2D(art,above/plate).rgb*(1.-.06*(e.y+1.));
+float edge0=-1.2+2.*shut[i]*1.1-.35*e.x*e.x;float lid=1.-smoothstep(edge0-.18,edge0+.18,e.y);float rim=1.-smoothstep(.7,1.25,r);
+float lash=shut[i]*(1.-smoothstep(.0,.3,abs(e.y-edge0+.1)))*(1.-smoothstep(.75,1.,abs(e.x)));
+paint=mix(paint,mix(fur,fur*.35,lash),max(lid,lash)*rim);}
+vec2 edge=min(v,1.-v)*box.zw;float soft=smoothstep(0.,10.,min(edge.x,edge.y));
+gl_FragColor=vec4(paint*soft,soft);}`;
+
+  window.makeAlive = (stage, image, animals) => {
+    const canvas = document.createElement("canvas");
+    canvas.className = "alive"; canvas.hidden = true; canvas.setAttribute("aria-hidden", "true");
+    stage.append(canvas);
+    const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false });
+    if (!gl) return { play: () => false };
+    let lost = false; canvas.addEventListener("webglcontextlost", () => { lost = true; canvas.hidden = true; });
+    const program = gl.createProgram();
+    for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+      const shader = gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program); gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const q = gl.getAttribLocation(program, "q"); gl.enableVertexAttribArray(q); gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    for (const [key, value] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+    const at = (name) => gl.getUniformLocation(program, name);
+    const W = image.naturalWidth, H = image.naturalHeight;
+    gl.uniform2f(at("plate"), W, H);
+    const ease = (x) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
+
+    function draw(plan, now) {
+      const area = [], move = [], pivot = [], eye = [], shut = [];
+      for (let i = 0; i < MAX; i += 1) {
+        const h = plan.handles[i];
+        if (!h) { area.push(0, 0, 0, 0); move.push(0, 0, 0, 0); pivot.push(0, 0); continue; }
+        const [from, to] = h.t || [0, plan.seconds];
+        const u = now - from, span = to - from;
+        const envelope = u <= 0 || u >= span ? 0 : Math.min(ease(u / Math.min(.45, span / 2)), ease((span - u) / Math.min(.6, span / 2)));
+        const phase = 2 * Math.PI * h.f * u;
+        const swing = envelope * (h.m === "nod" ? (1 - Math.cos(phase)) / 2 : Math.sin(phase));
+        area.push(...h.c, ...h.r);
+        move.push((h.a || 0) * Math.PI / 180 * swing, (h.d ? h.d[0] : 0) * swing, (h.d ? h.d[1] : 0) * swing, (h.s || 0) * swing);
+        pivot.push(...(h.p || h.c));
+      }
+      for (let i = 0; i < EYES; i += 1) {
+        const e = plan.eyes && plan.eyes[i];
+        eye.push(...(e || [0, 0, 0, 0]));
+        shut.push(e ? Math.max(0, ...plan.blinks.map((b) => ease(1 - Math.abs(now - b) / .13))) : 0);
+      }
+      gl.uniform4fv(at("area"), area); gl.uniform4fv(at("move"), move); gl.uniform2fv(at("pivot"), pivot);
+      gl.uniform4fv(at("eye"), eye); gl.uniform1fv(at("shut"), shut);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    let frame = 0;
+    function show(plan) {
+      const x0 = Math.max(0, Math.min(...plan.handles.map((h) => h.c[0] - h.r[0])) - 14), y0 = Math.max(0, Math.min(...plan.handles.map((h) => h.c[1] - h.r[1])) - 14);
+      const x1 = Math.min(W, Math.max(...plan.handles.map((h) => h.c[0] + h.r[0])) + 14), y1 = Math.min(H, Math.max(...plan.handles.map((h) => h.c[1] + h.r[1])) + 14);
+      Object.assign(canvas.style, { left: x0 / W * 100 + "%", top: y0 / H * 100 + "%", width: (x1 - x0) / W * 100 + "%", height: (y1 - y0) / H * 100 + "%" });
+      canvas.hidden = false;
+      const scale = Math.min(2, window.devicePixelRatio || 1) * stage.clientWidth / W;
+      canvas.width = Math.round((x1 - x0) * scale); canvas.height = Math.round((y1 - y0) * scale);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform4f(at("box"), x0, y0, x1 - x0, y1 - y0);
+    }
+    return {
+      /* One animal at a time; a second tap starts again. */
+      play(name) {
+        const plan = animals[name];
+        cancelAnimationFrame(frame);
+        if (lost || !plan || !stage.clientWidth || matchMedia("(prefers-reduced-motion: reduce)").matches) { canvas.hidden = true; return false; }
+        show(plan);
+        let start = null;
+        const step = (stamp) => {
+          if (start === null) start = stamp;
+          const now = (stamp - start) / 1000;
+          if (now >= plan.seconds) { canvas.hidden = true; return; }
+          draw(plan, now); frame = requestAnimationFrame(step);
+        };
+        frame = requestAnimationFrame(step);
+        return true;
+      },
+      /* For the picture checks: one still moment. */
+      hold(name, now) { cancelAnimationFrame(frame); show(animals[name]); draw(animals[name], now); gl.finish(); },
+    };
+  };
+})();
+const MOVES = {"caecilian":{"seconds":3.4,"blinks":[],"handles":[{"c":[395,965],"r":[72,48],"p":[325,965],"a":5,"f":0.5},{"c":[275,890],"r":[48,38],"p":[230,885],"a":4,"f":0.6}]},"grub":{"seconds":3.4,"blinks":[],"handles":[{"c":[195,262],"r":[42,42],"p":[185,235],"a":7,"f":0.6},{"c":[170,283],"r":[26,24],"d":[2,1],"f":2.5},{"c":[140,322],"r":[34,34],"p":[118,325],"a":5,"f":0.8}]},"mole":{"seconds":3.4,"blinks":[],"handles":[{"c":[440,695],"r":[75,55],"p":[370,690],"a":4,"f":0.4},{"c":[474,706],"r":[24,20],"d":[1.5,-2],"f":3,"m":"nod"},{"c":[365,745],"r":[55,40],"p":[330,725],"a":4,"f":0.8,"t":[0.8,2.6]}]},"mole-rat":{"seconds":3.4,"blinks":[],"handles":[{"c":[670,945],"r":[72,58],"p":[730,950],"a":-4,"f":0.4},{"c":[655,947],"r":[24,20],"d":[0,-2],"f":3,"m":"nod"},{"c":[830,930],"r":[130,60],"s":0.015,"f":0.6}]},"naked-mole-rat":{"seconds":3.4,"blinks":[],"handles":[{"c":[1180,915],"r":[60,48],"p":[1225,915],"a":-4,"f":0.4},{"c":[1167,912],"r":[20,17],"d":[0,-2],"f":3,"m":"nod"},{"c":[1395,955],"r":[42,24],"p":[1365,945],"a":6,"f":1}]},"springtail":{"seconds":3.4,"blinks":[],"handles":[{"c":[842,118],"r":[52,50],"p":[800,150],"a":6,"f":1.3},{"c":[790,162],"r":[28,30],"p":[775,160],"a":5,"f":0.7}]},"false-scorpion":{"seconds":3.4,"blinks":[],"handles":[{"c":[848,205],"r":[36,42],"p":[865,185],"a":6,"f":0.9},{"c":[905,256],"r":[40,28],"p":[945,245],"a":-6,"f":0.9},{"c":[985,180],"r":[45,42],"s":0.02,"f":0.7}]},"trapdoor-spider":{"seconds":3.4,"blinks":[],"handles":[{"c":[620,610],"r":[38,45],"p":[655,575],"a":5,"f":1.1},{"c":[790,605],"r":[34,48],"p":[755,580],"a":-5,"f":1.1},{"c":[705,590],"r":[70,50],"d":[0,-2.5],"f":0.7},{"c":[750,565],"r":[48,40],"s":0.02,"f":0.7}]},"salamander":{"seconds":3.4,"blinks":[],"handles":[{"c":[540,110],"r":[58,38],"p":[495,120],"a":5,"f":0.5},{"c":[350,170],"r":[58,28],"p":[300,165],"a":4,"f":0.7}]},"myriapod":{"seconds":3.4,"blinks":[],"handles":[{"c":[680,310],"r":[62,42],"p":[730,318],"a":5,"f":1.1},{"c":[860,330],"r":[130,40],"d":[0,-2.5],"f":0.8}]},"centipede":{"seconds":3.4,"blinks":[],"handles":[{"c":[320,485],"r":[42,40],"p":[290,493],"a":6,"f":1.2},{"c":[200,500],"r":[110,35],"d":[0,-2.2],"f":0.9},{"c":[80,508],"r":[45,24],"p":[120,502],"a":4,"f":1}]},"millipede":{"seconds":3.4,"blinks":[],"handles":[{"c":[482,358],"r":[40,32],"p":[440,350],"a":6,"f":0.6},{"c":[400,375],"r":[70,16],"d":[2,0],"f":2.4}]},"termite":{"seconds":3.4,"blinks":[],"handles":[{"c":[775,748],"r":[42,38],"p":[808,755],"a":7,"f":1.2},{"c":[822,758],"r":[34,30],"p":[845,758],"a":5,"f":0.6},{"c":[905,765],"r":[50,38],"s":0.02,"f":0.8}]},"maggot":{"seconds":3.4,"blinks":[],"handles":[{"c":[510,865],"r":[34,34],"p":[535,850],"a":8,"f":0.8},{"c":[600,815],"r":[34,34],"p":[575,830],"a":-8,"f":0.8}]},"meerkat":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[1186,62,6,5]],"handles":[{"c":[1180,68],"r":[56,52],"p":[1195,110],"a":-6,"f":0.45}]},"aardvark":{"seconds":3.4,"blinks":[1.0,2.4],"eyes":[[1075,587,5,4.5]],"handles":[{"c":[1060,600],"r":[62,70],"p":[1105,550],"a":3,"f":0.35,"m":"nod"},{"c":[1052,485],"r":[24,50],"p":[1068,525],"a":7,"f":1.6,"t":[0.3,1.8]},{"c":[1104,480],"r":[28,52],"p":[1095,530],"a":-6,"f":1.6,"t":[1.2,2.8]},{"c":[1040,650],"r":[34,26],"d":[1,-2.5],"f":2.6,"m":"nod"},{"c":[1420,620],"r":[26,45],"p":[1425,580],"a":5,"f":0.7}]}};
+addEventListener('load', () => {
+  const art = new Image();
+  art.onload = () => { try { alive = makeAlive(stage, art, MOVES); } catch (error) { alive = null; } };
+  art.src = 'assets/page.webp';
 });
 
 // warm the clips one at a time once the page has settled, so a child's first
