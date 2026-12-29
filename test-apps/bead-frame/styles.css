@@ -1,0 +1,304 @@
+/* Bead Frame — standalone app styles.
+ * Pastel and quiet: the candy-lacquer beads are the colour and the shine; the chrome
+ * stays cream. The canvas never resizes for panels — everything overlays it, so the
+ * beads keep their CSS size in every mode and both orientations.
+ */
+
+:root {
+  --bg-top: #fdf4f8;
+  --bg-mid: #f4effb;
+  --bg-low: #eef4f8;
+  --panel: #fffdf9;
+  --ink: #43364a;
+  --ink-soft: #7a6a76;
+  --line: #eadfe8;
+  --accent: #c94f7c;
+  --h-col: #c9973a;   /* hundreds digit, soft amber */
+  --t-col: #2f8d7e;   /* tens digit, soft teal     */
+  --o-col: #d4679b;   /* ones digit, soft rose     */
+  --shadow: 0 4px 14px rgba(96, 70, 88, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  font-family: "Avenir Next", "Trebuchet MS", "Verdana", system-ui, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-low) 100%);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* ------------------------------------------------------------- touch hygiene --
+ * INTERACTION-DIRECTION.md method C: manipulation on BOTH html and body (kills
+ * double-tap zoom without killing scroll or pinch), pinch-zoom on the one true drag
+ * surface (the canvas) — never `none`. No gesturestart handler anywhere; the scoped
+ * guard in tap-zoom-guard.js handles Safari's residual double-tap zoom.
+ */
+html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* --- top bar ----------------------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 4px;
+  padding-top: max(8px, env(safe-area-inset-top));
+  min-height: 52px;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-icon { padding: 0; }
+.btn-icon svg { width: 26px; height: 26px; }
+#bf-sound .ic-off { display: none; }
+#bf-sound.is-off .ic-on { display: none; }
+#bf-sound.is-off .ic-off { display: block; }
+
+/* --- stage and canvas ---------------------------------------------------------- */
+
+.stage { flex: 1; position: relative; min-height: 0; margin: 0 6px; }
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* The one true drag surface: pinch-zoom, so a drag is still ours and a pinch
+     always escapes. Never `none` — that is the dollhouse trap. */
+  touch-action: pinch-zoom;
+}
+
+/* --- the big number ------------------------------------------------------------ */
+
+.number {
+  position: absolute;
+  top: 0.5vh;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(48px, 8.5vh, 72px);
+  font-weight: 800;
+  line-height: 1.05;
+  pointer-events: none;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+.number .nd-h { color: var(--h-col); }
+.number .nd-t { color: var(--t-col); }
+.number .nd-o { color: var(--o-col); }
+[hidden] { display: none !important; }
+
+/* --- shelf of completed hundreds ----------------------------------------------- */
+
+.shelf {
+  position: absolute;
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+/* Right side in landscape (there is spare width), under the frame in portrait
+   (there is spare height). The camera fit is told about the same pad, so the frame
+   never slides under the shelf. */
+@media (orientation: landscape) {
+  .shelf { right: 6px; top: 50%; transform: translateY(-50%); flex-direction: column; }
+}
+@media (orientation: portrait) {
+  .shelf { left: 50%; transform: translateX(-50%); bottom: 8px; flex-direction: row; }
+}
+
+.shelf-slot {
+  width: 64px;
+  min-height: 64px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: shelf-pop 320ms ease-out;
+}
+.shelf-slot svg { width: 34px; height: 34px; display: block; }
+.shelf-slot .shelf-label { font-size: 18px; font-weight: 800; color: var(--ink-soft); }
+@keyframes shelf-pop { from { transform: scale(0.4); opacity: 0; } }
+
+/* --- Make card ------------------------------------------------------------------ */
+
+.make-card {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 108px;
+  padding: 8px 6px 10px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 3;
+}
+.make-card .make-label { font-size: 18px; font-weight: 800; color: var(--ink-soft); }
+.make-card .make-num { font-size: 56px; font-weight: 800; line-height: 1; color: var(--accent); }
+.make-card.is-done .make-num { animation: card-pulse 500ms ease-out; }
+@keyframes card-pulse { 40% { transform: scale(1.18); } }
+
+/* --- Look number cards ------------------------------------------------------------- */
+
+.look-cards {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 8px;
+  display: flex;
+  gap: 12px;
+  z-index: 3;
+}
+.look-card {
+  min-width: 92px;
+  min-height: 68px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.look-card.is-sway { animation: sway 460ms ease-in-out; }
+@keyframes sway {
+  20% { transform: rotate(-4deg); }
+  45% { transform: rotate(3.5deg); }
+  70% { transform: rotate(-2deg); }
+}
+
+/* --- bottom bar ---------------------------------------------------------------------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+}
+
+.mode-btn {
+  min-width: 88px;
+  min-height: 60px;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 2px 0 rgba(96, 70, 88, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mode-btn svg { width: 26px; height: 26px; }
+.mode-btn.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mode-btn:active { transform: translateY(1px); }
+
+.allback {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.allback svg { width: 28px; height: 28px; }
+.allback:active { transform: scale(0.94); }
+.allback.is-undo { background: #ffe9b8; border-color: #e3b45e; }
+
+button:focus-visible { outline: 3px solid #e3a13a; outline-offset: 3px; }
+
+/* --- fallback message ------------------------------------------------------------------ */
+
+.fallback {
+  position: absolute;
+  inset: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--panel);
+  border-radius: 22px;
+  padding: 20px;
+}
+
+/* --- reduced motion ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .look-card.is-sway { animation: none; filter: brightness(1.12); }
+  .make-card.is-done .make-num { animation: none; }
+  .shelf-slot { animation: none; }
+  .mode-btn:active, .allback:active { transform: none; }
+}

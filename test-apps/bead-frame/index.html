@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- No user-scalable=no, ever: iOS ignores it and Android honours it, which locks
+         a zoomed-in child in. The double-tap guard below is the symmetric fix
+         (INTERACTION-DIRECTION.md, method C, 2026-09-25). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fbf2f6" />
+    <meta name="description" content="Bead Frame — a wooden counting frame with a hundred glossy pink and violet beads." />
+    <title>Bead Frame</title>
+    <link rel="stylesheet" href="./styles.css?v=1f1726f8f-20261229233751" />
+    <!-- Byte-identical copy of shared/back-button/cg-back.css (owner, 2026-10-23). -->
+    <link rel="stylesheet" href="./cg-back.css?v=1f1726f8f-20261229233751" />
+  </head>
+  <body>
+    <main class="screen">
+      <header class="topbar">
+        <span class="cg-back-slot" aria-hidden="true"></span>
+        <!-- One way out, standard shape: round 56px, plain link to the Toy Box. -->
+        <a id="bf-back" class="cg-back" href="../" aria-label="Back to the Toy Box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <h1 class="title">Bead Frame</h1>
+        <button id="bf-sound" class="btn btn-icon" type="button" aria-label="Sound on or off" aria-pressed="true">
+          <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <!-- The toy owns the rest of the screen. The number, the shelf of full frames,
+           the Make card and the Look cards all overlay the canvas: the canvas never
+           shrinks, so the beads keep their size in every mode and orientation. -->
+      <div id="bf-stage" class="stage">
+        <canvas id="bf-canvas" class="canvas"></canvas>
+        <div id="bf-number" class="number" aria-live="polite"></div>
+        <div id="bf-shelf" class="shelf" hidden></div>
+        <div id="bf-card" class="make-card" hidden><span class="make-label">Make</span><span id="bf-card-num" class="make-num">1</span></div>
+        <div id="bf-look-cards" class="look-cards" hidden></div>
+        <div id="bf-fallback" class="fallback" hidden>This toy needs WebGL, which this browser cannot show. The beads will be here on another device.</div>
+      </div>
+
+      <footer class="bar">
+        <button id="bf-play" class="mode-btn is-active" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg><span>Play</span>
+        </button>
+        <button id="bf-make" class="mode-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="3.5" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9h6M9 13h6M9 17h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Make</span>
+        </button>
+        <button id="bf-look" class="mode-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></svg><span>Look</span>
+        </button>
+        <button id="bf-allback" class="allback" type="button" aria-label="All beads back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 12a6.5 6.5 0 11-2.2-4.9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16.8 2.8l.4 4.6-4.6-.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </footer>
+    </main>
+
+    <!-- Method C, load order as pattern-blocks-app: the guard first (it is a
+         document-level listener and must be installed before the toy handles taps),
+         then safe-storage, then audio-wake. All classic scripts, byte-identical
+         copies: tap-zoom-guard.js from maze-app/js/, safe-storage.js from
+         shared-data/safe-storage/, audio-wake.js from maze-app/.
+         The guard stops only the ZOOM of a second quick single-finger tap and
+         re-delivers that tap; a multi-finger pinch is never touched. It is NOT a
+         gesturestart handler and must never become one. -->
+    <script src="./tap-zoom-guard.js?v=1f1726f8f-20261229233751"></script>
+    <script src="./safe-storage.js?v=1f1726f8f-20261229233751"></script>
+    <script src="./audio-wake.js?v=1f1726f8f-20261229233751"></script>
+    <script type="module" src="./js/app.js?v=1f1726f8f-20261229233751"></script>
+  </body>
+</html>
