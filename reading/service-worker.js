@@ -1,6 +1,9 @@
 /* Reading Tree (reading-app/), published at /reading/. CACHE_NAME is the name the release
    pipeline reads (publish-app.sh stage 5 matches /CACHE_NAME\s*=/); bumping it arms a release.
 
+   v27 2026-12-29: ten files were listed twice in SHELL, and cache.addAll() refuses a list with a
+   repeat, so this worker could not install: no offline copy, and a device with an older worker
+   stayed on the old shelf. Repeats removed; check-reader.mjs now fails on one.
    v26 2026-12-29: "What's Inside My New Year's Gift Box?" (new-years-gift-box) un-drafted (owner: "Gift book ok", "Record gift book"); its data, 20 pictures, page clips, timing and new word clips join SHELL.
    v25 2026-12-26: "What If Gold Were Free?" (what-if-gold-were-free) un-drafted (owner: "Approve gold book."); its data, 15 pictures, page clips, timing and new word clips join SHELL.
    v24 2026-12-26: "Can a Small Toy Save Money?" (can-a-small-toy-save-money) un-drafted (owner: "small toy approved."); its data, 16 pictures, page clips and timing join SHELL (its word clips were already there).
@@ -42,7 +45,7 @@
 
    Navigations carry a query (?book=space-trip, ?from=wordbook), so they are matched with
    ignoreSearch; data and audio requests are matched exactly. */
-const CACHE_NAME = 'reading-v26';
+const CACHE_NAME = 'reading-v27';
 const CACHE_PREFIX = 'reading-v';
 const SHELL = [
   './',
@@ -2157,20 +2160,17 @@ const SHELL = [
   "./audio/words/bike.m4a",
   "./audio/words/bought.m4a",
   "./audio/words/bread.m4a",
-  "./audio/words/canal's.m4a",
   "./audio/words/coin.m4a",
   "./audio/words/cookie.m4a",
   "./audio/words/cookies.m4a",
   "./audio/words/cost.m4a",
   "./audio/words/drum.m4a",
-  "./audio/words/earth's.m4a",
   "./audio/words/felt.m4a",
   "./audio/words/few.m4a",
   "./audio/words/fewer.m4a",
   "./audio/words/get.m4a",
   "./audio/words/greedy.m4a",
   "./audio/words/had.m4a",
-  "./audio/words/halley's.m4a",
   './audio/words/bake.m4a',
   './audio/words/baker.m4a',
   './audio/words/because.m4a',
@@ -2200,9 +2200,7 @@ const SHELL = [
   './audio/words/wires.m4a',
   "./audio/words/helped.m4a",
   "./audio/words/inflation.m4a",
-  "./audio/words/jupiter's.m4a",
   "./audio/words/last.m4a",
-  "./audio/words/left.m4a",
   "./audio/words/lit.m4a",
   "./audio/words/loaves.m4a",
   "./audio/words/money.m4a",
@@ -2216,21 +2214,16 @@ const SHELL = [
   "./audio/words/real.m4a",
   "./audio/words/rich.m4a",
   "./audio/words/riches.m4a",
-  "./audio/words/river's.m4a",
   "./audio/words/roof.m4a",
   "./audio/words/saving.m4a",
   "./audio/words/sewn.m4a",
   "./audio/words/shop.m4a",
   "./audio/words/shops.m4a",
-  "./audio/words/star's.m4a",
-  "./audio/words/sun's.m4a",
   "./audio/words/tag.m4a",
   "./audio/words/tall.m4a",
   "./audio/words/toy.m4a",
   "./audio/words/toys.m4a",
   "./audio/words/trading.m4a",
-  "./audio/words/wanted.m4a",
-  "./audio/words/wheat.m4a",
   "./audio/words/yesterday.m4a",
   // v23 2026-11-17: the magnet book data, art, page clips and timing.
   './audio/pages/magnets/borrowed-pull.m4a',
