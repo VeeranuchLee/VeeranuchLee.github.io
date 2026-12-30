@@ -8924,8 +8924,18 @@
     },
     "sweet.sugary-taste": {
       "text": "The ripe mango tastes sweet.",
-      "sha256": "4ec7e76cea0a9267c20cd6b573a4d901d3d1d7961e14d20ee7c569fa8a29e22c",
-      "alignment": "audio-alignment/sentences/sweet.sugary-taste.json"
+      "sha256": "28b2fd29e608c24e473575792429e4f25f5668b0332cfdfec5c329f8922e354e",
+      "alignment": "audio-alignment/word-candidates/rr46.sweet.sugary-taste.a.json",
+      "model": "eleven_multilingual_v2",
+      "replaced": {
+        "date": "2026-12-23",
+        "take": "rr46.sweet.sugary-taste.a",
+        "master": "audio-source/word-candidates/rr46.sweet.sugary-taste.a.mp3",
+        "master_sha256": "0d12d02f5adda7e26b1b5a95422c51ae3f1ac219236d06710e8180feed80a4e6",
+        "previous_sha256": "4ec7e76cea0a9267c20cd6b573a4d901d3d1d7961e14d20ee7c569fa8a29e22c",
+        "previous_alignment": "audio-alignment/sentences/sweet.sugary-taste.json",
+        "why": "Full QA: heard wrong in blind listening. Owner: \"and also re-record the 46\""
+      }
     },
     "swim.move-in-water": {
       "text": "The mermaids swim together towards their underwater garden.",

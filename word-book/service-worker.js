@@ -117,8 +117,11 @@
    retired combined Positions poster, and Find Picture Play hit boxes through round 2.
    v24 -> v25, 2026-12-22: owner "put on live" for the Dictionary letter boxes (9 Dec);
    also carries the 2026-12-18 narration wiring and the 14 Nov poster label fixes. Armed
-   only: publishing needs the owner's exact-SHA approval. */
-const CACHE_NAME='word-book-v25';
+   only: publishing needs the owner's exact-SHA approval.
+   v25 -> v26, 2026-12-30: detailed eyes (look B) in 1,496 dictionary pictures, lighter
+   skin in the darker ones, and the redrawn hands and pictures of 24 to 26 December.
+   Armed only: publishing needs the owner's exact-SHA approval. */
+const CACHE_NAME='word-book-v26';
 const SHELL=['./','./index.html',
   "./audio-wake.js",'./dictionary.html','./fonts.css',
   './cg-back.css',
