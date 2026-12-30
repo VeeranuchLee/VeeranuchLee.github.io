@@ -1,11 +1,11 @@
 /* hair.js: about a hundred wide, soft-ended locks over a smooth cap, all in one mesh.
    Each lock keeps a comb line made once at the start; cutting only shortens how much shows. */
-import * as THREE from '../vendor/three.module.min.js?v=8d5ee62a1-20261230212355';
-import { bodyRadius, FACE_OVAL, HAIRLINE, headRadius, hairlineY, sstep } from './shape.js?v=8d5ee62a1-20261230212355';
-import { STYLES, targetAt, gatherPoint, braidAxis } from './style.js?v=8d5ee62a1-20261230212355';
-import { colourByName, COLOURS } from './colours.js?v=8d5ee62a1-20261230212355';
+import * as THREE from '../vendor/three.module.min.js?v=3c05e7841-20261230221255';
+import { bodyRadius, FACE_OVAL, HAIRLINE, headRadius, hairlineY, sstep } from './shape.js?v=3c05e7841-20261230221255';
+import { STYLES, targetAt, gatherPoint, braidAxis } from './style.js?v=3c05e7841-20261230221255';
+import { colourByName, COLOURS } from './colours.js?v=3c05e7841-20261230221255';
 
-const RINGS = 40, RADIAL = 6, VPL = RINGS * RADIAL + 2, STEP = 0.03, MIN_LEN = 0.55, END_Y = -2.2;
+const RINGS = 40, RADIAL = 6, VPL = RINGS * RADIAL + 2, STEP = 0.03, MIN_LEN = 0.55, END_Y = -2.2, FRINGE_MIN = 0.4;
 const HS = [0.87, 1, 0.9];
 const _base = [0, 0, 0], _o = [0, 0, 0], _p = [0, 0, 0];
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
@@ -132,10 +132,10 @@ export class Hair {
   }
 
   /* A soft curtain fringe: strands from the parting that sweep over the forehead to the temples.
-     It belongs to her face, so scissors and styles leave it alone; colours reach it. */
+     Styles leave it alone; scissors and colours reach it. */
   buildFringe() {
     const K = 8, R = 26, per = R * RADIAL, n = K * 2, pos = new Float32Array(n * per * 3), nrm = new Float32Array(n * per * 3), idx = [], uv = new Float32Array(n * per * 2);
-    this.fringeShade = [];
+    this.fringeShade = []; this.fringeLine = []; this.fringeW = []; this.fringeLen = new Array(n).fill(1);
     for (let i = 0; i < n; i++) {
       const side = i % 2 ? 1 : -1, k = Math.floor(i / 2) / (K - 1), cs = [];
       const x1 = 0.24 + 0.52 * k, y1 = 0.37 - 0.46 * k * k, z0 = 0.2 + 0.3 * (1 - k);
@@ -146,7 +146,7 @@ export class Hair {
         cs.push(new THREE.Vector3(d.x * rad, d.y * rad, d.z * rad));
       }
       const w = 0.15 - 0.02 * k;
-      writeTube(cs, R, t => Math.max(0.006, w * (0.35 + 0.65 * sstep(t, 0, 0.25)) * (1 - 0.8 * sstep(t, 0.7, 1))), pos, nrm, i * per);
+      this.fringeLine.push(cs); this.fringeW.push(w);
       this.fringeShade.push(0.95 + 0.05 * ((i * 7) % 3));
       for (let r = 0; r < R; r++) for (let j = 0; j < RADIAL; j++) {
         const a = i * per + r * RADIAL + j, c = i * per + r * RADIAL + (j + 1) % RADIAL; uv[a * 2] = Math.abs(j - 3) / 3 * 0.5 + i * 0.171; uv[a * 2 + 1] = r / R * 1.4;
@@ -156,6 +156,29 @@ export class Hair {
     const g = this.fringeGeo = new THREE.BufferGeometry(); g.setIndex(idx); this.fringeRings = R;
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * per * 3), 3));
     this.fringe = new THREE.Mesh(g, this.material); this.fringe.castShadow = true; this.object.add(this.fringe);
+    for (let i = 0; i < n; i++) this.rebuildFringe(i);
+  }
+  /* A point of fringe strand i, u from 0 (parting) to 1 (its uncut end). */
+  fringePoint(i, u, out) {
+    const cs = this.fringeLine[i], x = Math.max(0, Math.min(1, u)) * (cs.length - 1), k = Math.min(cs.length - 2, Math.floor(x));
+    return out.copy(cs[k]).lerp(cs[k + 1], x - k);
+  }
+  rebuildFringe(i) {
+    const R = this.fringeRings, f = this.fringeLen[i], w = this.fringeW[i], cs = []; for (let r = 0; r < R; r++) cs.push(this.fringePoint(i, f * r / (R - 1), new THREE.Vector3()));
+    writeTube(cs, R, t => Math.max(0.006, w * (0.35 + 0.65 * sstep(t * f, 0, 0.25)) * (1 - 0.8 * sstep(t, f < 1 ? 0.8 : 0.7, 1))), this.fringeGeo.attributes.position.array, this.fringeGeo.attributes.normal.array, i * R * RADIAL);
+    this.fringeGeo.attributes.position.needsUpdate = true; this.fringeGeo.attributes.normal.needsUpdate = true; this.fringeGeo.boundingSphere = null; this.fringeGeo.boundingBox = null;
+  }
+  fringeAt(point, reach) {
+    const q = this.object.worldToLocal(point.clone()), p = new THREE.Vector3(), out = [];
+    this.fringeLen.forEach((f, i) => { let best = reach, at = -1; for (let k = 1; k <= 26; k++) { const u = f * k / 26, d = this.fringePoint(i, u, p).distanceTo(q); if (d < best) { best = d; at = u; } } if (at > 0) out.push({ i, f: Math.min(at, f - 0.05) }); });
+    return out;
+  }
+  cutFringe(i, f) {                        // the falling piece, or null when it cannot get shorter
+    const from = this.fringeLen[i], to = Math.max(FRINGE_MIN, f); if (to >= from - 1e-3) return null;
+    const cs = []; for (let r = 0; r < 8; r++) cs.push(this.fringePoint(i, to + (from - to) * r / 7, new THREE.Vector3()));
+    this.fringeLen[i] = to; this.rebuildFringe(i);
+    const C = this.fringeGeo.attributes.color.array, o = (i * this.fringeRings + this.fringeRings - 3) * RADIAL * 3;
+    return this.tubeMesh(cs, this.fringeW[i], (r, j, c) => C[o + c]);
   }
 
   /* Where to cut lock i so that nothing of it hangs below height y: a fraction of its full
@@ -176,11 +199,11 @@ export class Hair {
     for (let i = 0; i < this.locks.length; i++) {
       const L = this.locks[i]; let best = reach, at = -1;
       for (let k = 1; k <= N; k++) { const s = L.len * k / N, d = this.lockPoint(L, s, p).distanceTo(q); if (d < best) { best = d; at = s; } }
-      if (at > 0) out.push({ i, f: Math.min(at, L.len - 0.08) / L.full });   // at the very end it still takes a little off
+      if (at > 0) out.push({ i, d: best, f: Math.min(at, L.len - 0.08) / L.full });   // at the very end it still takes a little off
     }
     return out;
   }
-  get canGrow() { return this.locks.some(L => L.full - L.len > 1e-3); }
+  get canGrow() { return this.locks.some(L => L.full - L.len > 1e-3) || this.fringeLen.some(f => f < 0.999); }
 
   buildExtras() {
     this.extras = new THREE.Group();
@@ -286,7 +309,7 @@ export class Hair {
     for (let r = 0; r < RINGS; r++) this.lockPoint(L, L.len * (r / (RINGS - 1)), cs[r]);
     const cut = L.len < L.full - 1e-3, base = i * VPL, slim = 1 - 0.45 * ((this.style === 'braid' ? this.blend : 0) + (this.prevStyle === 'braid' && this.blend < 1 ? 1 - this.blend : 0));
     const fr = writeTube(cs, RINGS,
-      cut ? t => Math.max(0.012, L.r0 * (1 + (slim - 1) * sstep(t, 0.3, 0.5)) * rootTaper(t) * (1 - 0.35 * sstep(t, 0.9, 1)))   // clean, slightly rounded cut end
+      cut ? t => Math.max(0.012, L.r0 * (1 + (slim - 1) * sstep(t, 0.3, 0.5)) * rootTaper(t) * (L.len < 1.1 ? 1 - 0.7 * sstep(t, 0.6, 1) : 1 - 0.35 * sstep(t, 0.9, 1)))   // clean cut end; a short tuft gets thin like real hair
           : t => Math.max(0.012, L.r0 * (1 + (slim - 1) * sstep(t, 0.3, 0.5)) * rootTaper(t) * (1 - 0.6 * sstep(t, 0.78, 1))),   // softly tapered grown end
       this.pos, this.nrm, base);
     const tip = (base + RINGS * RADIAL) * 3, root = tip + 3;
@@ -316,6 +339,7 @@ export class Hair {
       const e = 1 - Math.pow(1 - A.t, 3);
       for (let k = 0; k < A.list.length; k++) {
         const a = A.list[k];
+        if (a.fringe) { this.fringeLen[a.i] = a.from + (a.to - a.from) * e; this.rebuildFringe(a.i); } else
         this.locks[a.i].len = a.from + (a.to - a.from) * e;
       }
       if (A.t >= 1) this.lenAnim = null;
@@ -387,6 +411,7 @@ export class Hair {
       const L = this.locks[i];
       if (L.full - L.len > 1e-4) list.push({ i, from: L.len, to: L.full });
     }
+    this.fringeLen.forEach((f, i) => { if (f < 1) list.push({ fringe: true, i, from: f, to: 1 }); });
     if (list.length) this.lenAnim = { t: 0, dur: 0.8, list };
   }
 
@@ -452,24 +477,21 @@ export class Hair {
     if (!L) return null;
     const s0 = Math.max(L.minLen, Math.min(1, fromFraction) * L.full);
     if (s0 >= L.len - 0.03) return null;
+    const cs = [], at = r => s0 + (L.len - s0) * (r / 7), src = this.col, base = lockIndex * VPL;
+    for (let r = 0; r < 8; r++) cs.push(this.lockPoint(L, at(r), new THREE.Vector3()));
+    return this.tubeMesh(cs, L.r0, (r, j, c) => src[(base + Math.min(RINGS - 1, Math.round(at(r) / Math.max(L.len, 1e-6) * (RINGS - 1))) * RADIAL + j) * 3 + c]);
+  }
+  /* Eight rings through cs, coloured by colourAt(ring, corner, channel). */
+  tubeMesh(cs, width, colourAt) {
     const R = 8, per = R * RADIAL;
     const pos = new Float32Array(per * 3), nrm = new Float32Array(per * 3), col = new Float32Array(per * 3);
-    const cs = [];
-    for (let r = 0; r < R; r++) cs.push(this.lockPoint(L, s0 + (L.len - s0) * (r / (R - 1)), new THREE.Vector3()));
-    writeTube(cs, R, t => L.r0 * (t < 0.8 ? 1 : 0.5), pos, nrm, 0);
+    writeTube(cs, R, t => width * (t < 0.8 ? 1 : 0.5), pos, nrm, 0);
     const idx = [];
     for (let r = 0; r < R - 1; r++) for (let j = 0; j < RADIAL; j++) {
       const a2 = r * RADIAL + j, b2 = r * RADIAL + (j + 1) % RADIAL;
       idx.push(a2, b2, a2 + RADIAL, b2, b2 + RADIAL, a2 + RADIAL);
     }
-    const src = this.col, base = lockIndex * VPL;
-    for (let r = 0; r < R; r++) {
-      const sr = Math.round(((s0 + (L.len - s0) * (r / (R - 1))) / Math.max(L.len, 1e-6)) * (RINGS - 1));
-      for (let j = 0; j < RADIAL; j++) {
-        const v = (r * RADIAL + j) * 3, w = (base + Math.min(RINGS - 1, sr) * RADIAL + j) * 3;
-        col[v] = src[w]; col[v + 1] = src[w + 1]; col[v + 2] = src[w + 2];
-      }
-    }
+    for (let r = 0; r < R; r++) for (let j = 0; j < RADIAL; j++) for (let c = 0; c < 3; c++) col[(r * RADIAL + j) * 3 + c] = colourAt(r, j, c);
     const g = new THREE.BufferGeometry();
     g.setIndex(idx);
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -485,7 +507,7 @@ export class Hair {
   getState() {
     const lengths = [];
     for (let i = 0; i < this.locks.length; i++) lengths.push(+this.locks[i].len.toFixed(3));
-    return { style: this.style, colour: this.colourName, lengths };
+    return { style: this.style, colour: this.colourName, lengths, fringe: this.fringeLen.map(f => +f.toFixed(3)) };
   }
 
   setState(state, instant) {
@@ -497,7 +519,11 @@ export class Hair {
         const L = this.locks[i];
         L.len = Math.max(L.minLen, Math.min(L.full, Number(state.lengths[i]) || 0));
       }
-      if (now) this.rebuildAll();
+      this.lenAnim = null; this.rebuildAll();     // a style on its way is redrawn anyway; the same style is not
+      for (let i = 0; i < this.fringeLen.length; i++) {      // a look saved before the fringe could be cut has none
+        const f = Array.isArray(state.fringe) ? Number(state.fringe[i]) : 1;
+        this.fringeLen[i] = f >= FRINGE_MIN && f <= 1 ? f : 1; this.rebuildFringe(i);
+      }
     }
     if (state.colour && colourByName(state.colour)) this.setColour(state.colour);
   }

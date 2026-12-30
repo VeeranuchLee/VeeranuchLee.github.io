@@ -29,6 +29,13 @@ html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;user-se
 .round-btn svg{width:28px;height:28px}
 .round-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d7b9ea}
 .round-btn:disabled{opacity:.4}
+/* Start again: a word, not only an arrow, because it changes the whole doll. Undo brings her back. */
+.reset-btn{height:56px;padding:0 18px 0 14px;border-radius:28px;border:3px solid #fff;cursor:pointer;margin-right:8px;
+  background:linear-gradient(160deg,#ffe9f3,#ffd3e6);color:#a13a72;display:flex;align-items:center;gap:8px;
+  font:inherit;font-size:18px;font-weight:800;white-space:nowrap;box-shadow:0 4px 0 #efa9c9,0 8px 16px var(--shadow);touch-action:manipulation}
+.reset-btn svg{width:26px;height:26px;flex:none}
+.reset-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #efa9c9}
+.reset-btn:disabled{opacity:.4}
 #soundBtn .ic-off{display:none}
 #soundBtn.muted .ic-on{display:none}
 #soundBtn.muted .ic-off{display:block}
@@ -80,6 +87,7 @@ html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;user-se
   .app{gap:4px}
   .topbar{min-height:56px}
   .round-btn{width:52px;height:52px}
+  .reset-btn{height:52px}
   .round-btn svg{width:26px;height:26px}
   .title{font-size:20px}
   .pic{width:64px;height:64px}
@@ -156,3 +164,8 @@ html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;user-se
 @media (max-height:840px){.way{height:66px}}
 @media (orientation:portrait){.way{min-width:88px;padding:4px 6px}.way span{font-size:14px}.act.big{min-width:120px}.act{min-width:96px;padding:0 8px}.act span{font-size:15px}.act.big span{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.blades g{animation:none!important}}
+/* Twelve crowns: one row lying down, two rows of six upright. */
+@media (orientation:landscape){.tray-row.crowns{flex-wrap:nowrap;gap:5px}.tray-row.crowns .pic{width:75px}}
+@media (orientation:landscape){.tray-row.crowns{max-width:none}}
+.tray-row.crowns .pic span{font-size:13.5px}
+@media (orientation:portrait){.tray-row.crowns{max-width:600px}}

@@ -15,14 +15,14 @@
      is hair.object's parent with an identity transform, so the piece is dropped there.
    - The bars and trays are normal-flow grid rows, so the canvas already is the free area
      and stage.resize gets 0/0 insets. */
-import * as THREE from '../vendor/three.module.min.js?v=8d5ee62a1-20261230212355';
-import { createStage } from './scene.js?v=8d5ee62a1-20261230212355';
-import { createDoll } from './doll.js?v=8d5ee62a1-20261230212355';
-import { Hair } from './hair.js?v=8d5ee62a1-20261230212355';
-import { STYLES } from './style.js?v=8d5ee62a1-20261230212355';
-import { COLOURS } from './colours.js?v=8d5ee62a1-20261230212355';
-import { CLIPS, makeClip } from './clips.js?v=8d5ee62a1-20261230212355';
-import { sound } from './sound.js?v=8d5ee62a1-20261230212355';
+import * as THREE from '../vendor/three.module.min.js?v=3c05e7841-20261230221255';
+import { createStage } from './scene.js?v=3c05e7841-20261230221255';
+import { createDoll } from './doll.js?v=3c05e7841-20261230221255';
+import { Hair } from './hair.js?v=3c05e7841-20261230221255';
+import { STYLES } from './style.js?v=3c05e7841-20261230221255';
+import { COLOURS } from './colours.js?v=3c05e7841-20261230221255';
+import { CLIPS, CROWNS, makeClip } from './clips.js?v=3c05e7841-20261230221255';
+import { sound } from './sound.js?v=3c05e7841-20261230221255';
 
 /* ---------- small shared bits ---------- */
 const store = typeof SafeStorage !== 'undefined' && SafeStorage && SafeStorage.local
@@ -30,7 +30,7 @@ const store = typeof SafeStorage !== 'undefined' && SafeStorage && SafeStorage.l
 const KEY = 'hair-salon-look-v2';
 const SKEY = 'hair-salon-settings-v2';
 const UNDO_MAX = 40;                       // whole states, as asked
-const HEADWEAR = new Set(['headband', 'tiara']); // crown pieces: origin at the head centre
+const HEADWEAR = new Set(CROWNS); // crown pieces: origin at the head centre
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const reduceMotion = () => (window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)').matches : false);
 
@@ -44,6 +44,7 @@ const hintEl = document.getElementById('hint');
 const peekEl = document.getElementById('peek');
 const undoBtn = document.getElementById('undo');
 const redoBtn = document.getElementById('redo');
+const resetBtn = document.getElementById('reset');
 const turnBtns = [document.getElementById('turnL'), document.getElementById('turnR')];
 const cutLineEl = document.getElementById('cutLine'), demoEl = document.getElementById('demo'), bladesEl = document.getElementById('blades');
 const soundBtn = document.getElementById('soundBtn');
@@ -54,6 +55,7 @@ const toolBtns = {
   style: document.getElementById('tool-style'),
   colour: document.getElementById('tool-colour'),
   clips: document.getElementById('tool-clips'),
+  crowns: document.getElementById('tool-crowns'),
 };
 
 /* ---------- scene, doll, hair ---------- */
@@ -94,7 +96,7 @@ function saveSoon() { savePending = true; }
 function fullState() {
   const h = hair.getState();
   return {
-    style: h.style, colour: h.colour, lengths: h.lengths,
+    style: h.style, colour: h.colour, lengths: h.lengths, fringe: h.fringe,
     clips: placements.map((p) => ({ name: p.name, lock: p.lock, t: p.t })),
   };
 }
@@ -113,7 +115,7 @@ function historyChanged() {
 function applyLook(s, instant) {
   if (STYLES.includes(s.style) && COLOURS.some((c) => c.name === s.colour) &&
       Array.isArray(s.lengths) && s.lengths.length === LOCK_COUNT) {
-    hair.setState({ style: s.style, colour: s.colour, lengths: s.lengths }, !!instant);
+    hair.setState({ style: s.style, colour: s.colour, lengths: s.lengths, fringe: s.fringe }, !!instant);
   }
   setPlacements(Array.isArray(s.clips) ? s.clips : []);
   refreshTrayHighlights();
@@ -134,6 +136,22 @@ function redo() {
   sound.pop();
   historyChanged();
 }
+/* Start again: the doll as she was on the very first visit. It is one step, so Undo brings
+   the finished hairdo back if a small finger landed here by mistake. */
+let freshLook = null;
+function sameLook(a, b) {
+  return a.style === b.style && a.colour === b.colour && !a.clips.length && !b.clips.length &&
+    a.lengths.every((v, i) => Math.abs(v - b.lengths[i]) < 1e-4) && a.fringe.every((v, i) => v === b.fringe[i]);
+}
+function startAgain() {
+  if (!freshLook || sameLook(fullState(), freshLook)) return;
+  commit(fullState());
+  applyLook(freshLook, false);
+  yaw = 0; yawVel = 0; turnTo = null; intro = null;
+  sound.chime();
+  historyChanged();
+}
+resetBtn.addEventListener('click', startAgain);
 undoBtn.addEventListener('click', undo);
 redoBtn.addEventListener('click', redo);
 function growNow() {
@@ -204,11 +222,12 @@ function placeArmedClip(hit) {
 }
 function setArmed(name) {
   armedClip = name;
-  trayParts.clips.querySelectorAll('[data-clip]').forEach((b) => {
-    const on = b.dataset.clip === name;
+  const worn = placements.find((p) => HEADWEAR.has(p.name))?.name;   // the crown she wears stays lit
+  for (const b of trayEl.querySelectorAll('[data-clip]')) {
+    const on = HEADWEAR.has(b.dataset.clip) ? b.dataset.clip === worn : b.dataset.clip === name;
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
-  });
+  }
 }
 function pickPlacedClip(cx, cy) {
   if (!placements.length) return -1;
@@ -295,15 +314,25 @@ function snipLine() {
 /* ---------- little snips: the finger is the scissors, and only what it touches is cut ---------- */
 const REACH = 0.17;                                    // about two or three strands
 let straight = false, stroke = null;                   // stroke: what one touch has cut so far (one Undo)
-function hairInFront(x, y) {                           // null over her face or fringe, where the hair is behind
-  const hit = pickHair(x, y); if (!hit) return null;
-  const near = raycaster.intersectObjects([doll.object, hair.fringe], true)[0];
-  return near && near.distance < raycaster.ray.origin.distanceTo(hit.point) - 0.04 ? null : hit;
+function hairInFront(x, y) {                           // the hair one sees there: a hanging strand, her fringe, or hair lying on her head; null over her face
+  const hit = pickHair(x, y), first = (o) => raycaster.intersectObject(o, true)[0], far = (h) => h ? h.distance : Infinity;
+  const skin = far(first(doll.object)), fr = first(hair.fringe), lock = hit ? raycaster.ray.origin.distanceTo(hit.point) : Infinity;
+  if (fr && fr.distance < skin && fr.distance < lock) return { point: fr.point, part: 'fringe' };
+  if (hit && Math.min(skin, far(fr)) >= lock - 0.04) return { point: hit.point, part: 'strand' };
+  const cap = first(hair.cap);
+  return cap && cap.distance < skin && cap.distance < far(fr) ? { point: cap.point, part: 'head' } : null;
 }
 function snipAt(x, y) {
   const hit = hairInFront(x, y); if (!hit) return 0;
   let n = 0;
-  for (const { i, f } of hair.strandsAt(hit.point, REACH)) {
+  if (hit.part === 'fringe') for (const { i, f } of hair.fringeAt(hit.point, REACH * 0.8)) {
+    if (stroke.done.has('f' + i)) continue;
+    stroke.done.add('f' + i);
+    const piece = hair.cutFringe(i, f);
+    if (piece) { dropPiece(piece); n++; }
+  }
+  const near = hit.part === 'fringe' ? [] : hit.part === 'strand' ? hair.strandsAt(hit.point, REACH) : hair.strandsAt(hit.point, 0.4).sort((a, b) => a.d - b.d).slice(0, 3);
+  for (const { i, f } of near) {
     if (stroke.done.has(i)) continue;                  // one touch cuts a strand once, however the finger wanders
     stroke.done.add(i);
     const piece = hair.cutPieces(i, f);
@@ -321,7 +350,7 @@ function snipAlong(x, y) {                             // a quick finger must no
 function endSnip() {
   if (!stroke) return;
   const s = stroke; stroke = null; bladesEl.hidden = true;
-  if (s.n) { commit(s.before); saveSoon(); refreshCut(); } else hint('Touch the hair you want to cut');
+  if (s.n) { commit(s.before); saveSoon(); refreshCut(); } else hint('That is as short as it goes!');
 }
 function showBlades(x, y) { const r = stageEl.getBoundingClientRect(); bladesEl.hidden = false; bladesEl.style.left = `${x - r.left}px`; bladesEl.style.top = `${y - r.top}px`; }
 function setStraight(on) {
@@ -330,7 +359,7 @@ function setStraight(on) {
   for (const b of trayParts.cut.querySelectorAll('.line-only')) b.hidden = !on;
   cutLineEl.hidden = !on || tool !== 'cut' || clean; refreshCut();
   if (tool !== 'cut') return;
-  if (on) { yaw = Math.round(yaw / (Math.PI * 2)) * Math.PI * 2; lineY = lineAt().shoulder; }
+  if (on) lineY = lineAt().shoulder;                    // from the front, the side or the back
   requestAnimationFrame(() => requestAnimationFrame(() => { if (on) setLine(lineY); showDemo(on ? 'cut' : 'snips'); }));
   hint(on ? 'Move the line, then tap Snip!' : 'Touch the hair you want to cut');
 }
@@ -371,7 +400,7 @@ canvas.addEventListener('pointerdown', (e) => {
     if (straight) { dragMode = 'cut'; setLine(screenToLine(lastY)); }
     else if (hairInFront(lastX, lastY)) { dragMode = 'snip'; stroke = { before: fullState(), done: new Set(), n: 0, heard: 0 }; showBlades(lastX, lastY); snipAt(lastX, lastY); }
     else dragMode = 'turn';                             // beside her hair a drag turns her
-  } else if (tool === 'clips') {
+  } else if (tool === 'clips' || tool === 'crowns') {
     dragMode = 'clip';
   } else {
     dragMode = tool === 'brush' && hit ? 'brush' : 'turn';   // only the brush brushes; any other drag turns her
@@ -397,8 +426,8 @@ canvas.addEventListener('pointerup', (e) => {
     /* the line stays where she left it */
   } else if (dragMode === 'clip' && !moved) {
     const placed = pickPlacedClip(lastX, lastY);
-    if (placed >= 0) removePlacementAt(placed);  // tap a placed clip to take it away
-    else moveLastClip(pickHair(lastX, lastY));   // tap the hair to move the chosen one there
+    if (placed >= 0) { removePlacementAt(placed); setArmed(armedClip); }  // tap a placed clip to take it away
+    else if (tool === 'clips') moveLastClip(pickHair(lastX, lastY));   // tap the hair to move the chosen one there
   }
 });
 canvas.addEventListener('pointercancel', cancelDrag);
@@ -419,6 +448,16 @@ const STYLE_ICONS = {
   bun: svg64(`<circle cx="32" cy="8.5" r="6.5" fill="${HAIR_C}"/><path d="M32 9c-10 0-15 7-15 15h30c0-8-5-15-15-15z" fill="${HAIR_C}"/>${FACE}${DOME}`),
 };
 const CLIP_ICONS = {
+  crown: svg24(`<path d="M3 18.5 2.6 8l4.7 4L12 4.5l4.7 7.5 4.7-4-.4 10.5z" fill="#ffd23f" stroke="#e0a020" stroke-width="1" stroke-linejoin="round"/><path d="M3 18.5h18v2.5H3z" fill="#f5b82e"/><circle cx="12" cy="4" r="1.7" fill="#f4506e"/><circle cx="2.6" cy="7.4" r="1.4" fill="#fff4fa" stroke="#e0a020" stroke-width=".5"/><circle cx="21.4" cy="7.4" r="1.4" fill="#fff4fa" stroke="#e0a020" stroke-width=".5"/><circle cx="12" cy="15.3" r="1.7" fill="#3f9bf0"/><circle cx="7" cy="15.6" r="1.2" fill="#f4506e"/><circle cx="17" cy="15.6" r="1.2" fill="#38b47a"/>`),
+  ice: svg24(`<g stroke="#58b4e6" stroke-width=".8" stroke-linejoin="round"><path d="M9.5 19V6.5L12 2l2.5 4.5V19z" fill="#bfe9ff"/><path d="M5.5 19V11l2-3.5 2 3.5v8z" fill="#e4f7ff"/><path d="M14.5 19v-8l2-3.5 2 3.5v8z" fill="#e4f7ff"/><path d="M2.5 19v-4l1.5-2.5L5.5 15v4zM18.5 19v-4l1.5-2.5 1.5 2.5v4z" fill="#bfe9ff"/></g><path d="M12 2v17" stroke="#fff" stroke-width=".8"/><path d="M2.5 20h19" stroke="#c9c4dc" stroke-width="2.2" stroke-linecap="round"/>`),
+  snow: svg24(`<g transform="translate(12 8)" stroke="#55b3ea" stroke-width="1.44" stroke-linecap="round" fill="none"><path transform="rotate(0)" d="M0 0V-6M0-3.6l1.8-1.8M0-3.6l-1.8-1.8"/><path transform="rotate(60)" d="M0 0V-6M0-3.6l1.8-1.8M0-3.6l-1.8-1.8"/><path transform="rotate(120)" d="M0 0V-6M0-3.6l1.8-1.8M0-3.6l-1.8-1.8"/><path transform="rotate(180)" d="M0 0V-6M0-3.6l1.8-1.8M0-3.6l-1.8-1.8"/><path transform="rotate(240)" d="M0 0V-6M0-3.6l1.8-1.8M0-3.6l-1.8-1.8"/><path transform="rotate(300)" d="M0 0V-6M0-3.6l1.8-1.8M0-3.6l-1.8-1.8"/></g><g transform="translate(5 12.5)" stroke="#8ccbf0" stroke-width="0.82" stroke-linecap="round" fill="none"><path transform="rotate(0)" d="M0 0V-3.4M0-2.0l1.0-1.0M0-2.0l-1.0-1.0"/><path transform="rotate(60)" d="M0 0V-3.4M0-2.0l1.0-1.0M0-2.0l-1.0-1.0"/><path transform="rotate(120)" d="M0 0V-3.4M0-2.0l1.0-1.0M0-2.0l-1.0-1.0"/><path transform="rotate(180)" d="M0 0V-3.4M0-2.0l1.0-1.0M0-2.0l-1.0-1.0"/><path transform="rotate(240)" d="M0 0V-3.4M0-2.0l1.0-1.0M0-2.0l-1.0-1.0"/><path transform="rotate(300)" d="M0 0V-3.4M0-2.0l1.0-1.0M0-2.0l-1.0-1.0"/></g><g transform="translate(19 12.5)" stroke="#8ccbf0" stroke-width="0.82" stroke-linecap="round" fill="none"><path transform="rotate(0)" d="M0 0V-3.4M0-2.0l1.0-1.0M0-2.0l-1.0-1.0"/><path transform="rotate(60)" d="M0 0V-3.4M0-2.0l1.0-1.0M0-2.0l-1.0-1.0"/><path transform="rotate(120)" d="M0 0V-3.4M0-2.0l1.0-1.0M0-2.0l-1.0-1.0"/><path transform="rotate(180)" d="M0 0V-3.4M0-2.0l1.0-1.0M0-2.0l-1.0-1.0"/><path transform="rotate(240)" d="M0 0V-3.4M0-2.0l1.0-1.0M0-2.0l-1.0-1.0"/><path transform="rotate(300)" d="M0 0V-3.4M0-2.0l1.0-1.0M0-2.0l-1.0-1.0"/></g><g fill="#fff" stroke="#b9dcf0" stroke-width=".6"><circle cx="3.5" cy="19" r="2"/><circle cx="6.9" cy="19" r="2"/><circle cx="10.3" cy="19" r="2"/><circle cx="13.7" cy="19" r="2"/><circle cx="17.1" cy="19" r="2"/><circle cx="20.5" cy="19" r="2"/></g>`),
+  pearl: svg24(`<path d="M3.6 18.6Q12 14.6 20.4 18.6" fill="none" stroke="#c9c4dc" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="12" cy="9.5" rx="3" ry="4.1" fill="#ffc3dc" stroke="#c9b9d4" stroke-width=".8"/><ellipse cx="6.6" cy="12.6" rx="2.1" ry="2.8" fill="#fff8fc" stroke="#c9b9d4" stroke-width=".8"/><ellipse cx="17.4" cy="12.6" rx="2.1" ry="2.8" fill="#fff8fc" stroke="#c9b9d4" stroke-width=".8"/><g fill="#fff8fc" stroke="#c9b9d4" stroke-width=".6"><circle cx="12" cy="3.6" r="1.3"/><circle cx="6.6" cy="8" r="1"/><circle cx="17.4" cy="8" r="1"/></g>`),
+  starry: svg24(`<path d="M3.6 18.6Q12 14.6 20.4 18.6" fill="none" stroke="#b9b4d0" stroke-width="2.2" stroke-linecap="round"/><path transform="translate(12 8.5) scale(1.15)" d="M0-5l1.5 3.2 3.5.4-2.6 2.4.7 3.5L0 2.8l-3.1 1.7.7-3.5L-5-1.4l3.5-.4z" fill="#ffcf3f"/><path transform="translate(5.4 13) scale(0.66)" d="M0-5l1.5 3.2 3.5.4-2.6 2.4.7 3.5L0 2.8l-3.1 1.7.7-3.5L-5-1.4l3.5-.4z" fill="#ffdf73"/><path transform="translate(18.6 13) scale(0.66)" d="M0-5l1.5 3.2 3.5.4-2.6 2.4.7 3.5L0 2.8l-3.1 1.7.7-3.5L-5-1.4l3.5-.4z" fill="#ffdf73"/>`),
+  hearts: svg24(`<path d="M3.6 18.6Q12 14.6 20.4 18.6" fill="none" stroke="#eba394" stroke-width="2.2" stroke-linecap="round"/><path transform="translate(12 8) scale(1.05)" d="M0 5C-4 2-5 0-5-2c0-3 4-3.5 5-1 1-2.5 5-2 5 1 0 2-1 4-5 7z" fill="#f4506e"/><path transform="translate(5.6 13) scale(0.62)" d="M0 5C-4 2-5 0-5-2c0-3 4-3.5 5-1 1-2.5 5-2 5 1 0 2-1 4-5 7z" fill="#ff7fb4"/><path transform="translate(18.4 13) scale(0.62)" d="M0 5C-4 2-5 0-5-2c0-3 4-3.5 5-1 1-2.5 5-2 5 1 0 2-1 4-5 7z" fill="#ff7fb4"/>`),
+  wings: svg24(`<path d="M3.6 18.6Q12 14.6 20.4 18.6" fill="none" stroke="#ffcf3f" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(12 8.6) scale(1.15)"><g fill="#7cc8ff"><ellipse cx="-3" cy="-1.5" rx="3" ry="2.6"/><ellipse cx="3" cy="-1.5" rx="3" ry="2.6"/><ellipse cx="-2.3" cy="2.2" rx="2.2" ry="1.9"/><ellipse cx="2.3" cy="2.2" rx="2.2" ry="1.9"/></g><path d="M0-3v6" stroke="#d99a1e" stroke-width="1.3" stroke-linecap="round"/></g><g transform="translate(5 13) scale(0.62)"><g fill="#b59af0"><ellipse cx="-3" cy="-1.5" rx="3" ry="2.6"/><ellipse cx="3" cy="-1.5" rx="3" ry="2.6"/><ellipse cx="-2.3" cy="2.2" rx="2.2" ry="1.9"/><ellipse cx="2.3" cy="2.2" rx="2.2" ry="1.9"/></g><path d="M0-3v6" stroke="#d99a1e" stroke-width="1.3" stroke-linecap="round"/></g><g transform="translate(19 13) scale(0.62)"><g fill="#b59af0"><ellipse cx="-3" cy="-1.5" rx="3" ry="2.6"/><ellipse cx="3" cy="-1.5" rx="3" ry="2.6"/><ellipse cx="-2.3" cy="2.2" rx="2.2" ry="1.9"/><ellipse cx="2.3" cy="2.2" rx="2.2" ry="1.9"/></g><path d="M0-3v6" stroke="#d99a1e" stroke-width="1.3" stroke-linecap="round"/></g>`),
+  blossom: svg24(`<path d="M3 16.5Q12 11 21 16.5" fill="none" stroke="#5fb45d" stroke-width="2.6"/><g fill="#6cbf6a"><ellipse cx="8" cy="9.4" rx="2.4" ry="1.2" transform="rotate(40 8 9.4)"/><ellipse cx="16" cy="9.4" rx="2.4" ry="1.2" transform="rotate(-40 16 9.4)"/></g><g fill="#ff7fb4"><circle cx="12.0" cy="9.2" r="2.0"/><circle cx="14.7" cy="11.1" r="2.0"/><circle cx="13.6" cy="14.3" r="2.0"/><circle cx="10.4" cy="14.3" r="2.0"/><circle cx="9.3" cy="11.1" r="2.0"/></g><circle cx="12" cy="12" r="1.7" fill="#ffd34d"/><g fill="#b59af0"><circle cx="5.2" cy="12.7" r="1.5"/><circle cx="7.2" cy="14.2" r="1.5"/><circle cx="6.4" cy="16.5" r="1.5"/><circle cx="4.0" cy="16.5" r="1.5"/><circle cx="3.2" cy="14.1" r="1.5"/></g><circle cx="5.2" cy="14.8" r="1.3" fill="#fff"/><g fill="#ffab4d"><circle cx="18.8" cy="12.7" r="1.5"/><circle cx="20.8" cy="14.2" r="1.5"/><circle cx="20.0" cy="16.5" r="1.5"/><circle cx="17.6" cy="16.5" r="1.5"/><circle cx="16.8" cy="14.1" r="1.5"/></g><circle cx="18.8" cy="14.8" r="1.3" fill="#fff3c4"/>`),
+  leaf: svg24(`<ellipse cx="3.4000000000000004" cy="15.5" rx="1.5" ry="3" transform="rotate(12 3.4000000000000004 15.5)" fill="#ffcf3f"/><ellipse cx="4.2" cy="10.6" rx="1.5" ry="3" transform="rotate(24 4.2 10.6)" fill="#f0b52e"/><ellipse cx="6.6" cy="7" rx="1.5" ry="3" transform="rotate(48 6.6 7)" fill="#ffcf3f"/><ellipse cx="6.2" cy="15" rx="1.5" ry="3" transform="rotate(-20 6.2 15)" fill="#f0b52e"/><ellipse cx="7" cy="11" rx="1.5" ry="3" transform="rotate(-10 7 11)" fill="#ffcf3f"/><ellipse cx="20.6" cy="15.5" rx="1.5" ry="3" transform="rotate(-12 20.6 15.5)" fill="#ffcf3f"/><ellipse cx="19.8" cy="10.6" rx="1.5" ry="3" transform="rotate(-24 19.8 10.6)" fill="#f0b52e"/><ellipse cx="17.4" cy="7" rx="1.5" ry="3" transform="rotate(-48 17.4 7)" fill="#ffcf3f"/><ellipse cx="17.8" cy="15" rx="1.5" ry="3" transform="rotate(20 17.8 15)" fill="#f0b52e"/><ellipse cx="17" cy="11" rx="1.5" ry="3" transform="rotate(10 17 11)" fill="#ffcf3f"/><path d="M12 4l1.8 3-1.8 3-1.8-3z" fill="#38b47a"/>`),
+  sea: svg24(`<path d="M3.6 18.6Q12 14.6 20.4 18.6" fill="none" stroke="#5fd6cf" stroke-width="2.2" stroke-linecap="round"/><path d="M12 14.5 6.8 8.5a5.6 5.6 0 0 1 10.4 0z" fill="#ffb4c6" stroke="#e889a4" stroke-width=".8" stroke-linejoin="round"/><path d="M12 14 9.3 6M12 14V5M12 14l2.7-8" stroke="#e889a4" stroke-width=".8"/><circle cx="12" cy="14.3" r="1.5" fill="#fff8fc" stroke="#c9b9d4" stroke-width=".5"/><path d="M4.5 16.5v-4M4.5 14l-1.7-1.7M4.5 14l1.7-1.7M19.5 16.5v-4M19.5 14l-1.7-1.7M19.5 14l1.7-1.7" stroke="#ff8f7a" stroke-width="1.3" stroke-linecap="round" fill="none"/>`),
   bow: svg24(`<path d="M12 12C9.4 8.2 3.4 7.2 3.4 12s6 3.8 8.6 0z" fill="#f2619e"/><path d="M12 12c2.6-3.8 8.6-4.8 8.6 0s-6 3.8-8.6 0z" fill="#f2619e"/><circle cx="12" cy="12" r="2.1" fill="#c9497f"/>`),
   flower: svg24(`<g fill="#ff8fc0"><circle cx="12" cy="6.6" r="3.3"/><circle cx="16.8" cy="10.1" r="3.3"/><circle cx="15" cy="15.7" r="3.3"/><circle cx="9" cy="15.7" r="3.3"/><circle cx="7.2" cy="10.1" r="3.3"/></g><circle cx="12" cy="11.4" r="2.8" fill="#ffd34d"/>`),
   star: svg24(`<path d="M12 2.8l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 16.9l-5.6 3 1.2-6.2L3 9.4l6.3-.8z" fill="#ffd23f" stroke="#eda72c" stroke-width="1"/>`),
@@ -428,7 +467,7 @@ const CLIP_ICONS = {
   tiara: svg24(`<path d="M4 17.5l2-9 4 4.8 2-7.3 2 7.3 4-4.8 2 9z" fill="#ffd23f" stroke="#eda72c" stroke-width="1" stroke-linejoin="round"/><circle cx="12" cy="4.6" r="1.7" fill="#8fd0ff"/>`),
 };
 const STYLE_LABELS = { loose: 'Loose', wavy: 'Wavy', curly: 'Curly', ponytail: 'Ponytail', pigtails: 'Two pigtails', braid: 'Braid', bun: 'Bun' };
-const CLIP_LABELS = { bow: 'Bow', flower: 'Flower', star: 'Star', heart: 'Heart', butterfly: 'Butterfly', headband: 'Headband', tiara: 'Tiara' };
+const CLIP_LABELS = { bow: 'Bow', flower: 'Flower', star: 'Star', heart: 'Heart', butterfly: 'Butterfly', headband: 'Headband', tiara: 'Tiara', crown: 'Crown', ice: 'Ice', snow: 'Snow', pearl: 'Pearls', starry: 'Stars', hearts: 'Hearts', wings: 'Wings', blossom: 'Flowers', leaf: 'Leaves', sea: 'Sea' };
 
 /* ---------- trays: styles, colours, clips; only one open at a time ---------- */
 const trayParts = {};
@@ -464,15 +503,16 @@ function buildTrays() {
     b.addEventListener('click', () => chooseColour(c.name));
     colourRow.appendChild(b);
   }
-  const clipsRow = mk('clips', 'Hair clips');
+  const clipsRow = mk('clips', 'Hair clips'), crownsRow = mk('crowns', 'Tiaras and crowns');
+  crownsRow.classList.add('crowns');
   for (const name of CLIPS) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'pic pic-clip'; b.dataset.clip = name;
-    b.setAttribute('aria-label', CLIP_LABELS[name] || name);
+    b.setAttribute('aria-label', CLIP_LABELS[name] + (HEADWEAR.has(name) && !['headband', 'tiara', 'crown'].includes(name) ? ' crown' : ''));
     b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = (CLIP_ICONS[name] || '') + `<span>${CLIP_LABELS[name]}</span>`;
+    b.innerHTML = (CLIP_ICONS[name] || '') + `<span>${name === 'headband' ? 'Band' : CLIP_LABELS[name]}</span>`;
     b.addEventListener('click', () => chooseClip(name));
-    clipsRow.appendChild(b);
+    (HEADWEAR.has(name) ? crownsRow : clipsRow).appendChild(b);
   }
 }
 function buildCutTray() {
@@ -489,6 +529,7 @@ function buildCutTray() {
   trayEl.appendChild(row); trayParts.cut = row;
 }
 function refreshTrayHighlights() {
+  setArmed(armedClip);
   const st = hair.getState();
   trayParts.style.querySelectorAll('[data-style]').forEach((b) => {
     const on = b.dataset.style === st.style;
@@ -522,6 +563,11 @@ function chooseColour(name) {
 /* A clip goes on at once, beside her face; then a tap on the hair moves it there. */
 let sideLock = -1;
 function chooseClip(name) {
+  if (HEADWEAR.has(name)) {                  // a tap puts it on, the same tap again takes it off
+    const i = placements.findIndex((p) => p.name === name);
+    if (i >= 0) removePlacementAt(i); else { armedClip = name; placeArmedClip(null); }
+    setArmed(null); return;
+  }
   setArmed(name);
   if (sideLock < 0) { let best = 9; hair.describeLocks().forEach((l, i) => { const d = Math.hypot(l.root.x - 0.42, l.root.y - 0.72, l.root.z - 0.55); if (d < best) { best = d; sideLock = i; } }); }
   placeArmedClip({ lock: sideLock, t: 0.2 + 0.09 * (placements.length % 4) });
@@ -535,7 +581,7 @@ function moveLastClip(hit) {
 
 /* ---------- tools and the tray switch ---------- */
 let tool = 'style', trayName = null;
-const TRAY_OF = { style: 'style', colour: 'colour', clips: 'clips', cut: 'cut' };
+const TRAY_OF = { style: 'style', colour: 'colour', clips: 'clips', crowns: 'crowns', cut: 'cut' };
 const hintsShown = {};
 let hintTimer = 0;
 function hint(text) {
@@ -558,7 +604,7 @@ function setTray(name) {
   trayName = name;
   for (const k of Object.keys(trayParts)) trayParts[k].hidden = k !== name;
   trayEl.hidden = name === null;
-  if (name !== 'clips') setArmed(null);
+  setArmed(name === 'clips' ? armedClip : null);
   layoutSoon();
 }
 function setTool(name) {
@@ -575,7 +621,7 @@ function setTool(name) {
   cutLineEl.hidden = true;
   if (tool === 'cut') { if (hair.getState().style === 'bun') chooseStyle('loose'); setStraight(straight); }
   else if (tool === 'brush') { showDemo('brush'); hint('Brush her hair with your finger'); }
-  else { hideDemo(); if (tool === 'clips') hint('Tap one to put it on'); }
+  else { hideDemo(); if (tool === 'clips' || tool === 'crowns') hint('Tap one to put it on'); }
 }
 for (const [name, b] of Object.entries(toolBtns)) b.addEventListener('click', () => setTool(name));
 
@@ -628,9 +674,10 @@ soundBtn.addEventListener('click', () => {
 
 /* ---------- save / load: everything comes back by itself ---------- */
 function flushSave() {
+  resetBtn.disabled = !freshLook || sameLook(fullState(), freshLook);
   savePending = false;
   const s = fullState();
-  store.setItem(KEY, JSON.stringify({ v: 2, style: s.style, colour: s.colour, lengths: s.lengths, clips: s.clips, yaw }));
+  store.setItem(KEY, JSON.stringify({ v: 2, style: s.style, colour: s.colour, lengths: s.lengths, fringe: s.fringe, clips: s.clips, yaw }));
 }
 window.addEventListener('pagehide', () => { if (savePending) flushSave(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && savePending) flushSave(); });
@@ -645,7 +692,7 @@ function loadAll() {
   if (STYLES.includes(d.style) && COLOURS.some((c) => c.name === d.colour) &&
       Array.isArray(d.lengths) && d.lengths.length === LOCK_COUNT &&
       d.lengths.every((v) => typeof v === 'number' && isFinite(v))) {
-    hair.setState({ style: d.style, colour: d.colour, lengths: d.lengths }, true);
+    hair.setState({ style: d.style, colour: d.colour, lengths: d.lengths, fringe: d.fringe }, true);
   }
   if (Array.isArray(d.clips)) setPlacements(d.clips);
   if (typeof d.yaw === 'number' && isFinite(d.yaw)) yaw = d.yaw;
@@ -731,6 +778,7 @@ window.__hair = {
 /* ---------- go ---------- */
 buildTrays();
 buildCutTray();
+freshLook = fullState();                 // before anything saved comes back
 loadAll();
 setTool('style');
 updateSoundBtn();

@@ -1,10 +1,11 @@
 /* hair-salon-app/js/clips.js */
 /* clips.js -- Worker B: glossy toy hair clips built from primitives, no assets.
    The five ornaments face +Z with +Y up and their origin is at the back, where they
-   touch the hair (a small clasp sits just behind z = 0). The headband and the tiara
-   are sized to sit across the crown from ear to ear with their origin at the head
-   centre, so the app places them at the head's origin unchanged. THREE is passed in. */
-export const CLIPS = ['bow', 'flower', 'star', 'heart', 'butterfly', 'headband', 'tiara'];
+   touch the hair (a small clasp sits just behind z = 0). What she wears across the top of
+   her head is in crowns.js. THREE is passed in. */
+import { CROWNS, makeCrown } from './crowns.js?v=3c05e7841-20261230221255';
+export { CROWNS };
+export const CLIPS = ['bow', 'flower', 'star', 'heart', 'butterfly', ...CROWNS];
 
 function starShape(THREE) {
   const s = new THREE.Shape();
@@ -82,26 +83,8 @@ export function makeClip(THREE, name) {
       ant.rotation.z = sx * 0.75;
     }
     clasp(deep);
-  } else if (name === 'headband' || name === 'tiara') {
-    /* An arch over the crown from ear to ear, leaning forward. at(a): a point on it, 90 = top. */
-    const tia = name === 'tiara', RX = 1.0, RY = tia ? 1.13 : 1.105, arch = new THREE.Group(); g.add(arch);
-    arch.rotation.x = tia ? 0.62 : 0.3;
-    const at = (deg, k = 1) => { const a = deg * Math.PI / 180; return new V3(Math.cos(a) * RX * k, Math.sin(a) * RY * k, 0); };
-    const from = tia ? 18 : 2, pts = []; for (let d = from; d <= 180 - from; d += 4) pts.push(at(d));
-    const band = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 90, 0.045, 12), tia ? gold : pink);
-    band.castShadow = true; arch.add(band);
-    const ball = (deg, k, r, m, z = 0) => { const b = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), m); b.position.copy(at(deg, k)); b.position.z = z; arch.add(b); return b; };
-    ball(from, 1, 0.046, tia ? gold : pink); ball(180 - from, 1, 0.046, tia ? gold : pink);
-    if (tia) {
-      for (const [deg, h] of [[48, 0.13], [62, 0.2], [76, 0.26], [90, 0.36], [104, 0.26], [118, 0.2], [132, 0.13]]) {
-        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.062, h, 14), gold), a = at(deg), out = a.clone().normalize();
-        cone.position.copy(a).addScaledVector(out, h / 2); cone.quaternion.setFromUnitVectors(new V3(0, 1, 0), out); arch.add(cone);
-        const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.034, 14, 10), white); pearl.position.copy(a).addScaledVector(out, h + 0.015); arch.add(pearl);
-      }
-      ball(90, 1.02, 0.07, red, 0.05); for (const d of [69, 111]) ball(d, 1.01, 0.046, pink, 0.045); for (const d of [55, 125]) ball(d, 1.0, 0.036, lavender, 0.045);
-    } else {
-      const bow = new THREE.Group(); bow.position.copy(at(58, 1.03)); bow.position.z = 0.03; bow.rotation.z = -0.5; bowInto(bow, 1.5, deep, white); arch.add(bow);
-    }
+  } else if (CROWNS.includes(name)) {
+    g.add(makeCrown(THREE, name, { mat, bowInto, starShape, heartShape }));
   }
   return g;
 }

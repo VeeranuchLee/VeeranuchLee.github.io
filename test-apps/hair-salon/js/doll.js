@@ -8,7 +8,7 @@
    a ruffle, the bead necklace, small ears with pearl drops, and a glossy white-and-pink
    stand. Skin is light warm vinyl with a small sheen and no self-shadowing, so it never
    goes grey; the even warm light lives in scene.js. THREE is passed in by the app. */
-import { headRadius, bodyRadius } from './shape.js?v=8d5ee62a1-20261230212355';
+import { headRadius, bodyRadius } from './shape.js?v=3c05e7841-20261230221255';
 
 const EYES = ['blue', 'brown', 'green'];
 const AROUND = 64, TOP_Y = -0.78, BOT_Y = -2.42, ROWS = 40;
