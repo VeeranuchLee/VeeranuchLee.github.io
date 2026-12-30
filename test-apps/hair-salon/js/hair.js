@@ -1,9 +1,9 @@
 /* hair.js: about a hundred wide, soft-ended locks over a smooth cap, all in one mesh.
    Each lock keeps a comb line made once at the start; cutting only shortens how much shows. */
-import * as THREE from '../vendor/three.module.min.js?v=74307a260-20261230015013';
-import { bodyRadius, FACE_OVAL, HAIRLINE, headRadius, hairlineY, sstep } from './shape.js?v=74307a260-20261230015013';
-import { STYLES, targetAt, gatherPoint, braidAxis } from './style.js?v=74307a260-20261230015013';
-import { colourByName, COLOURS } from './colours.js?v=74307a260-20261230015013';
+import * as THREE from '../vendor/three.module.min.js?v=a063c83cd-20261230135218';
+import { bodyRadius, FACE_OVAL, HAIRLINE, headRadius, hairlineY, sstep } from './shape.js?v=a063c83cd-20261230135218';
+import { STYLES, targetAt, gatherPoint, braidAxis } from './style.js?v=a063c83cd-20261230135218';
+import { colourByName, COLOURS } from './colours.js?v=a063c83cd-20261230135218';
 
 const RINGS = 40, RADIAL = 6, VPL = RINGS * RADIAL + 2, STEP = 0.03, MIN_LEN = 0.55, END_Y = -2.2;
 const HS = [0.87, 1, 0.9];
@@ -69,7 +69,7 @@ export class Hair {
     const first = COLOURS[0]; this.colourName = first.name; this.base = first.base; this.light = first.light; this.dark = first.dark; this.tip = null;
     const map = renderer ? strandTexture() : null;
     this.material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.4, clearcoat: 0.25, clearcoatRoughness: 0.3, map, bumpMap: map, bumpScale: 0.6, envMapIntensity: 0.8, side: THREE.DoubleSide });
-    this.buildLocks(); this.buildCap(); this.buildMesh(); this.buildExtras(); this.paintColours(); this.rebuildAll();
+    this.buildLocks(); this.buildCap(); this.buildMesh(); this.buildFringe(); this.buildExtras(); this.paintColours(); this.rebuildAll();
   }
   get lockCount() { return this.locks.length; }
   get triangleCount() { return (this.geo.index.count + this.capGeo.index.count) / 3; }
@@ -130,6 +130,46 @@ export class Hair {
     this.locksMesh = new THREE.Mesh(g, this.material); this.locksMesh.frustumCulled = false; this.locksMesh.castShadow = true; this.object.add(this.locksMesh);
     this.centres = this.locks.map(() => Array.from({ length: RINGS }, () => new THREE.Vector3()));
   }
+
+  /* A soft curtain fringe: strands from the parting that sweep over the forehead to the temples.
+     It belongs to her face, so scissors and styles leave it alone; colours reach it. */
+  buildFringe() {
+    const K = 8, R = 26, per = R * RADIAL, n = K * 2, pos = new Float32Array(n * per * 3), nrm = new Float32Array(n * per * 3), idx = [], uv = new Float32Array(n * per * 2);
+    this.fringeShade = [];
+    for (let i = 0; i < n; i++) {
+      const side = i % 2 ? 1 : -1, k = Math.floor(i / 2) / (K - 1), cs = [];
+      const x1 = 0.24 + 0.52 * k, y1 = 0.37 - 0.46 * k * k, z0 = 0.2 + 0.3 * (1 - k);
+      for (let r = 0; r < R; r++) {
+        const t = r / (R - 1), e = sstep(t, 0, 1), out = 1 - Math.pow(1 - t, 1.7);
+        let x = side * (0.03 + (x1 - 0.03) * (0.55 * e + 0.45 * out)), y = 0.94 + (y1 - 0.94) * Math.pow(t, 1.25), z = z0 + (Math.sqrt(Math.max(0.05, 1 - x1 * x1 - y1 * y1)) - z0) * Math.sin(t * Math.PI / 2);
+        const l = Math.hypot(x, y, z), d = { x: x / l, y: y / l, z: z / l }, rad = headRadius(d) + 0.045 + 0.075 * sstep(t, 0, 0.3) - 0.03 * sstep(t, 0.7, 1) * (1 - k) + 0.014 * ((k * 7) & 1);
+        cs.push(new THREE.Vector3(d.x * rad, d.y * rad, d.z * rad));
+      }
+      const w = 0.15 - 0.02 * k;
+      writeTube(cs, R, t => Math.max(0.006, w * (0.35 + 0.65 * sstep(t, 0, 0.25)) * (1 - 0.8 * sstep(t, 0.7, 1))), pos, nrm, i * per);
+      this.fringeShade.push(0.95 + 0.05 * ((i * 7) % 3));
+      for (let r = 0; r < R; r++) for (let j = 0; j < RADIAL; j++) {
+        const a = i * per + r * RADIAL + j, c = i * per + r * RADIAL + (j + 1) % RADIAL; uv[a * 2] = Math.abs(j - 3) / 3 * 0.5 + i * 0.171; uv[a * 2 + 1] = r / R * 1.4;
+        if (r < R - 1) idx.push(a, c, a + RADIAL, c, c + RADIAL, a + RADIAL);
+      }
+    }
+    const g = this.fringeGeo = new THREE.BufferGeometry(); g.setIndex(idx); this.fringeRings = R;
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * per * 3), 3));
+    this.fringe = new THREE.Mesh(g, this.material); this.fringe.castShadow = true; this.object.add(this.fringe);
+  }
+
+  /* Where to cut lock i so that nothing of it hangs below height y: a fraction of its full
+     length, or null when it already ends above. Follows the hanging end, so a ponytail works too. */
+  fractionAtHeight(i, y) {
+    const L = this.locks[i], p = new THREE.Vector3(), N = 36; let cut = null;
+    for (let k = N; k >= 1; k--) {
+      const s = L.len * k / N;
+      if (this.lockPoint(L, s, p).y >= y) break;
+      cut = s;
+    }
+    return cut === null ? null : cut / L.full;
+  }
+  get canGrow() { return this.locks.some(L => L.full - L.len > 1e-3); }
 
   buildExtras() {
     this.extras = new THREE.Group();
@@ -192,6 +232,12 @@ export class Hair {
       col[tip] = col[last]; col[tip + 1] = col[last + 1]; col[tip + 2] = col[last + 2];
       col[root] = col[first]; col[root + 1] = col[first + 1]; col[root + 2] = col[first + 2];
     }
+    { const fc = this.fringeGeo.attributes.color, R = this.fringeRings;
+      for (let v = 0; v < fc.count; v++) {
+        const i = Math.floor(v / (R * RADIAL)), t = Math.floor((v % (R * RADIAL)) / RADIAL) / (R - 1), s = this.fringeShade[i];
+        tmp.copy(cd).lerp(cb, 0.55 + 0.45 * sstep(t, 0.02, 0.4)).lerp(cl, 0.5 * sstep(t, 0.45, 1)); fc.setXYZ(v, tmp.r * s, tmp.g * s, tmp.b * s);
+      }
+      fc.needsUpdate = true; }
     const cc = this.capGeo.attributes.color;
     tmp.copy(cd).lerp(cb, 0.5);
     for (let k = 0; k < this.capShade.length; k++) {
@@ -301,13 +347,13 @@ export class Hair {
     return true;
   }
 
-  cutAt(lockIndex, fraction) {
+  cutAt(lockIndex, fraction, later) {
     const L = this.locks[lockIndex];
     if (!L) return false;
     const target = Math.max(L.minLen, Math.min(1, fraction) * L.full);
     if (target >= L.len - 1e-3) return false;
     L.len = target;
-    this.rebuildAll();
+    if (!later) this.rebuildAll();
     return true;
   }
 

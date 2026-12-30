@@ -20,7 +20,7 @@ function sculpt(x, y, z) {
     d *= sstep(z, 0.05, 0.4);
   } else d = 0.05 * sstep(-z, 0, 0.8) * sstep(y, -0.2, 0.3);
   const k = 1 + d, t = y < 0 ? sstep(-y, 0, 1) : 0;
-  return [x * k * (1 - 0.2 * t) * HX, y * k * HY, z * k * (z < 0 ? 1 - 0.06 * t : 1) * HZ];
+  return [x * k * (1 - 0.15 * t) * HX, y * k * HY, z * k * (z < 0 ? 1 - 0.06 * t : 1) * HZ];
 }
 /* Distance from the centre to the skin in a world direction. The jaw shifts directions a
    little, so the matching sphere point is found by a few correction steps. */

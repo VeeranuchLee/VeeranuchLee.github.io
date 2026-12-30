@@ -1,6 +1,6 @@
 /* style.js: where each lock goes in every hairstyle. Pure numbers.
    A lock first lies along the scalp to the gathering point, then follows the tail. */
-import { headRadius, sstep } from './shape.js?v=74307a260-20261230015013';
+import { headRadius, sstep } from './shape.js?v=a063c83cd-20261230135218';
 export const STYLES = ['loose', 'wavy', 'curly', 'ponytail', 'pigtails', 'braid', 'bun'];
 const TAIL = { ponytail: 2.3, pigtails: 1.95, braid: 2.0, bun: 1.7 };
 const PI2 = Math.PI * 2;

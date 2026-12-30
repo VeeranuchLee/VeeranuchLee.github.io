@@ -91,7 +91,7 @@ export function createSound() {
     click() { tone(950, 380, 0.06, 'square', 0.1); tone(1900, 1900, 0.03, 'sine', 0.05); },        // piece snaps in
     tock() { tone(300, 190, 0.05, 'sine', 0.16); noise(0.03, 900, 500, 0.05); },                  // wooden tock
     tube() { noise(0.4, 300, 1400, 0.1); },                                                        // tube whoosh
-    bounce() { tone(170, 120, 0.09, 'sine', 0.14); },                                              // soft bounce
+    bounce(k = 1) { tone(210, 130, 0.08, 'sine', 0.05 + 0.12 * k); },                                              // glass on wood: softer each time
     oops() { tone(520, 300, 0.12, 'sine', 0.1); tone(300, 210, 0.14, 'sine', 0.09, 0.13); },      // funny little oops
     chime() {                                                                                      // rising pentatonic per landing
       const i = landCount % 5, oct = Math.min(2, Math.floor(landCount / 5));

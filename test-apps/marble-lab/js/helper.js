@@ -2,7 +2,7 @@
  * Owner 2026-12-29: "Marble lab -> hard to play". Nine pieces, most of them not fitting, and
  * ends that led nowhere. Now a few pieces are offered and every one of them works: after any
  * offered piece, each open end still has room for a basket, so a track can always be finished. */
-import * as track from './track.js?v=91b4619b4-20261230010113';
+import * as track from './track.js?v=a063c83cd-20261230135218';
 
 const MIDDLE = ['STRAIGHT', 'LEFT', 'RIGHT', 'SLOPE', 'DROP', 'FUNNEL', 'SPIRAL', 'SPLIT'];
 const FUN = ['FUNNEL', 'SPIRAL', 'DROP', 'SPLIT'];

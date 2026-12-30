@@ -8,7 +8,7 @@
    a ruffle, the bead necklace, small ears with pearl drops, and a glossy white-and-pink
    stand. Skin is light warm vinyl with a small sheen and no self-shadowing, so it never
    goes grey; the even warm light lives in scene.js. THREE is passed in by the app. */
-import { headRadius, bodyRadius } from './shape.js?v=74307a260-20261230015013';
+import { headRadius, bodyRadius } from './shape.js?v=a063c83cd-20261230135218';
 
 const FACE_W = 1.09, FACE_Y = -0.115;        // decal projection, unchanged from the pilot
 const EYE_TINT = { blue: 0x3f86d8, brown: 0x6f4a2e, green: 0x3f9d6b };
@@ -133,7 +133,7 @@ export function createDoll(THREE, opts = {}) {
 
   /* ---- the satin top: a sweetheart neckline, straps and a ruffle ---- */
   const satin = new THREE.MeshPhysicalMaterial({
-    color: 0xf2509e, roughness: 0.38, clearcoat: 0.55, clearcoatRoughness: 0.25,
+    color: 0xf58cc0, roughness: 0.6, clearcoat: 0.12, clearcoatRoughness: 0.5,
     sheen: 0.9, sheenColor: new THREE.Color(0xffb0d8), sheenRoughness: 0.35,
     side: THREE.DoubleSide, envMapIntensity: 0.9 });
   const sweetheartY = a => {            // a: |angle| from centre front; a cleft, two bumps
@@ -159,8 +159,8 @@ export function createDoll(THREE, opts = {}) {
     }
     object.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 140, tubeR, 10, true), material));
   };
-  edgeTube(0.075, 0.012, 0.055, gloss(0xff8fc6, { roughness: 0.3 }));
-  edgeTube(0.135, -0.02, 0.036, gloss(0xffa9d6, { roughness: 0.3 }));
+  edgeTube(0.075, 0.012, 0.055, gloss(0xfff3fa, { roughness: 0.5, clearcoat: 0.1 }));
+  edgeTube(0.135, -0.02, 0.036, gloss(0xffd3ea, { roughness: 0.5, clearcoat: 0.1 }));
   for (const sx of [-1, 1]) {                        // straps over the shoulders
     const pts = [[0.78, -1.51], [Math.PI / 2, -1.4], [2.35, -1.53]].map(([th, y]) => {
       const r = ringAt(y);
@@ -208,7 +208,7 @@ export function createDoll(THREE, opts = {}) {
     }
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     faceMesh = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({
-      map: tex, transparent: true, roughness: 0.34, clearcoat: 0.55, clearcoatRoughness: 0.22,
+      map: tex, transparent: true, roughness: 0.6, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.3, clearcoat: 0.12, clearcoatRoughness: 0.4,
       depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, envMapIntensity: 0.6 }));
     faceMesh.scale.setScalar(1.003);
     object.add(faceMesh);

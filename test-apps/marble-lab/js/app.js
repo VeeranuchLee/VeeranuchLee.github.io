@@ -1,9 +1,9 @@
 /* app.js — the screen and all handling. */
-import * as track from './track.js?v=91b4619b4-20261230010113';
-import { createScene } from './scene.js?v=91b4619b4-20261230010113';
-import { createSim } from './marbles.js?v=91b4619b4-20261230010113';
-import { createSound } from './sound.js?v=91b4619b4-20261230010113';
-import { choices } from './helper.js?v=91b4619b4-20261230010113';
+import * as track from './track.js?v=a063c83cd-20261230135218';
+import { createScene } from './scene.js?v=a063c83cd-20261230135218';
+import { createSim } from './marbles.js?v=a063c83cd-20261230135218';
+import { createSound } from './sound.js?v=a063c83cd-20261230135218';
+import { choices } from './helper.js?v=a063c83cd-20261230135218';
 
 const KEY_BUILD = 'marblelab.build.v1';
 const KEY_SEEN = 'marblelab.visited.v1';
@@ -51,10 +51,10 @@ const offers = new Map();     // end + build -> the pieces offered there, so the
 
 const sim = createSim({
   getBuild: () => game.build,
-  onEvent(kind, payload) {
+  onEvent(kind, payload, strength) {
     if (kind === 'piece') sound.tock();
     else if (kind === 'tube') sound.tube();
-    else if (kind === 'bounce') sound.bounce();
+    else if (kind === 'bounce') sound.bounce(strength);
     else if (kind === 'oops') sound.oops();
     else if (kind === 'open') { /* the fall itself is the message */ }
     else if (kind === 'basket') {
@@ -378,7 +378,7 @@ function frame(now) {
   hadMarbles = sim.count() > 0;
   if (active && !document.hidden) {
     const speeds = sim.list();
-    sound.rolling(speeds.length ? 0.5 : 0);
+    sound.rolling(Math.max(0, ...speeds.map((m) => Math.min(1, m.speed / 4))));
     rollingOn = true;
   } else if (rollingOn) { sound.stopRolling(); rollingOn = false; }
   scene3.update(dt, active);

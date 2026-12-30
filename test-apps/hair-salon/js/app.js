@@ -15,14 +15,14 @@
      is hair.object's parent with an identity transform, so the piece is dropped there.
    - The bars and trays are normal-flow grid rows, so the canvas already is the free area
      and stage.resize gets 0/0 insets. */
-import * as THREE from '../vendor/three.module.min.js?v=74307a260-20261230015013';
-import { createStage } from './scene.js?v=74307a260-20261230015013';
-import { createDoll } from './doll.js?v=74307a260-20261230015013';
-import { Hair } from './hair.js?v=74307a260-20261230015013';
-import { STYLES } from './style.js?v=74307a260-20261230015013';
-import { COLOURS } from './colours.js?v=74307a260-20261230015013';
-import { CLIPS, makeClip } from './clips.js?v=74307a260-20261230015013';
-import { sound } from './sound.js?v=74307a260-20261230015013';
+import * as THREE from '../vendor/three.module.min.js?v=a063c83cd-20261230135218';
+import { createStage } from './scene.js?v=a063c83cd-20261230135218';
+import { createDoll } from './doll.js?v=a063c83cd-20261230135218';
+import { Hair } from './hair.js?v=a063c83cd-20261230135218';
+import { STYLES } from './style.js?v=a063c83cd-20261230135218';
+import { COLOURS } from './colours.js?v=a063c83cd-20261230135218';
+import { CLIPS, makeClip } from './clips.js?v=a063c83cd-20261230135218';
+import { sound } from './sound.js?v=a063c83cd-20261230135218';
 
 /* ---------- small shared bits ---------- */
 const store = typeof SafeStorage !== 'undefined' && SafeStorage && SafeStorage.local
@@ -44,7 +44,8 @@ const hintEl = document.getElementById('hint');
 const peekEl = document.getElementById('peek');
 const undoBtn = document.getElementById('undo');
 const redoBtn = document.getElementById('redo');
-const growBtn = document.getElementById('grow');
+const turnBtns = [document.getElementById('turnL'), document.getElementById('turnR')];
+const cutLineEl = document.getElementById('cutLine'), demoEl = document.getElementById('demo');
 const soundBtn = document.getElementById('soundBtn');
 const cameraBtn = document.getElementById('camera');
 const toolBtns = {
@@ -61,6 +62,7 @@ function markDirty() { dirty = true; }
 
 const stage = createStage(THREE, canvas);
 stage.setSalon(true);
+stage.onWall = () => markDirty();
 const spinner = stage.spinner;
 
 const doll = createDoll(THREE, {
@@ -136,14 +138,13 @@ undoBtn.addEventListener('click', undo);
 redoBtn.addEventListener('click', redo);
 function growNow() {
   const lens = hair.getState().lengths;
-  if (!lens.length || lens.every((v) => v >= 0.999)) { sound.pop(); return; }
+  if (!lens.length || !hair.canGrow) { sound.pop(); return; }
   commit(fullState());
   hair.grow();
   sound.chime();
   saveSoon();
   markDirty();
 }
-growBtn.addEventListener('click', growNow);
 
 /* ---------- placed clips: anchored to their lock through every style change ---------- */
 const placements = [];                    // { name, lock, t, obj }
@@ -263,40 +264,40 @@ function stepFalling(dt) {
   return true;
 }
 
-/* ---------- cutting: a swipe (or a tap) snips where the finger crossed ---------- */
-let gestureLengths = null;
-const MIN_CUT = 0.06;
-function tryCut(lock, t) {
-  if (!gestureLengths || !Number.isInteger(lock) || lock < 0 || lock >= LOCK_COUNT) return false;
-  const cur = gestureLengths[lock];
-  if (!(t < cur - 0.03) || cur <= MIN_CUT + 0.001) return false;
-  const frac = clamp(t, MIN_CUT, 1);
-  const piece = hair.cutPieces(lock, frac);   // before cutAt: the lock is still long
-  if (piece) dropPiece(piece);
-  hair.cutAt(lock, frac);
-  gestureLengths[lock] = frac;
-  return true;
+/* ---------- the cutting line: slide it up or down, then Snip ---------- */
+const LINE_LOW = -2.3;
+const LINE_AT = { loose: { top: -0.62, short: -0.72, shoulder: -1.32, long: -1.85 },   // a ponytail hangs high behind her
+  ponytail: { top: 0.35, short: 0.15, shoulder: -0.15, long: -0.45 }, pigtails: { top: -0.5, short: -0.7, shoulder: -1.0, long: -1.4 } };
+const lineAt = () => LINE_AT[hair.getState().style] || LINE_AT.loose;
+let lineY = LINE_AT.loose.shoulder;
+const vA = new THREE.Vector3();
+function lineToScreen() { return (1 - (vA.set(0, lineY, 0.6).project(stage.camera).y + 1) / 2) * stageEl.clientHeight; }
+function screenToLine(cy) {
+  const r = canvas.getBoundingClientRect();
+  vA.set(0, 1 - ((cy - r.top) / Math.max(1, r.height)) * 2, 0.5).unproject(stage.camera);
+  const c = stage.camera.position, k = (0.6 - c.z) / (vA.z - c.z);
+  return c.y + (vA.y - c.y) * k;
 }
-function cutSwipe(x0, y0, x1, y1) {
-  const dist = Math.hypot(x1 - x0, y1 - y0);
-  if (dist < 2) return false;
-  const steps = clamp(Math.ceil(dist / 16), 1, 8);
-  const done = new Set();
-  let any = false;
-  for (let s = 0; s <= steps; s++) {
-    const hit = pickHair(x0 + ((x1 - x0) * s) / steps, y0 + ((y1 - y0) * s) / steps);
-    if (!hit || done.has(hit.lock)) continue;
-    done.add(hit.lock);
-    if (tryCut(hit.lock, hit.t)) any = true;
-  }
-  if (any) { sound.snip(); markDirty(); }
+function setLine(y) { lineY = clamp(y, LINE_LOW, lineAt().top); cutLineEl.style.top = `${lineToScreen()}px`; if (!demoEl.hidden && demoEl.classList.contains('cut')) demoEl.style.top = cutLineEl.style.top; }
+function snipLine() {
+  const cuts = [];
+  for (let i = 0; i < LOCK_COUNT; i++) { const f = hair.fractionAtHeight(i, lineY); if (f !== null) cuts.push([i, f]); }
+  if (!cuts.length) { hint('Her hair is already shorter. Move the line up.'); sound.pop(); return 0; }
+  const before = fullState(), every = Math.max(1, Math.ceil(cuts.length / 22));
+  cuts.forEach(([i, f], n) => { if (n % every === 0) { const p = hair.cutPieces(i, f); if (p) dropPiece(p); } });
+  let any = 0;
+  for (const [i, f] of cuts) if (hair.cutAt(i, f, true)) any++;
+  if (!any) { hint('That is as short as it goes!'); sound.pop(); return 0; }
+  hair.rebuildAll(); syncAnchors();
+  commit(before); sound.snip(); setTimeout(() => sound.snip(), 130); saveSoon(); markDirty(); refreshCut();
   return any;
 }
+function refreshCut() { const g = document.getElementById('grow'); if (g) g.disabled = !hair.canGrow; }
 
-/* ---------- pointer: brush the hair, snip it, place a clip, or turn her ---------- */
+/* ---------- pointer: brush the hair, move the line, place a clip, or turn her ---------- */
 let yaw = 0, yawVel = 0, dragging = false, activePointer = -1;
 let lastX = 0, lastY = 0, moved = false, dragMode = 'turn';
-let swipeSnapshot = null, swipeCutAny = false, lastBrushAt = 0;
+let lastBrushAt = 0;
 const strokeDir = new THREE.Vector3(), camUp = new THREE.Vector3();
 function brushAt(x, y, dx, dy) {
   const hit = pickHair(x, y);
@@ -314,26 +315,22 @@ function brushAt(x, y, dx, dy) {
 function cancelDrag() {
   dragging = false;
   activePointer = -1;
-  swipeSnapshot = null;
-  gestureLengths = null;
 }
 canvas.addEventListener('pointerdown', (e) => {
   if (!e.isPrimary) { cancelDrag(); return; }   // a second finger means a pinch: let go
   sound.unlock();
-  intro = null;
+  intro = null; turnTo = null; hideDemo();
   dragging = true; activePointer = e.pointerId; moved = false;
   yawVel = 0; lastX = e.clientX; lastY = e.clientY;
   try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* keep going without it */ }
   const hit = pickHair(lastX, lastY);
   if (tool === 'cut') {
     dragMode = 'cut';
-    gestureLengths = hair.getState().lengths.slice();
-    swipeSnapshot = fullState();
-    swipeCutAny = false;
+    setLine(screenToLine(lastY));
   } else if (tool === 'clips') {
     dragMode = 'clip';
   } else {
-    dragMode = hit ? 'brush' : 'turn';          // drag on the hair brushes; off it turns her
+    dragMode = tool === 'brush' && hit ? 'brush' : 'turn';   // only the brush brushes; any other drag turns her
   }
 });
 canvas.addEventListener('pointermove', (e) => {
@@ -342,25 +339,20 @@ canvas.addEventListener('pointermove', (e) => {
   if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
   if (dragMode === 'turn') { yaw += dx * 0.011; yawVel = dx * 0.011; markDirty(); }
   else if (dragMode === 'brush') brushAt(x, y, dx, dy);
-  else if (dragMode === 'cut' && cutSwipe(lastX, lastY, x, y)) swipeCutAny = true;
+  else if (dragMode === 'cut') setLine(screenToLine(y));
+  else if (dragMode === 'clip' && moved) { dragMode = 'turn'; }
   lastX = x; lastY = y;
 });
 canvas.addEventListener('pointerup', (e) => {
   if (!dragging || e.pointerId !== activePointer) return;
   dragging = false; activePointer = -1;
   if (dragMode === 'cut') {
-    if (!swipeCutAny) {                          // a plain tap snips once under the finger
-      const hit = pickHair(lastX, lastY);
-      if (hit && tryCut(hit.lock, hit.t)) { sound.snip(); markDirty(); swipeCutAny = true; }
-    }
-    if (swipeCutAny && swipeSnapshot) commit(swipeSnapshot);
+    /* the line stays where she left it */
   } else if (dragMode === 'clip' && !moved) {
     const placed = pickPlacedClip(lastX, lastY);
     if (placed >= 0) removePlacementAt(placed);  // tap a placed clip to take it away
-    else placeArmedClip(pickHair(lastX, lastY)); // tap the hair to place the chosen one
+    else moveLastClip(pickHair(lastX, lastY));   // tap the hair to move the chosen one there
   }
-  swipeSnapshot = null;
-  gestureLengths = null;
 });
 canvas.addEventListener('pointercancel', cancelDrag);
 
@@ -410,7 +402,7 @@ function buildTrays() {
     b.type = 'button'; b.className = 'pic'; b.dataset.style = name;
     b.setAttribute('aria-label', STYLE_LABELS[name] || name);
     b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = STYLE_ICONS[name] || '';
+    b.innerHTML = (STYLE_ICONS[name] || '') + `<span>${{ pigtails: 'Pigtails' }[name] || STYLE_LABELS[name]}</span>`;
     b.addEventListener('click', () => chooseStyle(name));
     styleRow.appendChild(b);
   }
@@ -431,10 +423,20 @@ function buildTrays() {
     b.type = 'button'; b.className = 'pic pic-clip'; b.dataset.clip = name;
     b.setAttribute('aria-label', CLIP_LABELS[name] || name);
     b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = CLIP_ICONS[name] || '';
+    b.innerHTML = (CLIP_ICONS[name] || '') + `<span>${CLIP_LABELS[name]}</span>`;
     b.addEventListener('click', () => chooseClip(name));
     clipsRow.appendChild(b);
   }
+}
+function buildCutTray() {
+  const row = document.createElement('div');
+  row.className = 'tray-row'; row.hidden = true; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Cut her hair');
+  const mk = (label, cls, svg, fn, id) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; if (id) b.id = id; b.innerHTML = svg + `<span>${label}</span>`; b.addEventListener('click', fn); row.appendChild(b); return b; };
+  const pic = (len) => svg64(`<path d="M32 7C20 7 15 16 15.5 26v${len}h9V24h15v${2 + len}h9V26C49 16 44 7 32 7z" fill="${HAIR_C}"/>${FACE}${DOME}`);
+  for (const [k, len, label] of [['short', 12, 'Short'], ['shoulder', 21, 'Middle'], ['long', 31, 'Long']]) mk(label, 'pic', pic(len), () => { setLine(lineAt()[k]); hideDemo(); sound.pop(); });
+  mk('Snip!', 'act big', svg24('<circle cx="6" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6" cy="17.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.4 8.3 20 18.5M8.4 15.7 20 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'), () => { hideDemo(); snipLine(); }, 'snip');
+  mk('Grow back', 'act', svg24('<path d="M12 21V8M12 8 6.5 13.5M12 8l5.5 5.5M5 3.5h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'), () => { growNow(); setTimeout(refreshCut, 900); }, 'grow');
+  trayEl.appendChild(row); trayParts.cut = row;
 }
 function refreshTrayHighlights() {
   const st = hair.getState();
@@ -467,11 +469,23 @@ function chooseColour(name) {
   saveSoon();
   markDirty();
 }
-function chooseClip(name) { setArmed(armedClip === name ? null : name); sound.pop(); }
+/* A clip goes on at once, beside her face; then a tap on the hair moves it there. */
+let sideLock = -1;
+function chooseClip(name) {
+  setArmed(name);
+  if (sideLock < 0) { let best = 9; hair.describeLocks().forEach((l, i) => { const d = Math.hypot(l.root.x - 0.42, l.root.y - 0.72, l.root.z - 0.55); if (d < best) { best = d; sideLock = i; } }); }
+  placeArmedClip({ lock: sideLock, t: 0.2 + 0.09 * (placements.length % 4) });
+  if (!HEADWEAR.has(name)) hint('Tap her hair to move it');
+}
+function moveLastClip(hit) {
+  const p = placements[placements.length - 1];
+  if (!hit || !p || p.name !== armedClip || HEADWEAR.has(p.name)) { if (hit) placeArmedClip(hit); return; }
+  commit(fullState()); p.lock = hit.lock; p.t = clamp(hit.t, 0.03, 0.95); syncAnchors(); sound.pop(); saveSoon(); markDirty();
+}
 
 /* ---------- tools and the tray switch ---------- */
-let tool = 'brush', trayName = null;
-const TRAY_OF = { style: 'style', colour: 'colour', clips: 'clips' };
+let tool = 'style', trayName = null;
+const TRAY_OF = { style: 'style', colour: 'colour', clips: 'clips', cut: 'cut' };
 const hintsShown = {};
 let hintTimer = 0;
 function hint(text) {
@@ -480,6 +494,16 @@ function hint(text) {
   clearTimeout(hintTimer);
   hintTimer = setTimeout(() => hintEl.classList.remove('show'), 2600);
 }
+/* A moving hand shows what to do, the first two times each tool is picked. */
+function showDemo(name) {
+  hideDemo();
+  hintsShown[name] = (hintsShown[name] || 0) + 1;
+  if (hintsShown[name] > 2) return;
+  demoEl.className = `demo ${name}`; demoEl.style.top = name === 'cut' ? cutLineEl.style.top : ''; demoEl.hidden = false;
+  clearTimeout(demoTimer); demoTimer = setTimeout(hideDemo, 6000);
+}
+let demoTimer = 0;
+function hideDemo() { demoEl.hidden = true; }
 function setTray(name) {
   trayName = name;
   for (const k of Object.keys(trayParts)) trayParts[k].hidden = k !== name;
@@ -488,11 +512,9 @@ function setTray(name) {
   layoutSoon();
 }
 function setTool(name) {
-  if (!toolBtns[name]) name = 'brush';
-  const same = tool === name;
+  if (!toolBtns[name]) name = 'style';
   tool = name;
-  const want = TRAY_OF[name];
-  setTray(want ? (same && trayName === want ? null : want) : null);
+  setTray(TRAY_OF[name] || null);
   for (const [k, b] of Object.entries(toolBtns)) {
     const on = k === name;
     b.classList.toggle('on', on);
@@ -500,10 +522,22 @@ function setTool(name) {
     if (b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', String(on && trayName === k));
   }
   stageEl.classList.toggle('cutmode', tool === 'cut');
-  if (tool === 'cut' && !hintsShown.cut) { hintsShown.cut = true; hint('Swipe across the hair to snip'); }
-  if (tool === 'clips' && !hintsShown.clips) { hintsShown.clips = true; hint('Tap a clip, then tap the hair'); }
+  cutLineEl.hidden = tool !== 'cut';
+  if (tool === 'cut') { if (hair.getState().style === 'bun') chooseStyle('loose'); lineY = lineAt().shoulder; yaw = Math.round(yaw / (Math.PI * 2)) * Math.PI * 2; refreshCut(); requestAnimationFrame(() => requestAnimationFrame(() => { setLine(lineY); showDemo('cut'); })); hint('Move the scissors, then tap Snip!'); }
+  else if (tool === 'brush') { showDemo('brush'); hint('Brush her hair with your finger'); }
+  else { hideDemo(); if (tool === 'clips') hint('Tap one to put it on'); }
 }
 for (const [name, b] of Object.entries(toolBtns)) b.addEventListener('click', () => setTool(name));
+
+/* ---------- the two arrows: a tap turns her a little, holding keeps turning ---------- */
+let turnTo = null, holdTimer = 0;
+function nudge(dir) { const step = Math.PI / 4; turnTo = Math.round((turnTo ?? yaw) / step) * step + dir * step; yawVel = 0; intro = null; markDirty(); }
+turnBtns.forEach((b, i) => {
+  const dir = i ? 1 : -1, stop = () => clearInterval(holdTimer);
+  b.addEventListener('pointerdown', () => { sound.unlock(); nudge(dir); stop(); holdTimer = setInterval(() => nudge(dir), 330); });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, stop);
+  b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') nudge(dir); });
+});
 
 /* ---------- clean look (camera): everything hides, any tap brings it back ---------- */
 let clean = false;
@@ -511,6 +545,8 @@ function setClean(on) {
   if (clean === on) return;
   clean = on;
   topbarEl.hidden = on;
+  for (const b of turnBtns) b.hidden = on;
+  cutLineEl.hidden = on || tool !== 'cut'; hideDemo();
   dockEl.hidden = on;
   trayName = null;
   trayEl.hidden = true;
@@ -518,6 +554,7 @@ function setClean(on) {
   setArmed(null);
   hintEl.classList.remove('show');
   peekEl.hidden = !on;
+  if (!on) setTray(TRAY_OF[tool] || null);
   cameraBtn.setAttribute('aria-pressed', String(on));
   layoutSoon();
   markDirty();
@@ -569,6 +606,7 @@ function loadAll() {
 function layout() {
   const w = stageEl.clientWidth, h = stageEl.clientHeight;
   if (w > 0 && h > 0) stage.resize(w, h, 0, 0);
+  if (tool === 'cut') setLine(lineY);
   markDirty();
 }
 function layoutSoon() { requestAnimationFrame(layout); }
@@ -594,6 +632,11 @@ function frame() {
     yaw += yawVel;
     yawVel *= 0.92;
     if (Math.abs(yawVel) < 1e-4) yawVel = 0;
+    anim = true;
+  }
+  if (turnTo !== null) {
+    yaw += (turnTo - yaw) * (1 - Math.exp(-9 * dt));
+    if (Math.abs(turnTo - yaw) < 0.002) { yaw = turnTo; turnTo = null; }
     anim = true;
   }
   spinner.rotation.y = yaw;                            // the only rotation anyone applies
@@ -628,15 +671,18 @@ window.__hair = {
     markDirty();
     return true;
   },
-  undo, redo, grow: growNow,
+  undo, redo, grow: growNow, snipLine, line(y) { setLine(y); return lineY; },
+  yaw: () => yaw, lineAt: () => lineY,
+  lowest() { let m = 9; for (let i = 0; i < LOCK_COUNT; i++) m = Math.min(m, hair.anchor(i, 1).position.y); return +m.toFixed(2); },
   turn(radians) { yaw = Number(radians) || 0; yawVel = 0; intro = null; markDirty(); },
   state() { return fullState(); },
 };
 
 /* ---------- go ---------- */
 buildTrays();
+buildCutTray();
 loadAll();
-setTool('brush');
+setTool('style');
 updateSoundBtn();
 historyChanged();
 syncAnchors();

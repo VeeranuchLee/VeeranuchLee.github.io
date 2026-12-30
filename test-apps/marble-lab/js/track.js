@@ -172,13 +172,13 @@ function bowlPts(y0, y1, r0, r1, turns) { // entry +x, blended spiral, exit +x (
   const s0 = [Math.cos(A0) * r0, 0, Math.sin(A0) * r0], st = [Math.sin(A0), 0, -Math.cos(A0)]; // spiral start, its tangent (decreasing angle)
   const s1 = [Math.cos(A0 - sweep) * r1, 0, Math.sin(A0 - sweep) * r1], st1 = [Math.sin(A0 - sweep), 0, -Math.cos(A0 - sweep)];
   const pts = [[-0.5, y0, 0], [-0.36, y0, 0]];
-  pts.push(...bez([-0.36, y0, 0], [1, 0, 0], s0, st, 6).map((p) => [p[0], lerp(y0, y0 - 0.03, 1), p[2]]));
+  pts.push(...bez([-0.36, y0, 0], [1, 0, 0], s0, st, 6).map((p, i) => [p[0], y0 - 0.03 * smooth((i + 1) / 6), p[2]])); // a gentle dip in, never back up
   const N = 48;
   for (let i = 1; i <= N; i++) {
     const t = i / N, a = A0 - sweep * t, r = lerp(r0, r1, smooth(t));
-    pts.push([Math.cos(a) * r, lerp(y0, y1, smooth(t)), Math.sin(a) * r]);
+    pts.push([Math.cos(a) * r, lerp(y0 - 0.03, y1, smooth(t)), Math.sin(a) * r]);
   }
-  pts.push(...bez(s1, st1, [0.22, y1, 0], [1, 0, 0], 6));
+  pts.push(...bez(s1, st1, [0.22, y1, 0], [1, 0, 0], 6).map((p) => [p[0], y1, p[2]])); // out along the bottom
   pts.push([0.36, y1, 0], [0.5, y1, 0]);
   return pts;
 }

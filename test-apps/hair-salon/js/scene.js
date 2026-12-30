@@ -68,6 +68,7 @@ function salonTexture(THREE) {
 }
 
 export function createStage(THREE, canvas) {
+  let stageApi = {};
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -115,10 +116,12 @@ export function createStage(THREE, canvas) {
   const spinner = new THREE.Group();        // the doll and her hair go in here and turn
   scene.add(spinner);
 
-  const salon = new THREE.Mesh(new THREE.PlaneGeometry(34.5, 11.5),
-    new THREE.MeshBasicMaterial({ map: salonTexture(THREE), toneMapped: false }));
-  salon.material.map.wrapS = THREE.MirroredRepeatWrapping; salon.material.map.repeat.x = 3; salon.material.map.offset.x = -1;  // the wall runs on to both sides
-  salon.position.set(0, -0.5, -5.8);
+  const wallMap = salonTexture(THREE);              // drawn stand-in until the painted wall arrives
+  const salon = new THREE.Mesh(new THREE.PlaneGeometry(27, 9), new THREE.MeshBasicMaterial({ map: wallMap, toneMapped: false }));
+  const spread = t => { t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.x = 3; t.offset.x = -1; return t; };  // the wall runs on to both sides
+  spread(wallMap);
+  new THREE.TextureLoader().load('./assets/salon-wall.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; salon.material.map = spread(t); salon.material.needsUpdate = true; if (stageApi.onWall) stageApi.onWall(); });
+  salon.position.set(0, -0.35, -5.2);
   scene.add(salon);
   function setSalon(b) { salon.visible = !!b; }
 
@@ -143,5 +146,6 @@ export function createStage(THREE, canvas) {
   }
   function render() { renderer.render(scene, camera); }
 
-  return { renderer, scene, camera, spinner, resize, render, setSalon };
+  stageApi = Object.assign(stageApi, { renderer, scene, camera, spinner, resize, render, setSalon });
+  return stageApi;
 }
