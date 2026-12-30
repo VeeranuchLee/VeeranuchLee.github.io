@@ -1,24 +1,7 @@
 /* Time Book offline cache.
  *
- * One tier, not three — but no longer because there is nothing to defer.
- *
- * `math-app`'s worker splits precache / warm / lazy because it carries ~30 MB of
- * artwork, and precaching that would make "add to home screen" feel broken. Time
- * Book used to be the easy case: every clock is SVG drawn at runtime, so the whole
- * app was under 200 KB and precaching all of it was free.
- *
- * That stopped being true on 2026-08-28, when the voice arrived: **1,588 clips,
- * about 24 MB**, which is the same problem math-app solved with tiers. The answer
- * here is simpler than tiers because the fetch handler below already caches any
- * same-origin GET on first use. So the SHELL stays small and deliberately EXCLUDES
- * the clips: a child gets the app instantly, and each clip is kept the first time
- * it is heard. `audio/clips.json` IS in the shell, because the app reads it before
- * the first screen and a missing map means an all-robot session.
- *
- * The trade is explicit: the book is fully offline for everything it draws, and
- * the voice becomes offline for the parts of it a child has already heard. A first
- * run in a tunnel speaks through the robot, which is the fallback the app already
- * has, rather than failing.
+ * Pictures and clip index install with the shell. Recordings cache on first play.
+ * A missing clip stays silent.
  *
  * Bump CACHE_NAME on every publish. The activate handler deletes every other
  * cache, and that is what actually ships an update to a device that already
@@ -59,7 +42,7 @@
 //        tap, while a multi-finger pinch is never touched. It has to be IN this
 //        list, not merely fetched at runtime: a shell list is only read when
 //        CACHE_NAME changes, so an offline install without it would have no guard.
-const CACHE_NAME = "time-book-v13";
+const CACHE_NAME = "time-book-v14";
 
 const SHELL = [
   "./",
@@ -74,10 +57,10 @@ const SHELL = [
   "./worldclock.js",
   "./elapsed.js",
   "./app.js",
+  "./assets/pip/school.webp", "./assets/pip/home.webp", "./assets/pip/snack.webp",
+  "./assets/pip/bath.webp", "./assets/pip/story.webp",
+  "./day.js", "./assets/pip/sleep.webp", "./assets/pip/wake.webp",
 
-  // The clip map, but NOT the clips. Read before the first screen; without it
-  // the app is all-robot, so it belongs in the shell. The 24 MB of .m4a behind
-  // it does not, and is cached per clip by the fetch handler instead.
   "./audio/clips.json",
 
   "./fonts/Nunito-latin.woff2",
@@ -107,16 +90,48 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Safari requests small byte ranges even for short voice clips. Cache a
+// complete file once, then answer each range from those same bytes offline.
+async function playRange(request, range) {
+  const url = request.url;
+  let full = await caches.match(url);
+  if (!full) {
+    full = await fetch(url);
+    if (full.status !== 200) return full;
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(url, full.clone());
+    } catch { /* Playback still works when the device is out of space. */ }
+  }
+  const bytes = await full.arrayBuffer();
+  const length = bytes.byteLength;
+  const start = range[1] ? Number(range[1]) : Math.max(0, length - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(length - 1, Number(range[2])) : length - 1;
+  if (start > end) return new Response(null, {status:416, headers:{"Content-Range":"bytes */"+length}});
+  return new Response(bytes.slice(start, end+1), {
+    status:206,
+    headers:{
+      "Content-Type":full.headers.get("Content-Type") || "audio/mp4",
+      "Accept-Ranges":"bytes",
+      "Content-Length":String(end-start+1),
+      "Content-Range":"bytes "+start+"-"+end+"/"+length
+    }
+  });
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
 
-  // Never touch another origin. Speech runs through the platform rather than the
-  // network, but anything added later should fail normally instead of being
-  // served a stale cached copy.
+  // Never touch another origin.
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") || "");
+  if (range && url.pathname.endsWith(".m4a")) {
+    event.respondWith(playRange(request, range));
+    return;
+  }
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
@@ -124,9 +139,9 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           // Only store real, complete same-origin responses. Caching an error page
           // would pin the failure until the next version bump.
-          if (response && response.ok && response.type === "basic") {
+          if (response && response.status === 200 && response.type === "basic") {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
           }
           return response;
         })

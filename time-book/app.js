@@ -1,27 +1,9 @@
-/* Time Book — chapters.
- *
- * Built against time-book/CONCEPT.md. Chapter ids carry the concept's own section
- * numbers so the app stays greppable against the owner's brief:
- *
- *   c1  §2.2  How a clock works      — the mechanism, and the two-systems reveal
- *   c2  §2.3  Read the clock         — the seven-stage progression
- *       §2.4  ...with past and to    — merged into stage 6, not a separate chapter
- *   c3  §2.5  Any clock              — read a face you have never seen before
- *   c5  §2.7  How long?              — duration, drawn as an arc on the dial
- *   c4  §2.8  World Clock Explorer   — the same moment, different local times
- *
- * The menu lists chapters in the concept's order, so c5 appears before c4 there.
- * The ids follow the section numbers instead, which is what keeps this file
- * greppable against the brief — and is why the two orders differ.
- *
- * §2.1 and §2.6 are NOT built. See the task records for why; §2.6 in particular is
- * blocked on a decision no agent should make alone.
- *
- * The clock itself lives in clock.js. This file never draws a dial.
- */
-
+// Pip’s day, lessons, practice and World.
 (function () {
   'use strict';
+  /* Outlines are for the keyboard: see .by-touch in styles.css. */
+  document.addEventListener('pointerdown',()=>document.documentElement.classList.add('by-touch'),true);
+  document.addEventListener('keydown',()=>document.documentElement.classList.remove('by-touch'),true);
 
   var CLOCK = window.TimeBookClock;
   var STORE_KEY = 'time-book-progress-v1';
@@ -31,15 +13,23 @@
    * Progress
    * ------------------------------------------------------------------ */
 
+  let canSave=true;
   function loadProgress() {
     try {
-      return JSON.parse(localStorage.getItem(STORE_KEY)) || {};
+      const raw=localStorage.getItem(STORE_KEY);
+      if (raw===null) return {};
+      const saved=JSON.parse(raw);
+      if (saved && typeof saved==='object' && !Array.isArray(saved)) return saved;
+      canSave=false;
+      return {};
     } catch (err) {
-      return {}; // Private browsing, or a corrupt value. Start fresh, never throw.
+      canSave=false; // Keep an unreadable save intact.
+      return {};
     }
   }
 
   function saveProgress(progress) {
+    if (!canSave) return;
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify(progress));
     } catch (err) {
@@ -54,398 +44,6 @@
     progress[key] = true;
     saveProgress(progress);
   }
-
-  /* ------------------------------------------------------------------ *
-   * Speech — one short utterance at a time, and honest about failing.
-   *
-   * math-app learned that queued utterances run back to back with a ~5 ms seam,
-   * so anything needing a pause has to be chained on `onend`. Nothing here speaks
-   * more than one line, which sidesteps that problem class entirely.
-   *
-   * The harder problem is that speech can be *silently impossible*. Measured
-   * 2026-08-17 in the embedded preview browser: `speechSynthesis` exists, 180
-   * macOS voices enumerate, `speak()` is accepted, `speaking` goes true — and no
-   * utterance ever starts. No error, no event, nothing to catch. Feature-detecting
-   * the API therefore proves nothing.
-   *
-   * So availability is decided by evidence, not by detection: `speechWorks` stays
-   * null until an utterance actually reports `start`, and flips to false if none
-   * does. The UI then stops claiming to have a voice, which is the same rule the
-   * storybook's picture-quality control follows -- a control that cannot deliver
-   * hides itself rather than lying.
-   * ------------------------------------------------------------------ */
-
-  var speechOn = progress.speech !== false;
-  var speechWorks = null;   // null = untested, true = heard it start, false = silent
-  var lastSpoken = '';
-
-  /* ------------------------------------------------------------------ *
-   * Clips — the rendered voice, resolved by the sentence itself.
-   *
-   * WORLD-CLOCK-EXPLORER.md's rule, and the reason this layer exists at all:
-   * until the bank is rendered the game is FULLY robot, and the day it is
-   * rendered it is FULLY voiced. AUDIO-DIRECTION.md forbids a release where a
-   * child hears a real voice for one line and `speechSynthesis` for the next, so
-   * the gate below is deliberately all-or-nothing in two places:
-   *
-   *   - `clips.complete` is false while any clip in the bank is unbuilt, and a
-   *     partial bank is ignored entirely rather than used for the lines it does
-   *     cover. `tools/build-audio.py` sets that flag.
-   *   - `speakLines` checks EVERY line before playing ANY of it. One missing
-   *     sentence sends the whole run to the robot, rather than voicing two of
-   *     three and switching mid-arrival.
-   *
-   * Resolution is by exact sentence, which is only safe because
-   * `tools/check-voice-parity.js` proves the app and the bank say the same 1,588
-   * strings. Run it after touching any wording here.
-   *
-   * A LATE MANIFEST MUST NOT LOSE THE FIRST LINE. The fetch is async and the
-   * entry popup can speak before it lands, so `pending` holds the first request
-   * and replays it once the map arrives -- a child who taps immediately gets the
-   * voice, not the robot, and not silence.
-   * ------------------------------------------------------------------ */
-
-  var Clips = (function () {
-    var texts = null;         // sentence -> id, null unless a COMPLETE bank landed
-    var resolved = false;     // has the fetch finished, either way?
-    var robotChapters = [];   // chapters that must stay all-robot
-    var chapter = null;       // the chapter on screen, or null on the home screen
-    var base = '';
-    var element = null;
-    var token = 0;            // invalidates in-flight handlers on interruption
-    var pending = [];         // requests that arrived before the manifest did
-
-    function load(onReady) {
-      var request = new XMLHttpRequest();
-      request.open('GET', 'audio/clips.json', true);
-      request.onload = function () {
-        try {
-          var data = JSON.parse(request.responseText);
-          /* `voiceReady`, NOT `complete`. They answer different questions and the
-             difference is the whole gate: `complete` means every id in the bank
-             has a clip, `voiceReady` means the bank covers everything THIS APP
-             SAYS. On 2026-08-28 the first was true and the second was false --
-             the bank is the World Clock Explorer's, and nothing has counted what
-             the four teaching chapters speak. Gating on `complete` would have
-             voiced c4 and left c1/c2/c3/c5 on the robot, which is exactly the
-             mixed release AUDIO-DIRECTION.md forbids. */
-          if (data && data.voiceReady && data.texts) {
-            texts = data.texts;
-            base = data.base || 'audio/clips/';
-            robotChapters = data.robotChapters || [];
-          }
-        } catch (err) { texts = null; }
-        flush();
-        if (onReady) onReady(!!texts);
-      };
-      /* No manifest, no clips, no error to a child: the robot simply keeps the
-         job it already had. */
-      request.onerror = flush;
-      try { request.send(); } catch (err) { texts = null; flush(); }
-    }
-
-    /* `resolved` is set here and NOWHERE else, and it means "the fetch finished",
-       NOT "we got clips". Those are different, and conflating them is a bug that
-       mutes the whole app: an incomplete bank leaves `texts` null on purpose, so
-       a settled()-means-have-texts test would defer every line forever and the
-       child would hear nothing at all -- worse than the robot this gate exists to
-       fall back to. Every deferred request is replayed, not just the first. */
-    function flush() {
-      resolved = true;
-      var waiting = pending;
-      pending = [];
-      for (var i = 0; i < waiting.length; i++) waiting[i]();
-    }
-
-    function settled() { return resolved; }
-
-    /* Which chapter is on screen. Set before a chapter opens, cleared on the home
-       screen. c5 is robot-only: its scene sentences cost 6.5x a Creator month and
-       do not split, so it can never be fully voiced -- and its ANSWERS are in the
-       bank, so playing "whatever we have" would put a robot question and a real
-       voice on the same screen. Refusing wholesale is what keeps each chapter to
-       one voice. */
-    function setChapter(id) { chapter = id || null; }
-    function robotOnly() {
-      return chapter !== null && robotChapters.indexOf(chapter) !== -1;
-    }
-    function has(line) { return !!(texts && !robotOnly() && texts[line]); }
-    function hasAll(lines) {
-      if (!texts || robotOnly()) return false;
-      for (var i = 0; i < lines.length; i++) if (!texts[lines[i]]) return false;
-      return true;
-    }
-
-    function stop() {
-      token++;
-      if (element) {
-        element.onended = null;
-        element.onerror = null;
-        try { element.pause(); } catch (err) {}
-      }
-    }
-
-    /* Play a run of sentences in order.
-     *
-     * Chained on `ended`, which -- unlike `speechSynthesis.onend`, whose failure
-     * to fire is why the robot path queues everything at once -- is reliable on
-     * an <audio> element. That reliability buys the thing the robot path could
-     * not have: a real, chosen GAP between sentences. app.js's own note worried
-     * that three queued utterances might read as one run-on; at ~5 ms they would.
-     * Here the pause is explicit and audible.
-     *
-     * `onFail` runs if any clip errors mid-run, so a network hiccup falls back
-     * rather than leaving a child halfway through an arrival.
-     */
-    function playAll(lines, onFail) {
-      stop();
-      var mine = ++token;
-      var index = 0;
-      if (!element) element = new Audio();
-
-      function next() {
-        if (mine !== token) return;
-        if (index >= lines.length) return;
-        var line = lines[index++];
-        element.onended = function () {
-          if (mine !== token) return;
-          if (index < lines.length) window.setTimeout(next, GAP_MS);
-        };
-        element.onerror = function () {
-          if (mine !== token) return;
-          token++;
-          if (onFail) onFail();
-        };
-        element.src = base + texts[line] + '.m4a';
-        var played = element.play();
-        if (played && played.catch) {
-          played.catch(function () {
-            if (mine !== token) return;
-            token++;
-            if (onFail) onFail();
-          });
-        }
-      }
-      next();
-      return true;
-    }
-
-    /* Long enough that two sentences do not run together, short enough that a
-       child does not think it has stopped. Matches the beat a reader leaves at a
-       full stop. NOT VERIFIED BY EAR -- the preview pane suspends audio, so this
-       needs a real device, and it is one constant to change. */
-    var GAP_MS = 320;
-
-    return {
-      load: load, settled: settled, has: has, hasAll: hasAll,
-      setChapter: setChapter, robotOnly: robotOnly,
-      stop: stop, playAll: playAll,
-      defer: function (fn) { if (resolved) fn(); else pending.push(fn); }
-    };
-  })();
-
-  function speak(text, onVerdict) {
-    lastSpoken = text;
-    if (!speechOn) { if (onVerdict) onVerdict(false); return; }
-
-    /* The rendered voice first. If the manifest has not landed yet, hold this
-       request rather than letting the robot answer a line the bank covers --
-       the first thing a child taps must not be the one line in the wrong voice. */
-    if (!Clips.settled()) {
-      Clips.defer(function () { speak(text, onVerdict); });
-      return;
-    }
-    if (Clips.has(text)) {
-      var spoke = Clips.playAll([text], function () { robotSpeak(text, onVerdict); });
-      if (spoke) {
-        speechWorks = true;
-        document.body.classList.remove('no-voice');
-        refreshVoiceLabel();
-        if (onVerdict) onVerdict(true);
-        return;
-      }
-    }
-    robotSpeak(text, onVerdict);
-  }
-
-  function robotSpeak(text, onVerdict) {
-    if (!speechOn || !('speechSynthesis' in window) ||
-        typeof window.SpeechSynthesisUtterance !== 'function') {
-      if (onVerdict) onVerdict(false);
-      return;
-    }
-
-    try {
-      /* Cancel only when something is genuinely in flight. Calling cancel() and
-         speak() back to back in the same tick is a documented way to wedge the
-         queue: `speaking` stays true and nothing ever starts again. */
-      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-        window.speechSynthesis.cancel();
-      }
-
-      var utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 0.9;
-      utterance.pitch = 1.05;
-
-      var settled = false;
-
-      /* A "worked" verdict is permanent; a "silent" one is provisional.
-         Two ways the naive version wrongly muted a device that speaks fine:
-           - An utterance cancelled mid-flight never fires `start`, and cancelling
-             is routine here (a new question interrupts the previous line). That
-             must not demote a device already known to speak.
-           - Some devices take well over a second to begin, notably Android
-             fetching a network voice, so a late `start` has to be able to correct
-             a pessimistic timeout.
-         Hence: `true` always wins and can arrive late; `false` only sticks while
-         we have never once heard a voice start. */
-      function verdict(worked) {
-        if (worked) {
-          speechWorks = true;
-          document.body.classList.remove('no-voice');
-        } else if (speechWorks === null) {
-          speechWorks = false;
-          document.body.classList.add('no-voice');
-        }
-        refreshVoiceLabel();
-        if (!settled) {
-          settled = true;
-          if (onVerdict) onVerdict(speechWorks === true);
-        }
-      }
-
-      utterance.onstart = function () { verdict(true); };
-      utterance.onerror = function () { verdict(false); };
-      window.speechSynthesis.speak(utterance);
-
-      /* Nothing started in time: stop claiming a voice this device may not have.
-         Three seconds, not one -- long enough for a network voice to spin up, and
-         still short enough that a child is not left waiting on a dead button. */
-      setTimeout(function () { verdict(false); }, 3000);
-    } catch (err) {
-      if (speechWorks === null) {
-        speechWorks = false;
-        document.body.classList.add('no-voice');
-      }
-      refreshVoiceLabel();
-      if (onVerdict) onVerdict(false);
-    }
-  }
-
-  /* Several sentences, in order, as separate utterances.
-   *
-   * Two rules pull against each other here and both are obeyed. One sentence per
-   * utterance -- punctuation inside a single string buys almost no pause. And
-   * never chain playback on `onend`, which has been observed not to fire, leaving
-   * a child with the first line and then silence. So the whole run is handed to
-   * the platform queue at once: it orders them, and nothing here has to be told
-   * that a line finished.
-   *
-   * `cancel()` happens once, before the first line, rather than once per line --
-   * the single-line `speak()` above cancels every time, which would leave only
-   * the last sentence of a three-sentence arrival.
-   *
-   * NOT VERIFIED BY EAR. No browser in the session that built this produces
-   * audible speech, and the preview pane keeps pages hidden, which suspends audio
-   * outright. math-app measured roughly a 5 ms seam between queued utterances;
-   * whether three sentences separated by that read as three sentences or as one
-   * run-on needs a real device. If they run together the fix is a pause between
-   * clips at playback, not punctuation inside them.
-   */
-  function speakLines(lines) {
-    lines = (lines || []).filter(Boolean);
-    if (!lines.length) return;
-    lastSpoken = lines.join(' ');
-    if (!speechOn) return;
-
-    if (!Clips.settled()) {
-      Clips.defer(function () { speakLines(lines); });
-      return;
-    }
-    /* EVERY line, or none of them. Voicing two sentences of a three-sentence
-       arrival and handing the third to the robot is exactly the mixed release
-       AUDIO-DIRECTION.md forbids, and it would be more jarring mid-sentence-run
-       than an all-robot arrival. */
-    if (Clips.hasAll(lines)) {
-      var spoke = Clips.playAll(lines, function () { robotLines(lines); });
-      if (spoke) {
-        speechWorks = true;
-        document.body.classList.remove('no-voice');
-        refreshVoiceLabel();
-        return;
-      }
-    }
-    robotLines(lines);
-  }
-
-  function robotLines(lines) {
-    if (!speechOn || !('speechSynthesis' in window) ||
-        typeof window.SpeechSynthesisUtterance !== 'function') return;
-
-    try {
-      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-        window.speechSynthesis.cancel();
-      }
-      lines.forEach(function (line, index) {
-        var utterance = new SpeechSynthesisUtterance(line);
-        utterance.rate = 0.9;
-        utterance.pitch = 1.05;
-        /* Only the first line reports whether this device speaks at all; the rest
-           are queued behind it and would say nothing new. */
-        if (index === 0) {
-          utterance.onstart = function () {
-            speechWorks = true;
-            document.body.classList.remove('no-voice');
-            refreshVoiceLabel();
-          };
-        }
-        window.speechSynthesis.speak(utterance);
-      });
-    } catch (err) {
-      /* A device that throws here is one the verdict logic has already handled,
-         or will on the next single-line prompt. Never let it break a screen. */
-    }
-  }
-
-  /* The voice button may be on screen when a verdict lands (or lands late), so it
-     is re-read from the single source of truth rather than left stale. Skipped
-     while the "Listen…" probe is up: toggleVoice's own callback owns putting the
-     state label back, and overwriting here would flash a different label first. */
-  function refreshVoiceLabel() {
-    var button = document.querySelector('.voice-button');
-    if (button && !button.dataset.probe) setVoiceLabel(button);
-  }
-
-  function replayButton() {
-    return h('button', {
-      class: 'replay-button',
-      type: 'button',
-      'aria-label': 'Say that again',
-      onclick: function () { if (lastSpoken) speak(lastSpoken); }
-    }, [icon('speaker')]);
-  }
-
-  /* Pairs a prompt with a replay control. A spoken prompt a slow reader missed is
-     worse than no spoken prompt, because there is no way back to it. Hidden by the
-     `no-voice` class once speech has been shown not to work. */
-  function promptRow(promptNode) {
-    return h('div', { class: 'prompt-row' }, [promptNode, replayButton()]);
-  }
-
-  /* ------------------------------------------------------------------ *
-   * Drawn icons — no emoji in the UI (owner rule, 2026-10-20)
-   *
-   * Every emoji a child could see is a small inline SVG drawn in this app's
-   * own hand instead: rounded strokes on a 24x24 grid, currentColor so an icon
-   * takes its button's own colour, sized in em so it keeps the line box the
-   * emoji used to occupy (`.ui-icon`, styles.css). A system emoji is chrome
-   * pretending to be art -- a grey metal speaker on macOS, something else
-   * again on the iPad -- and a flag emoji is worse: Windows prints the letter
-   * pair "TH" where the flag should be.
-   *
-   * Each entry is a list of [tag, attrs]. The <g> in icon() supplies the
-   * rounded stroke; a shape that wants to be solid says so in its own attrs.
-   * ------------------------------------------------------------------ */
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -486,6 +84,11 @@
       ['path', { d: 'M12 3.6a5.8 5.8 0 0 1 3.5 10.4c-.7.5-1 1.2-1 2h-5c0-.8-.3-1.5-1-2A5.8 5.8 0 0 1 12 3.6z' }],
       ['path', { d: 'M9.8 18.9h4.4' }],
       ['path', { d: 'M10.6 21.1h2.8' }]
+    ],
+    /* The gold star a finished card carries, and the ones that rise from the
+       clock when she is right. Drawn, like every glyph a child can see. */
+    star: [
+      ['path', { d: 'M12 2.9l2.6 5.4 5.9.8-4.3 4.2 1.1 5.9L12 16.4l-5.3 2.8 1.1-5.9-4.3-4.2 5.9-.8z', fill: 'currentColor', stroke: 'none' }]
     ],
     /* c5's scenarios, one drawing per DOINGS row in elapsed.js. */
     car: [
@@ -568,17 +171,6 @@
     root.appendChild(g);
     return root;
   }
-
-  /* An icon followed by its caption, as children rather than one textContent,
-     so a label can carry both without string-building SVG into text. */
-  function labelChildren(label) {
-    return [icon(label.icon), document.createTextNode(' ' + label.text)];
-  }
-
-  /* ------------------------------------------------------------------ *
-   * Small DOM helpers
-   * ------------------------------------------------------------------ */
-
   function h(tag, attrs, children) {
     var node = document.createElement(tag);
     if (attrs) {
@@ -595,18 +187,6 @@
     });
     return node;
   }
-
-  function clear(node) {
-    while (node.firstChild) node.removeChild(node.firstChild);
-  }
-
-  /* The choice grid picks its column count off this, so four options sit as a tidy
-     2x2 instead of three-plus-an-orphan. Called once per question, after the
-     options have been appended. */
-  function countChoices(node) {
-    node.dataset.count = node.children.length;
-  }
-
   function shuffle(list) {
     var out = list.slice();
     for (var i = out.length - 1; i > 0; i -= 1) {
@@ -623,213 +203,6 @@
   }
 
   var screen = document.getElementById('screen');
-
-  /* ------------------------------------------------------------------ *
-   * Home
-   * ------------------------------------------------------------------ */
-
-  var CHAPTERS = [
-    {
-      id: 'c1',
-      section: '§2.2',
-      title: 'How a clock works',
-      blurb: 'Two hands, one circle, and the secret that the numbers mean two things at once.',
-      preview: { minutes: 9 * 60 },
-      open: openMechanism
-    },
-    {
-      id: 'c2',
-      section: '§2.3',
-      title: 'Read the clock',
-      blurb: 'Seven steps: from o’clock all the way to any single minute, past and to.',
-      preview: { minutes: 3 * 60 + 15 },
-      open: openProgression
-    },
-    {
-      id: 'c3',
-      section: '§2.5',
-      title: 'Any clock',
-      blurb: 'Tick marks, Roman numerals, a digital screen — and a clock with no numbers at all.',
-      preview: { minutes: 7 * 60 + 45, face: 'ticks' },
-      open: openAnyClock
-    },
-    {
-      id: 'c5',
-      section: '§2.7',
-      title: 'How long?',
-      blurb: 'Leave at 3:20 and the drive takes 25 minutes. What will the clock say?',
-      /* The preview carries the chapter's own idea: a dial with a journey drawn on
-         it, which no other card on this screen shows. */
-      preview: { minutes: 200, sweep: 25 },
-      open: openElapsed
-    },
-    {
-      id: 'c4',
-      section: '§2.8',
-      title: 'World Clock Explorer',
-      blurb: 'The same moment, all over the Earth. Tap a place and watch the hands move.',
-      preview: { minutes: 10 * 60 + 45, ring: true },
-      open: openWorldClock
-    }
-  ];
-
-  function openHome() {
-    /* The home screen belongs to no chapter, so nothing is robot-gated here. */
-    Clips.setChapter(null);
-    clear(screen);
-
-    var cards = CHAPTERS.map(function (chapter) {
-      var done = countDone(chapter.id);
-      var preview = h('div', { class: 'card-clock' });
-
-      var card = h('button', {
-        class: 'chapter-card',
-        type: 'button',
-        onclick: function () { Clips.setChapter(chapter.id); chapter.open(); }
-      }, [
-        preview,
-        h('h2', { text: chapter.title }),
-        h('p', { text: chapter.blurb }),
-        done ? h('span', { class: 'card-done', html: CG.check + ' ' + done }) : null
-      ]);
-
-      /* A live clock on every card, each showing a different time, so the home
-         screen already looks like the thing the book is about. Each chapter
-         carries its own preview: this was a ternary chain on the chapter id, and
-         a fourth chapter fell off the end of it and silently borrowed c3's. */
-      var previewClock = new CLOCK.Clock(preview, {
-        minutes: chapter.preview.minutes,
-        face: chapter.preview.face || 'numbers',
-        ring: chapter.preview.ring === true
-      });
-      /* Only §2.7's card asks for one, and it is the whole reason that chapter looks
-         different from the others at a glance. */
-      if (chapter.preview.sweep) {
-        previewClock.setSweep(chapter.preview.minutes, chapter.preview.sweep);
-      }
-
-      return card;
-    });
-
-    /* Owner, 2026-08-26: "add back button to test hub for the test apps too." It sits on
-       the home screen only -- a chapter already has "\u2039 Book" back to here, so the way
-       out is one more tap of the same idea rather than a second button on every screen.
-       It reads "\u2039 Test Apps" for the same reason the chapter button reads "\u2039 Book":
-       this book names where a button GOES. Absolute URL on purpose: published, /time-book/
-       and /test-apps/ are siblings; in the repo the hub lives under site/, so a relative
-       link would work live and 404 in every local preview. */
-    screen.appendChild(h('div', { class: 'home' }, [
-      h('div', { class: 'home-toolbar' }, [
-        (function () {
-          /* The shared back button (INTERACTION-DIRECTION.md "The way out", 2026-10-23). */
-          var a = h('a', { class: 'cg-back', href: 'https://veeranuchlee.github.io/children-apps/', 'aria-label': 'Back to Children Games' });
-          a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-          return a;
-        })(),
-        h('button', {
-          class: 'voice-button home-voice',
-          type: 'button',
-          'aria-label': speechOn && speechWorks !== false ? 'Voice is on' : 'Voice is off',
-          'aria-pressed': String(speechOn && speechWorks !== false),
-          onclick: function (event) { toggleVoice(event.currentTarget); }
-        }, [icon(voiceLabel().icon)])
-      ]),
-      h('header', { class: 'home-head' }, [
-        h('h1', { class: 'title', text: 'Time Book' }),
-        h('p', { class: 'subtitle', text: 'Learn to read any clock in the world.' })
-      ]),
-      h('div', { class: 'chapter-grid' }, cards)
-    ]));
-  }
-
-  /* The label states the ACTION, not just the state. "Voice is on" reads as a
-     status, so tapping it to hear something is the natural thing to try -- and the
-     old version answered that tap by silently switching the voice OFF, which is
-     exactly how you end up with an app that seems to have no sound at all. */
-  function voiceLabel() {
-    if (speechWorks === false) return { icon: 'muted', text: 'This device has no voice' };
-    return speechOn
-      ? { icon: 'speaker', text: 'Voice is on — tap to mute' }
-      : { icon: 'muted', text: 'Muted — tap to hear the voice' };
-  }
-
-  /* Every writer of the voice button's label goes through here, so the drawn
-     speaker and the words can never fall out of step. */
-  function setVoiceLabel(button, label) {
-    label = label || voiceLabel();
-    clear(button);
-    button.appendChild(icon(label.icon));
-    button.setAttribute('aria-label', speechOn && speechWorks !== false ? 'Voice is on' : 'Voice is off');
-    button.setAttribute('aria-pressed', String(speechOn && speechWorks !== false));
-  }
-
-  function toggleVoice(button) {
-    speechOn = !speechOn;
-    progress.speech = speechOn;
-    saveProgress(progress);
-
-    if (!speechOn) {
-      /* Stop what is playing NOW. The robot path is cancelled by the next
-         speak(); a clip is an <audio> element that would happily keep going,
-         so muting has to reach it directly or the tap appears to do nothing. */
-      Clips.stop();
-      try {
-        if (window.speechSynthesis &&
-            (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
-          window.speechSynthesis.cancel();
-        }
-      } catch (err) {}
-      delete button.dataset.probe;
-      setVoiceLabel(button);
-      return;
-    }
-
-    /* Turning the voice on says something straight away. Two reasons: the tap that
-       asked for sound should produce sound, and this is the only honest moment to
-       find out whether the device speaks at all -- a verdict needs a real utterance
-       inside a real user gesture, which is also what iOS Safari requires before it
-       will speak at all. */
-    setVoiceLabel(button, { icon: 'speaker', text: 'Listen…' });
-    button.dataset.probe = '1';
-    speak('Voice is on. I will read the questions to you.', function () {
-      delete button.dataset.probe;
-      setVoiceLabel(button);
-    });
-  }
-
-  function countDone(chapterId) {
-    return Object.keys(progress).filter(function (key) {
-      return key.indexOf(chapterId + ':') === 0;
-    }).length;
-  }
-
-  function chapterFrame(heading, note, body) {
-    clear(screen);
-    screen.appendChild(h('div', { class: 'chapter' }, [
-      h('header', { class: 'chapter-head' }, [
-        (function () {
-          var button = h('button', { class: 'back-button cg-back', type: 'button', 'aria-label': 'Back to the book', onclick: openHome });
-          button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-          return button;
-        })(),
-        h('span', { class: 'cg-back-slot', 'aria-hidden': 'true' }),
-        h('div', { class: 'chapter-titles' }, [
-          h('h1', { text: heading }),
-          note ? h('p', { text: note }) : null
-        ])
-      ]),
-      body
-    ]));
-  }
-
-  /* ================================================================== *
-   * c1 — §2.2 How a clock works
-   *
-   * A five-step guided reveal. The order is the argument: one hand alone is
-   * understandable, two hands are a system, and the minute ring is the thing
-   * almost every clock book leaves out.
-   * ================================================================== */
-
   var MECHANISM_STEPS = [
     {
       key: 'hour',
@@ -872,91 +245,6 @@
       say: function (minutes) { return CLOCK.spoken(minutes); }
     }
   ];
-
-  function openMechanism() {
-    var index = 0;
-    var clock = null;
-
-    var stage = h('div', { class: 'stage' });
-    var readout = h('div', { class: 'readout' });
-    var copy = h('div', { class: 'copy' });
-    var dots = h('div', { class: 'step-dots' });
-    var nextButton = h('button', { class: 'primary-button', type: 'button', html: 'Next ' + CG.forward });
-
-    nextButton.addEventListener('click', function () {
-      markDone('c1:' + MECHANISM_STEPS[index].key);
-      if (index < MECHANISM_STEPS.length - 1) {
-        index += 1;
-        renderStep();
-      } else {
-        openHome();
-      }
-    });
-
-    function renderReadout() {
-      var step = MECHANISM_STEPS[index];
-      clear(readout);
-      readout.appendChild(h('strong', { text: step.say(clock.minutes) }));
-      if (step.hands === 'both') {
-        readout.appendChild(h('span', { text: CLOCK.spoken(clock.minutes) }));
-      }
-    }
-
-    function renderStep() {
-      var step = MECHANISM_STEPS[index];
-
-      clear(stage);
-      clear(copy);
-      clear(dots);
-
-      copy.appendChild(h('h2', { text: step.title }));
-      copy.appendChild(h('p', { text: step.body }));
-
-      clock = new CLOCK.Clock(stage, {
-        minutes: clock ? clock.minutes : 9 * 60,
-        face: step.face,
-        ring: step.ring,
-        step: step.step,
-        draggable: true,
-        onChange: renderReadout
-      });
-
-      /* Steps that are about the hour hand hide the minute hand outright. Leaving
-         it on screen but inert would invite the child to drag a dead hand. */
-      stage.querySelector('.clock').classList.toggle('clock--hour-only', step.hands === 'hour');
-
-      MECHANISM_STEPS.forEach(function (other, i) {
-        dots.appendChild(h('i', { class: i === index ? 'is-current' : (i < index ? 'is-past' : '') }));
-      });
-
-      nextButton.innerHTML = index < MECHANISM_STEPS.length - 1 ? 'Next ' + CG.forward : 'Finish ' + CG.check;
-      renderReadout();
-      // Title and body as ONE utterance. The instruction is the useful part to
-      // hear, and a single utterance avoids the back-to-back seam entirely.
-      speak(step.title + '. ' + step.body);
-    }
-
-    chapterFrame('How a clock works', '§2.2', h('div', { class: 'mechanism' }, [
-      stage, readout, promptRow(copy), dots, nextButton
-    ]));
-
-    renderStep();
-  }
-
-  /* ================================================================== *
-   * c2 — §2.3 the seven-step progression, with §2.4's naming as step 6
-   *
-   * Each stage sets a snap step and a pool of times. Two task directions run
-   * throughout, because reading a clock and setting one are different skills and
-   * a child who can only do the first has not finished learning.
-   * ================================================================== */
-
-  /* `show` is the time this step's menu picture displays. They all share the 3
-     o'clock hour deliberately, so that reading down the list the ONLY thing that
-     changes is the minute hand getting more particular: straight up, half turn,
-     quarter, a five, an odd minute. That is the progression, drawn rather than
-     described -- a child who cannot yet read "Quarters" can still see which row
-     matches the clock they are looking at. */
   var STAGES = [
     { key: 's1', name: 'O’clock',         step: 60, pool: everyHour,    naming: false, show: 180 },
     { key: 's2', name: 'Half past',       step: 30, pool: everyHalf,    naming: false, show: 210 },
@@ -974,55 +262,6 @@
   function everyMinute()  { return Math.floor(Math.random() * 720); }
 
   var ROUND_LENGTH = 6;
-
-  function openProgression() {
-    openStagePicker();
-  }
-
-  function openStagePicker() {
-    var buttons = STAGES.map(function (stage, i) {
-      var done = progress['c2:' + stage.key];
-      var preview = h('div', { class: 'row-clock' });
-
-      var button = h('button', {
-        class: 'stage-button' + (done ? ' is-done' : ''),
-        type: 'button',
-        onclick: function () { runRound(stage); }
-      }, [
-        h('span', { class: 'stage-number', text: String(i + 1) }),
-        preview,
-        h('span', { class: 'stage-name', text: stage.name }),
-        done ? h('span', { class: 'stage-tick', html: CG.check }) : null
-      ]);
-
-      new CLOCK.Clock(preview, { minutes: stage.show, face: 'numbers' });
-      return button;
-    });
-
-    chapterFrame('Read the clock', 'Seven steps. Start at one.',
-      h('div', { class: 'stage-list' }, buttons));
-  }
-
-  /* Distractors are the whole teaching value of a multiple-choice question, and
-     they also decide how hard a step actually is -- which is where this went wrong.
-     `granularity` is the stage's own snap step, in minutes.
-
-     COARSE STEPS GET DISTRACTORS ON THEIR OWN GRID. Step 1 is called "O'clock",
-     and it used to show 9:00 against 8:55 / 9:05 / 12:45: a five-minute
-     discrimination, which is step 4's skill. Every step was therefore as hard as
-     step 5 and the seven-step ladder was fiction. On the coarse steps the wrong
-     answers are now other times a child at that step can actually name -- other
-     o'clocks, other half hours, other quarters.
-
-     FINE STEPS GET THE REAL CONFUSIONS, because by then they are the content:
-       - hands swapped        (3:05 read as 1:15) — by far the commonest error
-       - the wrong hour on a "to" time (quarter to four read as quarter to three)
-       - five minutes out
-       - an hour out
-     Every one of those lands on the five-minute grid or finer, so they belong from
-     step 4 down and nowhere above it.
-
-     Anything colliding with the right answer is dropped, not nudged. */
   function distractors(minutes, granularity) {
     var hour = Math.floor(minutes / 60) % 12;
     var minute = minutes % 60;
@@ -1079,240 +318,6 @@
   function optionLabel(minutes, stage) {
     return stage.naming ? phrase(minutes, true) : CLOCK.digital(minutes);
   }
-
-  function runRound(stage) {
-    var asked = 0;
-    var right = 0;
-
-    var stageHost = h('div', { class: 'stage' });
-    var prompt = h('h2', { class: 'prompt' });
-    var choices = h('div', { class: 'choices' });
-    var feedback = h('div', { class: 'feedback' });
-    var score = h('div', { class: 'score' });
-    var actions = h('div', { class: 'actions' });
-
-    chapterFrame(stage.name, 'Step ' + (STAGES.indexOf(stage) + 1) + ' of 7',
-      h('div', { class: 'practice' }, [score, promptRow(prompt), stageHost, choices, feedback, actions]));
-
-    nextQuestion();
-
-    function nextQuestion() {
-      clear(choices);
-      clear(feedback);
-      clear(actions);
-      clear(stageHost);
-      /* clear() only removes children. Without dropping these two classes the
-         answer lock survives into the next question and nothing is clickable
-         again for the rest of the round. */
-      choices.classList.remove('is-locked');
-      choices.classList.remove('is-faces');
-
-      if (asked >= ROUND_LENGTH) return finishRound();
-
-      score.textContent = 'Question ' + (asked + 1) + ' of ' + ROUND_LENGTH +
-                          '   ·   ' + right + ' right';
-
-      var target = stage.pool();
-      // A 'set' task on stage 1 would be trivially easy and on stage 5 is the
-      // hardest thing in the chapter, so both directions appear from the start.
-      var kind = Math.random() < 0.5 ? 'read' : 'set';
-
-      if (kind === 'read') askRead(target);
-      else askSet(target);
-
-      countChoices(choices);
-    }
-
-    function askRead(target) {
-      new CLOCK.Clock(stageHost, { minutes: target, face: 'numbers' });
-
-      prompt.textContent = 'What time is this?';
-      speak('What time is this?');
-
-      /* Every option is written in the SAME register -- all words on a naming
-         stage, all digits otherwise.
-
-         This matters more than it looks. Writing only the answer as "quarter to
-         nine" and every distractor as "seven forty-five" makes the question
-         answerable by picking the odd one out, without ever looking at the clock.
-         One register throughout means the child has to read the hands. */
-      var answerLabel = optionLabel(target, stage);
-
-      var options = distractors(target, stage.step)
-        .map(function (value) { return optionLabel(value, stage); })
-        // A distractor that happens to render as the answer would make two options
-        // correct and one of them marked wrong. Drop it.
-        .filter(function (label) {
-          return label !== answerLabel && CLOCK.names(target).indexOf(label) === -1;
-        })
-        .slice(0, 3)
-        .map(function (label) { return { label: label, ok: false }; });
-
-      options = shuffle(options.concat([{ label: answerLabel, ok: true }]));
-
-      options.forEach(function (option) {
-        choices.appendChild(h('button', {
-          class: 'choice' + (stage.naming ? '' : ' choice--digits'),
-          type: 'button',
-          text: option.label,
-          onclick: function (event) { judgeRead(event.currentTarget, option, target, answerLabel); }
-        }));
-      });
-    }
-
-    function judgeRead(button, option, target, answerLabel) {
-      if (choices.classList.contains('is-locked')) return;
-      choices.classList.add('is-locked');
-
-      asked += 1;
-      if (option.ok) {
-        right += 1;
-        button.classList.add('is-right');
-        clear(feedback);
-        feedback.appendChild(h('p', { class: 'good', html: CG.check + ' ' + CLOCK.spoken(target) }));
-
-        /* §2.4 lands here rather than in a lesson: the moment the child is right,
-           show the other correct names for the same time. On a digits step the
-           spoken name above is already the new information, so only the naming
-           steps list alternatives -- otherwise a step deliberately free of word
-           answers ends every question with a line of them. */
-        if (stage.naming) {
-          var others = CLOCK.names(target).filter(function (name) { return name !== option.label; });
-          if (others.length) {
-            feedback.appendChild(h('p', { class: 'also', text: 'Also: ' + others.join(' · ') }));
-          }
-        }
-        speak(CLOCK.spoken(target));
-      } else {
-        button.classList.add('is-wrong');
-        // Mark the right one by the label this question actually rendered, not by
-        // re-deriving it -- on a digits step the answer is "3:45", which appears in
-        // no name list at all.
-        Array.prototype.forEach.call(choices.children, function (node) {
-          if (node.textContent === answerLabel) node.classList.add('is-right');
-        });
-        clear(feedback);
-        feedback.appendChild(h('p', { class: 'bad', text: 'It is ' + answerLabel }));
-        feedback.appendChild(h('p', { class: 'also', text: 'Short hand → hour. Long hand → minutes.' }));
-        speak(CLOCK.spoken(target));
-      }
-
-      actions.appendChild(h('button', {
-        class: 'primary-button', type: 'button', html: 'Next ' + CG.forward, onclick: nextQuestion
-      }));
-    }
-
-    function askSet(target) {
-      // Digits on the early steps, a spoken-style name only where naming is the
-      // lesson. The voice says the words either way.
-      var label = stage.naming ? pick(CLOCK.names(target)) : CLOCK.digital(target);
-      clear(prompt);
-      prompt.appendChild(document.createTextNode('Make the clock say '));
-      prompt.appendChild(h('strong', { class: 'target-time', text: label }));
-      /* TWO utterances, not one string. Glued together this is a product -- the
-         prefix times every one of 1,452 time forms, 55,455 credits. Split, the
-         instruction is one clip and the time is a clip the bank already needs
-         for other call sites: 1,452 clips become 1.
-         And it is a SENTENCE, not the fragment "Make the clock say". This
-         repository rejected concatenating a number bank into templates twice,
-         because the seam is audible; one whole sentence per utterance is the
-         rule the World Clock follows and the reason its arrival line splits
-         cleanly. Wording changed 2026-08-28 for exactly that. */
-      speakLines(['Make the clock say this time.',
-                  stage.naming ? label : CLOCK.spoken(target)]);
-
-      var live = h('div', { class: 'live-readout' });
-
-      var clock = new CLOCK.Clock(stageHost, {
-        minutes: pick([0, 2 * 60, 5 * 60, 8 * 60]),  // never start on the answer
-        face: 'numbers',
-        step: stage.step,
-        draggable: true,
-        onChange: function (minutes) { live.textContent = CLOCK.digital(minutes); }
-      });
-      live.textContent = CLOCK.digital(clock.minutes);
-      stageHost.appendChild(live);
-
-      actions.appendChild(h('button', {
-        class: 'primary-button',
-        type: 'button',
-        text: 'Check',
-        onclick: function () { judgeSet(clock, target, label); }
-      }));
-    }
-
-    function judgeSet(clock, target, label) {
-      if (choices.classList.contains('is-locked')) return;
-      choices.classList.add('is-locked');
-      clear(actions);
-      asked += 1;
-
-      clear(feedback);
-      if (clock.minutes === target) {
-        right += 1;
-        feedback.appendChild(h('p', { class: 'good', html: CG.check + ' ' + CLOCK.spoken(target) }));
-        speak('Exactly right');
-      } else {
-        // Two digital times side by side, not a sentence: what you set, what was
-        // asked. A child who cannot read the sentence can still compare the two.
-        feedback.appendChild(h('p', {
-          class: 'bad',
-          text: CLOCK.digital(clock.minutes) + ' → ' + CLOCK.digital(target)
-        }));
-        // Show the answer on the same clock instead of describing it in words.
-        clock.set(target);
-        clock.setDraggable(false);
-        feedback.appendChild(h('p', { class: 'also', text: 'Look where the hands sit now.' }));
-        /* Say the time the way a person says it, not the way the screen prints it.
-           `label` is CLOCK.digital() outside the naming stages -- "10:05" -- which
-           is not a sentence, is not in any bank, and is not how a child is being
-           taught to read a clock aloud. The digits stay on screen; the voice says
-           the words. */
-        speak(stage.naming ? label : CLOCK.spoken(target));
-      }
-
-      actions.appendChild(h('button', {
-        class: 'primary-button', type: 'button', html: 'Next ' + CG.forward, onclick: nextQuestion
-      }));
-    }
-
-    function finishRound() {
-      clear(stageHost);
-      score.textContent = '';
-      prompt.textContent = right + ' out of ' + ROUND_LENGTH;
-
-      var passed = right >= ROUND_LENGTH - 1;
-      if (passed) markDone('c2:' + stage.key);
-
-      clear(feedback);
-      feedback.appendChild(h('p', {
-        class: passed ? 'good' : 'bad',
-        html: passed ? 'This step is yours. ' + CG.check : 'Close. Try this step once more.'
-      }));
-
-      actions.appendChild(h('button', {
-        class: 'primary-button', type: 'button', text: 'Again', onclick: function () { runRound(stage); }
-      }));
-      actions.appendChild(h('button', {
-        class: 'ghost-button', type: 'button', text: 'All steps', onclick: openStagePicker
-      }));
-      speak(passed ? 'Well done' : 'Try again');
-    }
-  }
-
-  /* ================================================================== *
-   * c3 — §2.5 Any clock
-   *
-   * The same reading skill against faces the child has not memorised. The bare
-   * face is the chapter's argument in one puzzle: if you understood §2.2 you do
-   * not need the numbers, because the hands' own lengths and positions carry the
-   * time.
-   * ================================================================== */
-
-  /* `note` is deliberately short. This menu used to carry a full sentence per row
-     and no picture at all -- a chapter whose entire subject is what clock faces
-     look like, described in prose. The face itself is the label now; the words are
-     the caption. */
   var FACES = [
     { key: 'ticks',   label: 'Tick marks',     note: 'Every mark is a minute.' },
     { key: 'roman',   label: 'Roman numbers',  note: 'On old clocks and towers.' },
@@ -1321,973 +326,670 @@
     { key: 'h24',     label: '24-hour time',   note: 'After midday: 13, 14, 15…' }
   ];
 
-  function openAnyClock() {
-    var buttons = FACES.map(function (face) {
-      var done = progress['c3:' + face.key];
-      var preview = h('div', { class: 'row-clock' });
+  function digitalOptions(target) {
+    var hour = Math.floor(target / 60) % 12;
+    var minute = target % 60;
 
-      var button = h('button', {
-        class: 'stage-button' + (done ? ' is-done' : ''),
-        type: 'button',
-        onclick: function () { runFaceRound(face); }
-      }, [
-        preview,
-        h('span', { class: 'stage-name' }, [
-          h('span', { class: 'stage-label', text: face.label }),
-          h('small', { text: face.note })
-        ]),
-        done ? h('span', { class: 'stage-tick', html: CG.check }) : null
-      ]);
+    /* Each option must sit at least MIN_GAP from every other, or two dials look
+       the same. The hand swap is the reason this guard exists: near 3:15 the two
+       hands are almost symmetric, so swapping them lands on 3:16 -- a one-minute
+       difference, indistinguishable at this size. When the swap is too close it
+       is dropped and an hour-out takes its place. */
+    var MIN_GAP = 25;
+    var wrong = [];
+    function farEnough(value) {
+      return [target].concat(wrong).every(function (other) {
+        var d = Math.abs(value - other);
+        return Math.min(d, 720 - d) >= MIN_GAP;
+      });
+    }
 
-      /* Each row previews the thing it opens. The two screen-based rows get a real
-         digital readout rather than a dial, which is the whole distinction. */
-      if (face.key === 'digital') {
-        preview.appendChild(h('span', { class: 'row-digital', text: '3:45' }));
-      } else if (face.key === 'h24') {
-        preview.appendChild(h('span', { class: 'row-digital', text: '15:45' }));
-      } else {
-        new CLOCK.Clock(preview, { minutes: 225, face: face.key });
-      }
-
-      return button;
+    [
+      (Math.round(minute / 5) % 12) * 60 + ((hour === 0 ? 12 : hour) * 5) % 60,  // hands swapped
+      CLOCK.clampMinutes(target + 60),                                          // an hour late
+      CLOCK.clampMinutes(target - 60),                                          // an hour early
+      CLOCK.clampMinutes(target + 30),                                          // half an hour out
+      CLOCK.clampMinutes(target + 150)                                          // a last resort
+    ].forEach(function (value) {
+      if (wrong.length < 2 && farEnough(value)) wrong.push(value);
     });
-
-    chapterFrame('Any clock', 'A clock you have never seen before is still a clock.',
-      h('div', { class: 'stage-list stage-list--faces' }, buttons));
+    return shuffle(wrong.concat([target]));
+  }
+  const P = window.Pip, W = window.TimeBookWorld, E = window.TimeBookElapsed;
+  const wrap = t => P.mod(t,720);
+  const digits = t => CLOCK.digital(wrap(t));
+  const stamp = t => digits(t)+(P.mod(t,1440)<720?' AM':' PM');
+  const box = (cls='',text='') => h('div',{class:cls,text});
+  const button = (text,onclick,cls='') => h('button',{class:cls,text,onclick});
+  const dial = (host,minutes,face='numbers') => new CLOCK.Clock(host,{minutes,face});
+  const path = name => window.pipPictures?.[name] || 'assets/pip/'+name+'.webp';
+  const span = n => n+' minute'+(n===1?'':'s');
+  let timer, peek, quiet, context, lastTick = -Infinity, sequence=0;
+  const clips = location.protocol==='file:' ? {} : {'Which clock is showing this time?':'assets/voice/v1218b/which-clock-is-showing-this-time-66922a.m4a'};
+  const player = new Audio();
+  const soundOn = () => progress.speech !== false;
+  function stop() {
+    sequence++;
+    player.onended = null;
+    player.pause();
+  }
+  function say(lines) {
+    stop();
+    const ticket = sequence;
+    function play(i) {
+      if (ticket!==sequence || !soundOn() || !clips[lines[i]]) return;
+      player.src = clips[lines[i]];
+      player.onended = () => setTimeout(()=>play(i+1),320);
+      player.play()?.catch(()=>{});
+    }
+    play(0);
+  }
+  let refresh = ()=>{};
+  function replay(lines) {
+    const b = button('',()=>say(lines()),'replay');
+    b.append(icon('speaker'));
+    b.setAttribute('aria-label','Hear it again');
+    refresh = async () => {
+      const list = lines(), key = list.join('|');
+      b.hidden = true;
+      if (!soundOn() || !list.length || !list.every(line=>clips[line])) return;
+      if (!navigator.onLine) {
+        try {
+          for (const line of list) if (!await caches.match(clips[line])) return;
+        } catch { return; }
+      }
+      if (key===lines().join('|') && soundOn()) b.hidden=false;
+    };
+    refresh();
+    return b;
+  }
+  for (const event of ['online','offline']) window.addEventListener(event,()=>refresh());
+  if (location.protocol!=='file:') fetch('audio/clips.json').then(r=>r.json()).then(data=>{
+    for (const [line,id] of Object.entries(data.texts)) clips[line]=data.base+id+'.m4a';
+    refresh();
+  }).catch(()=>{});
+  document.addEventListener('pointerdown',()=>{
+    if (!soundOn()) return;
+    try {
+      context ||= new (window.AudioContext || window.webkitAudioContext)();
+      if (context.state==='suspended') context.resume().catch(()=>{});
+    } catch {}
+  },{passive:true});
+  function note(chime=false) {
+    if (!soundOn() || !context) return;
+    const t=context.currentTime;
+    if (!chime && t-lastTick<.25) return;
+    lastTick=t;
+    (chime?[659,988]:[470]).forEach((hz,i)=>{
+      const o=context.createOscillator(), g=context.createGain(), at=t+.12*i;
+      o.frequency.value=hz;
+      g.gain.setValueAtTime(0,at);
+      g.gain.linearRampToValueAtTime(chime ? .065 : .026,at+.005);
+      g.gain.exponentialRampToValueAtTime(.0001,at+(chime ? .45 : .055));
+      o.connect(g).connect(context.destination);
+      o.start(at); o.stop(at+.5);
+    });
+  }
+  function page(title,back,style) {
+    clearInterval(timer);
+    clearTimeout(peek);
+    clearTimeout(quiet);
+    stop();
+    refresh=()=>{};
+    screen.replaceChildren();
+    screen.className=style;
+    const header=h('header'), heading=h('h1',{text:title});
+    const exit=back?button('',back,'cg-back'):h('a',{class:'cg-back',href:'https://veeranuchlee.github.io/children-apps/'});
+    exit.innerHTML=CG.back;
+    exit.setAttribute('aria-label',back?'Back':'Back to Children Games');
+    const mute=button('',()=>{
+      progress.speech=!soundOn();
+      saveProgress(progress);
+      stop();
+      if (!soundOn() && context) { context.close(); context=null; lastTick=-Infinity; }
+      update(); refresh();
+    },'mute');
+    function update() {
+      mute.replaceChildren(icon(soundOn()?'speaker':'muted'));
+      mute.setAttribute('aria-label',soundOn()?'Sound off':'Sound on');
+      mute.setAttribute('aria-pressed',soundOn());
+    }
+    update();
+    header.append(exit,heading,mute);
+    screen.append(header);
+    return {header,heading};
+  }
+  function popup(title,cls='') {
+    const d=h('dialog',{class:cls,'aria-label':title});
+    const row=box('row');
+    row.append(h('h2',{text:title}),button('Close',()=>d.close()));
+    d.append(row);
+    d.onclick=e=>{
+      if(e.target!==d) return;
+      const r=d.getBoundingClientRect();
+      if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) d.close();
+    };
+    d.onclose=()=>d.remove();
+    screen.append(d);
+    d.showModal();
+    return d;
   }
 
-  function runFaceRound(face) {
-    var asked = 0;
-    var right = 0;
-
-    var stageHost = h('div', { class: 'stage' });
-    var prompt = h('h2', { class: 'prompt' });
-    var choices = h('div', { class: 'choices' });
-    var feedback = h('div', { class: 'feedback' });
-    var score = h('div', { class: 'score' });
-    var actions = h('div', { class: 'actions' });
-
-    chapterFrame(face.label, face.note,
-      h('div', { class: 'practice' }, [score, promptRow(prompt), stageHost, choices, feedback, actions]));
-
-    nextQuestion();
-
-    function nextQuestion() {
-      clear(choices);
-      clear(feedback);
-      clear(actions);
-      clear(stageHost);
-      /* clear() only removes children. Without dropping these two classes the
-         answer lock survives into the next question and nothing is clickable
-         again for the rest of the round. */
-      choices.classList.remove('is-locked');
-      choices.classList.remove('is-faces');
-
-      if (asked >= ROUND_LENGTH) return finishRound();
-
-      score.textContent = 'Question ' + (asked + 1) + ' of ' + ROUND_LENGTH +
-                          '   ·   ' + right + ' right';
-
-      // Five-minute times on the faces with no numbers: asking for :37 off a bare
-      // dial tests eyesight rather than understanding.
-      var target = (face.key === 'bare' || face.key === 'ticks')
-        ? Math.floor(Math.random() * 144) * 5
-        : Math.floor(Math.random() * 720);
-
-      if (face.key === 'digital') askDigital(target);
-      else if (face.key === 'h24') ask24Hour(target);
-      else askFace(target);
-
-      countChoices(choices);
-    }
-
-    function askFace(target) {
-      new CLOCK.Clock(stageHost, { minutes: target, face: face.key });
-      prompt.textContent = 'What time is this?';
-      offerNames(target);
-    }
-
-    /* Digital runs the task backwards: the screen states the time, and the child
-       finds the analog face that matches. Reading 3:45 off a screen is not a
-       skill; knowing it is the same thing as quarter to four is. */
-    function askDigital(target) {
-      stageHost.appendChild(h('div', { class: 'digital', text: CLOCK.digital(target) }));
-      prompt.textContent = 'Which clock is showing this time?';
-
-      /* Deliberately NOT the shared distractor set, which includes five-minutes-out.
-         Every other question shows one big clock to read; this one asks the child to
-         compare three small dials, and two dials five minutes apart differ by a few
-         pixels of hand angle -- that tests eyesight, not telling the time. The hand
-         swap and the hour-out are unmistakable at this size and are both real
-         confusions. */
-      var hour = Math.floor(target / 60) % 12;
-      var minute = target % 60;
-
-      /* Each option must sit at least MIN_GAP from every other, or two dials look
-         the same. The hand swap is the reason this guard exists: near 3:15 the two
-         hands are almost symmetric, so swapping them lands on 3:16 -- a one-minute
-         difference, indistinguishable at this size. When the swap is too close it
-         is dropped and an hour-out takes its place. */
-      var MIN_GAP = 25;
-      var wrong = [];
-      function farEnough(value) {
-        return [target].concat(wrong).every(function (other) {
-          var d = Math.abs(value - other);
-          return Math.min(d, 720 - d) >= MIN_GAP;
-        });
-      }
-
-      [
-        (Math.round(minute / 5) % 12) * 60 + ((hour === 0 ? 12 : hour) * 5) % 60,  // hands swapped
-        CLOCK.clampMinutes(target + 60),                                          // an hour late
-        CLOCK.clampMinutes(target - 60),                                          // an hour early
-        CLOCK.clampMinutes(target + 30),                                          // half an hour out
-        CLOCK.clampMinutes(target + 150)                                          // a last resort
-      ].forEach(function (value) {
-        if (wrong.length < 2 && farEnough(value)) wrong.push(value);
-      });
-
-      var options = shuffle(wrong.concat([target]));
-
-      options.forEach(function (value) {
-        var holder = h('button', {
-          class: 'face-choice',
-          type: 'button',
-          onclick: function (event) {
-            judge(event.currentTarget, value === target, target, CLOCK.spoken(target));
-          }
-        });
-        choices.appendChild(holder);
-        new CLOCK.Clock(holder, { minutes: value, face: 'numbers' });
-      });
-      choices.classList.add('is-faces');
-    }
-
-    /* §2.5's 24-hour line. The clock face cannot show 15:00 — that is exactly the
-       point, so the question is which 24-hour label belongs to this face plus a
-       stated part of the day. */
-    function ask24Hour(target) {
-      var afternoon = Math.random() < 0.5;
-      var hour12 = Math.floor(target / 60) % 12;
-      var minute = target % 60;
-      var hour24 = afternoon ? (hour12 === 0 ? 12 : hour12 + 12) : hour12;
-
-      new CLOCK.Clock(stageHost, { minutes: target, face: 'numbers' });
-      prompt.textContent = 'It is ' + (afternoon ? 'the afternoon or evening' : 'the morning') +
-                           '. What is this in 24-hour time?';
-
-      function label(hour) {
-        return (hour < 10 ? '0' : '') + hour + ':' + (minute < 10 ? '0' : '') + minute;
-      }
-
-      var correct = label(hour24);
-
-      /* Four candidates, deduped. Two of these collide by construction in the
-         afternoon: hour24 is hour12 + 12 there, so (hour24 + 12) % 24 IS hour12,
-         and taking the first two without deduping shipped the same wrong answer
-         twice in every afternoon question. */
-      var wrong = [];
-      [
-        label(hour12 === 0 ? 12 : hour12),   // the 12-hour reading, left alone
-        label((hour24 + 12) % 24),           // the other half of the day
-        label((hour24 + 1) % 24),            // an hour late
-        label((hour24 + 23) % 24)            // an hour early
-      ].forEach(function (value) {
-        if (value !== correct && wrong.indexOf(value) === -1) wrong.push(value);
-      });
-
-      shuffle(wrong.slice(0, 2).concat([correct])).forEach(function (value) {
-        choices.appendChild(h('button', {
-          class: 'choice',
-          type: 'button',
-          text: value,
-          onclick: function (event) { judge(event.currentTarget, value === correct, target, correct); }
-        }));
-      });
-    }
-
-    function offerNames(target) {
-      var options = shuffle(distractors(target).slice(0, 3).map(function (value) {
-        return { label: CLOCK.names(value)[0], ok: false };
-      }).concat([{ label: CLOCK.names(target)[0], ok: true }]));
-
-      options.forEach(function (option) {
-        choices.appendChild(h('button', {
-          class: 'choice',
-          type: 'button',
-          text: option.label,
-          onclick: function (event) {
-            judge(event.currentTarget, option.ok, target, CLOCK.names(target)[0]);
-          }
-        }));
-      });
-    }
-
-    function judge(button, correct, target, answerText) {
-      if (choices.classList.contains('is-locked')) return;
-      choices.classList.add('is-locked');
-      asked += 1;
-
-      clear(feedback);
-      if (correct) {
-        right += 1;
-        button.classList.add('is-right');
-        feedback.appendChild(h('p', { class: 'good', text: 'Yes — ' + answerText + '.' }));
-        speak('Yes');
+  /* ------------------------------------------------------------------ *
+   * All clocks -- the one menu. Every activity is a picture card on a
+   * single screen with no scrolling: Hands, the seven Read steps, the
+   * five Faces, the five How long? games and World. Grouped by card
+   * colour, nothing locked, and a small gold star on anything the
+   * existing progress already says is done.
+   * ------------------------------------------------------------------ */
+  function clocks() {
+    page('All clocks',home,'all-clocks');
+    const grid=box('cards');
+    const entries=[
+      {label:'Hands',key:'c1:free',colour:'g1',time:210,open:()=>hands()},
+      ...STAGES.map(s=>({label:s.name,key:'c2:'+s.key,colour:'g2',time:s.show,open:()=>round('read',s)})),
+      ...FACES.map(f=>({label:f.label,key:'c3:'+f.key,colour:'g3',time:205,face:f.key,open:()=>round('face',f)})),
+      ...E.STEPS.map(s=>({label:s.name,key:'c5:'+s.key,colour:'g4',time:s.show.at,sweep:s.show.lasting,open:()=>round('long',s)})),
+      {label:'World',colour:'g1',map:true,open:world}
+    ];
+    for (const e of entries) {
+      const card=button('',e.open,'card '+e.colour+(e.key&&progress[e.key]?' done':''));
+      const preview=box('preview');
+      if (e.map) {
+        const map=W.buildMap(()=>{});
+        map.root.querySelector('.wc-pins').remove();
+        preview.append(map.root);
+      } else if (e.face==='digital'||e.face==='h24') {
+        preview.classList.add('digital');
+        preview.textContent=e.face==='digital'?'3:25':'15:25';
       } else {
-        button.classList.add('is-wrong');
-        feedback.appendChild(h('p', { class: 'bad', text: 'It is ' + answerText + '.' }));
-        if (face.key === 'bare') {
-          feedback.appendChild(h('p', {
-            class: 'also',
-            text: 'Straight up is 12. The short hand is the hour, even with nothing to point at.'
-          }));
-        }
-        speak(answerText);
+        const c=dial(preview,e.time,e.face||'numbers');
+        if (e.sweep) c.setSweep(e.time,e.sweep);
       }
-
-      actions.appendChild(h('button', {
-        class: 'primary-button', type: 'button', html: 'Next ' + CG.forward, onclick: nextQuestion
-      }));
+      card.append(preview,e.label);
+      if (e.key&&progress[e.key]) {
+        const gold=box('done-star');
+        gold.append(icon('star'));
+        card.append(gold);
+      }
+      grid.append(card);
     }
-
-    function finishRound() {
-      clear(stageHost);
-      choices.classList.remove('is-faces');
-      score.textContent = '';
-      prompt.textContent = right + ' out of ' + ROUND_LENGTH;
-
-      var passed = right >= ROUND_LENGTH - 1;
-      if (passed) markDone('c3:' + face.key);
-
-      clear(feedback);
-      feedback.appendChild(h('p', {
-        class: passed ? 'good' : 'bad',
-        html: passed ? 'You can read this clock. ' + CG.check : 'Nearly. One more go.'
-      }));
-
-      actions.appendChild(h('button', {
-        class: 'primary-button', type: 'button', text: 'Again',
-        onclick: function () { runFaceRound(face); }
-      }));
-      actions.appendChild(h('button', {
-        class: 'ghost-button', type: 'button', text: 'All clocks', onclick: openAnyClock
-      }));
-    }
+    screen.append(grid);
   }
 
-  /* ================================================================== *
-   * c4 — §2.8 World Clock Explorer
-   *
-   * Not a quiz. The rest of this book asks questions; this chapter is the
-   * reward for climbing them, and there is no right answer in it anywhere.
-   *
-   * The order on screen is the lesson: clock first, place second, map last. If
-   * the map ever becomes the main event, this has drifted into a geography toy.
-   *
-   * All the arithmetic, the wording and the drawing live in worldclock.js. This
-   * function is the screen.
-   * ================================================================== */
+  /* ------------------------------------------------------------------ *
+   * The painted room. The scene's own painting fills the screen behind
+   * a soft panel, softly blurred and lightened; Pip looks in through a
+   * sharp round window beside the question. Only the seven existing
+   * pictures are ever used.
+   * ------------------------------------------------------------------ */
+  function room(scene) {
+    screen.classList.add('has-room');
+    const wall=h('div',{class:'room'});
+    wall.style.backgroundImage='url("'+path(scene)+'")';
+    screen.append(wall);
+  }
+  function pipWin(scene) {
+    const win=h('div',{class:'pip '+scene});
+    win.style.backgroundImage='url("'+path(scene)+'")';
+    return win;
+  }
+  function askRow(scene,node) {
+    const row=box('ask');
+    row.append(pipWin(scene),node);
+    return row;
+  }
+  /* Pip answers. One hop when she is right, one head tilt when she is
+     not; never a cross, never red, and no score anywhere. */
+  function react(win,ok) {
+    if(!win) return;
+    win.classList.remove('hop');win.classList.remove('tilt');
+    void win.offsetWidth;
+    win.classList.add(ok?'hop':'tilt');
+    setTimeout(()=>{win.classList.remove('hop');win.classList.remove('tilt');},760);
+  }
+  function sparkle(host) {
+    if(!host) return;
+    [[12,18],[34,8],[56,22],[78,10],[24,46]].forEach((at,i)=>{
+      const s=h('div',{class:'star'});
+      s.style.left=at[0]+'%';s.style.top=at[1]+'%';s.style.animationDelay=(i*90)+'ms';
+      s.append(icon('star'));
+      host.append(s);
+      setTimeout(()=>s.remove(),980);
+    });
+  }
+  /* After six turns the sharp painting comes forward full size, with
+     stars and the two ways on. */
+  function party(scene,again) {
+    const over=h('div',{class:'party'});
+    over.style.backgroundImage='url("'+path(scene)+'")';
+    [[8,16],[78,12],[22,58],[68,50],[44,24],[88,70],[6,76]].forEach((at,i)=>{
+      const s=h('div',{class:'star'});
+      s.style.left=at[0]+'%';s.style.top=at[1]+'%';s.style.animationDelay=(i*150)+'ms';
+      s.append(icon('star'));
+      over.append(s);
+    });
+    const actions=box('row big');
+    actions.append(button('Again',again,'primary'),button('All clocks',clocks,'primary'));
+    over.append(actions);
+    screen.append(over);
+  }
+  const art = {
+    sleep:'Pip sleeps under stars.',wake:'Two bright eyes peek out!',school:'Who packed a kitten?',
+    home:'What’s under the lid?',snack:'A mango twin!',bath:'A bubble on Pip’s nose!',story:'One last yawn…'
+  };
+  let current=0;
+  function day(index=current) {
+    current=index;
+    const [name,id,easy,goal,hard]=P.moments[index];
+    const start=P.moments.every(m=>progress['pip:'+m[1]])?hard:easy;
+    let time=start, words=false, moved=false, lastScene;
+    const {header}=page('Pip’s day',null,'day');
+    const target=box('goal',name+' · '+stamp(goal));
+    header.insertBefore(target,header.lastChild);
+    const menu=button('More clocks',clocks,'more');
+    menu.prepend(icon('clockface'));
+    header.insertBefore(menu,header.lastChild);
+    const spread=box('spread'), picture=box('picture'), host=box('dial');
+    const images={};
+    for (const [key,alt] of Object.entries(art)) {
+      images[key]=h('img',{src:path(key),alt,draggable:'false'});
+      picture.append(images[key]);
+    }
+    const clock=dial(host,start);
+    const bar=box('row controls'), distance=box('distance'), tabs=box('row tabs');
+    const spoken=()=>[W.register(wrap(time),words?'past-to':'digital')];
+    const read=button('',()=>{words=!words; draw(); say(spoken());},'readout');
+    const ring=button('5, 10…',()=>{clock.setRing(!clock.ring); ring.setAttribute('aria-pressed',clock.ring);});
+    const again=button('Again',()=>{time=start; words=moved=false; clock.setRing(false); ring.setAttribute('aria-pressed',false); stop(); draw();});
+    bar.append(read,replay(spoken),distance,ring,again);
+    P.moments.forEach(([label,key],i)=>{
+      const b=button('',()=>day(i),'tab '+key);
+      b.setAttribute('aria-label',label);
+      b.setAttribute('aria-pressed',i===index);
+      b.style.backgroundImage='url("'+path(i===4?'story':key)+'")';
+      tabs.append(b);
+    });
+    spread.append(picture,host);
+    screen.append(spread,bar,tabs);
+    function show(scene) {
+      if (scene!==lastScene) {
+        for (const [key,img] of Object.entries(images)) {
+          img.classList.toggle('show',key===scene);
+          img.setAttribute('aria-hidden',key!==scene);
+        }
+        lastScene=scene;
+      }
+    }
+    function draw(arrival=false) {
+      clock.set(time);
+      clearTimeout(peek);
+      const scene=P.scene(time);
+      // Reaching the exact time from just AFTER it should play the joke too.
+      if (arrival && lastScene===scene) {
+        show(P.scene(goal-5));
+        peek=setTimeout(()=>show(scene),280);
+      } else show(scene);
+      const delta=time-start;
+      const travel=Math.min(goal-start,Math.max(0,delta));
+      clock.setSweep(start,moved?travel:goal-start);
+      const ticks=clock.faceLayer.querySelectorAll('.clock-tick');
+      ticks.forEach((tick,i)=>{
+        const elapsed=P.mod(i-start,60);
+        tick.classList.toggle('counted',elapsed>0 && elapsed<=travel);
+      });
+      clock.svg.classList.toggle('guide',!moved);
+      const reached=P.mod(time,1440)===goal;
+      target.classList.toggle('won',reached);
+      const caption=reached?art[id]:name+' · '+stamp(goal);
+      if(target.textContent!==caption) target.textContent=caption;
+      target.setAttribute('aria-live','polite');
+      distance.textContent=delta>0 && time<=goal ? span(delta) : '';
+      ring.hidden=!moved;
+      read.classList.toggle('words',words);
+      read.textContent=words?phrase(wrap(time),true):stamp(time);
+      refresh();
+    }
+    P.wind(clock,5,delta=>{
+      if (!delta) return;
+      stop();
+      time+=delta;
+      moved=true;
+      const arrived=P.mod(time,1440)===goal;
+      if (arrived && !progress['pip:'+id]) markDone('pip:'+id);
+      note(arrived);
+      draw(arrived);
+    });
+    draw();
+  }
+  const home = ()=>day();
+  function hands(i=0,time=120) {
+    const lesson=MECHANISM_STEPS[i], free=i===4;
+    const step=[60,30,1,5,1][i];
+    time=Math.round(time/step)*step;
+    page(free?'My clock':'Hands',clocks,'lesson');
+    room('school');
+    markDone('c1:'+lesson.key);
+    const board=box('board'), area=box('pair'), side=box('column'), host=box('dial'), example=box('example');
+    const clock=dial(host,time);
+    const model=dial(example,[180,210,195,200,220][i]);
+    if(i<2) model.svg.classList.add('clock--hour-only');
+    model.setRing(i===3);
+    clock.setRing(i===3);
+    let hidden=free, pin=null, words=false;
+    const line=box('instruction',[
+      'Move the short hand to 3.', 'Stop halfway from 3 to 4.',
+      'Take the long hand all the way around.', 'Count by fives to 20.',
+      'Copy a clock near you.'
+    ][i]);
+    const ask=askRow('school',line);
+    const read=button('',()=>{words=!words; draw(); say(lines());},'readout');
+    const lines=()=>hidden?[]:[W.register(wrap(time),words?'past-to':'digital')];
+    const row=box('row');
+    row.append(read,replay(lines));
+    const reveal=button('Show',()=>{hidden=!hidden; stop(); draw();});
+    const until=button('How long until?',()=>{
+      stop();
+      if (pin===null) {pin=time; hidden=false;}
+      else {time=pin; pin=null;}
+      draw();
+    },'primary');
+    /* The goal hand on the target clock glows after four quiet seconds.
+       Any touch of the working clock settles it and restarts the wait. */
+    const glow=free?'':(i<2?'glow-h':'glow-m');
+    function arm() {
+      clearTimeout(quiet);
+      if(!glow) return;
+      model.svg.classList.remove('glow-h');model.svg.classList.remove('glow-m');
+      quiet=setTimeout(()=>model.svg.classList.add(glow),4000);
+    }
+    function draw() {
+      clock.set(time);
+      clock.setSweep(pin??0,pin===null?0:time-pin);
+      read.hidden=hidden;
+      read.textContent=words?phrase(wrap(time),true):digits(time);
+      read.classList.toggle('words',words);
+      reveal.textContent=hidden?'Show':'Hide';
+      until.textContent=pin===null?'How long until?':'Reset';
+      if (free) {
+        line.textContent=pin===null?'Copy a clock near you.':'From '+digits(pin)+' · '+span(time-pin);
+        example.textContent=pin===null?'?':'Up to 55 minutes';
+      }
+      refresh();
+    }
+    P.wind(clock,step,delta=>{
+      stop(); arm();
+      const was=time;
+      time=pin===null?time+delta:Math.max(pin,Math.min(pin+55,time+delta));
+      if (Math.floor(was/5)!==Math.floor(time/5)) note();
+      draw();
+    },i<2);
+    const duo=box('duo');
+    duo.append(example,ask);
+    side.append(duo,row);
+    if(free) {
+      example.className='mystery';
+      const tools=box('row');
+      tools.append(reveal,until);
+      side.append(tools);
+    } else side.append(button(i===3?'My clock':'Next',()=>hands(i+1,time),'primary'));
+    area.append(host,side); board.append(area); screen.append(board); arm(); draw();
+  }
 
-  var WORLD = window.TimeBookWorld;
-
-  /* Owner decision, 2026-08-27: THREE utterances on arrival, and the gap and the
-     date wait for a tap on the panel. Five sentences before a child touches
-     anything was too many. Everything is rendered either way, so this costs
-     nothing but attention -- which was the point. */
-  function openWorldClock() {
-    var homeZone = WORLD.deviceZone();
-    var homeCity = WORLD.cityForZone(homeZone);
-    var instant = new Date();
-    /* Is `instant` the real now, or a moment the child invented? The chapter
-       explores ONE instant everywhere, so a picked or a surprise time must sit
-       perfectly still -- but "Use my local time" promises the device clock, and a
-       device clock that stopped the moment it was drawn is simply wrong. It reads
-       right for sixty seconds and then it is a minute out, an hour out, and by the
-       next morning a day out, on the dial, the digital row and all twenty-two map
-       chips at once. See the tick below. */
-    var live = true;
-    var here = homeCity;
-    var level = registerLevel();
-
-    var dial, ribbon, digitalRow, facts, panel, map, hint;
-
-    chapterFrame('World Clock Explorer',
-      'The same moment, all over the Earth. Only the clocks disagree.',
-      buildBody());
-    /* Paint before asking. The popup is see-through at the edges, and a child
-       dismissing it without choosing must land on a real screen rather than an
-       empty one -- so the chapter is already showing this device's own time
-       behind the question. Nothing is spoken until they pick. */
-    paint();
-    askForTime();
-
-    /* The clock keeps time.
-     *
-     * Only while `live`: a picked or a surprise time is a moment the child chose
-     * to stand in, and hands that crept away from it would break the one idea the
-     * chapter exists to make -- that this is a single instant, held still, seen
-     * from twenty-two places.
-     *
-     * Repaint on the minute rather than the second. Nothing on this screen shows
-     * seconds, so a second-by-second repaint would rebuild the dial and re-lay
-     * twenty-two chips sixty times over to change nothing. The one-second poll is
-     * only there to notice the minute turning promptly; `paint()` runs when it
-     * does, which is at most once a minute and is the same repaint a city tap
-     * already does.
-     *
-     * A backgrounded tab has its timers throttled, so a child coming back to the
-     * iPad could stare at a stale minute while the poll waits its turn. Correct on
-     * the way back in rather than making them wait for it. */
-    function tick() {
-      /* The chapter carries no teardown hook, so the timer retires itself once its
-         own dial has left the page -- via the chapter back button, the hub link, or any screen
-         built after this one. Without this it would repaint a detached dial for
-         the rest of the session, and a second visit would run two of them. */
-      if (!document.body.contains(dial)) {
-        clearInterval(timer);
-        document.removeEventListener('visibilitychange', tick);
+  function round(type,level) {
+    const duration=type==='long', face=type==='face', key=level.key;
+    let misses=0, turn=0;
+    function ask() {
+      const last=++turn===ROUND_LENGTH;
+      /* The question is drawn before the page, because the room's painting
+         follows the time in it. */
+      const forward=turn%2===1;
+      let q=null, target=0, scene='school';
+      if (duration) {
+        q=E.question(level,forward);
+        scene=P.scene(q.shown??q.start??q.cards[0].start);
+      } else {
+        target=face?(['ticks','bare'].includes(key)?everyFive():everyMinute()):level.pool();
+        scene=P.scene(target);
+      }
+      page((level.name||level.label)+'  ·  '+turn+' / 6',clocks,'practice'+(last?' plain':''));
+      room(scene);
+      const board=box('board'), area=box('pair'), stage=box('stage'), side=box('column answers');
+      const asking=box('ask'), prompt=box('instruction'), choices=box('choices'), feedback=box('feedback'), actions=box('row');
+      const pip=pipWin(scene);
+      asking.append(pip,prompt);
+      const hint=box('hint',duration && misses>=2?level.hint:'');
+      side.append(asking,choices,feedback,hint,actions);
+      area.append(stage,side);
+      board.append(area); screen.append(board);
+      let locked=false, correct, answer, lines=[], reveal=()=>{};
+      function judge(b,ok) {
+        if(locked) return;
+        locked=true;
+        for (const choice of area.querySelectorAll('.answer-choice')) choice.disabled=true;
+        if (!ok) {misses++; b.classList.add('wrong'); react(pip,false);}
+        if(correct) correct.classList.add('right');
+        reveal(ok);
+        feedback.textContent=answer;
+        if(ok) {
+          feedback.prepend(document.createTextNode(' '));feedback.insertAdjacentHTML('afterbegin',CG.check);
+          note(true); react(pip,true); sparkle(correct||stage.querySelector('.dial'));
+        }
+        if (duration && misses>=2) hint.append(' '+level.hint);
+        actions.replaceChildren();
+        if (!duration) {
+          lines=[W.register(target,level.naming?'past-to':'digital')];
+          actions.append(replay(()=>lines)); say(lines);
+        }
+        if(last) {
+          markDone(({long:'c5:',face:'c3:',read:'c2:'})[type]+key);
+          /* The sixth answer lands first; then the celebration. */
+          const anchor=area, encore=()=>round(type,level);
+          setTimeout(()=>{if(anchor.isConnected) party(scene,encore);},900);
+        } else actions.append(button('Next',ask,'primary'));
+      }
+      function option(label,ok) {
+        const b=button(label,()=>judge(b,ok),'answer-choice');
+        if(ok) correct=b;
+        choices.append(b);
+        return b;
+      }
+      function showClock(t,kind) {
+        const host=box('dial');
+        stage.append(host);
+        return dial(host,t,kind);
+      }
+      if (duration) {
+        area.classList.add('elapsed',q.kind);
+        prompt.textContent=q.ask;
+        answer=q.answerLabel;
+        const arrows=[];
+        function journey(card,parent) {
+          const row=box('row journey');
+          const first=box(), second=box();
+          row.append(first,box('arrow','→'),second);
+          arrows.push([dial(first,card.start),card]);
+          dial(second,card.finish);
+          parent.append(row);
+        }
+        if(q.kind==='compare') {
+          area.classList.add('compare');
+          for(const card of q.cards) {
+            const b=button('',()=>judge(b,card.ok),'trip answer-choice');
+            if(card.ok) correct=b;
+            const label=box('row',card.doing.name);
+            label.prepend(icon(card.doing.icon));
+            b.append(label); journey(card,b); stage.append(b);
+          }
+          reveal=()=>{feedback.textContent=q.answerLabel; hint.textContent=q.also||'';};
+        } else {
+          const label=box('row activity',q.doing.name);
+          label.prepend(icon(q.icon));
+          stage.append(label);
+          if(q.kind==='time') {
+            const c=showClock(q.shown);
+            const run=box('instruction',(forward?digits(q.start):'?')+' → '+(forward?'?':digits(q.finish)));
+            stage.append(run);
+            prompt.prepend(E.durationWords(q.lasting)+' · ');
+            reveal=()=>{c.set(q.start); run.textContent=digits(q.start)+' → '+digits(q.finish);};
+            arrows.push([c,q]);
+          } else journey(q,stage);
+          q.options.forEach(o=>option(o.label,o.ok));
+        }
+        const finish=reveal;
+        reveal=ok=>{
+          finish(ok);
+          for(const [clock,card] of arrows) clock.setSweep(card.start,card.lasting);
+          if(q.kind!=='compare') hint.textContent=q.also||'';
+        };
         return;
       }
-      if (!live) return;
-      var now = new Date();
-      if (Math.floor(now.getTime() / 60000) === Math.floor(instant.getTime() / 60000)) return;
-      instant = now;
-      paint();
-    }
-
-    var timer = setInterval(tick, 1000);
-    document.addEventListener('visibilitychange', tick);
-
-    /* "Ten forty-five" until the child has met "past" and "to" in c2, then
-       "a quarter to eleven" for the same clock. The book's own ladder, carried
-       into the voice rather than restated. Tapping the digital readout swaps it
-       either way, which is §2.4 in one gesture: one time, several names. */
-    function registerLevel() {
-      return (countDone('c2') >= 6) ? 'past-to' : 'digital';
-    }
-
-    function buildBody() {
-      dial = h('div', { class: 'wc-clock' });
-      ribbon = h('div', { class: 'wc-ribbon' });
-      digitalRow = h('button', {
-        class: 'wc-digital', type: 'button',
-        title: 'Say it a different way',
-        onclick: function () {
-          level = (level === 'digital') ? 'past-to' : 'digital';
-          paint();
-          speakLines([WORLD.register(current().minutesSince12, level)]);
-        }
-      });
-      facts = h('div', { class: 'wc-facts' });
-      panel = h('button', {
-        class: 'wc-panel', type: 'button',
-        onclick: function () { speakLines(panelLines()); }
-      });
-      hint = h('p', { class: 'wc-hint', text: WORLD.PROMPTS[0] });
-
-      var mapHost = h('div', { class: 'wc-map' });
-      map = WORLD.buildMap(function (city) { goTo(city); });
-      mapHost.appendChild(map.root);
-
-      return h('div', { class: 'wc' }, [
-        h('div', { class: 'wc-stage' }, [
-          h('button', {
-            class: 'replay-button wc-replay', type: 'button',
-            'aria-label': 'Say that again',
-            onclick: function () { speakLines(arrivalLines()); }
-          }, [icon('speaker')]),
-          h('div', {
-            class: 'wc-dial-tap', role: 'button', tabindex: '0',
-            onclick: function () { speakLines(arrivalLines()); }
-          }, [dial]),
-          hint
-        ]),
-        ribbon,
-        digitalRow,
-        h('div', { class: 'wc-map-wrap' }, [mapHost]),
-        panel,
-        facts,
-        h('div', { class: 'wc-actions' }, [
-          h('button', {
-            class: 'ghost-button', type: 'button', html: CG.back + ' Your time',
-            onclick: function () { goTo(homeCity, true); }
-          }),
-          h('button', {
-            class: 'primary-button', type: 'button', text: WORLD.NAV[0],
-            onclick: askForTime
-          })
-        ])
-      ]);
-    }
-
-    function current() { return WORLD.readZone(here ? here.zone : homeZone, instant); }
-    function home() { return WORLD.readZone(homeZone, instant); }
-
-    function arrivalLines() {
-      var part = current();
-      if (!here) {
-        /* The device is somewhere this map does not name. The clock, the gap and
-           the date are all still true -- only the place line has nothing to say,
-           so it is left out rather than invented. */
-        return [WORLD.register(part.minutesSince12, level),
-                WORLD.dayPartLine(WORLD.dayPart(part.hour24))];
+      answer=optionLabel(target,level);
+      prompt.textContent='What time is this?';
+      if(!face && [2,4,5].includes(turn)) {
+        prompt.textContent='Set the hands';
+        const goal=box('instruction',answer);
+        choices.append(goal);
+        choices.classList.add('setting');
+        const clock=showClock(wrap(target+pick([60,120,180,300])));
+        P.wind(clock,level.step,d=>{if(!locked) clock.set(clock.minutes+d);});
+        const check=button('Check',()=>judge(check,clock.minutes===target),'primary');
+        actions.append(check);
+        lines=[phrase(target,level.naming)];
+        reveal=ok=>{
+          if(!ok) {
+            const ghost=clock.handLayer.cloneNode(true);
+            ghost.setAttribute('class','ghost');
+            clock.svg.insertBefore(ghost,clock.handLayer);
+            clock.set(target);
+            hint.textContent='The dotted hands were yours.';
+          }
+        };
+      } else if(key==='digital') {
+        prompt.textContent='Which clock is showing this time?';
+        stage.append(box('digital',digits(target)));
+        choices.classList.add('faces');
+        for (const t of digitalOptions(target)) dial(option('',t===target),t);
+      } else if(key==='h24') {
+        const pm=Math.random()<.5, hour=Math.floor(target/60)+(pm?12:0);
+        showClock(target);
+        prompt.textContent=(pm?'PM':'AM')+' · Which time?';
+        const format=n=>String(n%24).padStart(2,'0')+':'+String(target%60).padStart(2,'0');
+        answer=format(hour);
+        for(const n of shuffle([hour,hour+12,hour+1,hour+23])) option(format(n),n===hour);
+      } else {
+        showClock(target,face?key:'numbers');
+        const alternatives=shuffle(distractors(target,level.step||5)).slice(0,3);
+        for(const t of shuffle([target,...alternatives])) option(optionLabel(t,level),t===target);
       }
-      return WORLD.arrivalLines(here, part, level);
+      if(!lines.length) lines=[key==='h24'?'What time is this?':prompt.textContent];
+      actions.append(replay(()=>lines));
     }
+    ask();
+  }
+  function world() {
+    const zone=W.deviceZone(), local=W.cityForZone(zone);
+    let instant=new Date(), live=true, city=local, words=false, lines=[], details=[];
+    const nowHome=W.readZone(zone,instant);
+    page('World',clocks,'world');
+    room(P.scene(nowHome.hour24*60+nowHome.minute));
+    const board=box('board'), area=box('pair'), left=box('column'), right=box('column');
+    const map=W.buildMap(visit), chart=box('map');
+    map.root.querySelector('.wc-pins').remove();
+    chart.append(map.root);
+    const host=button('',()=>say(lines),'dial'), clock=dial(host,0);
+    host.setAttribute('aria-label','Hear the time');
+    const place=box('instruction'), part=box('daypart');
+    const time=button('',()=>{words=!words; paint(); say(lines.slice(0,1));},'readout');
+    const info=button('',()=>say(details),'info');
+    const tools=box('row'), row=box('row');
+    const here=button('Home',()=>visit(local));
+    here.prepend(icon('home'));
+    tools.append(here,button('Change',picker,'primary'));
+    row.append(time,replay(()=>lines));
+    left.append(host,row,part);
+    right.append(place,chart,info,tools);
+    area.append(left,right); board.append(area); screen.append(board);
 
-    function panelLines() {
-      var part = current();
-      var base = home();
-      return WORLD.panelLines(part.offset - base.offset, part.weekday,
-                              sign(part.dayNumber - base.dayNumber));
+    // Keep all group centres a finger width apart at the narrowest map.
+    const groups=[];
+    for(const {city,at} of map.marks) {
+      const x=Math.max(6,Math.min(94,at.x/10)), y=100*at.y/map.height;
+      let group=groups.find(g=>Math.abs(g.x-x)<11.5 && Math.abs(g.y-y)<32);
+      if(!group) {
+        const pin=button('',()=>{
+          if(group.cities.length===1) return visit(group.cities[0]);
+          const d=popup('Pick a place','cities');
+          for(const c of group.cities) d.append(button(c.name+' · '+W.digital(W.readZone(c.zone,instant)),()=>{
+            d.close(); visit(c);
+          }));
+        },'pin');
+        pin.style.left=x+'%'; pin.style.top=y+'%';
+        chart.append(pin);
+        group={x,y,pin,cities:[]};
+        groups.push(group);
+      }
+      group.cities.push(city);
+      group.pin.replaceChildren(icon('pin'));
+      if(group.cities.length>1) group.pin.append(String(group.cities.length));
+      group.pin.setAttribute('aria-label',group.cities.map(c=>c.name).join(', '));
     }
-
-    function sign(n) { return n > 0 ? 1 : (n < 0 ? -1 : 0); }
-
-    function goTo(city, quiet) {
-      if (!city) return;
-      here = city;
-      paint();
-      if (!quiet) speakLines(arrivalLines());
-      else speakLines(arrivalLines());
-    }
-
-    /* One repaint for everything, so the dial, the ribbon, the map and the panel
-       can never show two different moments -- which in a chapter about time
-       zones would not be a cosmetic bug. */
+    function visit(c) {city=c; paint(); say(lines);}
     function paint() {
-      var part = current();
-      var base = home();
-      var gap = part.offset - base.offset;
-      var dayShift = sign(part.dayNumber - base.dayNumber);
-      var isHome = !here || here.zone === homeZone;
-
-      clear(dial);
-      new CLOCK.Clock(dial, { minutes: part.minutesSince12, ring: true });
-
-      clear(ribbon);
-      /* The drawn flag comes from worldclock.js, which owns the places; the
-         home fallback is this file's own house icon. */
-      ribbon.appendChild(h('span', { class: 'wc-flag' },
-        here ? [WORLD.flagIcon(here.flag)] : [icon('home')]));
-      ribbon.appendChild(h('span', {
-        class: 'wc-place',
-        text: here ? here.name + ', ' + here.country : 'Your time'
-      }));
-
-      digitalRow.textContent = WORLD.digital(part) + ' · ' + part.weekday;
-
-      clear(facts);
-      facts.appendChild(h('span', { class: 'wc-chip-flat', text: WORLD.offsetLabel(part.offset) }));
-      facts.appendChild(dayNightStrip(part.hour24));
-
-      clear(panel);
-      panel.className = 'wc-panel' + (isHome ? ' is-home' : '') +
-        (dayShift ? ' is-crossing' : '');
-      if (isHome) {
-        panel.appendChild(h('p', { class: 'wc-gap', text: WORLD.NAV[1] }));
-      } else {
-        panel.appendChild(h('p', { class: 'wc-gap', text: WORLD.comparisonLine(gap) }));
-        panel.appendChild(h('p', {
-          class: 'wc-date',
-          text: WORLD.dateLine(part.weekday, dayShift)
-        }));
+      const a=W.readZone(zone,instant), b=W.readZone(city?.zone||zone,instant);
+      const gap=b.offset-a.offset, relation=Math.sign(b.dayNumber-a.dayNumber);
+      clock.set(b.minutesSince12);
+      time.textContent=words?phrase(b.minutesSince12,true):W.digital(b);
+      time.classList.toggle('words',words);
+      place.textContent=city?city.name+', '+city.country:'Home';
+      part.textContent=b.weekday+' · '+W.dayPart(b.hour24);
+      const level=words?'past-to':'digital';
+      lines=city?W.arrivalLines(city,b,level):[W.register(b.minutesSince12,level)];
+      details=W.panelLines(gap,b.weekday,relation);
+      if (gap%30) {
+        details[0]=Math.floor(Math.abs(gap)/60)+' h '+Math.abs(gap)%60+' min '+(gap>0?'ahead':'behind');
       }
-      panel.appendChild(h('span', { class: 'wc-panel-hint' }, [icon('speaker')]));
-
-      WORLD.layoutChips(map, function (city) {
-        return shortTime(WORLD.readZone(city.zone, instant));
-      }, [here ? here.name : '', homeCity ? homeCity.name : '']);
-
-      map.marks.forEach(function (mark) {
-        var isHere = here && mark.city.name === here.name;
-        var atHome = homeCity && mark.city.name === homeCity.name;
-        mark.group.setAttribute('class',
-          'wc-pin' + (isHere ? ' is-here' : '') + (atHome ? ' is-home' : ''));
-      });
+      info.textContent=details.join(' ');
+      for(const g of groups) g.pin.setAttribute('aria-pressed',g.cities.includes(city));
+      refresh();
     }
-
-    function shortTime(part) {
-      var hour = part.hour24 % 12;
-      return (hour === 0 ? 12 : hour) + ':' +
-        (part.minute < 10 ? '0' : '') + part.minute;
-    }
-
-    /* A day in one bar: midnight at both ends, noon in the middle. The dot says
-       where in its own day this place is, which is the thing a digital readout
-       alone never shows a child. */
-    function dayNightStrip(hour24) {
-      var strip = h('span', { class: 'wc-strip' });
-      strip.appendChild(h('span', {
-        class: 'wc-strip-dot',
-        style: 'left:' + ((hour24 + 0.5) / 24 * 100).toFixed(1) + '%'
-      }));
-      return strip;
-    }
-
-    /* ---- the entry popup -------------------------------------------- */
-
-    /* Speaks on a tap of its speaker button, never on open. AUDIO-DIRECTION
-       forbids autoplay when a dialog opens, and iOS would refuse anyway: this
-       is the first thing in the session, before any gesture. */
-    function askForTime() {
-      var base = home();
-      var pick = { hour: (base.hour24 % 12) || 12, minute: base.minute, pm: base.hour24 >= 12 };
-
-      var hourBox = h('span', { class: 'wc-num' });
-      var minuteBox = h('span', { class: 'wc-num' });
-      var ampmBox = h('span', { class: 'wc-num wc-num-ampm' });
-
-      function show() {
-        hourBox.textContent = pick.hour;
-        minuteBox.textContent = (pick.minute < 10 ? '0' : '') + pick.minute;
-        ampmBox.textContent = pick.pm ? 'PM' : 'AM';
-      }
-
-      function stepper(box, up, down) {
-        return h('div', { class: 'wc-stepper' }, [
-          h('button', { class: 'wc-step', type: 'button', 'aria-label': 'Up', html: CG.up,
-                        onclick: function () { up(); show(); } }),
-          box,
-          h('button', { class: 'wc-step', type: 'button', 'aria-label': 'Down', html: CG.down,
-                        onclick: function () { down(); show(); } })
-        ]);
-      }
-
-      var sheet = h('div', { class: 'wc-sheet' }, [
-        h('div', { class: 'wc-sheet-head' }, [
-          h('h2', { text: WORLD.POPUP[0] }),
-          h('button', {
-            class: 'replay-button', type: 'button', 'aria-label': 'Say that again',
-            onclick: function () { speakLines([WORLD.POPUP[0]]); }
-          }, [icon('speaker')])
-        ]),
-        h('div', { class: 'wc-sheet-body' }, [
-          h('div', { class: 'wc-picker' }, [
-            stepper(hourBox,
-              function () { pick.hour = pick.hour === 12 ? 1 : pick.hour + 1; },
-              function () { pick.hour = pick.hour === 1 ? 12 : pick.hour - 1; }),
-            h('span', { class: 'wc-colon', text: ':' }),
-            /* Five-minute steps: forty-five taps to reach :45 one at a time is not
-               a picker, it is a punishment. The clock still shows every minute --
-               "Use my local time" lands wherever it lands. */
-            stepper(minuteBox,
-              function () { pick.minute = (pick.minute + 5) % 60; },
-              function () { pick.minute = (pick.minute + 55) % 60; }),
-            stepper(ampmBox,
-              function () { pick.pm = !pick.pm; },
-              function () { pick.pm = !pick.pm; })
-          ]),
-          h('div', { class: 'wc-choices' }, [
-            h('button', {
-              class: 'primary-button wc-choice', type: 'button',
-              onclick: function () { start(new Date(), true); }
-            }, labelChildren({ icon: 'pin', text: WORLD.POPUP[1] })),
-            h('button', {
-              class: 'primary-button wc-choice is-green', type: 'button',
-              onclick: function () { start(fromPick(), false); }
-            }, labelChildren({ icon: 'clockface', text: WORLD.POPUP[2] })),
-            h('button', {
-              class: 'primary-button wc-choice is-purple', type: 'button',
-              onclick: function () {
-                pick.hour = 1 + Math.floor(Math.random() * 12);
-                pick.minute = Math.floor(Math.random() * 12) * 5;
-                pick.pm = Math.random() < 0.5;
-                show();
-                start(fromPick(), false);
-              }
-            }, labelChildren({ icon: 'dice', text: WORLD.POPUP[3] }))
-          ])
-        ])
-      ]);
-
-      function fromPick() {
-        var today = home();
-        var atHome = new Date(instant.getTime() + home().offset * 60000);
-        var hour24 = (pick.hour % 12) + (pick.pm ? 12 : 0);
-        return WORLD.instantFor(homeZone,
-          atHome.getUTCFullYear(), atHome.getUTCMonth(), atHome.getUTCDate(),
-          hour24, pick.minute);
-      }
-
-      /* `isLive` is the whole difference between the three ways in: only the
-         device clock goes on running. See the tick at the top of the chapter. */
-      function start(when, isLive) {
-        instant = when;
-        live = !!isLive;
-        here = homeCity;
-        close();
-        paint();
-        speakLines(arrivalLines());
-      }
-
-      /* A real <dialog>, opened with showModal(), rather than a div that merely
-         looks like one. The platform then owns the three things a hand-rolled
-         overlay has to get right and this one did not: the background goes inert
-         (Tab cannot reach the chapter back button behind the question any more, which is what
-         made the popup escapable in the first place), focus moves into the sheet
-         and is trapped there, and Escape closes it.
-
-         It is also the more portable of the two ways to do this, which is the
-         opposite of what the note here used to say. `showModal()` shipped in
-         Safari 15.4; the `inert` attribute did not arrive until 15.5, and was
-         behind an experimental flag before that. Since showModal() makes
-         everything outside the dialog inert BY ITSELF -- the spec's words are "as
-         if the inert attribute is specified" -- reaching for `inert` would have
-         bought less on a strictly narrower set of devices.
-
-         The dialog is the full-viewport overlay, not the sheet, so `event.target
-         === overlay` still reads as "tapped outside the sheet" and the dismissal
-         a child already knows is untouched. */
-      var overlay = h('dialog', {
-        class: 'wc-overlay', 'aria-label': WORLD.POPUP[0],
-        onclick: function (event) { if (event.target === overlay) close(); }
-      }, [sheet]);
-
-      /* Escape is taken here rather than left to the platform, so that every way
-         out runs the same two lines below. The first shape of this hung teardown
-         off the dialog's own `close` event, which is the obvious way to catch a
-         native Escape -- and that event never arrived in testing, while a `click`
-         listener on the same element fired normally. Rather than decide whether
-         that is a real engine bug or an artefact of the harness, nothing depends
-         on it: preventDefault() suppresses the native dismissal, and close() runs
-         because we called it. An event that may or may not fire is a poor thing
-         to hang a teardown on either way. */
-      overlay.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' || event.key === 'Esc') {
-          event.preventDefault();
-          close();
+    function picker() {
+      stop();
+      const d=popup('What time?','picker');
+      const a=W.readZone(zone,instant);
+      let hour=a.hour24%12, minute=5*Math.floor(a.minute/5), pm=a.hour24>=12;
+      const row=box('row'), actions=box('row');
+      function step(name,read,change) {
+        const col=box('column'), value=box('number',read());
+        function arrow(dir) {
+          const b=button('',()=>{change(dir); value.textContent=read();});
+          b.innerHTML=dir>0?CG.up:CG.down;
+          b.setAttribute('aria-label',name+(dir>0?' up':' down'));
+          return b;
         }
-      });
-
-      /* Close AND remove, always. A dialog that is merely closed is still in the
-         tree, and a popup that is present but invisible is the same half-state
-         this chapter was bitten by when the overlay outlived its chapter.
-         `.close` is absent where there is no <dialog> at all: there the element
-         is an unknown one shown by `[open]`, and removing it is the whole job. */
-      function close() {
-        if (overlay.open && overlay.close) overlay.close();
-        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        col.append(arrow(1),value,arrow(-1)); row.append(col);
       }
-
-      show();
-      /* Into `screen`, NOT `document.body` -- so the popup cannot outlive the
-         chapter that owns it. On body it was parented outside everything
-         `chapterFrame` clears, and one Tab reaches the chapter back button behind the popup
-         (nothing here traps focus or makes the background inert), so a keyboard
-         Enter left the chapter and marooned the popup on top of the home screen:
-         the whole book dimmed behind a question about a chapter the child had
-         already left, and answering it spoke three sentences into the wrong
-         screen. Parented here, `clear(screen)` takes it with the chapter, and
-         that holds for every way out -- including any added later.
-
-         `.wc-overlay` is `position: fixed`, so this does not move it: no
-         ancestor of `#screen` sets transform, filter, perspective, will-change
-         or contain, and only those would make it a containing block. A modal
-         dialog is in the top layer and escapes that ancestry regardless -- and
-         leaves the top layer when `clear(screen)` takes it, so the parenting
-         above still does its job. */
-      screen.appendChild(overlay);
-      /* Append first: showModal() on a dialog outside the document throws.
-         Below Safari 15.4 there is no showModal, so the `open` attribute shows it
-         as a plain overlay -- the behaviour that shipped as v5, which is already
-         safe. What is lost there is the trap, not the popup. */
-      if (overlay.showModal) overlay.showModal();
-      else overlay.setAttribute('open', '');
-    }
-  }
-
-  /* ================================================================== *
-   * c5 — §2.7 elapsed time
-   *
-   * "Reading a clock and understanding duration are different skills", says the
-   * concept, and that sentence decides the chapter. Every other chapter asks where
-   * the hands ARE. This one asks how far they MOVED, which is a quantity the dial
-   * does not display — so the answer has to be built, and the child has to see the
-   * building.
-   *
-   * Hence the arc. After every answer the journey is drawn on the dial by clock.js's
-   * `setSweep`, and twenty-five minutes stops being "45 take away 20" and becomes a
-   * piece of the circle, which is the only form in which crossing the hour makes any
-   * sense.
-   *
-   * All five steps' arithmetic and every sentence they say live in `elapsed.js`,
-   * where `tools/check-elapsed.js` can run thousands of questions through them. This
-   * section is the screen and nothing else.
-   * ================================================================== */
-
-  var ELAPSED = window.TimeBookElapsed;
-
-  function openElapsed() {
-    openElapsedPicker();
-  }
-
-  function openElapsedPicker() {
-    var buttons = ELAPSED.STEPS.map(function (step, i) {
-      var done = progress['c5:' + step.key];
-      var preview = h('div', { class: 'row-clock' });
-
-      var button = h('button', {
-        class: 'stage-button' + (done ? ' is-done' : ''),
-        type: 'button',
-        onclick: function () { runElapsedRound(step); }
-      }, [
-        h('span', { class: 'stage-number', text: String(i + 1) }),
-        preview,
-        h('span', { class: 'stage-name' }, [
-          h('span', { class: 'stage-label', text: step.name }),
-          h('small', { text: step.note })
-        ]),
-        done ? h('span', { class: 'stage-tick', html: CG.check }) : null
-      ]);
-
-      /* Each card previews the chapter's own idea rather than a time: a dial with a
-         journey already drawn on it. c3 settled the principle — the picture is the
-         label and the words are the caption — and here it also introduces the arc
-         before any question depends on reading one. */
-      var clock = new CLOCK.Clock(preview, { minutes: step.show.at, face: 'numbers' });
-      clock.setSweep(step.show.at, step.show.lasting);
-
-      return button;
-    });
-
-    chapterFrame('How long?', 'Five steps. Start at one.',
-      h('div', { class: 'stage-list stage-list--five' }, buttons));
-  }
-
-  function runElapsedRound(step) {
-    var asked = 0;
-    var right = 0;
-    var misses = 0;
-    var rightNode = null;
-
-    var stageHost = h('div', { class: 'elapsed-stage' });
-    var scene = h('p', { class: 'scene' });
-    var prompt = h('h2', { class: 'prompt' });
-    var hint = h('p', { class: 'standing-hint' });
-    var choices = h('div', { class: 'choices' });
-    var feedback = h('div', { class: 'feedback' });
-    var score = h('div', { class: 'score' });
-    var actions = h('div', { class: 'actions' });
-
-    chapterFrame(step.name, 'Step ' + (ELAPSED.STEPS.indexOf(step) + 1) + ' of ' + ELAPSED.STEPS.length,
-      h('div', { class: 'practice' },
-        [score, scene, promptRow(prompt), stageHost, hint, choices, feedback, actions]));
-
-    nextQuestion();
-
-    function nextQuestion() {
-      clear(choices);
-      clear(feedback);
-      clear(actions);
-      clear(stageHost);
-      clear(scene);
-      /* Same trap c2 and c3 hit: clear() only removes children, so without dropping
-         the lock class nothing is clickable again for the rest of the round. */
-      choices.classList.remove('is-locked');
-      rightNode = null;
-
-      if (asked >= ROUND_LENGTH) return finishRound();
-
-      score.textContent = 'Question ' + (asked + 1) + ' of ' + ROUND_LENGTH +
-                          '   ·   ' + right + ' right';
-
-      /* Both directions on the steps that have two, 50/50. "When do we arrive?" and
-         "when must we leave?" are not the same question, and the second is the one a
-         family actually asks. */
-      var q = ELAPSED.question(step, Math.random() < 0.5);
-
-      clear(scene);
-      if (q.icon) scene.appendChild(h('span', { class: 'scene-emoji' }, [icon(q.icon)]));
-      if (q.scene) scene.appendChild(document.createTextNode(q.scene));
-      prompt.textContent = q.ask;
-      speak((q.sceneSaid ? q.sceneSaid + ' ' : '') + q.ask);
-
-      if (q.kind === 'compare') layoutCompare(q);
-      else if (q.kind === 'duration') layoutDuration(q);
-      else layoutTime(q);
-
-      countChoices(choices);
-    }
-
-    /* Steps 1 to 3: one end of the journey is on the dial, the duration is in the
-       sentence, and the child taps the other end. */
-    function layoutTime(q) {
-      var host = h('div', { class: 'stage' });
-      stageHost.appendChild(host);
-      var clock = new CLOCK.Clock(host, { minutes: q.shown, face: 'numbers' });
-
-      attachOptions(q, true, function () {
-        /* The hands land on the answer and the arc shows where they came from, so
-           the reveal is one picture rather than a sentence. */
-        clock.set(q.answer);
-        clock.setSweep(q.start, q.lasting);
-      });
-    }
-
-    /* Step 4: both ends are on the dials and the duration is the unknown.
-
-       The digital time sits under each dial on purpose. The concept's own sentence
-       is that "reading a clock and understanding duration are different skills", and
-       c2 already proved what happens when one question stacks two skills: it stops
-       measuring either. Reading the faces is c2 and c3's job. */
-    function layoutDuration(q) {
-      var startHost = h('div', { class: 'pair-dial' });
-      var finishHost = h('div', { class: 'pair-dial' });
-
-      stageHost.appendChild(h('div', { class: 'pair' }, [
-        h('div', { class: 'pair-slot' }, [
-          h('span', { class: 'pair-label', text: 'Starts' }),
-          startHost,
-          h('span', { class: 'pair-time', text: CLOCK.digital(q.start) })
-        ]),
-        h('span', { class: 'pair-arrow', text: '→' }),
-        h('div', { class: 'pair-slot' }, [
-          h('span', { class: 'pair-label', text: 'Finishes' }),
-          finishHost,
-          h('span', { class: 'pair-time', text: CLOCK.digital(q.finish) })
-        ])
-      ]));
-
-      var startClock = new CLOCK.Clock(startHost, { minutes: q.start, face: 'numbers' });
-      new CLOCK.Clock(finishHost, { minutes: q.finish, face: 'numbers' });
-
-      attachOptions(q, false, function () { startClock.setSweep(q.start, q.lasting); });
-    }
-
-    /* Step 5: two journeys, and the longer one wins. The option IS the pair of
-       dials, so the whole card is the tap target. */
-    function layoutCompare(q) {
-      q.cards.forEach(function (card) {
-        var startHost = h('div', { class: 'pair-dial pair-dial--small' });
-        var finishHost = h('div', { class: 'pair-dial pair-dial--small' });
-
-        var node = h('button', {
-          class: 'doing-choice',
-          type: 'button',
-          onclick: function (event) { judge(event.currentTarget, card.ok, q, reveal); }
-        }, [
-          h('span', { class: 'doing-name' }, [
-            h('span', { class: 'scene-emoji' }, [icon(card.doing.icon)]),
-            document.createTextNode(ELAPSED.sentenceCase(card.doing.name))
-          ]),
-          h('span', { class: 'pair' }, [
-            h('span', { class: 'pair-slot' }, [
-              startHost, h('span', { class: 'pair-time', text: CLOCK.digital(card.start) })
-            ]),
-            h('span', { class: 'pair-arrow', text: '→' }),
-            h('span', { class: 'pair-slot' }, [
-              finishHost, h('span', { class: 'pair-time', text: CLOCK.digital(card.finish) })
-            ])
-          ])
-        ]);
-
-        if (card.ok) rightNode = node;
-        choices.appendChild(node);
-
-        card.clock = new CLOCK.Clock(startHost, { minutes: card.start, face: 'numbers' });
-        new CLOCK.Clock(finishHost, { minutes: card.finish, face: 'numbers' });
-      });
-
-      /* Both arcs, so the comparison is the picture rather than the caption. Declared
-         after the cards because it needs the dials they built. */
-      function reveal() {
-        q.cards.forEach(function (card) { card.clock.setSweep(card.start, card.lasting); });
+      step('Hour',()=>hour||12,n=>hour=P.mod(hour+n,12));
+      step('Minute',()=>String(minute).padStart(2,'0'),n=>minute=P.mod(minute+n*5,60));
+      step('AM or PM',()=>pm?'PM':'AM',()=>pm=!pm);
+      function start(now,minutes) {
+        const today=new Date();
+        live=now;
+        instant=now?today:W.instantFor(zone,today.getFullYear(),today.getMonth(),today.getDate(),Math.floor(minutes/60),minutes%60);
+        d.close(); visit(city);
       }
+      actions.append(button('Now',()=>start(true)),button('Pick',()=>start(false,(hour+(pm?12:0))*60+minute),'primary'),
+        button('Surprise',()=>start(false,Math.floor(Math.random()*288)*5)));
+      d.append(row,actions);
     }
-
-    function attachOptions(q, digits, reveal) {
-      q.options.forEach(function (option) {
-        var node = h('button', {
-          class: 'choice' + (digits ? ' choice--digits' : ''),
-          type: 'button',
-          text: option.label,
-          onclick: function (event) { judge(event.currentTarget, option.ok, q, reveal); }
-        });
-        if (option.ok) rightNode = node;
-        choices.appendChild(node);
-      });
-    }
-
-    function judge(button, correct, q, reveal) {
-      if (choices.classList.contains('is-locked')) return;
-      choices.classList.add('is-locked');
-      asked += 1;
-
-      clear(feedback);
-      if (correct) {
-        right += 1;
-        button.classList.add('is-right');
-        feedback.appendChild(h('p', { class: 'good', html: CG.check + ' ' + q.good }));
-      } else {
-        misses += 1;
-        button.classList.add('is-wrong');
-        /* Marked by node rather than by matching text: step 5's options are whole
-           cards holding two dials each, and there is no label to compare. */
-        if (rightNode) rightNode.classList.add('is-right');
-        feedback.appendChild(h('p', { class: 'bad', text: q.bad }));
+    // Opens straight on the map, at the time now, ready to touch. Change
+    // brings the picker up.
+    paint();
+    timer=setInterval(()=>{
+      if(live && Math.floor(Date.now()/60000)!==Math.floor(instant.getTime()/60000)) {
+        instant=new Date(); paint();
       }
-
-      /* The arc is drawn either way. A child who got it right should still see the
-         shape of what they just did — that is the chapter's teaching, not a
-         consolation for being wrong. */
-      reveal();
-      if (q.also) feedback.appendChild(h('p', { class: 'also', text: q.also }));
-
-      /* On the one question where the rule first appears it is spoken INSTEAD of the
-         answer. speak() cancels whatever is in flight, so saying both would clip the
-         first, and the answer is already on screen in the largest type on the page. */
-      if (!offerHint()) speak(q.say);
-
-      actions.appendChild(h('button', {
-        class: 'primary-button', type: 'button', html: 'Next ' + CG.forward, onclick: nextQuestion
-      }));
-    }
-
-    /* Two misses, and the step's rule appears above the options and stays for the
-       rest of the round. A rule, deliberately: it teaches the method and gives away
-       no answer. */
-    function offerHint() {
-      if (misses < 2 || hint.textContent) return false;
-      /* Icon plus words as children: finishRound resets this line with
-         `textContent = ''`, which empties the element ready for this again. */
-      hint.appendChild(icon('bulb'));
-      hint.appendChild(document.createTextNode(' ' + step.hint));
-      speak(step.hint);
-      return true;
-    }
-
-    function finishRound() {
-      clear(stageHost);
-      score.textContent = '';
-      clear(scene);
-      hint.textContent = '';
-      prompt.textContent = right + ' out of ' + ROUND_LENGTH;
-
-      var passed = right >= ROUND_LENGTH - 1;
-      if (passed) markDone('c5:' + step.key);
-
-      clear(feedback);
-      feedback.appendChild(h('p', {
-        class: passed ? 'good' : 'bad',
-        html: passed ? 'This step is yours. ' + CG.check : 'Close. One more go.'
-      }));
-
-      actions.appendChild(h('button', {
-        class: 'primary-button', type: 'button', text: 'Again',
-        onclick: function () { runElapsedRound(step); }
-      }));
-      actions.appendChild(h('button', {
-        class: 'ghost-button', type: 'button', text: 'All steps', onclick: openElapsedPicker
-      }));
-      speak(passed ? 'Well done' : 'Try again');
-    }
+    },1000);
   }
-
-  /* Fetch the clip map before the first screen. Anything that speaks before it
-     lands is held by Clips.defer and replayed, so the opening line is voiced
-     rather than robot-voiced -- and if there is no manifest, nothing waits. */
-  Clips.load();
-  openHome();
+  day();
 }());

@@ -408,7 +408,7 @@
         !isFinite(durationMinutes) || durationMinutes <= 0) return;
 
     var onMinuteHand = durationMinutes < 60;
-    var radius = onMinuteHand ? SWEEP_RADIUS.minute : SWEEP_RADIUS.hour;
+    var radius = onMinuteHand ? (this.svg.classList.contains('clock--draggable') ? 81 : SWEEP_RADIUS.minute) : SWEEP_RADIUS.hour;
     var angles = handAngles(from);
     var startAngle = onMinuteHand ? angles.minute : angles.hour;
 

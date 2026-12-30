@@ -1,80 +1,53 @@
-/* Time Book — styles.
- *
- * One colour decision here is a teaching decision, not decoration: the hour hand
- * and the minute hand have their own colours, and each of the two number systems
- * on the face is drawn in its hand's colour. The hour numerals are hour-blue; the
- * 00/05/10 ring is minute-amber. So when §2.2 reveals the second system, the child
- * can see at a glance which hand each set of numbers belongs to. Never recolour
- * one without the other.
- */
-
+* {box-sizing:border-box}
 :root {
-  --night: #16213e;
-  --night-deep: #0e1729;
-  --paper: #fdf6e8;
-  --dial: #fffdf7;
-
-  --hour: #2f4a7d;      /* the hour hand and the twelve hour numerals */
-  --minute: #e08a1e;    /* the minute hand and the 00/05/10 ring */
-
-  --ink: #22304d;
-  --ink-soft: #5c6b87;
-  --good: #2e8b57;
-  --bad: #c0392b;
-
-  --radius: 22px;
-  --shadow: 0 10px 30px rgba(14, 23, 41, .28);
+  --hour:#264c87; --minute:#a74809; --dial:#fffdf6; --jade:#177358;
+  --ink:#263451; --cg-back-ink:var(--ink); --paper:#fff6e3;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
-  background:
-    radial-gradient(1200px 700px at 50% -15%, #2a3c66 0%, transparent 60%),
-    linear-gradient(180deg, var(--night) 0%, var(--night-deep) 100%);
-  background-attachment: fixed;
-  color: var(--paper);
-  min-height: 100vh;
-  -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
-}
-
-#screen {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 24px 18px 56px;
-}
-/* First screen fits the iPad with no scroll (owner rule 2026-10-23); inner screens keep the room. */
-#screen:has(> .home) { padding: 16px 18px 12px; }
-
-h1, h2 { font-family: 'Fredoka One', 'Nunito', sans-serif; font-weight: 400; line-height: 1.15; }
-
-/* ------------------------------------------------------------------ *
- * Drawn icons (owner rule, 2026-10-20: no emoji in the UI)
- *
- * Every emoji a child could see is now a small inline SVG drawn in the app's
- * own hand -- see ICONS in app.js. currentColor takes the button's own colour,
- * and the em sizing keeps each icon in the line box its emoji used to occupy,
- * whatever the local font-size rule is.
- * ------------------------------------------------------------------ */
-.ui-icon {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  vertical-align: -0.125em;   /* sits on the text baseline like a glyph */
-}
-
-/* ------------------------------------------------------------------ *
- * The clock
- * ------------------------------------------------------------------ */
-
-/* pinch-zoom, not `none` (2026-09-26, method C). The hands are a real drag surface --
-   clock.js captures the pointer and preventDefaults, and `none` is what stopped a drag
-   turning into a page scroll -- and `pinch-zoom` suppresses panning just as well. What it
-   gives back is the pinch: a child who double-tap zoomed over a full-width clock could
-   otherwise not pinch out again. Whatever gets a child in must get them out
-   (INTERACTION-DIRECTION.md). */
+html,body {touch-action:manipulation;margin:0;color:var(--ink);background:var(--paper)}
+body {font:700 22px/1.2 Nunito,sans-serif;user-select:none;-webkit-user-select:none;text-align:center}
+button {font:inherit;color:inherit;cursor:pointer;min-width:56px;min-height:56px;padding:8px 17px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;border:2px solid #ecdabc;
+  border-radius:22px;background:#fffdf7;box-shadow:0 4px 0 #e8cfa8;touch-action:manipulation}
+button:active {box-shadow:none;transform:translateY(2px);filter:brightness(.94)}
+button>* {pointer-events:none}
+button:focus-visible,.clock:focus-visible {outline:4px solid var(--minute)}
+[hidden],.row:empty,.feedback:empty,.hint:empty,.distance:empty {display:none}
+.ui-icon,button>svg:not(.clock),.feedback svg {width:28px;height:28px;flex:none}
+.primary,button[aria-pressed=true]:not(.tab,.mute) {background:var(--hour);color:white;border-color:var(--hour);box-shadow:0 4px #182f58}
+#screen {min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+ padding:env(safe-area-inset-top) 14px max(12px,env(safe-area-inset-bottom));gap:8px;
+ background:radial-gradient(ellipse at center,#fffdf7,transparent 72%)}
+header {width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+ min-height:80px;padding:8px 2px 0 calc(70px + env(safe-area-inset-left))}
+h1,h2,.goal,.number,.digital,.readout,.instruction {font:400 36px/1.14 'Fredoka One',Nunito,sans-serif;margin:0}
+h2,.instruction {font-size:30px}
+.goal {color:#944114;font-size:clamp(23px,3vw,32px)}
+.won,.distance,.feedback {color:var(--jade)}
+.mute,.replay {border-radius:50%;padding:0;flex:none}
+.more {font-size:19px}
+.row,.spread,.pair,.column,.stage {display:flex;align-items:center;justify-content:center;gap:14px}
+.column,.stage {flex-direction:column;gap:20px}
+.spread,.pair {flex:1;width:100%;gap:18px}
+.day {--size:min(47.6vw,calc(100dvh - 268px),660px)}
+.picture,.dial {width:var(--size, min(43vw,480px));aspect-ratio:1;flex:none}
+/* Stars rise out of these, so they position their own children. */
+.dial,.answer-choice,.trip {position:relative}
+.picture {position:relative;border-radius:32px;overflow:hidden;box-shadow:0 7px 20px #65381829;background:#f5dfbd}
+.picture img {position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 180ms}
+.picture .show {opacity:1}
+.controls {min-height:62px;gap:10px}
+.readout {color:var(--hour);border-color:transparent;background:none;box-shadow:none;padding:3px 8px}
+.words {font:900 22px/1.14 Nunito,sans-serif;max-width:310px}
+.distance {font-size:19px}
+.tabs {gap:22px;padding:5px 0}
+.tab {width:90px;height:82px;border:4px solid white;border-radius:20px;
+ background-size:cover;background-position:center;box-shadow:0 3px 7px #51330e38}
+.tab[aria-pressed=true] {outline:4px solid var(--jade)}
+.tab.wake {background-size:200%;background-position:30% 60%}
+.tab.school {background-size:125%;background-position:50% 72%}
+.tab.snack {background-size:170%;background-position:50% 100%}
+.tab.bath {background-size:215%;background-position:12% 100%}
+.tab.sleep {background-size:190%;background-position:0 63%}
 .clock { width: 100%; height: auto; display: block; touch-action: pinch-zoom; }
 
 .clock-rim  { fill: #e6dcc4; }
@@ -95,7 +68,7 @@ h1, h2 { font-family: 'Fredoka One', 'Nunito', sans-serif; font-weight: 400; lin
 .clock-minute-label {
   font-family: 'Nunito', sans-serif;
   font-weight: 700;
-  font-size: 8.5px;   /* must fit inside the 10-unit rim band; see clock.js drawRing */
+  font-size: 9px;   /* must fit inside the 10-unit rim band; see clock.js drawRing */
   fill: var(--minute);
   opacity: 0;
   transition: opacity .45s ease;
@@ -134,872 +107,230 @@ h1, h2 { font-family: 'Fredoka One', 'Nunito', sans-serif; font-weight: 400; lin
 
 .clock--draggable .clock-hand { transition: none; }
 
-/* ------------------------------------------------------------------ *
- * Home
- * ------------------------------------------------------------------ */
-
-.home-toolbar {
-  min-height: 56px;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  margin-bottom: 8px;
-}
-.hub-button { display: inline-block; text-decoration: none; }
-.home-head { text-align: center; margin-bottom: clamp(16px, 3.4vh, 28px); }
-.title { font-size: clamp(2rem, 8vw, 3.2rem); }
-.title::after {
-  content: '';
-  display: block;
-  width: 84px; height: 4px;
-  margin: 14px auto 0;
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--minute), #ffd98a);
-}
-.subtitle { margin-top: 12px; color: #c6d0e4; font-weight: 600; }
-
-.home-voice {
-  width: 56px;
-  height: 56px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 2px solid rgba(253, 246, 232, .35);
-  border-radius: 50%;
-  background: rgba(253, 246, 232, .1);
-  color: var(--paper);
-  cursor: pointer;
-}
-.home-voice .ui-icon { width: 28px; height: 28px; }
-.home-voice[aria-pressed="false"] { color: #9aa6bc; }
-.home-voice:focus-visible { outline: 3px solid var(--minute); outline-offset: 3px; }
-
-.chapter-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 18px;
-}
-
-.chapter-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 22px 18px 20px;
-  border: none;
-  border-radius: var(--radius);
-  background: linear-gradient(165deg, #ffffff 0%, #f2ecdd 100%);
-  color: var(--ink);
-  box-shadow: var(--shadow);
-  cursor: pointer;
-  font: inherit;
-  text-align: center;
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.chapter-card:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(14, 23, 41, .34); }
-.chapter-card:active { transform: translateY(1px); }
-.chapter-card h2 { font-size: 1.2rem; }
-.chapter-card p { font-size: .88rem; color: var(--ink-soft); font-weight: 600; }
-
-.card-clock { width: 116px; }
-
-.card-done {
-  position: absolute;
-  top: 12px; right: 14px;
-  font-size: .78rem;
-  font-weight: 900;
-  color: var(--good);
-}
+.longGrip,.shortGrip {fill:#ffc447;stroke:var(--minute);stroke-width:2}
+.shortGrip {fill:#89c7ff;stroke:var(--hour)}
+.held .longGrip,.held .shortGrip {stroke-width:3}
+.clock--hour-only .longGrip {display:none}
+.guide .clock-sweep {stroke:var(--minute);opacity:.85;stroke-width:3;stroke-dasharray:4 4}
+.guide .clock-sweep-head {fill:var(--minute)}
+.guide .clock-sweep-end {display:none}
+.ghost {opacity:.6;stroke-dasharray:2 9}
+.ghost circle {display:none}
+dialog {width:min(480px,94vw);padding:24px;border:0;border-radius:32px;color:inherit;background:var(--paper);box-shadow:0 15px 40px #26345144}
+dialog::backdrop {background:#16213e77}
+dialog[open] {display:grid;gap:18px}
+dialog>.row:first-child {justify-content:space-between}
+.pair>.column,.stage {width:min(47vw,540px)}
+.example {width:min(30vw,310px)}
+.duo {display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;width:100%}
+.instruction {max-width:100%}
+.mystery {font:400 42px 'Fredoka One';color:var(--minute)}
 
 /* ------------------------------------------------------------------ *
- * Chapter frame
+ * All clocks. Nineteen picture cards, one screen, no scrolling: five
+ * columns across, four upright. Four calm colours carry the grouping;
+ * a finished card carries a small gold star.
  * ------------------------------------------------------------------ */
-
-.chapter-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 16px;
-}
-.chapter-titles h1 { font-size: clamp(1.3rem, 5vw, 1.9rem); }
-.chapter-titles p { font-size: .85rem; color: #c6d0e4; font-weight: 700; margin-top: 4px; }
-
-.ghost-button {
-  border: 2px solid rgba(253, 246, 232, .35);
-  background: rgba(253, 246, 232, .08);
-  color: var(--paper);
-  font: inherit;
-  font-weight: 800;
-  padding: 10px 16px;
-  border-radius: 999px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.ghost-button:hover { background: rgba(253, 246, 232, .18); }
-
-.ghost-button { display: block; margin: 26px auto 0; }
-
-.primary-button {
-  border: none;
-  background: linear-gradient(165deg, #ffc046, var(--minute));
-  color: #2b1a02;
-  font: inherit;
-  font-weight: 900;
-  font-size: 1.05rem;
-  padding: 14px 30px;
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 6px 0 #a8620d;
-}
-.primary-button:active { transform: translateY(3px); box-shadow: 0 3px 0 #a8620d; }
+.cards {display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:10px;
+  flex:1;width:100%;padding:2px 0}
+.card {min-width:0;min-height:0;padding:6px 4px 7px;gap:2px;display:flex;flex-direction:column;
+  justify-content:center;font-size:17.5px;font-weight:800;line-height:1.16;border-radius:18px}
+.card.g1 {background:#dfe9f6;border-color:#b7cbe6;box-shadow:0 4px 0 #b7cbe6}
+.card.g2 {background:#d7eee1;border-color:#a8d2bd;box-shadow:0 4px 0 #a8d2bd}
+.card.g3 {background:#f8e6d3;border-color:#dfc0a1;box-shadow:0 4px 0 #dfc0a1}
+.card.g4 {background:#e8e3f3;border-color:#c3bae0;box-shadow:0 4px 0 #c3bae0}
+.card .done-star {position:absolute;top:5px;right:7px;width:21px;height:21px;color:#e5a611}
+.card .done-star .ui-icon {width:21px;height:21px}
+.preview {flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.card .wc-map-svg {width:88%;height:auto;flex:none}
+.preview.digital {font-size:24px;padding:12px 10px;margin:0;border-radius:14px}
+.preview .clock-numeral,.journey .clock-numeral,.faces .clock-numeral {font-size:22px}
+.preview .clock-numeral--roman {font-size:20.6px;letter-spacing:-1.6px;font-family:Nunito,sans-serif}
+.digital {color:#fff6e3;background:var(--ink);padding:24px 16px;border-radius:20px;font-size:64px}
 
 /* ------------------------------------------------------------------ *
- * c1 — mechanism
+ * The painted room, and Pip's round window.
  * ------------------------------------------------------------------ */
+.room {position:fixed;inset:-14px;z-index:0;pointer-events:none;
+  background:no-repeat center/cover;filter:blur(6px) brightness(1.07);transform:scale(1.05)}
+.room::after {content:"";position:absolute;inset:0;background:rgba(255,246,227,.32)}
+#screen.has-room {background:none}
+.has-room header,.board {position:relative;z-index:1}
+.has-room h1 {text-shadow:0 1px 0 #fffdf7}
+.board {flex:1;width:100%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,253,247,.92);border-radius:26px;padding:10px 12px;box-shadow:0 10px 26px #26345126}
+.pip {flex:none;width:140px;height:140px;border-radius:50%;border:5px solid #fffdf7;
+  background-color:#f5dfbd;background-repeat:no-repeat;background-size:cover;background-position:center;
+  box-shadow:0 6px 16px #65381838}
+.pip.wake {background-size:200%;background-position:30% 60%}
+.pip.school {background-size:125%;background-position:50% 72%}
+.pip.home {background-size:160%;background-position:52% 58%}
+.pip.snack {background-size:170%;background-position:50% 100%}
+.pip.bath {background-size:215%;background-position:12% 100%}
+.pip.story {background-size:170%;background-position:48% 58%}
+.pip.sleep {background-size:190%;background-position:0 63%}
+.ask {display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+@keyframes pip-hop {0%,100% {transform:none}35% {transform:translateY(-18px) rotate(-5deg)}70% {transform:translateY(0) rotate(3deg)}}
+.pip.hop {animation:pip-hop .7s ease}
+@keyframes pip-tilt {0%,100% {transform:none}45% {transform:rotate(-10deg)}}
+.pip.tilt {animation:pip-tilt .6s ease}
 
-.mechanism { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+/* Stars, rising from the clock (700 ms) or twinkling at the celebration. */
+.star {position:absolute;width:26px;height:26px;color:#e5a611;pointer-events:none;z-index:6;
+  animation:star-rise .7s ease-out both}
+.star .ui-icon {width:100%;height:100%}
+@keyframes star-rise {0% {transform:translateY(0) scale(.4);opacity:0}25% {opacity:1}
+  100% {transform:translateY(-120px) scale(1.05);opacity:0}}
+.party {position:fixed;inset:0;z-index:40;background:no-repeat center/cover #f5dfbd;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:20px 20px calc(30px + env(safe-area-inset-bottom))}
+.party .star {width:34px;height:34px;animation:star-twinkle 1.5s ease-in-out infinite}
+@keyframes star-twinkle {0%,100% {transform:scale(.7);opacity:.5}50% {transform:scale(1.15);opacity:1}}
+.party .row.big {gap:22px;position:relative;z-index:1}
+.party .row.big button {min-height:78px;min-width:180px;font-size:27px;padding:10px 26px}
 
-.stage { width: min(320px, 78vw); position: relative; }
+/* The goal hand on Hands' target clock, glowing softly after four quiet
+   seconds. Which hand carries it follows the step; see app.js. */
+@keyframes goal-pulse {0%,100% {filter:drop-shadow(0 0 2px rgba(38,76,135,.5))}
+  50% {filter:drop-shadow(0 0 8px rgba(38,76,135,.95))}}
+.glow-h .clock-hand--hour,.glow-m .clock-hand--minute {animation:goal-pulse 1.7s ease-in-out infinite}
 
-.readout {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  min-height: 54px;
+.choices {width:100%;display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+.choices button {min-height:100px;padding:10px;font-size:23px;overflow-wrap:anywhere}
+.setting {display:block;color:var(--hour)}
+.setting .instruction {font-size:40px}
+.choices.faces {display:flex;justify-content:center;gap:6px}
+.faces button {width:32%;padding:0;min-height:0}
+.right {outline:5px solid var(--jade);background:#ddf5dc}
+.wrong {outline:4px dashed var(--minute)}
+.feedback,.hint {font-size:21px}
+.feedback svg {vertical-align:middle}
+.plain .clock {--hour:#222;--minute:#222;filter:grayscale(1)}
+.journey>div:not(.arrow) {width:185px}
+.journey {gap:8px}
+.trip {flex-direction:column;width:100%;padding:10px}
+.activity {text-transform:capitalize}
+.practice .dial {width:min(46vw,calc(100dvh - 170px),540px)}
+.practice .stage:has(.digital) {width:36vw}
+.practice:has(.digital) .answers {width:56vw}
+.world .dial {padding:0;background:none;border:none;box-shadow:none;width:min(46vw,calc(100dvh - 210px),470px)}
+.world .column:first-child {width:auto}
+.world .column:last-child {width:min(50vw,480px);gap:18px}
+.map {width:100%;position:relative;margin:14px 0}
+.wc-map-svg {width:100%;display:block}
+.wc-ocean {fill:#b9e6f2}
+.wc-land {fill:#7fbd85;stroke:#4a956e;stroke-width:1}
+.pin {position:absolute;transform:translate(-50%,-50%);padding:0;border:0;gap:0;
+ width:56px;height:56px;background:transparent;box-shadow:none;color:#713507;font-size:18px}
+.pin svg {fill:#ffdf7e}
+.pin[aria-pressed=true] svg {fill:var(--hour)}
+.info {font-size:20px;width:100%}
+.picker .column {width:100px}
+.cities>button {min-height:60px}
+@media (orientation:portrait) {
+  h1 {font-size:29px}
+  .day {--size:min(74vw,calc((100dvh - 284px)/2))}
+  .spread,.pair {flex-direction:column}
+  .spread {gap:6px}
+  .more {font-size:17px;padding:6px 10px}
+  .controls button:not(.readout) {font-size:18px;padding:5px 10px}
+  .controls .words {max-width:240px}
+  .pair>.column,.stage,.practice:has(.digital) .answers,.world .column:first-child,.world .column:last-child {width:min(92vw,700px)}
+  .goal {max-width:214px}
+  .controls .words {font-size:19px}
+  .example {width:min(46vw,210px)}
+  .lesson .dial,.practice .dial {width:min(68vw,calc(100dvh - 462px))}
+  .world .dial {width:min(68vw,52dvh)}
+  .world .map {width:min(58vw,430px);margin:8px 0}
+  .world .column {gap:10px}
+  .world .column:last-child {gap:12px}
+  .journey>div:not(.arrow) {width:185px}
+  .compare .stage {gap:16px}
+  .faces button {width:194px}
+  .practice .stage:has(.digital) {width:auto}
+  /* Games with a painted room: a tighter stack so the big clock, the
+     choices and the celebration all fit without scrolling. */
+  .has-room header {min-height:56px;padding-top:0}
+  .board {padding:6px 10px;border-radius:22px}
+  .pip {width:120px;height:120px}
+  .ask {gap:10px}
+  .practice .pair,.lesson .pair {gap:10px}
+  .practice .column,.lesson .column {gap:8px}
+  .practice .stage,.lesson .stage {gap:8px}
+  .practice .choices:not(.faces) button {min-height:72px}
+  .practice .feedback {font-size:22px}
+  .practice .hint,.elapsed .hint {font-size:16px}
+  .cards {grid-template-columns:repeat(4,1fr);gap:9px}
+  .elapsed.time .dial {width:40dvh}
+  .elapsed .stage,.elapsed .answers {gap:10px}
+  .elapsed .choices button {font-size:22px}
+  .elapsed .hint {max-width:680px}
+  .elapsed .instruction {font-size:28px}
+  .elapsed.time {gap:12px}
+  .practice .answers {gap:14px}
+  .practice .setting .instruction {font-size:38px}
 }
-.readout strong {
-  font-family: 'Fredoka One', 'Nunito', sans-serif;
-  font-weight: 400;
-  font-size: 1.9rem;
-  color: var(--minute);
-}
-.readout span { font-weight: 700; color: #c6d0e4; }
-
-.copy {
-  background: rgba(253, 246, 232, .07);
-  border: 1px solid rgba(253, 246, 232, .16);
-  border-radius: var(--radius);
-  padding: 18px 20px;
-  max-width: 560px;
-}
-.copy h2 { font-size: 1.15rem; color: #ffd98a; margin-bottom: 8px; }
-.copy p { font-weight: 600; line-height: 1.6; color: #e7ecf6; }
-
-.step-dots { display: flex; gap: 9px; }
-.step-dots i {
-  width: 11px; height: 11px;
-  border-radius: 50%;
-  background: rgba(253, 246, 232, .25);
-}
-.step-dots i.is-past { background: rgba(253, 246, 232, .55); }
-.step-dots i.is-current { background: var(--minute); transform: scale(1.35); }
-
-/* ------------------------------------------------------------------ *
- * Stage and face pickers
- * ------------------------------------------------------------------ */
-
-/* Both pickers are grids of near-square cards, not rows.
-   A full-width row spent almost all of itself on empty space to the right of the
-   label, which forced the clock down to a ~56px thumbnail. A card roughly as tall
-   as it is wide gives the picture about five times the area — and the picture is
-   what a child who cannot yet read the label is actually navigating by. */
-/* Column counts are fixed per picker rather than left to auto-fit, because seven
-   and five both compose badly at an arbitrary width -- auto-fit put the steps at
-   five-plus-two, with a stranded pair under a full row. Four columns give the
-   seven steps 4 + 3, and three give the five faces 3 + 2. */
-.stage-list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  /* Every row the same height, so a card with a two-line caption does not make its
-     row taller than the others. */
-  grid-auto-rows: 1fr;
-  max-width: 720px;
-  margin: 0 auto;
-}
-.stage-list--faces,
-.stage-list--five {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 620px;
-}
-
-.stage-button {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  padding: 16px 12px 18px;
-  border: 2px solid rgba(253, 246, 232, .18);
-  border-radius: var(--radius);
-  background: rgba(253, 246, 232, .07);
-  color: var(--paper);
-  font: inherit;
-  font-weight: 800;
-  font-size: 1.05rem;
-  text-align: center;
-  cursor: pointer;
-  transition: transform .15s ease, background .15s ease;
-}
-.stage-button:hover { background: rgba(253, 246, 232, .16); transform: translateY(-4px); }
-.stage-button:active { transform: translateY(1px); }
-.stage-button.is-done { border-color: rgba(46, 139, 87, .8); }
-.stage-button small { display: block; font-weight: 600; color: #b9c4da; font-size: .8rem; margin-top: 3px; }
-.stage-label { display: block; }
-
-/* Every card previews what it opens. Without this the two pickers were columns of
-   near-identical text bars — unusable for a child who cannot read them, and in the
-   "Any clock" chapter absurd, since the cards describe clock faces. */
-/* Square, whatever it holds. A dial is square by its own viewBox, but a digital
-   readout is a short wide box — so without this the two screen cards came out
-   markedly shorter than the three dial cards and the grid looked accidental. */
-.row-clock {
-  width: 100%;
-  max-width: 124px;
-  aspect-ratio: 1;
-  display: grid; place-items: center;
-}
-
-/* Roman numerals are set small on a real dial so that twelve of them fit. Shrunk to
-   a preview they become illegible smudges, so the preview overrides the size —
-   enough to read as letters rather than digits, which is the whole distinction
-   between this card and the tick-marks one. */
-.stage-list--faces .row-clock .clock-numeral--roman { font-size: 15px; }
-.stage-list--faces .row-clock .clock-tick--major { stroke-width: 4; }
-
-/* The screen-based cards show a readout, not a dial: that IS the distinction. */
-.row-digital {
-  font-family: 'Fredoka One', 'Nunito', sans-serif;
-  font-size: 1.55rem;
-  letter-spacing: 1px;
-  color: #7ef0c0;
-  background: #08131f;
-  border-radius: 12px;
-  padding: 8px;
-  width: 100%;
-  /* The square holder supplies the height; this just fills it. */
-  height: 100%;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  box-shadow: inset 0 0 18px rgba(126, 240, 192, .16);
+@media(prefers-reduced-motion:reduce) {
+  * {transition:none!important}
+  button:active:not(.pin) {transform:none}
+  /* No hop, no tilt; the stars simply appear. */
+  .pip.hop,.pip.tilt,.star,.party .star {animation:none}
+  .star {opacity:1}
+  .glow-h .clock-hand--hour,.glow-m .clock-hand--minute {animation:none;filter:drop-shadow(0 0 5px rgba(38,76,135,.75))}
 }
 
-/* Badge and tick sit in the card's corners so the clock keeps the middle. */
-.stage-number {
-  position: absolute;
-  top: 10px; left: 10px;
-  width: 28px; height: 28px;
-  display: grid; place-items: center;
-  border-radius: 50%;
-  background: var(--minute);
-  color: #2b1a02;
-  font-weight: 900;
-  font-size: .9rem;
+.guide .clock-sweep-layer {pointer-events:none}
+.clock--draggable {cursor:grab}
+.held {cursor:grabbing}
+.hint {font-size:18px;max-width:480px}
+.practice .feedback {font-size:24px}
+.answer-choice:disabled {opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
+@media (orientation:landscape) {
+  .answers {gap:16px}
+  .faces button {max-width:180px}
 }
-.stage-tick {
-  position: absolute;
-  top: 8px; right: 11px;
-  color: #6ee7a0;
-  font-size: 1.15rem;
-}
-
-/* Two per row on a phone rather than four cramped ones. */
-@media (max-width: 640px) {
-  .stage-list,
-  .stage-list--faces { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .stage-button { font-size: .95rem; padding: 14px 8px 14px; }
-  .row-digital { font-size: 1.35rem; padding: 22px 6px; }
+.clock-tick.counted {stroke:var(--jade);stroke-width:3.6}
+.clock--draggable .clock-sweep {stroke-width:4}
+.clock--draggable.guide .clock-sweep {stroke-width:3}
+.clock--draggable .clock-sweep-end {stroke:var(--jade)}
+@media (orientation:portrait) {
+  .elapsed .stage,.elapsed .answers {gap:10px}
 }
 
-/* ------------------------------------------------------------------ *
- * Practice
- * ------------------------------------------------------------------ */
-
-.practice { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-
-/* Smaller than the mechanism chapter's clock. There the child drags the hands, so
-   it needs the size; here it is only read, and the extra 70px pushed the Next
-   button off a 720px-tall screen. */
-.practice .stage { width: min(250px, 62vw); }
-
-.score { font-weight: 800; font-size: .85rem; color: #b9c4da; letter-spacing: .3px; }
-.prompt { font-size: clamp(1.1rem, 4.5vw, 1.5rem); text-align: center; color: #ffd98a; }
-
-/* Prompt plus its "say that again" control. */
-.prompt-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
+/* Controller fixes, 2026-12-23 */
+/* The World page's column widths also hit its time picker and pushed it off the screen. */
+.world dialog.picker .column.column,.world dialog.picker .column.column:first-child,.world dialog.picker .column.column:last-child {width:104px;gap:14px}
+.world dialog.picker .row {flex-wrap:nowrap}
+.picker {min-height:0}
+/* A finger or mouse on the clock must not leave a focus box around it; the keyboard still gets one. */
+.by-touch .clock:focus,.by-touch .clock:focus-visible {outline:none}
+@media (orientation:landscape) {
+  .lesson .dial {width:min(46vw,calc(100dvh - 160px),560px)}
+  .practice .dial {width:min(46vw,calc(100dvh - 170px),540px)}
+  .compare.compare {flex-direction:column-reverse;justify-content:center;gap:34px}
+  .compare .stage {flex-direction:row;width:100%;gap:18px}
+  .compare .trip {flex:1}
 }
 
-.replay-button {
-  flex: 0 0 auto;
-  width: 44px; height: 44px;      /* a real finger target, not a decorative glyph */
-  display: grid; place-items: center;
-  font-size: 1.15rem;
-  line-height: 1;
-  border: 2px solid rgba(253, 246, 232, .3);
-  border-radius: 50%;
-  background: rgba(253, 246, 232, .1);
-  color: var(--paper);
-  cursor: pointer;
+/* [hidden] wins over every display rule in this file, whatever comes later. */
+[hidden] {display:none!important}
+
+/* Controller fixes, 2026-12-30: every card on one screen, and Hands and World fit upright. */
+.all-clocks {height:100vh;height:100dvh}
+.cards {min-height:0;grid-auto-rows:minmax(0,1fr)}
+.card {overflow:hidden;position:relative}
+.preview {container-type:size}
+.preview>.clock {width:min(94cqw,96cqh);height:min(94cqw,96cqh);flex:none}
+.card .preview.digital {font-size:34px}
+.card .wc-map-svg {width:auto;max-width:96%;height:auto;max-height:96%}
+@media (orientation:landscape) {
+  .journey>div:not(.arrow) {width:min(21vw,230px)}
 }
-.replay-button:hover { background: rgba(253, 246, 232, .22); }
-.replay-button:active { transform: translateY(2px); }
-
-/* Set once an utterance has been shown not to start. Every voice affordance goes
-   away rather than sitting there promising sound the device will never make. */
-body.no-voice .replay-button { display: none; }
-body.no-voice .voice-button { opacity: .65; }
-
-.live-readout {
-  margin-top: 10px;
-  text-align: center;
-  font-family: 'Fredoka One', 'Nunito', sans-serif;
-  font-size: 1.7rem;
-  color: var(--minute);
+@media (orientation:portrait) {
+  .has-room header {min-height:74px;padding-top:8px}
+  .has-room.lesson .dial {width:min(62vw,calc(100dvh - 590px))}
+  .journey>div:not(.arrow) {width:min(38vw,290px)}
+  .compare .journey>div:not(.arrow) {width:min(27vw,205px)}
+  .has-room.practice .stage>.dial {width:min(66vw,calc(100dvh - 524px))}
+  .has-room.world .dial {width:min(56vw,calc(100dvh - 640px))}
 }
-
-.digital {
-  font-family: 'Fredoka One', 'Nunito', sans-serif;
-  font-size: clamp(3rem, 16vw, 5rem);
-  text-align: center;
-  color: #7ef0c0;
-  background: #08131f;
-  border-radius: var(--radius);
-  padding: 20px 10px;
-  letter-spacing: 3px;
-  box-shadow: inset 0 0 30px rgba(126, 240, 192, .18);
-}
-
-/* Column count follows the number of options, set as data-count by app.js. Left to
-   auto-fit, four options land as three-plus-an-orphan; three want a single row. */
-.choices {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 10px;
-  width: 100%;
-  max-width: 620px;
-}
-.choices[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.choices[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.choices[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-.choices.is-faces { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
-
-/* One option per row once there is no width to share. */
-@media (max-width: 430px) {
-  .choices[data-count] { grid-template-columns: 1fr; }
-  .choices.is-faces[data-count] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-.choice {
-  padding: 16px 14px;
-  border: 2px solid rgba(253, 246, 232, .22);
-  border-radius: 16px;
-  background: rgba(253, 246, 232, .09);
-  color: var(--paper);
-  font: inherit;
-  font-weight: 800;
-  font-size: 1rem;
-  cursor: pointer;
-}
-.choice:hover { background: rgba(253, 246, 232, .2); }
-
-/* Digit answers on the steps that are not about naming. Bigger and in the display
-   face, because "3:45" is a shape to recognise rather than a phrase to read. */
-.choice--digits {
-  font-family: 'Fredoka One', 'Nunito', sans-serif;
-  font-weight: 400;
-  font-size: 1.6rem;
-  letter-spacing: 1px;
-  padding: 14px;
-}
-
-.target-time {
-  font-family: 'Fredoka One', 'Nunito', sans-serif;
-  font-weight: 400;
-  color: var(--minute);
-  font-size: 1.25em;
-  letter-spacing: 1px;
-}
-
-.face-choice {
-  padding: 10px;
-  border: 3px solid rgba(253, 246, 232, .22);
-  border-radius: 18px;
-  background: rgba(253, 246, 232, .09);
-  cursor: pointer;
-}
-
-.choice.is-right,
-.face-choice.is-right { border-color: #6ee7a0; background: rgba(110, 231, 160, .2); }
-.choice.is-wrong,
-.face-choice.is-wrong { border-color: #ff8b7a; background: rgba(255, 139, 122, .18); }
-
-.choices.is-locked .choice,
-.choices.is-locked .face-choice { cursor: default; }
-
-.feedback { text-align: center; min-height: 48px; }
-.feedback .good { color: #6ee7a0; font-weight: 900; font-size: 1.1rem; }
-.feedback .bad  { color: #ff9d8e; font-weight: 900; font-size: 1.1rem; }
-.feedback .also { margin-top: 6px; color: #c6d0e4; font-weight: 700; font-size: .9rem; }
-
-.actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-.actions .ghost-button { margin: 0; }
-
-/* ------------------------------------------------------------------ *
- * c4 — World Clock Explorer (§2.8)
- *
- * The stacking order is the lesson: clock, then place, then map. The map is
- * deliberately the smallest and quietest thing here -- if it ever becomes the
- * main event this chapter has drifted into a geography toy, which is the one
- * thing the brief says it must not be.
- *
- * Sized to a 9.7-inch iPad in landscape (1024x768), which is what the children
- * actually hold, so the whole chapter fits without scrolling.
- * ------------------------------------------------------------------ */
-
-/* Tight, because the clock and the map have to be on screen together: the whole
-   point is watching the hands move when a place is tapped, and a child who has to
-   scroll to see the clock they just changed has been shown nothing. */
-.wc { display: flex; flex-direction: column; gap: 8px; align-items: center; }
-
-.wc-stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-}
-
-.wc-dial-tap {
-  width: min(184px, 27vh);
-  cursor: pointer;
-  border-radius: 50%;
-  touch-action: manipulation;
-}
-
-.wc-replay { position: absolute; left: 0; top: 4px; }
-
-.wc-hint { color: var(--ink-soft); font-size: .82rem; }
-.no-voice .wc-hint, .no-voice .wc-replay, .no-voice .wc-panel-hint { display: none; }
-
-/* The place, on a ribbon -- flag, city, country. */
-.wc-ribbon {
-  display: flex; align-items: center; gap: 10px;
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 5px 20px;
-  box-shadow: var(--shadow);
-  font-family: 'Fredoka One', 'Nunito', sans-serif;
-  font-size: 1.15rem;
-}
-
-.wc-flag { font-size: 1.3rem; }
-
-/* The drawn mini flag (worldclock.js) where the emoji flag used to sit. A flag
-   is wider than it is tall, so its em width is a little over the icon square --
-   about the footprint the emoji glyph had. */
-.wc-flag-svg { display: block; width: 1.3em; height: auto; }
-
-/* Tapping it says the time the other way round: "ten forty-five" becomes
-   "a quarter to eleven". One time, several names -- §2.4, in one gesture. */
-.wc-digital {
-  background: none; border: 0; cursor: pointer;
-  color: var(--paper);
-  font-family: 'Nunito', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: .02em;
-  padding: 2px 10px;
-  border-radius: 10px;
-  text-decoration: underline dotted rgba(253, 246, 232, .35);
-  text-underline-offset: 5px;
-}
-.wc-digital:hover { background: rgba(253, 246, 232, .08); }
-
-/* ---- the map ---- */
-
-.wc-map-wrap { width: 100%; display: flex; justify-content: center; }
-
-.wc-map {
-  width: 100%;
-  max-width: 700px;
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  line-height: 0;
-}
-
-.wc-map-svg { width: 100%; height: auto; display: block; }
-
-/* The map is real coastline data (tools/build-map.py) drawn to look hand-made.
-   The storybook feel is entirely in these two rules, so the geometry can stay
-   honest: soft palette, no borders, no graticule, nothing a textbook would add.
-
-   `paint-order: stroke fill` is what rounds the coast. A fat round-joined
-   stroke drawn UNDER the fill shows only its outer half, so the silhouette
-   becomes the coastline gently dilated with every sharp corner rounded off --
-   simplification artefacts read as a friendly blob instead of a survey error.
-   It also nudges the two marginal pins (Rome, Singapore, both under half a
-   pixel out) safely inside the painted land. */
-.wc-ocean { fill: #bfe4f5; }
-.wc-land  {
-  fill: #a9dc8d;
-  stroke: #79b863;
-  stroke-width: 5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  paint-order: stroke fill;
-}
-
-.wc-pin { cursor: pointer; }
-.wc-pin-body { fill: #6f7fa8; stroke: #fffdf7; stroke-width: 2; }
-.wc-pin-eye  { fill: #fffdf7; }
-/* Invisible, and much bigger than the mark it sits behind. The hunt is the
-   game; a finger that misses by 20 px is not a wrong answer. */
-.wc-pin-hit  { fill: transparent; }
-
-.wc-pin.is-home .wc-pin-body { fill: #e2564b; }
-.wc-pin.is-here .wc-pin-body { fill: var(--minute); }
-.wc-pin.is-here .wc-pin-eye  { r: 5; }
-.wc-pin:focus { outline: none; }
-.wc-pin:focus .wc-pin-body { stroke: var(--minute); stroke-width: 4; }
-
-.wc-chip rect { fill: #fffdf7; stroke: #cbd5e6; stroke-width: 1; }
-.wc-chip text {
-  fill: #22304d; font-family: 'Nunito', sans-serif;
-  font-size: 15px; font-weight: 700;
-}
-.wc-chip.is-here rect { fill: var(--minute); stroke: #b06f10; }
-.wc-chip.is-here text { fill: #fffdf7; }
-
-/* ---- the panel ---- */
-
-/* One tap says the gap and the date out loud. They are not in the arrival line
-   on purpose: five sentences in a row was too many for a six-year-old. */
-.wc-panel {
-  position: relative;
-  width: 100%;
-  max-width: 700px;
-  text-align: left;
-  background: var(--paper);
-  color: var(--ink);
-  border: 0;
-  border-radius: var(--radius);
-  padding: 9px 52px 9px 20px;
-  cursor: pointer;
-  font-family: 'Nunito', sans-serif;
-  box-shadow: var(--shadow);
-}
-
-.wc-panel.is-home { background: rgba(253, 246, 232, .14); color: var(--paper); }
-
-/* The date line is the whole point of the chapter, so when it moves, it shows. */
-.wc-panel.is-crossing { background: #fff3cf; box-shadow: 0 0 0 3px var(--minute), var(--shadow); }
-
-.wc-gap  { font-size: 1.05rem; font-weight: 700; }
-.wc-date { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
-.wc-panel.is-crossing .wc-date { color: #a4550c; }
-
-.wc-panel-hint { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); opacity: .5; }
-
-.wc-facts { display: flex; align-items: center; gap: 14px; }
-
-.wc-chip-flat {
-  background: rgba(253, 246, 232, .14);
-  border-radius: 999px;
-  padding: 4px 14px;
-  font-size: .9rem;
-  font-weight: 700;
-}
-
-/* Midnight at both ends, noon in the middle: where in its own day this place is. */
-.wc-strip {
-  position: relative;
-  display: block;
-  width: 190px; height: 12px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #1b2a56 0%, #4a4a9c 18%, #f0a85a 30%,
-                              #ffe9a8 50%, #f0a85a 70%, #4a4a9c 82%, #1b2a56 100%);
-}
-
-.wc-strip-dot {
-  position: absolute; top: 50%;
-  width: 12px; height: 12px; margin: -6px 0 0 -6px;
-  border-radius: 50%;
-  background: #fffdf7;
-  box-shadow: 0 0 0 2px rgba(22, 33, 62, .45);
-}
-
-.wc-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-
-/* ---- the entry popup ---- */
-
-/* A <dialog> opened with showModal() -- see askForTime in app.js for why the
-   platform's modal rather than a div dressed as one.
-
-   Everything before `background` is undoing the UA stylesheet, which styles a
-   dialog as a small centred card: `margin: auto`, a solid border, its own
-   background, and `max-width/max-height: calc(100% - 6px - 2em)`. Left alone,
-   those fight `inset: 0` and the dim never reaches the edges of the screen.
-
-   `display` is the one that bites. A dialog is `display: none` until it is
-   open, so setting `display: flex` unconditionally here would paint the popup
-   over the chapter permanently, open or not -- hence the split across the two
-   rules below. */
-.wc-overlay {
-  display: none;
-  margin: 0; border: 0;
-  max-width: none; max-height: none;
-  width: auto; height: auto;
-  color: inherit;
-  position: fixed; inset: 0;
-  background: rgba(14, 23, 41, .62);
-  align-items: center; justify-content: center;
-  padding: 20px;
-  z-index: 20;
-}
-
-.wc-overlay[open] { display: flex; }
-
-/* The dim is painted by the dialog itself, above, so the real backdrop stays out
-   of the way. Two translucent layers would darken the book twice over, and only
-   on the browsers that have a top layer -- a difference no one would think to
-   look for. */
-.wc-overlay::backdrop { background: transparent; }
-
-.wc-sheet {
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 26px;
-  box-shadow: var(--shadow);
-  padding: 18px 22px 22px;
-  width: min(560px, 100%);
-}
-
-.wc-sheet-head { display: flex; align-items: center; justify-content: center; gap: 12px; }
-.wc-sheet-head h2 { color: var(--hour); font-size: 1.35rem; text-align: center; }
-
-.wc-sheet-body { display: flex; gap: 18px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
-
-.wc-picker { display: flex; align-items: center; gap: 6px; }
-
-.wc-stepper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-
-.wc-step {
-  width: 62px; height: 34px;
-  border: 0; border-radius: 12px;
-  background: #d8e6f6;
-  color: var(--hour);
-  font-size: 1rem;
-  cursor: pointer;
-}
-.wc-step:active { background: #c3d8ef; }
-
-.wc-num {
-  display: flex; align-items: center; justify-content: center;
-  width: 62px; height: 52px;
-  background: #fdf1d4;
-  border-radius: 12px;
-  font-family: 'Fredoka One', 'Nunito', sans-serif;
-  font-size: 1.7rem;
-  color: var(--ink);
-}
-.wc-num-ampm { font-size: 1.2rem; }
-
-.wc-colon {
-  font-family: 'Fredoka One', 'Nunito', sans-serif;
-  font-size: 1.7rem; color: var(--ink-soft); padding: 0 2px;
-}
-
-.wc-choices { display: flex; flex-direction: column; gap: 8px; flex: 1 1 210px; }
-
-.wc-choice { width: 100%; text-align: left; }
-.wc-choice.is-green  { background: #3f9c62; }
-.wc-choice.is-purple { background: #7a5cc0; }
-
-/* The chapter asks for more vertical room than the rest of the book, so it takes
-   the page padding back rather than making everything in it smaller. */
-.chapter:has(.wc) { --chapter-tight: 1; }
-#screen:has(.wc) { padding: 14px 12px 24px; max-width: 900px; }
-.chapter:has(.wc) .chapter-head { margin-bottom: 6px; }
-
-/* A phone is not the target device, but nothing should be unusable on one. */
-@media (max-width: 640px) {
-  .wc-dial-tap { width: min(200px, 42vh); }
-  .wc-strip { width: 130px; }
-  .wc-sheet-body { flex-direction: column; align-items: stretch; }
-  .wc-picker { justify-content: center; }
-}
-
-/* ------------------------------------------------------------------ *
- * c5 — How long? (§2.7)
- *
- * Two layouts the rest of the book does not need: a pair of dials with an arrow
- * between them (the journey's two ends), and an option that is itself a pair of
- * dials (two journeys, compared). Everything else — the prompt, the choice grid,
- * the feedback — is the shared practice furniture above.
- * ------------------------------------------------------------------ */
-
-.elapsed-stage { display: flex; justify-content: center; width: 100%; }
-
-/* The scenario, above the question. Deliberately a smaller, quieter register than
-   the prompt: the sentence is the situation, the amber line is what is being
-   asked. A child who reads only one of the two should read the question. */
-.scene {
-  text-align: center;
-  max-width: 30rem;
-  font-weight: 700;
-  color: #d8e0f0;
-  line-height: 1.4;
-}
-
-/* Its own element rather than two spaces in the sentence: HTML collapses those to
-   one, and one space after a wide drawn glyph reads as none. The 1.2em sizes the
-   inline SVG inside it, which is itself 1em of its element's font. */
-.scene-emoji { font-size: 1.2em; margin-right: .45em; }
-
-/* Appears after two misses and stays for the rest of the round. */
-.standing-hint {
-  text-align: center;
-  /* Wide enough that most of the five rules sit on one line. Two of them still wrap,
-     and the page budget above is set so that the worst case — step 1's dial plus a
-     two-line rule — still leaves "Next" on screen at 1024x768. */
-  max-width: 34rem;
-  font-weight: 800;
-  font-size: .95rem;
-  color: #ffd98a;
-  background: rgba(255, 217, 138, .1);
-  border: 2px dashed rgba(255, 217, 138, .35);
-  border-radius: 14px;
-  padding: 6px 14px;
-}
-
-/* Both of these are filled only some of the time, and an empty box still eats its
-   padding and its gap. */
-.scene:empty,
-.standing-hint:empty { display: none; }
-
-/* Starts → finishes. */
-.pair {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.pair-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-
-/* As big as the single dial the other steps show, because step 4's arc is often an
-   HOUR-hand arc and those are short by nature: an hour is 30 degrees where a minute
-   is six. At 150px a one-hour journey was a green speck. Step 4 has the vertical room
-   — it carries no dragging and no standing picture — so the dials take it. */
-.pair-dial { width: min(216px, 30vw); }
-.pair-dial--small { width: min(112px, 22vw); }
-
-.pair-label { font-weight: 800; font-size: .8rem; color: #b9c4da; letter-spacing: .3px; }
-
-/* The digital time under each dial. §2.7 is duration, not reading — c2 and c3 are
-   where a child earns the reading, and making them re-earn it here would put two
-   skills in one question, which is the mistake c2's own distractors record. */
-.pair-time {
-  font-family: 'Fredoka One', 'Nunito', sans-serif;
-  font-size: 1.15rem;
-  letter-spacing: 1px;
-  color: var(--minute);
-}
-
-.pair-arrow { font-size: 1.5rem; color: #b9c4da; flex: 0 0 auto; }
-
-/* One of the two journeys being compared. A whole card is the tap target, so the
-   dials inside it must not swallow the tap. */
-.doing-choice {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 10px 16px;
-  border: 3px solid rgba(253, 246, 232, .22);
-  border-radius: 18px;
-  background: rgba(253, 246, 232, .09);
-  color: var(--paper);
-  font: inherit;
-  cursor: pointer;
-}
-.doing-choice:hover { background: rgba(253, 246, 232, .2); }
-.doing-choice .clock { pointer-events: none; }
-.doing-choice.is-right { border-color: #6ee7a0; background: rgba(110, 231, 160, .2); }
-.doing-choice.is-wrong { border-color: #ff8b7a; background: rgba(255, 139, 122, .18); }
-.choices.is-locked .doing-choice { cursor: default; }
-
-.doing-name { font-weight: 800; font-size: 1rem; text-align: center; }
-
-/* This chapter is the TALLEST thing in the book, and the standing hint makes it
-   taller still: measured at 1024x768 — the target iPad in landscape — the stack came
-   to 850px and put "Next" 26px below the fold, where a child cannot reach it.
-   So it takes the page padding and the gaps back rather than shrinking the dial. The
-   dial is where the arc lives, and the arc is the chapter; c4 made the same trade for
-   the same reason. Scoped to a round in progress, so the step picker keeps the
-   book's normal spacing. */
-#screen:has(.elapsed-stage) { padding: 12px 18px 10px; }
-.chapter:has(.elapsed-stage) .chapter-head { margin-bottom: 6px; }
-.practice:has(.elapsed-stage) { gap: 6px; }
-
-/* A 9.7" iPad in portrait is 768px, and two comparison cards each holding two
-   dials is the widest thing in the book. They fit there; on a phone they stack,
-   and the dials come down with them. */
-@media (max-width: 640px) {
-  .pair-dial { width: min(124px, 30vw); }
-  .pair-dial--small { width: min(96px, 26vw); }
-}
-
-/* ----------------------------------------------------------- touch hygiene ---
- * Owner, 2026-09-15: "sometimes apps like writing turned into 'selection' and the
- * UI turn blue ... also for some apps accidental zoom in occur a lot."
- *
- * One cause, two symptoms: a child drags and rests fingers constantly, and the
- * browser reads that as text selection and as zoom.
- *
- * user-select: none        kills the blue selection.
- * -webkit-touch-callout    kills the long-press copy/share bubble -- the other
- *                          half, and it was missing from every app but one.
- * touch-action: manipulation  removes double-tap-to-zoom WITHOUT killing scroll.
- *                          Deliberately not `none`: that would stop scrolling.
- *                          Drag surfaces set their own `touch-action: pinch-zoom`
- *                          and keep it -- a more specific rule still wins, and
- *                          pinch-zoom still lets a two-finger pinch through.
- *
- * manipulation is not the whole answer on its own. iPadOS Safari still
- * double-tap zooms with `manipulation` on html and body (owner, 2026-09-25: "kids
- * sometimes double tap, and on ipad it's zoom in, then they cant zoom out"). The
- * second half of the fix is ./tap-zoom-guard.js, loaded first in index.html. It is
- * NOT a gesturestart handler and must never become one: a document-level pinch
- * blocker is the banned pattern in INTERACTION-DIRECTION.md, diagnosed in
- * dollhouse-app on 2026-09-07 and re-entered across 17 apps on 2026-09-18.
- */
-html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
-
-body {
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-  touch-action: manipulation;
-}
-
-/* Anything a person genuinely types into stays selectable. */
-input, textarea, [contenteditable="true"] {
-  -webkit-user-select: text;
-  user-select: text;
-}
-.primary-button svg,.ghost-button svg,.card-done svg,.stage-tick svg,.good svg{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
