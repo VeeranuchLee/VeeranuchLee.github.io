@@ -1,6 +1,6 @@
 /* scene.js — the three.js view: table, pieces, posts, rings, marbles, picking, camera. */
 import * as THREE from 'three';
-import { exitsOf, pieceRange, samplePath, LEVEL_H } from './track.js?v=8885b3e84-20261230150955';
+import { exitsOf, pieceRange, samplePath, LEVEL_H } from './track.js?v=867af9430-20261230190818';
 
 const OFF = [-3.5, 0.62, -2.5]; // cell frame -> table centre frame
 const COLORS = {
@@ -476,6 +476,21 @@ export function createScene(canvas) {
       }
       if (needsRender || animating || active) renderer.render(scene, camera);
       needsRender = false;
+    },
+    /* A small picture of the whole track, without its arrows and rings, for the shelf. */
+    photo(w = 320, h = 240) {
+      const old = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), seen = [ringGroup.visible, fxGroup.visible];
+      const at = current.pieces.flatMap((p) => pieceRange(p.type, p.level).map((l) => new THREE.Vector3(p.x + OFF[0], l * LEVEL_H + OFF[1], p.z + OFF[2])));
+      const box = new THREE.Box3().setFromPoints(at).expandByScalar(0.6), c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+      const turn = size.x >= size.z ? 0.5 : 1.15, d = Math.max(3.4, size.length() / 2 / Math.sin(Math.PI / 12) * 0.94); // from the long side, so the whole run shows
+      const cam2 = new THREE.PerspectiveCamera(30, w / h, 0.1, 60);
+      cam2.position.set(c.x + d * Math.sin(turn) * Math.cos(0.5), c.y + d * Math.sin(0.5), c.z + d * Math.cos(turn) * Math.cos(0.5)); cam2.lookAt(c);
+      ringGroup.visible = false; fxGroup.visible = false;
+      renderer.setPixelRatio(1); renderer.setSize(w, h, false); renderer.render(scene, cam2);
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(canvas, 0, 0);
+      ringGroup.visible = seen[0]; fxGroup.visible = seen[1];
+      renderer.setPixelRatio(pr); renderer.setSize(old.x, old.y, false); needsRender = true;
+      return cv.toDataURL('image/jpeg', 0.82);
     },
     snapshot(type) { // drawn on the real canvas and copied in the same tick, so colours match the toy
       const size = 200, old = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio();

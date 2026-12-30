@@ -1,6 +1,6 @@
-import { inflation, roundBaht, clamp } from "./money.js";
-import { gaussian, rand } from "./rng.js";
-import { professionById, jobBenefit, SWING } from "./professions.js";
+import { inflation, roundBaht, clamp } from "./money.js?v=867af9430-20261230190818";
+import { gaussian, rand } from "./rng.js?v=867af9430-20261230190818";
+import { professionById, jobBenefit, SWING } from "./professions.js?v=867af9430-20261230190818";
 
 /** Side hustles. Points are yearly time, not hours on a clock. */
 export const HUSTLES = [

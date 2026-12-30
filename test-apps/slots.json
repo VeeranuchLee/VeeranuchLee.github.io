@@ -13,11 +13,11 @@
   },
   {
     "path": "marble-lab",
-    "title": "Marble Lab: draw the track, turn the board",
+    "title": "Marble Lab: save a track and open it again",
     "side": "candidate",
     "status": "your-turn",
-    "ask": "Let her build without help. Say \"marble ok\", or what is still hard.",
-    "note": "You said on 30 Dec it was still hard to use, still very hard to build, and the board must turn. Now she draws the track with one finger: green arrows show where it can go, and it follows her finger downhill by itself. Dragging anywhere else turns the board, and there are two Turn buttons. Funnel, Spiral, Tube, Two ways and Finish are one tap each, and Surprise finishes a track for her. Every button has a word. Played through in the Safari engine at both iPad sizes on a Mac, not on a real iPad, and nobody has listened to the sounds yet.",
+    "ask": "Let her save a track and open it again. Say \"marble ok\", or what is still hard.",
+    "note": "You asked on 30 Dec for save and load. A new My tracks button opens a shelf with a picture of each track. Save this one keeps the track she is building, Open brings one back, and the bin asks once before it takes one away. The shelf holds twelve and stays after the page is closed. Undo brings back the track she was building before she opened another. The shelf lives on that one iPad. Played through in the Safari engine at both iPad sizes on a Mac, not on a real iPad, and nobody has listened to the sounds yet.",
     "entry": "index.html",
     "ready_for_you": "2026-12-30",
     "staged": true
@@ -27,8 +27,8 @@
     "title": "Three new space books: the Moon, black holes, astronauts",
     "side": "candidate",
     "status": "your-turn",
-    "ask": "Read the three books. Say \"space books ok\" to record the voices, or which page to change.",
-    "note": "You said on 30 Dec to use a normal narrative, and to keep conversation for graphic novels. All 35 pages are rewritten: one storyteller explains, and nobody speaks. The first two black hole pages also have new pictures without the children: our galaxy, and a telescope on a hill. There is no page voice yet.",
+    "ask": "Look at the three covers and last pages. Say \"space books ok\" to record the voices, or which page to change.",
+    "note": "You asked on 30 Dec for different covers and endings, so each book feels different. The Moon book keeps its evening cover and now ends with Vanilla at a silver-blue window. The black hole book is violet and gold: a glowing black hole on the cover, and a small house under the Milky Way at the end. The astronaut book is bright blue: an astronaut waving above the Earth, and an ending on a jetty by the sea. There is no page voice yet.",
     "entry": "index.html",
     "ready_for_you": "2026-12-30",
     "staged": true
@@ -603,14 +603,13 @@
   },
   {
     "path": "life-money",
-    "title": "Money Plan: plan your money, year by year",
+    "title": "Money Plan: baht or dollars",
     "side": "candidate",
-    "status": "answered",
-    "note": "Your 8 Dec note: new name and a money-planner look. The home screen is now a planner: money totals across the top (cash, savings, invested, debt, net worth, passive income vs bills), then \"Plan this year\": choose thrifty, ordinary or lavish spending and send spare money to savings or an index fund, with a coloured bar showing needs, wants, save and invest in baht. Goal bars track an emergency fund, being debt-free and the Gate. After each year a review shows planned vs actual. Health and happiness moved to a small Life card. The 40 Thai jobs, investing, deals and scam lessons are unchanged. Grok made the change; Claude played two years in WebKit to check it.",
-    "ready_for_you": "2026-12-08",
+    "status": "your-turn",
+    "note": "You asked on 30 Dec for a little switch to dollars. The button at the top right changes every amount in the game, 1 dollar is 30 baht, and the game says so when you switch. It is still a plan for life in Thailand, with Thai jobs, taxes and funds. A saved plan does not change.",
+    "ready_for_you": "2026-12-30",
     "staged": true,
-    "answered": "2026-12-08",
-    "answer": "Keep the name Money Plan."
+    "ask": "Tap the button with the two money signs. Say \"money ok\", or what to change."
   },
   {
     "path": "dewskip",
@@ -713,10 +712,10 @@
   },
   {
     "path": "hair-salon",
-    "title": "Hair Salon: a finely painted doll",
+    "title": "Hair Salon: one even skin tone",
     "side": "candidate",
     "status": "your-turn",
-    "note": "You said on 30 Dec that the doll's face still looked crude. Her whole head is new: one fine painting with real shading on the nose, cheeks and lips, and the 3D head now has the shape of that painting, with proper ears. Turn, Colours, Cut, Clips and Brush work as before. Checked from four sides and by playing every step at both iPad sizes on a Mac, not on a real iPad.",
+    "note": "You said on 30 Dec that the doll is improving but her skin should be more even. The painted shadows on her forehead, temples and jaw are gone, so her face, ears and neck now have one colour. Her eyes, brows, nose, lips and a soft blush stay as they were. Checked from four sides and by playing every step at both iPad sizes on a Mac, not on a real iPad.",
     "ready_for_you": "2026-12-30",
     "ask": "Look at her face from the front and the side. Say \"hair ok\", or what still looks wrong.",
     "entry": "index.html",
@@ -1351,15 +1350,13 @@
   {
     "path": "lemonade-stand",
     "thumb": "thumbs/lemonade-stand.webp",
-    "title": "Sell Lemonade: next live candidate",
+    "title": "Sell Lemonade: baht or dollars",
     "side": "candidate",
-    "status": "retired",
-    "note": "A voice now talks her through making change: the price, what the customer gave, counting up to the next ten, then the change. Every order shows an ice or no-ice badge. 'More levels coming soon' shows after the last level. A garden lantern decoration was added.",
-    "ready_for_you": "2026-11-06",
+    "status": "your-turn",
+    "note": "You asked on 30 Dec for a little switch to dollars. The button at the top changes the prices, the money and the change tray, and dollars look like bills. The numbers stay the same, so the sums are the same. In dollars the voice says only the number, because the word dollars is not recorded yet. The app that children use now is unchanged until you approve a release.",
+    "ready_for_you": "2026-12-30",
     "staged": true,
-    "archived": true,
-    "answered": "2026-11-07",
-    "answer": "You picked it as the next live app; Lemonade Stand is live in the Math room with the voice guide and ice badges."
+    "ask": "Tap the button with the two money signs. Say \"lemonade ok\", or what to change."
   },
   {
     "path": "charm-shop",

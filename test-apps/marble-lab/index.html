@@ -12,9 +12,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Marble Lab" />
     <title>Marble Lab</title>
-    <link rel="stylesheet" href="./styles.css?v=8885b3e84-20261230150955" />
-    <link rel="stylesheet" href="./cg-back.css?v=8885b3e84-20261230150955" />
-    <script src="./safe-storage.js?v=8885b3e84-20261230150955"></script>
+    <link rel="stylesheet" href="./styles.css?v=867af9430-20261230190818" />
+    <link rel="stylesheet" href="./cg-back.css?v=867af9430-20261230190818" />
+    <script src="./safe-storage.js?v=867af9430-20261230190818"></script>
     <script type="importmap">
       { "imports": { "three": "./vendor/three.module.min.js" } }
     </script>
@@ -34,6 +34,8 @@
       <button id="ml-turnL" class="ml-side is-left" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v6h6M4 12a8.5 8.5 0 1 1 2.6 6.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turn</span></button>
       <button id="ml-turnR" class="ml-side is-right" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v6h-6M20 12a8.5 8.5 0 1 0-2.6 6.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turn</span></button>
 
+      <button id="ml-shelf-open" class="ml-side is-shelf" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.500h18M3 20.500h18M5 10V4.500h5V10M13 10V6h6v4M6 20v-5.500h6V20M15 20v-4h4v4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>My tracks</span></button>
+
       <div id="ml-rail" class="ml-rail">
         <button id="ml-drop" class="ml-drop" type="button"><span class="ml-drop-ball" aria-hidden="true"></span><span class="ml-word">Marble</span></button>
         <button id="ml-undo" class="ml-side" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h9a6 6 0 010 12h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Undo</span></button>
@@ -50,10 +52,20 @@
       <div id="ml-piece-menu" class="ml-piece-menu" hidden>
         <button id="ml-piece-remove" class="ml-menu-btn" type="button">Take away</button>
       </div>
+
+      <div id="ml-shelf" class="ml-shelf" role="dialog" aria-modal="true" aria-labelledby="ml-shelf-title" hidden>
+        <div class="ml-shelf-box">
+          <div class="ml-shelf-head">
+            <h2 id="ml-shelf-title">My tracks</h2>
+            <button id="ml-shelf-close" class="ml-side" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Close</span></button>
+          </div>
+          <div id="ml-shelf-list" class="ml-shelf-list"></div>
+        </div>
+      </div>
     </main>
 
     <!-- Guard first (zoom fix C), then storage, then the module app. -->
-    <script src="./tap-zoom-guard.js?v=8885b3e84-20261230150955"></script>
-    <script type="module" src="./js/app.js?v=8885b3e84-20261230150955"></script>
+    <script src="./tap-zoom-guard.js?v=867af9430-20261230190818"></script>
+    <script type="module" src="./js/app.js?v=867af9430-20261230190818"></script>
   </body>
 </html>

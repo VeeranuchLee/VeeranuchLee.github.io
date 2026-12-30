@@ -1,9 +1,9 @@
 /* hair.js: about a hundred wide, soft-ended locks over a smooth cap, all in one mesh.
    Each lock keeps a comb line made once at the start; cutting only shortens how much shows. */
-import * as THREE from '../vendor/three.module.min.js?v=8885b3e84-20261230150955';
-import { bodyRadius, FACE_OVAL, HAIRLINE, headRadius, hairlineY, sstep } from './shape.js?v=8885b3e84-20261230150955';
-import { STYLES, targetAt, gatherPoint, braidAxis } from './style.js?v=8885b3e84-20261230150955';
-import { colourByName, COLOURS } from './colours.js?v=8885b3e84-20261230150955';
+import * as THREE from '../vendor/three.module.min.js?v=867af9430-20261230190818';
+import { bodyRadius, FACE_OVAL, HAIRLINE, headRadius, hairlineY, sstep } from './shape.js?v=867af9430-20261230190818';
+import { STYLES, targetAt, gatherPoint, braidAxis } from './style.js?v=867af9430-20261230190818';
+import { colourByName, COLOURS } from './colours.js?v=867af9430-20261230190818';
 
 const RINGS = 40, RADIAL = 6, VPL = RINGS * RADIAL + 2, STEP = 0.03, MIN_LEN = 0.55, END_Y = -2.2;
 const HS = [0.87, 1, 0.9];

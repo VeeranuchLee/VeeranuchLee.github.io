@@ -1,9 +1,10 @@
 /* app.js — the screen and all handling. */
-import * as track from './track.js?v=8885b3e84-20261230150955';
-import { createScene } from './scene.js?v=8885b3e84-20261230150955';
-import { createSim } from './marbles.js?v=8885b3e84-20261230150955';
-import { createSound } from './sound.js?v=8885b3e84-20261230150955';
-import { choices, toward, arrows, works } from './helper.js?v=8885b3e84-20261230150955';
+import * as track from './track.js?v=867af9430-20261230190818';
+import { createScene } from './scene.js?v=867af9430-20261230190818';
+import { createSim } from './marbles.js?v=867af9430-20261230190818';
+import { createSound } from './sound.js?v=867af9430-20261230190818';
+import { createShelf } from './shelf.js?v=867af9430-20261230190818';
+import { choices, toward, arrows, works } from './helper.js?v=867af9430-20261230190818';
 
 const KEY_BUILD = 'marblelab.build.v1';
 const KEY_DREW = 'marblelab.drew.v1';
@@ -300,6 +301,66 @@ soundBtn.addEventListener('click', () => {
 });
 soundBtn.classList.toggle('is-off', !sound.enabled);
 soundBtn.setAttribute('aria-pressed', String(sound.enabled));
+
+/* --- my tracks: keep this one, or open one she kept ------------------------------------ */
+
+const shelf = createShelf(SafeStorage.local), shelfEl = $('#ml-shelf'), listEl = $('#ml-shelf-list');
+const BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let shelfPic = '';
+
+function button(cls, label, go) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label);
+  b.addEventListener('click', go);
+  return b;
+}
+function drawShelf(newest = 0) {
+  const code = track.encode(game.build), list = shelf.list(), kept = list.some((t) => t.code === code), full = shelf.full();
+  listEl.textContent = '';
+  const first = button('ml-card is-now', full ? 'The shelf is full' : 'Save this track', () => {
+    if (shelf.keep(code, shelfPic) === 'kept') { sound.chime(); drawShelf(shelf.list()[0].id); } else sound.shake();
+  });
+  first.id = 'ml-keep'; first.disabled = full;
+  const pic = document.createElement('img'), word = document.createElement('span');
+  pic.alt = ''; pic.src = shelfPic; word.className = 'ml-card-word';
+  word.textContent = full ? 'Shelf is full' : 'Save this one';
+  first.append(pic, word); if (!kept) listEl.append(first); // a saved track is on the shelf already, marked green
+  list.forEach((t, i) => {
+    const cell = document.createElement('div'); cell.className = 'ml-cell' + (t.id === newest ? ' is-new' : '') + (t.code === code ? ' is-here' : ''); cell.dataset.track = t.id;
+    const open = button('ml-card', `Open track ${list.length - i}`, () => {
+      const d = track.decode(t.code);
+      if (!d.ok) return;
+      closeShelf(); stopMagic(); stopHand(); sim.clearAll(); sound.click();
+      if (t.code !== track.encode(game.build)) applyEdit(d.build); // Undo brings the other track back
+      roll();
+    });
+    const img = document.createElement('img'), n = document.createElement('span');
+    img.alt = ''; img.src = t.pic; n.className = 'ml-card-word'; n.textContent = t.code === code ? 'This one' : 'Open';
+    open.append(img, n);
+    const bin = button('ml-bin', 'Take this track off the shelf', () => { // asks once: the first tap only turns it red
+      if (!bin.classList.contains('is-armed')) {
+        bin.classList.add('is-armed'); bin.lastChild.textContent = 'Sure?'; sound.tock();
+        setTimeout(() => { if (bin.isConnected) { bin.classList.remove('is-armed'); bin.lastChild.textContent = ''; } }, 3000);
+        return;
+      }
+      shelf.remove(t.id); sound.oops(); drawShelf();
+    });
+    bin.innerHTML = BIN + '<span></span>';
+    cell.append(open, bin); listEl.append(cell);
+  });
+}
+function openShelf() {
+  if (touch) return;
+  stopMagic(); stopHand(); hidePieceMenu();
+  shelfPic = scene3.photo();
+  drawShelf(); shelfEl.hidden = false; listEl.scrollTop = 0; sound.tock();
+  $('#ml-shelf-close').focus({ preventScroll: true });
+}
+function closeShelf() { shelfEl.hidden = true; }
+$('#ml-shelf-open').addEventListener('click', openShelf);
+$('#ml-shelf-close').addEventListener('click', () => { closeShelf(); sound.tock(); });
+shelfEl.addEventListener('click', (e) => { if (e.target === shelfEl) closeShelf(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeShelf(); });
 
 /* --- resize / loop ------------------------------------------------------------------ */
 

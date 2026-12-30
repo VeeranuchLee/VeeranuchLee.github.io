@@ -1,6 +1,7 @@
-import { baht, esc, percent, plain } from "./format.js";
-import { playClick, setSound } from "./audio.js";
-import { drawSparkline } from "./charts.js";
+import { baht, esc, percent, plain } from "./format.js?v=867af9430-20261230190818";
+import { RATE, dress, inDollars, setDollars, shown } from "./currency.js?v=867af9430-20261230190818";
+import { playClick, setSound } from "./audio.js?v=867af9430-20261230190818";
+import { drawSparkline } from "./charts.js?v=867af9430-20261230190818";
 import {
   HUSTLES,
   acceptDeal,
@@ -47,21 +48,21 @@ import {
   takeHandshake,
   takeTitleLoan,
   timeReport,
-} from "../sim/engine.js";
-import { dealById } from "../sim/deals.js";
-import { eventById } from "../sim/events.js";
-import { INSTRUMENTS, instrumentById } from "../sim/instruments.js";
-import { formatMultiple, quoteFlat } from "../sim/loans.js";
-import { inflation } from "../sim/money.js";
+} from "../sim/engine.js?v=867af9430-20261230190818";
+import { dealById } from "../sim/deals.js?v=867af9430-20261230190818";
+import { eventById } from "../sim/events.js?v=867af9430-20261230190818";
+import { INSTRUMENTS, instrumentById } from "../sim/instruments.js?v=867af9430-20261230190818";
+import { formatMultiple, quoteFlat } from "../sim/loans.js?v=867af9430-20261230190818";
+import { inflation } from "../sim/money.js?v=867af9430-20261230190818";
 import {
   EDUCATION_PATHS,
   FAMILIES,
   FIELDS,
   PROVINCES,
   professionById,
-} from "../sim/professions.js";
-import { deserialize, serialize } from "../sim/saves.js";
-import { SPEND_STYLES } from "../sim/costs.js";
+} from "../sim/professions.js?v=867af9430-20261230190818";
+import { deserialize, serialize } from "../sim/saves.js?v=867af9430-20261230190818";
+import { SPEND_STYLES } from "../sim/costs.js?v=867af9430-20261230190818";
 
 const SAVE_KEY = "baht-life-save-v1";
 
@@ -92,7 +93,7 @@ function $(id) {
 function toast(message) {
   const el = $("toast");
   if (!el) return;
-  el.textContent = message || "";
+  el.textContent = shown(message || "");
   el.hidden = !message;
   window.clearTimeout(toastTimer);
   if (message) toastTimer = window.setTimeout(function () { el.hidden = true; }, 4200);
@@ -123,6 +124,13 @@ function setBooksPressed(on) {
   if (!btn) return;
   btn.setAttribute("aria-pressed", on ? "true" : "false");
   btn.setAttribute("aria-label", on ? "Books mode on" : "Books mode off");
+}
+
+function showCurrency() {
+  const btn = $("currency-btn"), on = inDollars();
+  if (!btn) return;
+  btn.classList.toggle("is-usd", on);
+  btn.setAttribute("aria-label", on ? "Money is in dollars. Change to baht" : "Money is in baht. Change to dollars");
 }
 
 function valueOf(id) {
@@ -717,8 +725,9 @@ function instrumentCards() {
       block += "<p>" + esc(inst.blurb) + "</p>";
       if (inst.tradable && !inst.hazard) {
         const unit = gold ? "Baht-weight" : "Baht to spend";
+        const usd = inDollars();
         const start = gold ? 1 : Math.max(inst.minBuy || 1000, 10000);
-        block += "<label class=\"field\">" + esc(unit) + "<input id=\"spend-" + esc(inst.id) + "\" type=\"number\" min=\"" + (gold ? 1 : inst.minBuy) + "\" step=\"" + (gold ? 1 : 1000) + "\" value=\"" + start + "\"></label>";
+        block += "<label class=\"field\">" + esc(unit) + "<input id=\"spend-" + esc(inst.id) + "\" type=\"number\" min=\"" + (gold ? 1 : usd ? Math.ceil(inst.minBuy / RATE) : inst.minBuy) + "\" step=\"" + (gold || usd ? 1 : 1000) + "\" value=\"" + (usd && !gold ? Math.ceil(start / RATE) : start) + "\"></label>";
         block += choiceBtn("buy-quote", { id: inst.id }, "Quote a buy", "The spread and the tax note show before you confirm.");
       } else if (inst.hazard) {
         block += "<p>There is no buy button. A promise of a few percent a month is the warning.</p>";
@@ -970,6 +979,7 @@ function render() {
       if (back) back.hidden = true;
       applyPlate();
       app.innerHTML = screenTitle();
+      dress(app);
       return;
     }
     if (tabs) tabs.hidden = false;
@@ -991,6 +1001,7 @@ function render() {
     else if (tab === "year") html = screenYear();
     else html = screenPlan();
     app.innerHTML = html;
+    dress(app);
     paintCharts();
     wireImages();
     const quote = pending ? app.querySelector(".quote") : null;
@@ -1086,6 +1097,14 @@ function onAct(el) {
     window.scrollTo(0, 0);
     return;
   }
+  if (name === "currency") {
+    setDollars(!inDollars());
+    showCurrency();
+    render();
+    $("toast").hidden = true;
+    if (inDollars()) { toast(" "); $("toast").textContent = "Now in dollars. In this game, 1 dollar is " + RATE + " baht."; } else toast("Now in baht.");
+    return;
+  }
   if (name === "cancel") {
     pending = null;
     render();
@@ -1141,7 +1160,9 @@ function onAct(el) {
   if (name === "buy-quote") {
     const id = el.getAttribute("data-id");
     const input = $("spend-" + id);
-    const spend = input ? Number(input.value) : 0;
+    const typed = input ? Number(input.value) : 0;
+    const inst = instrumentById(id);
+    const spend = inDollars() && !(inst && inst.group === "gold") ? Math.round(typed * RATE) : typed; // the ledger counts in baht
     const quote = quoteBuy(life, id, spend);
     if (!quote.ok) return toast(quote.reason);
     pending = { type: "buy", id: id, spend: spend, quote: quote };
@@ -1277,6 +1298,7 @@ function boot() {
     };
     reader.readAsText(input.files[0]);
   });
+  showCurrency();
   render();
 }
 

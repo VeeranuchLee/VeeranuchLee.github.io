@@ -1,4 +1,4 @@
-import { num, roundBaht } from "./money.js";
+import { num, roundBaht } from "./money.js?v=867af9430-20261230190818";
 
 /**
  * Simplified Thai personal income tax for a 2026 household sim.

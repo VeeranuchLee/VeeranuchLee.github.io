@@ -1,4 +1,4 @@
-import { clamp } from "./money.js";
+import { clamp } from "./money.js?v=867af9430-20261230190818";
 
 /**
  * Mulberry32 stored as a uint32 on the life, so a save replays the same future.

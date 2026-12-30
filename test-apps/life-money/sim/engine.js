@@ -1,5 +1,5 @@
-import { clamp, inflation, num, roundBaht } from "./money.js";
-import { gaussian, normalizeSeed, rand, uid } from "./rng.js";
+import { clamp, inflation, num, roundBaht } from "./money.js?v=867af9430-20261230190818";
+import { gaussian, normalizeSeed, rand, uid } from "./rng.js?v=867af9430-20261230190818";
 import {
   EDUCATION_PATHS,
   FAMILIES,
@@ -8,16 +8,16 @@ import {
   professionById,
   qualifies,
   regionOk,
-} from "./professions.js";
-import { instrumentById } from "./instruments.js";
-import { DEALS, dealById } from "./deals.js";
-import { EVENTS, SCAM_DEBRIEF, eventById } from "./events.js";
-import { computePit, esgCapForYear, withholding } from "./tax.js";
-import { GPF_EMPLOYEE_RATE, GPF_MATCH_RATE, civilPension, ssoMonthlyContribution, ssoPensionMonthly } from "./sso.js";
-import { quoteAmortizing, quoteFlat } from "./loans.js";
-import { initMarkets, tickMarkets, unitPrice } from "./markets.js";
-import { baseNeeds, lifestyleSpend, SPEND_STYLES } from "./costs.js";
-import { HUSTLES, hustleById, monthEarned } from "./income.js";
+} from "./professions.js?v=867af9430-20261230190818";
+import { instrumentById } from "./instruments.js?v=867af9430-20261230190818";
+import { DEALS, dealById } from "./deals.js?v=867af9430-20261230190818";
+import { EVENTS, SCAM_DEBRIEF, eventById } from "./events.js?v=867af9430-20261230190818";
+import { computePit, esgCapForYear, withholding } from "./tax.js?v=867af9430-20261230190818";
+import { GPF_EMPLOYEE_RATE, GPF_MATCH_RATE, civilPension, ssoMonthlyContribution, ssoPensionMonthly } from "./sso.js?v=867af9430-20261230190818";
+import { quoteAmortizing, quoteFlat } from "./loans.js?v=867af9430-20261230190818";
+import { initMarkets, tickMarkets, unitPrice } from "./markets.js?v=867af9430-20261230190818";
+import { baseNeeds, lifestyleSpend, SPEND_STYLES } from "./costs.js?v=867af9430-20261230190818";
+import { HUSTLES, hustleById, monthEarned } from "./income.js?v=867af9430-20261230190818";
 
 export { HUSTLES, hustleById, SCAM_DEBRIEF };
 

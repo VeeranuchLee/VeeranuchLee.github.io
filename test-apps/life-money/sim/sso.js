@@ -1,4 +1,4 @@
-import { num, roundBaht } from "./money.js";
+import { num, roundBaht } from "./money.js?v=867af9430-20261230190818";
 
 /**
  * Social Security from 1 January 2026: the wage base tops out at 17,500 baht,

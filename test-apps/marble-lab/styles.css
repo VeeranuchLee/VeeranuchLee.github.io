@@ -244,3 +244,31 @@ html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
 .ml-hand svg { width: 100%; height: 100%; display: block; }
 @media (max-width: 860px) { .ml-tray { gap: 8px; } .ml-slot { flex-basis: 112px; } }
 @media (orientation: portrait) { .ml-side.is-left, .ml-side.is-right { top: 13%; } }
+
+/* 2026-12-30: the shelf where she keeps her tracks. */
+.ml-side.is-shelf { position: fixed; z-index: 15; left: calc(12px + env(safe-area-inset-left, 0px)); top: calc(26% + 92px); line-height: 1.05; }
+.ml-shelf { position: fixed; inset: 0; z-index: 1001; display: grid; place-items: center; padding: 16px; background: rgba(74, 58, 48, .42); }
+.ml-shelf-box { width: min(900px, 100%); max-height: min(92%, 720px); display: flex; flex-direction: column; border-radius: 32px; border: 4px solid #fff; background: #fbeeda; box-shadow: 0 18px 50px rgba(60, 40, 20, .35); overflow: hidden; }
+.ml-shelf-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 10px 28px; }
+.ml-shelf-head h2 { margin: 0; font-size: 32px; font-weight: 800; }
+.ml-shelf-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 18px; padding: 8px 24px 26px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
+.ml-cell { position: relative; }
+.ml-card { width: 100%; padding: 0; border-radius: 22px; border: 3px solid #e2c793; background: #fffaf0; box-shadow: 0 6px 0 #cfa765; overflow: hidden; display: grid; font: inherit; color: var(--ink); cursor: pointer; touch-action: manipulation; }
+.ml-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.ml-card-word { padding: 9px 6px 11px; font-size: 21px; font-weight: 800; text-align: center; }
+.ml-cell .ml-card-word { min-height: 62px; display: grid; place-items: center; padding: 0 64px 0 6px; }
+.ml-cell.is-here .ml-card { border-color: #35b779; box-shadow: 0 6px 0 #238a58; }
+.ml-cell.is-here .ml-card-word { color: #1d7a4c; }
+.ml-card.is-now .ml-card-word { min-height: 62px; display: grid; place-items: center; padding: 0; }
+.ml-card:active { transform: translateY(4px); box-shadow: 0 2px 0 #cfa765; }
+.ml-card.is-now { border-color: #35b779; box-shadow: 0 6px 0 #238a58; align-self: start; }
+.ml-card.is-now .ml-card-word { background: #35b779; color: #fff; }
+.ml-card.is-now:disabled { border-color: #cbbfae; box-shadow: 0 6px 0 #b5a792; cursor: default; }
+.ml-card.is-now:disabled .ml-card-word { background: #e9dfd0; color: #6d5d50; }
+.ml-bin { position: absolute; right: 3px; bottom: 9px; min-width: 60px; height: 60px; padding: 0 10px; border-radius: 0 0 18px 0; border: 0; border-left: 2px solid #ecdcbd; background: #fffaf0; color: #7a6656; display: flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-size: 19px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.ml-bin svg { width: 28px; height: 28px; flex: none; }
+.ml-bin.is-armed { background: var(--danger); color: #fff; }
+.ml-cell.is-new { animation: ml-pop .5s ease; }
+@keyframes ml-pop { 0% { transform: scale(.7); opacity: 0; } 65% { transform: scale(1.05); } 100% { transform: scale(1); } }
+@media (orientation: portrait) { .ml-side.is-shelf { top: calc(13% + 92px); } }
+@media (prefers-reduced-motion: reduce) { .ml-cell.is-new { animation: none; } }

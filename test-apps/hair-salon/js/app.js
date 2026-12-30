@@ -15,14 +15,14 @@
      is hair.object's parent with an identity transform, so the piece is dropped there.
    - The bars and trays are normal-flow grid rows, so the canvas already is the free area
      and stage.resize gets 0/0 insets. */
-import * as THREE from '../vendor/three.module.min.js?v=8885b3e84-20261230150955';
-import { createStage } from './scene.js?v=8885b3e84-20261230150955';
-import { createDoll } from './doll.js?v=8885b3e84-20261230150955';
-import { Hair } from './hair.js?v=8885b3e84-20261230150955';
-import { STYLES } from './style.js?v=8885b3e84-20261230150955';
-import { COLOURS } from './colours.js?v=8885b3e84-20261230150955';
-import { CLIPS, makeClip } from './clips.js?v=8885b3e84-20261230150955';
-import { sound } from './sound.js?v=8885b3e84-20261230150955';
+import * as THREE from '../vendor/three.module.min.js?v=867af9430-20261230190818';
+import { createStage } from './scene.js?v=867af9430-20261230190818';
+import { createDoll } from './doll.js?v=867af9430-20261230190818';
+import { Hair } from './hair.js?v=867af9430-20261230190818';
+import { STYLES } from './style.js?v=867af9430-20261230190818';
+import { COLOURS } from './colours.js?v=867af9430-20261230190818';
+import { CLIPS, makeClip } from './clips.js?v=867af9430-20261230190818';
+import { sound } from './sound.js?v=867af9430-20261230190818';
 
 /* ---------- small shared bits ---------- */
 const store = typeof SafeStorage !== 'undefined' && SafeStorage && SafeStorage.local

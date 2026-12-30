@@ -652,3 +652,9 @@ canvas.spark.nw { height: 120px; }
 @media (min-width: 1024px) {
   .summary { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+/* Baht or dollars: two signs in one button, the one in use is filled. */
+.money-switch { display: inline-flex; align-items: center; gap: 2px; padding: 0 5px; }
+.money-switch span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 1.15rem; font-weight: 700; opacity: 0.55; }
+.money-switch:not(.is-usd) span:first-child, .money-switch.is-usd span:last-child { background: var(--river); color: #fffaf2; opacity: 1; }
+@media (max-width: 560px) { .money-switch { padding: 0 3px; } .money-switch span { width: 30px; height: 30px; font-size: 1rem; } .top-tools { gap: 4px; } .tool { padding: 0 9px; } .brand { font-size: 0; } .tagline { display: none; } }

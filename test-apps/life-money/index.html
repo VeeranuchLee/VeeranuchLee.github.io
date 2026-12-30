@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-title" content="Money Plan">
   <meta name="description" content="Money Plan is a Thai personal-finance planner. You budget each year and watch the money. A teaching ledger, not advice.">
   <title>Money Plan</title>
-  <link rel="stylesheet" href="./cg-back.css?v=cfd1cb0ff-20261208073741">
-  <link rel="stylesheet" href="./styles.css?v=cfd1cb0ff-20261208073741">
+  <link rel="stylesheet" href="./cg-back.css?v=867af9430-20261230190818">
+  <link rel="stylesheet" href="./styles.css?v=867af9430-20261230190818">
 </head>
 <body>
-  <a id="leave-app" class="cg-back" href="https://veeranuchlee.github.io/children-apps/" aria-label="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a id="leave-app" class="cg-back" href="../" aria-label="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <button id="step-back" class="cg-back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
   <header class="mast">
@@ -24,6 +24,7 @@
   </header>
 
   <div class="top-tools">
+    <button id="currency-btn" class="tool money-switch" type="button" data-act="currency" aria-label="Money is in baht. Change to dollars"><span aria-hidden="true">฿</span><span aria-hidden="true">$</span></button>
     <button id="books-btn" class="tool" type="button" data-act="books" aria-pressed="false" aria-label="Books mode off" title="Books mode shows the tax formulas">Books</button>
     <button id="sound-btn" class="tool" type="button" data-act="sound" aria-pressed="false" aria-label="Sound off">Sound</button>
   </div>
@@ -41,8 +42,8 @@
 
   <p id="toast" class="toast" hidden role="status"></p>
 
-  <script src="./tap-zoom-guard.js?v=cfd1cb0ff-20261208073741"></script>
-  <script src="./audio-wake.js?v=cfd1cb0ff-20261208073741"></script>
-  <script type="module" src="./ui/app.js?v=cfd1cb0ff-20261208073741"></script>
+  <script src="./tap-zoom-guard.js?v=867af9430-20261230190818"></script>
+  <script src="./audio-wake.js?v=867af9430-20261230190818"></script>
+  <script type="module" src="./ui/app.js?v=867af9430-20261230190818"></script>
 </body>
 </html>
