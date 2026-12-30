@@ -2,7 +2,7 @@
  * Owner 2026-12-29: "Marble lab -> hard to play". Nine pieces, most of them not fitting, and
  * ends that led nowhere. Now a few pieces are offered and every one of them works: after any
  * offered piece, each open end still has room for a basket, so a track can always be finished. */
-import * as track from './track.js?v=a063c83cd-20261230135218';
+import * as track from './track.js?v=8885b3e84-20261230150955';
 
 const MIDDLE = ['STRAIGHT', 'LEFT', 'RIGHT', 'SLOPE', 'DROP', 'FUNNEL', 'SPIRAL', 'SPLIT'];
 const FUN = ['FUNNEL', 'SPIRAL', 'DROP', 'SPLIT'];
@@ -66,3 +66,26 @@ export function choices(build, end, rnd = Math.random, count = 3) {
   while (out.length < count && pool.length) out.push(take(pool));
   return out.sort((a, b) => track.TYPES.indexOf(a) - track.TYPES.indexOf(b));
 }
+
+/* Drawing the track (owner 2026-12-30: "still very hard to build"). At an open end she points where
+ * the track should go: ahead, left or right on the board. This picks the piece that goes there, and
+ * says nothing (null) when it cannot, so every arrow she sees works. */
+const wise = (build, type, end) => {
+  if (!track.canPlace(build, type, end)) return null;
+  const b = track.place(build, type, end), id = b.pieces.at(-1).id;
+  const joins = type !== 'BASKET' && !track.openEnds(b).some((e) => e.fromId === id);
+  return joins || finishable(b) ? { build: b, joins } : null;
+};
+export const works = (build, type, end) => Boolean(end && wise(build, type, end)
+  && !(type === 'SPLIT' && track.openEnds(build).some((e) => !same(e, end)))); // two branches at most
+export function toward(build, end, dir) {
+  const from = build.pieces.find((p) => p.id === end.fromId);
+  // going ahead, every second piece runs downhill, so a marble always keeps its speed
+  const down = end.level >= 2 && !(from && from.type === 'SLOPE');
+  const types = dir === end.dir ? (down ? ['SLOPE', 'STRAIGHT'] : ['STRAIGHT', 'SLOPE'])
+    : dir === track.leftOf(end.dir) ? ['LEFT'] : dir === track.rightOf(end.dir) ? ['RIGHT'] : [];
+  const good = types.map((t) => ({ type: t, r: wise(build, t, end) })).filter((c) => c.r);
+  const c = good.find((g) => g.r.joins) || good[0];
+  return c ? { type: c.type, build: c.r.build } : null;
+}
+export const arrows = (build, end) => track.DIRS.filter((d) => toward(build, end, d));

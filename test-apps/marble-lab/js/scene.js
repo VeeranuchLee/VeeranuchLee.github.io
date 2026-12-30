@@ -1,6 +1,6 @@
 /* scene.js — the three.js view: table, pieces, posts, rings, marbles, picking, camera. */
 import * as THREE from 'three';
-import { exitsOf, pieceRange, samplePath, LEVEL_H } from './track.js?v=a063c83cd-20261230135218';
+import { exitsOf, pieceRange, samplePath, LEVEL_H } from './track.js?v=8885b3e84-20261230150955';
 
 const OFF = [-3.5, 0.62, -2.5]; // cell frame -> table centre frame
 const COLORS = {
@@ -183,6 +183,13 @@ export function createScene(canvas) {
   const ringChosenMat = new THREE.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: 0.95 });
   const marbleGeo = new THREE.SphereGeometry(0.15, 32, 20);
   const marbleMats = MARBLE_COLORS.map((c) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.05, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0.94, envMapIntensity: 1.4 }));
+  /* the arrows she taps or draws through: a white button with a green arrow, never hidden behind the track */
+  const flat = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthTest: false, depthWrite: false, toneMapped: false });
+  const padGeo = new THREE.CircleGeometry(0.4, 40).rotateX(-Math.PI / 2), padRimGeo = new THREE.RingGeometry(0.4, 0.47, 40).rotateX(-Math.PI / 2);
+  const arrowShape = new THREE.Shape(); // points along +x
+  [[0.24, 0], [0.02, 0.2], [0.02, 0.08], [-0.2, 0.08], [-0.2, -0.08], [0.02, -0.08], [0.02, -0.2]].forEach((q, i) => (i ? arrowShape.lineTo(q[0], q[1]) : arrowShape.moveTo(q[0], q[1])));
+  const arrowGeo = new THREE.ShapeGeometry(arrowShape).rotateX(-Math.PI / 2).scale(1.3, 1, 1.3);
+  const padMat = flat(0xffffff, 0.96), padDim = flat(0xffffff, 0.7), padRim = flat(0x2fae6b), arrowMat = flat(0x2fae6b), arrowDim = flat(0x8fcfae);
   const starGeo = new THREE.OctahedronGeometry(0.05);
   const starMat = new THREE.MeshBasicMaterial({ color: 0xffd23f, transparent: true });
 
@@ -190,11 +197,12 @@ export function createScene(canvas) {
   const ringGroup = new THREE.Group(); scene.add(ringGroup);
   const marbleGroup = new THREE.Group(); scene.add(marbleGroup);
   const fxGroup = new THREE.Group(); scene.add(fxGroup);
-  let ghost = null, current = { pieces: [] }, look = [0, 1, 0];
+  let ghost = null, current = { pieces: [] };
 
   const camera = new THREE.PerspectiveCamera(21, 1, 1, 200);
-  let turnIdx = 0, yawAnim = null, margins = { top: 80, bottom: 170, left: 40, right: 120 };
+  let yaw = 0.3, el = 0.88, yawTo = null, cam = null, goal = null, held = false, margins = { top: 80, bottom: 170, left: 40, right: 120 };
   let needsRender = true;
+  const pads = [];
   const wiggles = [], stars = [];
   const clock = { t: 0 };
 
@@ -255,9 +263,16 @@ export function createScene(canvas) {
   const ringMeshes = new Map();
   function key(e) { return `${e.x}|${e.z}|${e.level}|${e.dir}`; }
 
+  function aim() { // the camera glides to its place, so a growing track never makes the picture jump
+    const d = [Math.sin(yaw) * Math.cos(el), Math.sin(el), Math.cos(yaw) * Math.cos(el)], { t, dist } = cam;
+    camera.position.set(t[0] + d[0] * dist, t[1] + d[1] * dist, t[2] + d[2] * dist);
+    camera.lookAt(t[0], t[1], t[2]);
+    camera.updateMatrixWorld();
+  }
+
   const api = {
     renderer,
-    setBuild(build, ends = [], chosen = null) {
+    setBuild(build, ends = [], chosen = null, arrowsAt = () => []) {
       current = build;
       while (buildGroup.children.length) { const c = buildGroup.children.pop(); buildGroup.remove(c); }
       for (const p of build.pieces) buildGroup.add(makePieceMesh(p));
@@ -281,14 +296,35 @@ export function createScene(canvas) {
         ringGroup.add(g);
         ringMeshes.set(key(e), { group: g, ring, end: e });
       }
+      pads.length = 0;
+      for (const e of ends) for (const d of arrowsAt(e)) {
+        const v = { N: [0, -1], E: [1, 0], S: [0, 1], W: [-1, 0] }[d], g = new THREE.Group();
+        g.position.set(e.x + v[0] * 0.78 + OFF[0], e.level * LEVEL_H + OFF[1] + 0.12, e.z + v[1] * 0.78 + OFF[2]);
+        g.rotation.y = YAW[d];
+        const disc = new THREE.Mesh(padGeo, padMat), rim = new THREE.Mesh(padRimGeo, padRim), arrow = new THREE.Mesh(arrowGeo, arrowMat);
+        disc.renderOrder = 10; rim.renderOrder = 11; arrow.renderOrder = 12;
+        g.add(disc, rim, arrow); ringGroup.add(g);
+        pads.push({ g, disc, rim, arrow, key: key(e), end: e, dir: d });
+      }
       this.setChosen(chosen && key(chosen) || null);
-      this.fit();
+      if (!held) this.fit();
       needsRender = true;
     },
     setChosen(k) {
       for (const [kk, r] of ringMeshes) r.ring.material = kk === k ? ringChosenMat : ringMat;
+      for (const q of pads) { const on = q.key === k; q.disc.material = on ? padMat : padDim; q.rim.visible = on; q.arrow.material = on ? arrowMat : arrowDim; }
       needsRender = true;
     },
+    /* The arrow nearest the finger, measured on the screen: 46px round it counts. */
+    padAt(px, py, reach = 50) {
+      let best = null, bd = reach;
+      for (const q of pads) {
+        const s = this.project([q.g.position.x - OFF[0], q.g.position.y - OFF[1], q.g.position.z - OFF[2]]), d = Math.hypot(s[0] - px, s[1] - py);
+        if (d < bd) { bd = d; best = q; }
+      }
+      return best && { end: best.end, dir: best.dir, key: best.key };
+    },
+    padSpots() { return pads.map((q) => ({ key: q.key, dir: q.dir, at: this.project([q.g.position.x - OFF[0], q.g.position.y - OFF[1], q.g.position.z - OFF[2]]) })); },
     ringKeys() { return [...ringMeshes.keys()]; },
     syncMarbles(list) {
       while (marbleGroup.children.length) marbleGroup.remove(marbleGroup.children.pop());
@@ -337,12 +373,13 @@ export function createScene(canvas) {
       raycaster.setFromCamera(pointer, camera);
       const hit = new THREE.Vector3();
       raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y), hit);
-      return hit ? [hit.x - OFF[0], y, hit.z - OFF[2]] : null;
+      return hit && raycaster.ray.direction.y < -0.02 ? [hit.x - OFF[0], y, hit.z - OFF[2]] : null;
     },
     resize(w, h) {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      cam = null;
       this.fit();
       needsRender = true;
     },
@@ -350,8 +387,7 @@ export function createScene(canvas) {
     fit() { // frame the board and everything on it inside the free part of the screen
       const pts = [];
       for (const x of [-4.4, 4.4]) for (const z of [-3.4, 3.95]) pts.push([x, 0, z], [x, -0.42, z]);
-      for (const p of current.pieces) for (const a of [-0.4, 0.4]) for (const b of [-0.4, 0.4]) pts.push([p.x + a + OFF[0], p.level * LEVEL_H + OFF[1] + 0.35, p.z + b + OFF[2]]);
-      const el = 0.6, yaw = (turnIdx * Math.PI) / 2 + 0.42;
+      for (const p of current.pieces) for (const a of [-0.5, 0.5]) for (const b of [-0.5, 0.5]) pts.push([p.x + a + OFF[0], p.level * LEVEL_H + OFF[1] + 0.35, p.z + b + OFF[2]]);
       const dir = [Math.sin(yaw) * Math.cos(el), Math.sin(el), Math.cos(yaw) * Math.cos(el)];
       const fwd = [-dir[0], -dir[1], -dir[2]], right = norm3(cross(fwd, [0, 1, 0])), upv = cross(right, fwd);
       const w = canvas.clientWidth || 768, h = canvas.clientHeight || 768;
@@ -368,24 +404,18 @@ export function createScene(canvas) {
         for (let i = 0; i < 3; i++) t[i] += right[i] * dx + upv[i] * dy;
         dist = Math.min(90, Math.max(8, dist * Math.max((x1 - x0) / W, (y1 - y0) / H)));
       }
-      camera.position.set(t[0] + dir[0] * dist, t[1] + dir[1] * dist, t[2] + dir[2] * dist);
-      camera.lookAt(t[0], t[1], t[2]);
-      camera.updateProjectionMatrix();
-      look = t;
+      goal = { t, dist };
+      if (!cam) cam = { t: [...t], dist };
+      aim();
+
       needsRender = true;
     },
-    turnNext() { this.turnTo(turnIdx + 1); },
-    turnTo(i) {
-      turnIdx = ((i % 4) + 4) % 4;
-      if (reduced()) { this.fit(); return; }
-      const from = camera.position.clone(), fromTarget = new THREE.Vector3();
-      yawAnim = { from, t: 0 };
-      this.fit();
-      yawAnim.to = camera.position.clone();
-      camera.position.copy(from);
-      needsRender = true;
-    },
-    get turn() { return turnIdx; },
+    /* While she draws, the picture stands still under her finger. */
+    hold(on) { held = on; if (!on) this.fit(); },
+    /* Turning the board: a finger on any free place drags it round, the two arrows turn it an eighth. */
+    orbit(dx, dy) { yawTo = null; yaw -= dx * 0.0085; el = Math.min(1.3, Math.max(0.3, el + dy * 0.005)); this.fit(); },
+    turnBy(a) { yawTo = (yawTo ?? yaw) + a; if (reduced()) { yaw = yawTo; yawTo = null; this.fit(); } needsRender = true; },
+    get yaw() { return yaw; },
     basketPop(pieceId) {
       const g = buildGroup.children.find((c) => c.children.some?.((m) => m.userData.pieceId === pieceId));
       if (g) wiggles.push({ g, t: 0 });
@@ -405,18 +435,26 @@ export function createScene(canvas) {
     update(dt, active) {
       clock.t += dt;
       let animating = false;
-      if (yawAnim) {
-        yawAnim.t = Math.min(1, yawAnim.t + dt / 0.35);
-        const e = 1 - Math.pow(1 - yawAnim.t, 3);
-        camera.position.lerpVectors(yawAnim.from, yawAnim.to, e); camera.lookAt(look[0], look[1], look[2]);
-        if (yawAnim.t >= 1) yawAnim = null;
-        animating = true;
+      if (goal && !held) {
+        const far = Math.abs(goal.dist - cam.dist) + Math.hypot(...sub(goal.t, cam.t));
+        if (far > 0.004) {
+          const k = reduced() ? 1 : Math.min(1, dt * 7);
+          cam.dist += (goal.dist - cam.dist) * k;
+          for (let i = 0; i < 3; i++) cam.t[i] += (goal.t[i] - cam.t[i]) * k;
+          aim(); animating = true;
+        }
+      }
+      if (yawTo !== null) {
+        yaw += (yawTo - yaw) * Math.min(1, dt * 9);
+        if (Math.abs(yawTo - yaw) < 0.002) { yaw = yawTo; yawTo = null; }
+        this.fit(); animating = true;
       }
       if (!reduced()) {
         for (const [, r] of ringMeshes) {
           const pulse = r.ring.material === ringChosenMat ? 1 + 0.13 * Math.sin(clock.t * 5) : 1 + 0.05 * Math.sin(clock.t * 2.4 + r.group.position.x);
           r.ring.scale.setScalar(pulse);
         }
+        for (const q of pads) q.g.scale.setScalar(q.rim.visible ? 1 + 0.07 * Math.sin(clock.t * 4) : 0.86);
         if (ringMeshes.size) animating = true;
       }
       for (let i = wiggles.length - 1; i >= 0; i--) {

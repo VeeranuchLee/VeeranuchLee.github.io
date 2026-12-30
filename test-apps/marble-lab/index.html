@@ -12,9 +12,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Marble Lab" />
     <title>Marble Lab</title>
-    <link rel="stylesheet" href="./styles.css?v=a063c83cd-20261230135218" />
-    <link rel="stylesheet" href="./cg-back.css?v=a063c83cd-20261230135218" />
-    <script src="./safe-storage.js?v=a063c83cd-20261230135218"></script>
+    <link rel="stylesheet" href="./styles.css?v=8885b3e84-20261230150955" />
+    <link rel="stylesheet" href="./cg-back.css?v=8885b3e84-20261230150955" />
+    <script src="./safe-storage.js?v=8885b3e84-20261230150955"></script>
     <script type="importmap">
       { "imports": { "three": "./vendor/three.module.min.js" } }
     </script>
@@ -31,46 +31,29 @@
 
       <canvas id="ml-canvas" class="ml-canvas"></canvas>
 
+      <button id="ml-turnL" class="ml-side is-left" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v6h6M4 12a8.5 8.5 0 1 1 2.6 6.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turn</span></button>
+      <button id="ml-turnR" class="ml-side is-right" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v6h-6M20 12a8.5 8.5 0 1 0-2.6 6.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turn</span></button>
+
       <div id="ml-rail" class="ml-rail">
-        <button id="ml-drop" class="ml-drop" type="button" aria-label="Drop a marble">
-          <span class="ml-drop-ball" aria-hidden="true"></span>
-        </button>
-        <button id="ml-undo" class="ml-tool" type="button" aria-label="Undo" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h9a6 6 0 010 12h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-        </button>
-        <button id="ml-turn" class="ml-tool" type="button" aria-label="Turn the table">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 3v4h-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button id="ml-clear" class="ml-tool" type="button" aria-label="Clear the table">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+        <button id="ml-drop" class="ml-drop" type="button"><span class="ml-drop-ball" aria-hidden="true"></span><span class="ml-word">Marble</span></button>
+        <button id="ml-undo" class="ml-side" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h9a6 6 0 010 12h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Undo</span></button>
+        <button id="ml-clear" class="ml-side" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>New</span></button>
       </div>
 
-      <div id="ml-tray" class="ml-tray" role="toolbar" aria-label="Pieces">
-        <button id="ml-new" class="ml-new" type="button" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
-          <span>New track</span>
-        </button>
-        <button id="ml-all" class="ml-all" type="button" aria-label="Show all the pieces" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="5" r="2.4"/><circle cx="12" cy="5" r="2.4"/><circle cx="19" cy="5" r="2.4"/><circle cx="5" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="12" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="12" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/></g></svg>
-        </button>
+      <div id="ml-hand" class="ml-hand" hidden aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M17 27V9a4.500 4.500 0 0 1 9 0v14l12 3c4 1 5.500 3.500 5 7.500l-1.500 11C41 49 38.500 52 34 52H24c-3.500 0-5.500-1.500-7.500-4.500L7 34c-2.500-4 2-7.500 5.500-4.500z" fill="#fff" stroke="#4a3a30" stroke-width="3" stroke-linejoin="round"/></svg></div>
+
+      <div id="ml-tray" class="ml-tray" role="toolbar" aria-label="Special pieces">
+        <button id="ml-new" class="ml-new" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span>New track</span></button>
+        <button id="ml-magic" class="ml-slot ml-magic" type="button"><span class="ml-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.200 6.300L20.500 10.500l-6.300 2.200L12 19l-2.200-6.300L3.500 10.500l6.300-2.200zM19 15l.9 2.600 2.600.9-2.600.9L19 22l-.9-2.600-2.600-.9 2.600-.9z" fill="currentColor"/></svg></span><span class="ml-word">Surprise</span></button>
       </div>
 
       <div id="ml-piece-menu" class="ml-piece-menu" hidden>
-        <button id="ml-piece-turn" class="ml-menu-btn" type="button" aria-label="Turn this piece">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 3v4h-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button id="ml-piece-remove" class="ml-menu-btn" type="button" aria-label="Take this piece away">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
-        </button>
-        <button id="ml-piece-close" class="ml-menu-btn" type="button" aria-label="Close">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
-        </button>
+        <button id="ml-piece-remove" class="ml-menu-btn" type="button">Take away</button>
       </div>
     </main>
 
     <!-- Guard first (zoom fix C), then storage, then the module app. -->
-    <script src="./tap-zoom-guard.js?v=a063c83cd-20261230135218"></script>
-    <script type="module" src="./js/app.js?v=a063c83cd-20261230135218"></script>
+    <script src="./tap-zoom-guard.js?v=8885b3e84-20261230150955"></script>
+    <script type="module" src="./js/app.js?v=8885b3e84-20261230150955"></script>
   </body>
 </html>

@@ -1,39 +1,19 @@
 /* app.js — the screen and all handling. */
-import * as track from './track.js?v=a063c83cd-20261230135218';
-import { createScene } from './scene.js?v=a063c83cd-20261230135218';
-import { createSim } from './marbles.js?v=a063c83cd-20261230135218';
-import { createSound } from './sound.js?v=a063c83cd-20261230135218';
-import { choices } from './helper.js?v=a063c83cd-20261230135218';
+import * as track from './track.js?v=8885b3e84-20261230150955';
+import { createScene } from './scene.js?v=8885b3e84-20261230150955';
+import { createSim } from './marbles.js?v=8885b3e84-20261230150955';
+import { createSound } from './sound.js?v=8885b3e84-20261230150955';
+import { choices, toward, arrows, works } from './helper.js?v=8885b3e84-20261230150955';
 
 const KEY_BUILD = 'marblelab.build.v1';
-const KEY_SEEN = 'marblelab.visited.v1';
-const KEY_ALL = 'marblelab.allpieces.v1';
-const TRAY = ['STRAIGHT', 'LEFT', 'RIGHT', 'SLOPE', 'DROP', 'FUNNEL', 'SPIRAL', 'SPLIT', 'BASKET'];
-const LABELS = { START: 'Start', STRAIGHT: 'Straight', LEFT: 'Curve left', RIGHT: 'Curve right', SLOPE: 'Slope', DROP: 'Drop tube', FUNNEL: 'Funnel', SPIRAL: 'Spiral', SPLIT: 'Splitter', BASKET: 'Basket' };
-const TUTORIAL = `MR1
-START 1 5 9 E
-STRAIGHT 2 5 9 E
-SLOPE 3 5 9 E
-LEFT 4 5 8 E
-FUNNEL 4 4 8 N
-LEFT 4 3 7 N
-SLOPE 3 3 7 W
-SPIRAL 2 3 6 W
-RIGHT 1 3 4 W
-SLOPE 1 2 4 N
-RIGHT 1 1 3 N
-FUNNEL 2 1 3 E
-STRAIGHT 3 1 2 E
-SPLIT 4 1 2 E
-RIGHT 4 0 1 N
-SLOPE 5 0 1 E
-STRAIGHT 6 0 0 E
-BASKET 7 0 0 E
-LEFT 4 2 1 S
-SLOPE 5 2 1 E
-BASKET 7 2 0 E
+const KEY_DREW = 'marblelab.drew.v1';
+const TRAY = ['FUNNEL', 'SPIRAL', 'DROP', 'SPLIT', 'BASKET']; // the track itself is drawn on the board
+const LABELS = { DROP: 'Tube', FUNNEL: 'Funnel', SPIRAL: 'Spiral', SPLIT: 'Two ways', BASKET: 'Finish' };
+const FIRST = `MR1
+START 0 2 8 E
+SLOPE 1 2 8 E
+FUNNEL 2 2 7 E
 `;
-const MISSING = { x: 6, z: 2, level: 0, dir: 'E' };   // the one gap: STRAIGHT
 const endKey = (e) => `${e.x}|${e.z}|${e.level}|${e.dir}`;
 
 const $ = (s) => document.querySelector(s);
@@ -44,11 +24,8 @@ const sound = createSound();
 let game = track.newGame();
 let chosen = null;            // chosen open end (key)
 let selectedId = null;        // piece chosen for its little menu
-let tutorial = false;
+let showing = false;          // the hand shows how to draw, until she touches the board
 let clearArmed = 0;
-let allPieces = SafeStorage.local.getItem(KEY_ALL) === '1'; // the older child's switch: every piece, fitting or not
-const offers = new Map();     // end + build -> the pieces offered there, so they never change under her finger
-
 const sim = createSim({
   getBuild: () => game.build,
   onEvent(kind, payload, strength) {
@@ -69,83 +46,53 @@ const sim = createSim({
 /* --- boot ------------------------------------------------------------------ */
 
 const saved = SafeStorage.local.getItem(KEY_BUILD);
-const seen = SafeStorage.local.getItem(KEY_SEEN);
 let booted = false;
 if (saved) {
   const d = track.decode(saved);
   if (d.ok) { game = track.newGame(d.build); booted = true; }
 }
-if (!booted) {
-  const d = track.decode(TUTORIAL);
-  game = track.newGame(d.build);
-  tutorial = !seen;
-  if (tutorial) SafeStorage.local.setItem(KEY_SEEN, '1');
-}
+if (!booted) game = track.newGame(track.decode(FIRST).build);
+showing = !SafeStorage.local.getItem(KEY_DREW);
 
 /* --- tray snapshots ---------------------------------------------------------- */
 
 const trayEl = $('#ml-tray');
 const buttons = new Map();
-const newBtn = $('#ml-new'), allBtn = $('#ml-all');
+const newBtn = $('#ml-new'), magicBtn = $('#ml-magic');
 requestAnimationFrame(() => {
   for (const t of TRAY) {
-    const b = document.createElement('button');
-    b.className = 'ml-slot';
-    b.type = 'button';
-    b.setAttribute('aria-label', LABELS[t]);
+    const b = document.createElement('button'), word = document.createElement('span');
+    b.className = 'ml-slot'; b.type = 'button'; b.dataset.piece = t;
     const img = document.createElement('img');
-    img.alt = '';
-    img.src = scene3.snapshot(t);
-    b.appendChild(img);
-    b.addEventListener('pointerdown', (e) => onTrayPointerDown(e, t, b));
-    trayEl.insertBefore(b, allBtn);
+    img.alt = ''; img.src = scene3.snapshot(t);
+    word.className = 'ml-word'; word.textContent = LABELS[t];
+    b.append(img, word);
+    b.addEventListener('click', () => trayTap(t, b));
+    trayEl.insertBefore(b, magicBtn);
     buttons.set(t, b);
   }
   refresh();
+  layout();
 });
 
 /* --- build state <-> view ------------------------------------------------------ */
 
 function ends() { return track.openEnds(game.build).filter((e) => e.fits); } // an end over the edge or against a track takes nothing, so it is not offered
-
-/* Three pieces, and each of them works (helper.js). */
-function offered(e) {
-  if (!e) return [];
-  const k = track.encode(game.build) + endKey(e);
-  if (!offers.has(k)) { if (offers.size > 200) offers.clear(); offers.set(k, choices(game.build, e)); }
-  return offers.get(k);
-}
+const theEnd = () => ends().find((x) => endKey(x) === chosen);
 
 function syncTray(es) {
-  const e = es.find((x) => endKey(x) === chosen);
-  const three = offered(e);
-  const done = !es.length;
-  for (const [t, b] of buttons) {
-    const fits = Boolean(e) && track.canPlace(game.build, t, e);
-    b.hidden = done || !(allPieces || three.includes(t));
-    b.classList.toggle('is-pale', !fits);
-    b.classList.toggle('is-hint', Boolean(tutorial && t === 'STRAIGHT' && chosen === endKey(MISSING)));
-  }
-  trayEl.classList.toggle('is-few', !allPieces || done);
+  const e = es.find((x) => endKey(x) === chosen), done = !es.length;
+  for (const [t, b] of buttons) { b.hidden = done; b.classList.toggle('is-pale', !works(game.build, t, e)); }
   newBtn.hidden = !done;
-  allBtn.hidden = done;
-  allBtn.setAttribute('aria-pressed', String(allPieces));
+  magicBtn.hidden = done;
 }
 
 function refresh(keepChosen = true) {
   const es = ends();
-  const prev = chosen;
   if (!keepChosen || !es.some((e) => endKey(e) === chosen)) chosen = es.length ? endKey(es[0]) : null;
-  else if (tutorial && es.some((e) => endKey(e) === endKey(MISSING))) chosen = endKey(MISSING);
-  if (tutorial && prev && prev !== chosen && !es.some((e) => endKey(e) === endKey(MISSING))) {
-    tutorial = false; // the gap was filled: roll one marble all the way
-    sim.drop(); // marble 1 goes left
-    sim.drop(); // marble 2 goes through the gap she filled
-  }
-  scene3.setBuild(game.build, es, es.find((e) => endKey(e) === chosen));
+  scene3.setBuild(game.build, es, theEnd(), (e) => arrows(game.build, e));
   syncTray(es);
   $('#ml-undo').disabled = !game.past.length;
-  $('#ml-undo').classList.toggle('is-nudge', !es.length && !game.build.pieces.some((p) => p.type === 'BASKET'));
   hidePieceMenu();
   save();
 }
@@ -162,118 +109,131 @@ function applyEdit(newBuild, removedIds = new Set(), placedId = null) {
   if (next) { chosen = endKey(next); refresh(true); } else refresh(false);
 }
 
-/* --- tray: tap to place, drag to anywhere ---------------------------------------- */
-
-let drag = null;
-
-function onTrayPointerDown(e, type, btn) {
-  if (e.button !== undefined && e.button !== 0) return;
-  e.preventDefault();
-  drag = { type, btn, x0: e.clientX, y0: e.clientY, moved: false, id: e.pointerId };
-  btn.setPointerCapture(e.pointerId);
-}
-window.addEventListener('pointermove', (e) => {
-  if (!drag || e.pointerId !== drag.id) return;
-  if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 12) {
-    drag.moved = true;
-    drag.btn.classList.add('is-lifted');
-  }
-  if (!drag.moved) return;
-  const ground = scene3.screenToGround(e.clientX, e.clientY - 90, 1.2);
-  if (ground) scene3.setGhost(drag.type, [ground[0], ground[1], ground[2], chosenDirFor(drag.type)]);
-  drag.near = nearestEndWithin(e.clientX, e.clientY, 90);
-  scene3.setChosen(drag.near ? endKey(drag.near) : chosen);
-});
-window.addEventListener('pointerup', (e) => {
-  if (!drag || e.pointerId !== drag.id) return;
-  const { type, moved, near, btn } = drag;
-  drag.btn.classList.remove('is-lifted');
-  scene3.setGhost(null);
-  drag = null;
-  if (moved) {
-    if (near) placeAt(near, type);
-    else sound.shake();
-  } else {
-    trayTap(type, btn);
-  }
-});
-window.addEventListener('pointercancel', () => {
-  if (drag) { drag.btn.classList.remove('is-lifted'); scene3.setGhost(null); drag = null; }
-});
-
-function chosenDirFor(type) {
-  const e = ends().find((x) => endKey(x) === chosen);
-  return e ? e.dir : 'E';
-}
-
-function nearestEndWithin(px, py, maxPx) {
-  let best = null, bd = maxPx;
-  for (const e of ends()) {
-    const from = game.build.pieces.find((p) => p.id === e.fromId);
-    if (!from) continue;
-    const tip = track.samplePath(from, e.exit).points.at(-1);
-    const sp = scene3.project(tip);
-    const d = Math.hypot(sp[0] - px, sp[1] - py);
-    if (d < bd) { bd = d; best = e; }
-  }
-  return best;
-}
+/* --- special pieces: one tap puts it at the glowing end ------------------------------ */
 
 function trayTap(type, btn) {
-  const e = ends().find((x) => endKey(x) === chosen);
-  if (selectedId) { // chosen piece: tapping a tray piece swaps it
-    const p = game.build.pieces.find((q) => q.id === selectedId);
-    if (p) {
-      const next = track.swap(game.build, selectedId, type);
-      if (next !== game.build) { sound.click(); applyEdit(next, new Set([p.id])); return; }
-    }
-  }
-  if (!e || !track.canPlace(game.build, type, e)) {
+  const e = theEnd();
+  if (!works(game.build, type, e)) {
     btn.classList.add('is-shake');
     setTimeout(() => btn.classList.remove('is-shake'), 350);
     sound.shake();
     return;
   }
-  placeAt(e, type);
-}
-
-function placeAt(end, type) {
-  const next = track.place(game.build, type, end);
-  if (next === game.build) { sound.shake(); return; }
+  stopMagic();
+  const next = track.place(game.build, type, e);
   sound.click();
-  const wasTutorial = tutorial;
   applyEdit(next, new Set(), next.pieces.at(-1).id);
-  // Every piece answers at once: a marble rolls to it. A finished track gets three.
-  if (!wasTutorial) for (let i = ends().length ? 1 : 3; i > 0 && sim.count() < 6; i--) sim.drop();
+  roll();
 }
 
-/* --- canvas taps: rings, pieces, piece menu --------------------------------------- */
+/* Every change answers at once: a marble rolls to it. A finished track gets three. */
+function roll() { for (let i = ends().length ? 1 : 3; i > 0 && sim.count() < 6; i--) sim.drop(); }
+
+/* Surprise: the toy builds on by itself to the finish, piece by piece. */
+let magic = 0;
+function stopMagic() { clearTimeout(magic); magic = 0; }
+magicBtn.addEventListener('click', () => {
+  if (magic) return;
+  const before = game;
+  const step = () => {
+    const e = theEnd(), list = e ? choices(game.build, e) : [];
+    if (!list.length) { magic = 0; game = track.commit(before, game.build); refresh(); roll(); return; }
+    const next = track.place(game.build, list[Math.floor(Math.random() * list.length)], e);
+    sound.click();
+    applyEdit(next, new Set(), next.pieces.at(-1).id);
+    game = { ...game, past: before.past };
+    magic = setTimeout(step, 170);
+  };
+  step();
+});
+
+/* --- the board: draw the track, turn the board, touch a piece -------------------------- */
+
+const V = { N: [0, -1], E: [1, 0], S: [0, 1], W: [-1, 0] };
+let touch = null;             // { id, kind: 'draw' | 'turn', ... }
+
+function lay(end, dir) {      // one piece of track from this end towards dir
+  const t = toward(game.build, end, dir);
+  if (!t) return false;
+  sound.click();
+  applyEdit(t.build, new Set(), t.build.pieces.at(-1).id);
+  return true;
+}
+function drawTo(px, py) {     // the track follows the finger, cell by cell
+  for (let n = 0; n < 16; n++) {
+    const e = ends().find((x) => endKey(x) === chosen);
+    if (!e || (touch.fromId && e.fromId !== touch.fromId)) return;
+    const g = scene3.screenToGround(px, py, e.level * 0.5 + 0.74); // the height of the track there
+    if (!g) return;
+    const dx = g[0] - e.x, dz = g[2] - e.z;
+    const on = V[e.dir], side = Math.abs(on[0] ? dz : dx), ahead = dx * on[0] + dz * on[1];
+    if (ahead < 0.55 && side < 0.72) return;                       // still over this cell; a shaky finger does not turn it
+    const want = Math.abs(dx) >= Math.abs(dz) ? [dx > 0 ? 'E' : 'W', dz > 0 ? 'S' : 'N'] : [dz > 0 ? 'S' : 'N', dx > 0 ? 'E' : 'W'];
+    const minor = Math.min(Math.abs(dx), Math.abs(dz)) >= 0.55;
+    if (!lay(e, want[0]) && !(minor && lay(e, want[1]))) return;
+    touch.fromId = game.build.pieces.at(-1).id;
+    touch.laid++;
+  }
+}
 
 canvas.addEventListener('pointerdown', (e) => {
-  if (drag) return; // a second finger during a drag: the drag owns this gesture
-  if (e.pointerType === 'mouse' && e.button !== 0) return;
-  const hit = scene3.pick(e.clientX, e.clientY);
-  if (!hit) { if (selectedId) { selectedId = null; hidePieceMenu(); scene3.markDirty(); } return; }
-  if (hit.kind === 'ring') {
-    chosen = hit.key;
-    scene3.setChosen(chosen);
-    syncTray(ends());
-    sound.tock();
+  if (touch || (e.pointerType === 'mouse' && e.button !== 0)) return; // one finger works, the rest rest
+  stopHand();
+  const pad = scene3.padAt(e.clientX, e.clientY);
+  touch = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moved: false, kind: pad ? 'draw' : 'turn', before: game, laid: 0, pad };
+  try { canvas.setPointerCapture(e.pointerId); } catch { /* a synthetic pointer */ }
+  if (!pad) return;
+  stopMagic();
+  if (selectedId) hidePieceMenu();
+  chosen = pad.key;
+  scene3.hold(true);
+  if (lay(pad.end, pad.dir)) { touch.laid = 1; touch.fromId = game.build.pieces.at(-1).id; }
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (!touch || e.pointerId !== touch.id) return;
+  if (!touch.moved && Math.hypot(e.clientX - touch.x0, e.clientY - touch.y0) > 10) touch.moved = true;
+  if (!touch.moved) return;
+  if (touch.kind === 'draw') drawTo(e.clientX, e.clientY);
+  else { scene3.orbit(e.clientX - touch.x, e.clientY - touch.y); if (!menuEl.hidden) placeMenu(); }
+  touch.x = e.clientX; touch.y = e.clientY;
+});
+function lift(e) {
+  if (!touch || e.pointerId !== touch.id) return;
+  const t = touch; touch = null;
+  if (t.kind === 'draw') {
+    scene3.hold(false);
+    if (t.laid) { game = track.commit(t.before, game.build); refresh(); SafeStorage.local.setItem(KEY_DREW, '1'); roll(); } // one stroke, one Undo
     return;
   }
-  if (hit.kind === 'piece') {
+  if (t.moved || e.type === 'pointercancel') return;
+  const hit = scene3.pick(e.clientX, e.clientY);
+  if (hit && hit.kind === 'ring') { chosen = hit.key; scene3.setChosen(chosen); syncTray(ends()); sound.tock(); return; }
+  if (hit && hit.kind === 'piece' && game.build.pieces.find((p) => p.id === hit.id)?.type !== 'START') {
     selectedId = selectedId === hit.id ? null : hit.id;
     if (selectedId) { sound.tock(); showPieceMenu(); } else hidePieceMenu();
-    scene3.markDirty();
-  }
-});
+  } else hidePieceMenu();
+}
+canvas.addEventListener('pointerup', lift);
+canvas.addEventListener('pointercancel', lift);
+
+/* The hand: draws along the arrows, lets go, waits, and does it again. Gone at her first touch. */
+const handEl = $('#ml-hand');
+let handT = 0;
+function stopHand() { showing = false; handEl.hidden = true; }
+function moveHand(dt) {
+  if (!showing || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const e = theEnd(); if (!e) return;
+  handT = (handT + dt) % 3.4;
+  const v = V[e.dir], k = Math.min(1, Math.max(0, (handT - 0.5) / 1.6)) * 2.1 + 0.78;
+  const p = scene3.project([e.x + v[0] * k, e.level * 0.5 + 0.1, e.z + v[1] * k]);
+  handEl.hidden = handT > 2.6;
+  handEl.style.transform = `translate(${p[0] - 22}px, ${p[1] - 4}px) scale(${handT < 0.5 ? 1.12 - handT * 0.24 : 1})`;
+}
 
 const menuEl = $('#ml-piece-menu');
 function showPieceMenu() {
   const p = game.build.pieces.find((q) => q.id === selectedId);
   if (!p) { hidePieceMenu(); return; }
-  const canTurn = ['STRAIGHT', 'LEFT', 'RIGHT'].includes(p.type);
-  $('#ml-piece-turn').hidden = !canTurn;
   menuEl.hidden = false;
   placeMenu();
 }
@@ -286,11 +246,6 @@ function placeMenu() {
 }
 function hidePieceMenu() { menuEl.hidden = true; selectedId = null; }
 
-$('#ml-piece-turn').addEventListener('click', () => {
-  if (selectedId == null) return;
-  const next = track.turn(game.build, selectedId);
-  if (next !== game.build) { sound.tock(); applyEdit(next, new Set([selectedId])); }
-});
 $('#ml-piece-remove').addEventListener('click', () => {
   if (selectedId == null) return;
   const id = selectedId;
@@ -298,7 +253,6 @@ $('#ml-piece-remove').addEventListener('click', () => {
   sound.click();
   applyEdit(track.remove(game.build, id), new Set([id]));
 });
-$('#ml-piece-close').addEventListener('click', () => { hidePieceMenu(); scene3.markDirty(); });
 
 /* --- side buttons ------------------------------------------------------------------ */
 
@@ -313,8 +267,8 @@ dropBtn.addEventListener('pointerup', () => { cancelHold(); if (!held) sim.drop(
 dropBtn.addEventListener('pointercancel', cancelHold);
 dropBtn.addEventListener('pointerleave', cancelHold);
 
-$('#ml-undo').addEventListener('click', () => { game = track.undo(game); sim.resetAfterEdit(new Set()); refresh(); });
-$('#ml-turn').addEventListener('click', () => { scene3.turnNext(); sound.tock(); });
+$('#ml-undo').addEventListener('click', () => { stopMagic(); game = track.undo(game); sim.resetAfterEdit(new Set()); refresh(); });
+for (const [id, a] of [['#ml-turnL', -Math.PI / 4], ['#ml-turnR', Math.PI / 4]]) $(id).addEventListener('click', () => { stopHand(); hidePieceMenu(); scene3.turnBy(a); sound.tock(); });
 
 const clearBtn = $('#ml-clear');
 clearBtn.addEventListener('click', () => {
@@ -331,21 +285,13 @@ clearBtn.addEventListener('click', () => {
 });
 
 function newTrack() {
-  tutorial = false;
+  stopMagic();
   const pieces = [{ id: 1, type: 'START', x: 0, z: 2, level: 8, dir: 'E' }]; // mid-board: room to build every way
   sim.clearAll();
   sound.click();
   applyEdit({ pieces, seq: 2 });
 }
 newBtn.addEventListener('click', newTrack); // undo brings the old track back
-allBtn.addEventListener('click', () => {
-  allPieces = !allPieces;
-  SafeStorage.local.setItem(KEY_ALL, allPieces ? '1' : '0');
-  sound.tock();
-  syncTray(ends());
-  layout();
-});
-
 const soundBtn = $('#toy-sound');
 soundBtn.addEventListener('click', () => {
   const on = sound.toggle();
@@ -360,7 +306,7 @@ soundBtn.setAttribute('aria-pressed', String(sound.enabled));
 function layout() {
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
   scene3.setMargins({
-    top: 40, bottom: trayEl.offsetHeight + 14, left: 24, right: 124,
+    top: 34, bottom: trayEl.offsetHeight + 10, left: innerWidth > innerHeight ? 104 : 14, right: innerWidth > innerHeight ? 112 : 84,
   });
   scene3.resize(w, h);
   if (!menuEl.hidden) placeMenu();
@@ -381,6 +327,7 @@ function frame(now) {
     sound.rolling(Math.max(0, ...speeds.map((m) => Math.min(1, m.speed / 4))));
     rollingOn = true;
   } else if (rollingOn) { sound.stopRolling(); rollingOn = false; }
+  moveHand(dt);
   scene3.update(dt, active);
   requestAnimationFrame(frame);
 }
@@ -400,7 +347,9 @@ window.__marble = {
     applyEdit(d.build);
     return { ok: true };
   },
-  ring: () => { const e = ends().find((x) => endKey(x) === chosen); if (!e) return null; const f = game.build.pieces.find((p) => p.id === e.fromId); return scene3.project(track.samplePath(f, e.exit).points.at(-1)); },
+  pads: () => scene3.padSpots(),
+  yaw: () => scene3.yaw,
+  spot: (x, z, level) => scene3.project([x, level * 0.5 + 0.12, z]),
   drop: () => { sim.drop(); return sim.count(); },
   step: (s) => sim.step(s),
   state: () => ({
@@ -410,5 +359,7 @@ window.__marble = {
     canUndo: game.past.length > 0,
     canRedo: game.future.length > 0,
     ends: ends().length,
+    past: game.past.length,
+    showing,
   }),
 };

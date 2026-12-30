@@ -119,10 +119,10 @@ html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
 }
 .ml-tool svg { width: 26px; height: 26px; }
 .ml-tool:active { transform: scale(0.93); }
-.ml-tool[disabled] { opacity: 0.35; pointer-events: none; }
+.ml-side[disabled] { opacity: 0.35; pointer-events: none; }
 .ml-tool.is-armed { background: var(--danger); color: #fff; }
 
-.ml-tool.is-nudge { animation: ml-bounce 1.4s ease-in-out 3; }
+.ml-side.is-nudge { animation: ml-bounce 1.4s ease-in-out 3; }
 
 /* Bottom tray of pieces. Scrolls sideways only when it cannot fit. */
 .ml-tray {
@@ -215,6 +215,32 @@ html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ml-slot.is-hint, .ml-slot.is-shake, .ml-tool.is-nudge { animation: none; }
+  .ml-slot.is-hint, .ml-slot.is-shake, .ml-side.is-nudge { animation: none; }
   .ml-drop:active, .ml-tool:active, .ml-menu-btn:active, .ml-sound:active { transform: none; }
 }
+
+/* 2026-12-30: she draws the track with a finger, turns the board by dragging it, and every button has its word. */
+.ml-side { width: 84px; min-height: 76px; border-radius: 24px; border: 3px solid #fff; background: var(--panel); color: var(--ink); box-shadow: var(--shadow); padding: 6px 0 7px; display: grid; justify-items: center; align-content: center; gap: 2px; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.ml-side svg { width: 34px; height: 34px; }
+.ml-side:active { transform: scale(0.95); }
+.ml-side.is-left, .ml-side.is-right { position: fixed; z-index: 15; top: 26%; }
+.ml-side.is-left { left: calc(12px + env(safe-area-inset-left, 0px)); }
+.ml-side.is-right { right: calc(12px + env(safe-area-inset-right, 0px)); }
+.ml-side.is-armed { background: var(--danger); color: #fff; }
+.ml-rail { gap: 10px; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(166px + env(safe-area-inset-bottom, 0px)); }
+.ml-drop { display: grid; place-items: center; font: inherit; padding: 0; }
+.ml-drop .ml-word { position: relative; z-index: 1; color: #fff; font-size: 19px; font-weight: 800; margin-top: 26px; text-shadow: 0 1px 4px rgba(20, 50, 90, .75); }
+.ml-tray { justify-content: center; gap: 14px; min-height: 150px; }
+.ml-slot { flex: 0 1 122px; max-width: 122px; min-width: 88px; border: 3px solid #ffc94d; box-shadow: 0 5px 0 #e2a92f; display: grid; justify-items: center; font: inherit; color: var(--ink); padding: 0 0 8px; cursor: pointer; touch-action: manipulation; }
+.ml-slot img { width: 84%; aspect-ratio: 1.12; object-fit: cover; }
+.ml-slot .ml-word { font-size: 19px; font-weight: 700; line-height: 1.1; }
+.ml-slot:active { transform: translateY(4px); box-shadow: 0 1px 0 #e2a92f; }
+.ml-slot.is-pale { opacity: 0.38; }
+.ml-magic { background: #efe5ff; border-color: #b691f5; box-shadow: 0 5px 0 #9470d6; color: #6b3fc0; }
+.ml-magic .ml-pic { width: 84%; aspect-ratio: 1.12; display: grid; place-items: center; }
+.ml-magic svg { width: 62%; }
+.ml-menu-btn { width: auto; height: 64px; padding: 0 24px; border-radius: 32px; font: inherit; font-size: 21px; font-weight: 800; }
+.ml-hand { position: fixed; left: 0; top: 0; width: 62px; height: 72px; z-index: 14; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(70, 50, 30, .35)); }
+.ml-hand svg { width: 100%; height: 100%; display: block; }
+@media (max-width: 860px) { .ml-tray { gap: 8px; } .ml-slot { flex-basis: 112px; } }
+@media (orientation: portrait) { .ml-side.is-left, .ml-side.is-right { top: 13%; } }
