@@ -6,9 +6,9 @@
    tapped, and if no star is placed for a while the key demonstrates the taps once, the
    outlines pulse and Alice says the rule. The demo never points at the answer. */
 
-import { el } from "../dom.js?v=7ffc1150b-20261218175958";
-import { star, crossMark } from "../icons.js?v=7ffc1150b-20261218175958";
-import { check } from "../gen/logic.js?v=7ffc1150b-20261218175958";
+import { el } from "../dom.js?v=6f5f9861b-20261230231158";
+import { star, crossMark } from "../icons.js?v=6f5f9861b-20261230231158";
+import { check } from "../gen/logic.js?v=6f5f9861b-20261230231158";
 
 function photo(src, className, fallback) {
   const img = el("img", { src: src, alt: "", class: className });

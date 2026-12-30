@@ -1,6 +1,6 @@
 /* Spell the tag. Pure generator. Tiles are lower-case letters. */
 
-import { pick, shuffle } from "./rng.js?v=7ffc1150b-20261218175958";
+import { pick, shuffle } from "./rng.js?v=6f5f9861b-20261230231158";
 
 export const WORD_LISTS = {
   1: ["car", "hat", "top", "bell", "star", "drum", "doll", "kite"],
@@ -30,6 +30,15 @@ export const PICTURE_FOR = {
   sack: "sack",
   tree: "tree-bare",
   reindeer: "reindeer",
+  hat: "word-hat",
+  top: "word-top",
+  bell: "word-bell",
+  star: "word-star",
+  sock: "word-sock",
+  candle: "word-candle",
+  snowman: "word-snowman",
+  chimney: "word-chimney",
+  ribbon: "word-ribbon",
 };
 
 const ALPHA = "abcdefghijklmnopqrstuvwxyz".split("");

@@ -4,13 +4,13 @@
 
 import {
   PHRASES, SCENE_LABELS, TOPICS, clipFileName, generate, makeRng, numberClipIds, shuffle,
-} from '../engine/story-quiz-bank.js?v=302d9859b-20261212155115'
-import { clampTier, initialState, nextState, points } from '../engine/story-quiz-adapt.js?v=302d9859b-20261212155115'
+} from '../engine/story-quiz-bank.js?v=6f5f9861b-20261230231158'
+import { clampTier, initialState, nextState, points } from '../engine/story-quiz-adapt.js?v=6f5f9861b-20261230231158'
 
 const params = new URLSearchParams(location.search)
 const askedWorld = params.get('world')
 const world = askedWorld === 'unicorn' || askedWorld === 'mermaid' ? askedWorld : 'space'
-const backHref = '../' /* Test Hub copy: back goes to the hub */
+const backHref = '../'
 const seed = params.has('seed') ? Number(params.get('seed')) : Math.random()
 const rng = makeRng(seed)
 

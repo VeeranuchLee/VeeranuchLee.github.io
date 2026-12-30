@@ -1,8 +1,8 @@
 /* Equal sacks. Number pad or fact choices. Calls hooks.success and hooks.miss. */
 
-import { el, svg } from "../dom.js?v=7ffc1150b-20261218175958";
-import { backArrow } from "../icons.js?v=7ffc1150b-20261218175958";
-import { check } from "../gen/sacks.js?v=7ffc1150b-20261218175958";
+import { el, svg } from "../dom.js?v=6f5f9861b-20261230231158";
+import { backArrow } from "../icons.js?v=6f5f9861b-20261230231158";
+import { check } from "../gen/sacks.js?v=6f5f9861b-20261230231158";
 
 const COLOURS = ["red", "green", "blue", "gold"];
 const FILLS = ["#a3262e", "#235c3f", "#d9a84a", "#3a6f9a"];
@@ -51,7 +51,7 @@ export function create(board, hooks) {
   let bad = null;
 
   function sackRow() {
-    const row = el("div", { class: "sacks-row" });
+    const row = el("div", { class: "sacks-row", style: "--sn:" + round.groups });
     const groups = round.groups;
     const filled = round.picture === "sacks";
     for (let g = 0; g < groups; g++) {
@@ -107,7 +107,7 @@ export function create(board, hooks) {
       const button = el("button", {
         type: "button",
         class: "tap sacks-choice" + (right ? " is-right" : ""),
-        text: opt.label,
+        text: opt.label.replace(/\.$/, ""),
       });
       if (bad != null && String(bad) === String(opt.value)) button.setAttribute("data-shake", "yes");
       button.addEventListener("click", function () { submitChoice(opt.value); });

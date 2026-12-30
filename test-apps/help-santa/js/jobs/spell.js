@@ -1,8 +1,8 @@
 /* Spell the tag. Tap letters in order. Tap a box to send letters back. */
 
-import { el } from "../dom.js?v=7ffc1150b-20261218175958";
-import { gift } from "../icons.js?v=7ffc1150b-20261218175958";
-import { check } from "../gen/spell.js?v=7ffc1150b-20261218175958";
+import { el } from "../dom.js?v=6f5f9861b-20261230231158";
+import { speaker } from "../icons.js?v=6f5f9861b-20261230231158";
+import { check } from "../gen/spell.js?v=6f5f9861b-20261230231158";
 
 function photo(src, className) {
   const img = el("img", { src: src, alt: "", class: className });
@@ -55,7 +55,9 @@ export function create(board, hooks) {
         tag.append(tap);
       } else tag.append(pic);
     } else {
-      const box = el("span", { class: "present-shape" }, [gift()]);
+      /* No picture on purpose (level 6): a big speaker, so she listens instead. */
+      const box = el("button", { type: "button", class: "present-shape", "aria-label": "Hear the word" }, [speaker()]);
+      box.addEventListener("click", function () { hooks.line(round.voice); });
       tag.append(box);
     }
     const boxes = el("div", { class: "boxes" });

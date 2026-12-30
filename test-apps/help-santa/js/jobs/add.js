@@ -1,8 +1,8 @@
 /* Add and take away. Number pad into the blank. */
 
-import { el, svg } from "../dom.js?v=7ffc1150b-20261218175958";
-import { backArrow } from "../icons.js?v=7ffc1150b-20261218175958";
-import { check } from "../gen/add.js?v=7ffc1150b-20261218175958";
+import { el, svg } from "../dom.js?v=6f5f9861b-20261230231158";
+import { backArrow } from "../icons.js?v=6f5f9861b-20261230231158";
+import { check } from "../gen/add.js?v=6f5f9861b-20261230231158";
 
 function toyImg(name) {
   const img = el("img", { src: "assets/art/toy-" + name + ".webp", alt: "", class: "toy-img" });

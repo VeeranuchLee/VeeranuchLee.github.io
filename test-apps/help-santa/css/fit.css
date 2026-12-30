@@ -1,0 +1,151 @@
+/* Owner, 30 Dec 2026: "Check help Santa ... for me before put on live". The jobs were drawn
+   small in the middle of the board. Loaded last: every job now fills the board on an iPad. */
+
+/* Questions a child can read from arm's length. */
+.add-play .story, .sacks-ask, .world-ask, .slide-ask, .route-speech, .box-speech {
+  font-size: clamp(20px, 5cqmin, 36px);
+  font-weight: 700;
+  line-height: 1.22;
+  max-width: none;
+}
+.sacks-ask.is-sum { font-size: clamp(36px, 11cqmin, 88px); }
+.pad button { display: grid; place-items: center; }
+.hint-banner { font-size: clamp(20px, 2.8vw, 28px); font-weight: 700; }
+.clue-card figcaption { font-size: clamp(20px, 4.2cqmin, 28px); }
+
+@container board (min-width: 700px) and (min-height: 560px) {
+  /* Add and take away */
+  .add-play .story { font-size: clamp(26px, 5cqmin, 36px); }
+  .add-stage .equation { font-size: clamp(40px, 9cqmin, 72px); }
+  .picture-rows { gap: 22px; }
+  .picture-rows .toy-row { padding: 10px 14px; background: rgba(255, 255, 255, 0.75); border-radius: 20px; }
+  .add-stage .toy-row .toy-img { width: min(96px, var(--pic, 96px)); height: min(96px, var(--pic, 96px)); }
+
+  /* Bauble rules: the row fills the branch, the answers sit on their own tray. */
+  .hook { width: min(11.1cqi, 19cqb); }
+  .hook-btn, .choice { width: min(13cqi, 19cqb); height: min(13cqi, 19cqb); }
+  .bauble-num { font-size: clamp(34px, 6cqmin, 52px); }
+  .diff-label { font-size: clamp(22px, 4cqmin, 32px); }
+  .bauble-play { gap: 4cqb; }
+  .bauble-play .choices { width: auto; gap: 14px; padding: 12px 22px; background: #fffdf8; border-radius: 28px; box-shadow: 0 8px 22px rgba(58, 42, 34, 0.14); }
+  .bauble-grid { grid-template-columns: repeat(3, min(18cqi, 21cqb)); }
+  .grid-cell { width: min(18cqi, 21cqb); height: min(18cqi, 21cqb); }
+
+  /* Spell the tag */
+  .letter-box, .letter-tile { width: min(10.4cqi, 104px); height: min(10.4cqi, 104px); font-size: clamp(44px, 8cqmin, 62px); }
+  .tiles { width: min(100%, 720px); gap: 10px; }
+  .present-pic, .pic-btn { width: min(36cqb, 290px); height: min(36cqb, 290px); }
+  .tag { padding: 40px 20px 16px; }
+
+  /* Around the world */
+  .world-chip, .world-pin.is-still .world-chip { font-size: 17px; max-width: 120px; }
+  .world-pin.is-still { width: 48px; height: 48px; min-width: 48px; min-height: 48px; }
+  .world-choice { font-size: clamp(24px, 4.4cqmin, 32px); min-height: 72px; }
+  .world-actions { width: min(100%, 820px); }
+  /* Six cities, three to a row, whole names (they were cut off). */
+  .world-choices.world-cities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .world-city { min-width: 0; width: 100%; font-size: 22px; min-height: 64px; padding-inline: 10px; line-height: 1.1; }
+  .world-city-art { flex: none; }
+  .world-stop-name, .world-stop-hour { font-size: 18px; }
+  .world-strip { height: 84px; }
+
+  /* Sleigh route */
+  .route-grid { --route-side: min(47cqh, 92cqw); }
+  .route-map.has-refs .route-grid { --route-side: min(39cqh, calc(92cqw - 30px)); }
+  .route-map.has-refs { grid-template-columns: 28px max-content; grid-template-rows: 28px max-content; }
+  .route-lab { font-size: 20px; }
+  .route-ref { font-size: 14px; }
+  .route-cell { box-shadow: inset 0 0 0 1px rgba(58, 42, 34, 0.24); }
+  .route-key, .route-go { width: 76px; height: 76px; }
+  .route-pad { grid-template-columns: 76px 76px 76px; }
+  .route-go, .route-clear { font-size: 24px; font-weight: 700; }
+
+  /* Fit the box: the empty box must look like a box. */
+  .box-slot { background: #f2dcc0; box-shadow: inset 0 0 0 1.5px rgba(122, 78, 44, 0.5); }
+  .box-slot.is-out { background: transparent; box-shadow: none; }
+  .box-slot.is-mark { background: rgba(217, 168, 74, 0.6); box-shadow: inset 0 0 0 4px var(--gold); }
+
+  /* Whose present? */
+  .clue-card { padding: 10px 14px; }
+  .logic-name .kid-label { font-size: 22px; }
+  .logic-name:not(:has(.age)) .kid-label { grid-row: 1 / span 2; }
+  .key-dot { width: 10px; height: 10px; }
+  .key-taps { width: 28px; }
+  .key-cell { width: 38px; height: 38px; }
+
+  .slide-thumb { width: clamp(120px, 26cqmin, 220px); border: 4px solid #fff; box-shadow: 0 6px 16px rgba(58, 42, 34, 0.2); }
+  .slide-num { font-size: 24px; min-width: 34px; padding: 2px 8px; }
+}
+
+/* iPad on its side */
+@container board (min-width: 700px) and (min-height: 560px) and (min-aspect-ratio: 1) {
+  .sacks-play {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 34%);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+  }
+  .sacks-asks { grid-column: 1 / -1; }
+  .sacks-stage { grid-column: 1; grid-row: 2; align-self: stretch; }
+  .sacks-controls, .sacks-choices { grid-column: 2; grid-row: 2; width: 100%; justify-self: center; }
+  .sacks-play:not(:has(.sacks-stage)) .sacks-controls, .sacks-play:not(:has(.sacks-stage)) .sacks-choices { grid-column: 1 / -1; max-width: 340px; }
+  .sacks-choices { flex-direction: column; gap: 14px; }
+
+  .route-grid { --route-side: min(76cqh, 56cqw); }
+  .route-map.has-refs .route-grid { --route-side: min(64cqh, 56cqw); }
+
+  .box-job, .box-job.is-shown { --cell: min(104px, calc(46cqw / var(--cols)), calc(78cqh / var(--rows))); }
+  .box-job.is-shown { --cell: min(90px, calc(42cqw / var(--cols)), calc(64cqh / var(--rows))); }
+  .box-play { gap: 28px; }
+  .box-tray { width: min(46%, 460px); max-width: none; flex: none; gap: 14px; }
+
+  .logic-grid { --cell: min(132px, 12cqi, 16.5cqb); }
+  .clues { flex-basis: 380px; width: min(380px, 38%); }
+
+  .slide-frame { --tile: min(calc(80cqh / var(--rows)), calc(68cqw / var(--cols))); }
+}
+
+/* iPad upright */
+@container board (min-width: 700px) and (min-height: 560px) and (max-aspect-ratio: 1) {
+  .hook { width: min(13cqi, 14cqb); }
+  .hook-btn, .choice { width: min(15cqi, 14cqb); height: min(15cqi, 14cqb); }
+  .box-job { --cell: min(104px, calc((100cqw - 8px) / var(--cols)), calc(42cqh / var(--rows))); --tcell: calc(var(--cell) * 0.72); }
+  .box-tray { width: 100%; gap: 14px; }
+  .box-play { gap: 26px; justify-content: center; }
+  .logic-grid { --cell: min(118px, 15.5cqi, 11cqb); }
+  .sacks-row { gap: 6px 14px; }
+  .sacks-stage .sacks-bag { max-height: 8cqb; }
+  .sacks-stage .sacks-present { max-height: 5cqb; }
+  .slide-row { flex-direction: column; }
+  .slide-frame { --tile: min(calc(66cqh / var(--rows)), calc(96cqw / var(--cols))); }
+}
+
+/* Groups a child can count: presents over sacks. */
+@container board (min-width: 700px) and (min-height: 560px) {
+  .sacks-row { gap: 14px; align-content: center; }
+  .sacks-col { flex: 0 1 auto; width: calc((100% - 14px * (min(var(--sn, 5), 5) - 1)) / min(var(--sn, 5), 5)); max-width: 190px; }
+  .sacks-present { max-height: 62px; }
+  .sacks-bag { max-height: 14cqb; }
+  .sacks-gifts { gap: 4px; }
+  .sacks-bauble { max-height: 78px; }
+  .sacks-array-row { max-width: calc(var(--n, 2) * 84px); }
+  .sacks-skip { font-size: 28px; }
+  .sacks-choice { min-width: 200px; min-height: 84px; font-size: 38px; }
+}
+
+/* The village: Vanilla stands on the snow, not on the wrapping-room roof; lanterns one can see. */
+.vanilla { left: 33.5%; top: 37%; height: clamp(72px, 22cqh, 160px); }
+.lantern { bottom: 0; }
+.lantern .icon { width: 38px; height: 38px; }
+.lantern:not(.is-lit) { color: #8a7560; }
+
+/* The page before the sleigh may fly: Santa and his button both fit (the button was off the screen). */
+#screen-finale .finale-art { width: auto; max-width: 70cqw; height: 56vh; height: 56dvh; max-height: 56dvh; object-fit: contain; }
+#screen-finale .finale-copy { font-size: clamp(24px, 3.6vmin, 34px); max-width: 30em; margin: 8px 16px 16px; text-wrap: balance; }
+#screen-finale > .tap.primary { min-height: 72px; padding-inline: 32px; font-size: 26px; }
+@media (min-width: 700px) {
+  .overlay-copy { font-size: 28px; }
+  .has-overlay .tap.primary { min-height: 72px; min-width: 200px; font-size: 28px; }
+  #screen-job .board .tap.primary, #screen-job .tap.primary.box-place { min-height: 68px; padding-inline: 26px; font-size: 24px; }
+}

@@ -26,11 +26,11 @@
   },
   {
     "path": "space-books-1229",
-    "title": "Three new space books: the Moon, black holes, astronauts",
+    "title": "Three space books, now read aloud",
     "side": "candidate",
     "status": "your-turn",
-    "ask": "Look at the black hole cover and last page. Say \"space books ok\" to record the voices, or what to change.",
-    "note": "You asked on 30 Dec for our characters on the black hole cover and ending. On the cover the girl, the boy and Vanilla now stand on a small hill under the glowing black hole. At the end they sit in a quilt under the Milky Way, with Vanilla asleep beside them. The Moon and astronaut books are as you saw them. There is no page voice yet.",
+    "ask": "Listen to a page or two in each book. Say \"space voice ok\", or which page sounds wrong.",
+    "note": "You said the three space books are ok on 30 Dec, so the storyteller now reads every page, and every word can be tapped. A computer listened to all 38 pages and the 64 new words and the words match. No person has listened yet.",
     "entry": "index.html",
     "ready_for_you": "2026-12-30",
     "staged": true
@@ -94,6 +94,28 @@
     "note": "From your note: add gold to the nail polish colors. One new gold in the Solid row, just after the yellows. Designs saved here stay apart from the live Nail Salon.",
     "entry": "index.html",
     "ready_for_you": "2026-12-24",
+    "staged": true
+  },
+  {
+    "path": "art-studio-pictures",
+    "title": "Art Studio: animate her Color Garden pictures, and every page is saved",
+    "side": "candidate",
+    "status": "your-turn",
+    "ask": "Tap Pictures, choose a Color Garden picture, animate it, then reload. Say \"pictures ok\", or what is still hard.",
+    "note": "You asked on 30 Dec to bring Color Garden pictures here and to get the whole animation back after a reload. The new Pictures button shows the pictures she already saved in My Art, and photos from the iPad. A picture can sit behind her drawing on this page or on every page, or be cut out as a sticker to move. Save keeps all the pages, a saved animation plays in the gallery, and the drawing also saves itself a few seconds after each change. Tested in the Safari engine at both iPad sizes on a Mac, not on a real iPad.",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-30",
+    "staged": true
+  },
+  {
+    "path": "color-garden-pictures",
+    "title": "Color Garden: Animate it, and Save image",
+    "side": "candidate",
+    "status": "your-turn",
+    "ask": "Save a picture, open it in My Art and tap Animate it. Say \"pictures ok\", or what is still hard.",
+    "note": "Two new buttons when a picture is open in My Art. Animate it opens Art Studio with that picture ready. Save image opens the iPad share sheet, where Save Image puts it in Photos. This test copy keeps its own album, so make a new picture here; pictures from the real Color Garden show under Pictures in the Art Studio card. Tested in the Safari engine at both iPad sizes on a Mac, not on a real iPad.",
+    "entry": "index.html",
+    "ready_for_you": "2026-12-30",
     "staged": true
   },
   {
@@ -321,13 +343,13 @@
   },
   {
     "path": "help-santa",
-    "title": "Help Santa: a painted room for every job, brighter tree lights, clearer stars",
+    "title": "Help Santa: played through and ready for a last look",
     "side": "candidate",
     "status": "your-turn",
-    "ask": "Open Help Santa on the iPad: do the new painted rooms, the tree lights, the Whose Present star hint and the add-and-take-away layout all work for you?",
-    "note": "Every job now has its own painted room behind it, and the thank-you card has a night sky. Light the tree: a string of bulbs on the tree lights up one by one as the wire carries power, with more bulbs and colours at higher levels, and finishing makes them chase, lights the top star and bursts with sparkle. Add and take away: the toy frames now shrink to fit, so they never cover the question or the sum, and the board fades back behind the result card. Whose Present: the corner shows a key (one tap for a cross, two for a star), every empty square shows a faint star outline, and after a few seconds without a star the key shows the taps and Alice says how.",
+    "ask": "Play one or two jobs on the iPad. Say \"santa ok\", or what is still hard.",
+    "note": "You asked on 30 Dec for a check before it goes live. All ten jobs were played to the reward at both iPad sizes, with wrong answers on the way. Fixed: the games fill the whole screen, the six cities show their full names, spelling has nine painted pictures, and taking away never leaves nothing. When it goes live, a snow globe in the Puzzles room opens it. Tested in the Safari engine on a Mac, not on a real iPad.",
     "entry": "index.html",
-    "ready_for_you": "2026-12-18",
+    "ready_for_you": "2026-12-30",
     "staged": true,
     "answered": "2026-12-18",
     "answer": "Owner, 2026-12-18: lights \"need better light effect as the level progress\"; \"add and take away box cover the text in the bg\"; Whose Present \"need better UI such that user know that they need to put star on\"; \"on each game, we need the right atmosphere too\". All four are in this build."
@@ -423,14 +445,14 @@
   },
   {
     "path": "story-quiz",
-    "title": "Magic Math Story Quiz: real-life story problems that get harder or easier (new)",
+    "title": "Magic Math Story Quiz: checked and ready for a last look",
     "side": "candidate",
     "status": "your-turn",
-    "ask": "Play a round or two on the iPad with your son. Is the level right, are the stories clear, and is the score fun? Tell me what to change.",
-    "note": "Your 12 Dec idea. 10 story problems a round: add, take away, times, sharing, money (coins), time, measuring and comparing, each at 5 levels. 2 right in a row goes up a level. A miss gets a hint with the numbers and a second try; a second miss shows the answer kindly and goes down. Score: 10 x level first try, half on the second try, 1 point when shown; best score saved on this iPad; no timers. Picture answers at levels 1-2, a number pad at 3-5. 8 painted scenes, every question read by the Magic Math narrator. Grok built it; Claude checked all 3,600+ questions, GLM solved 150 on its own, tested at iPad sizes.",
+    "ask": "Play one round on the iPad. Say \"quiz ok\", or what is still hard.",
+    "note": "You asked on 30 Dec for a check before it goes live. Ten story problems a round, getting harder or easier with her answers. Fixed: it fills the iPad screen, the three answers are the same size, and the number pad no longer covers the explanation. When it goes live it is one more card on the Magic Math menu in all three worlds. Tested in the Safari engine on a Mac, not on a real iPad.",
     "entry": "story-quiz.html?world=space",
     "thumb": "thumbs/story-quiz.webp",
-    "ready_for_you": "2026-12-12",
+    "ready_for_you": "2026-12-30",
     "staged": true
   },
   {

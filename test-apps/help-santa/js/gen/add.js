@@ -1,6 +1,6 @@
 /* Add and take away. Pure generator: generate(level, rng) and check(round, answer). */
 
-import { ri, pick } from "./rng.js?v=7ffc1150b-20261218175958";
+import { ri, pick } from "./rng.js?v=6f5f9861b-20261230231158";
 
 export const TOYS = ["teddy", "train", "ball", "drum", "kite", "doll", "robot", "boat", "puppet", "car"];
 export const PLACES = ["London", "Paris", "Sydney", "Bangkok", "Rome", "Tokyo"];
@@ -51,8 +51,9 @@ function addWithin(rng, maxSum) {
 }
 
 function subWithin(rng, maxN) {
-  const a = ri(rng, 1, maxN);
-  const b = ri(rng, 1, a);
+  /* At least three to start with and one left: "1 puppet, 1 rides away" is no question. */
+  const a = ri(rng, 3, maxN);
+  const b = ri(rng, 1, a - 1);
   return { a, b, answer: a - b };
 }
 

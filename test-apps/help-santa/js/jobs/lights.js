@@ -1,9 +1,9 @@
 /* Light the tree. Turn a tile a quarter turn. Stars finish the round. */
 
-import { el, svg } from "../dom.js?v=7ffc1150b-20261218175958";
-import { treeBackdrop, star } from "../icons.js?v=7ffc1150b-20261218175958";
-import { check, powerState, rotateMask, N, E, S, W } from "../gen/lights.js?v=7ffc1150b-20261218175958";
-import { whoosh, chime } from "../sound.js?v=7ffc1150b-20261218175958";
+import { el, svg } from "../dom.js?v=6f5f9861b-20261230231158";
+import { treeBackdrop, star } from "../icons.js?v=6f5f9861b-20261230231158";
+import { check, powerState, rotateMask, N, E, S, W } from "../gen/lights.js?v=6f5f9861b-20261230231158";
+import { whoosh, chime } from "../sound.js?v=6f5f9861b-20261230231158";
 
 const ARMS = [
   [N, 50, 6],
