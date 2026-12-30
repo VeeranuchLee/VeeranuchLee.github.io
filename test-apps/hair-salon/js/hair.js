@@ -1,9 +1,9 @@
 /* hair.js: about a hundred wide, soft-ended locks over a smooth cap, all in one mesh.
    Each lock keeps a comb line made once at the start; cutting only shortens how much shows. */
-import * as THREE from '../vendor/three.module.min.js?v=867af9430-20261230190818';
-import { bodyRadius, FACE_OVAL, HAIRLINE, headRadius, hairlineY, sstep } from './shape.js?v=867af9430-20261230190818';
-import { STYLES, targetAt, gatherPoint, braidAxis } from './style.js?v=867af9430-20261230190818';
-import { colourByName, COLOURS } from './colours.js?v=867af9430-20261230190818';
+import * as THREE from '../vendor/three.module.min.js?v=8d5ee62a1-20261230212355';
+import { bodyRadius, FACE_OVAL, HAIRLINE, headRadius, hairlineY, sstep } from './shape.js?v=8d5ee62a1-20261230212355';
+import { STYLES, targetAt, gatherPoint, braidAxis } from './style.js?v=8d5ee62a1-20261230212355';
+import { colourByName, COLOURS } from './colours.js?v=8d5ee62a1-20261230212355';
 
 const RINGS = 40, RADIAL = 6, VPL = RINGS * RADIAL + 2, STEP = 0.03, MIN_LEN = 0.55, END_Y = -2.2;
 const HS = [0.87, 1, 0.9];
@@ -168,6 +168,17 @@ export class Hair {
       cut = s;
     }
     return cut === null ? null : cut / L.full;
+  }
+  /* The strands a pair of scissors at `point` (world space) can reach: [{ i, f }], f the
+     fraction of the full length where each one passes the blades. */
+  strandsAt(point, reach) {
+    const q = this.object.worldToLocal(point.clone()), p = new THREE.Vector3(), out = [], N = 32;
+    for (let i = 0; i < this.locks.length; i++) {
+      const L = this.locks[i]; let best = reach, at = -1;
+      for (let k = 1; k <= N; k++) { const s = L.len * k / N, d = this.lockPoint(L, s, p).distanceTo(q); if (d < best) { best = d; at = s; } }
+      if (at > 0) out.push({ i, f: Math.min(at, L.len - 0.08) / L.full });   // at the very end it still takes a little off
+    }
+    return out;
   }
   get canGrow() { return this.locks.some(L => L.full - L.len > 1e-3); }
 

@@ -1,6 +1,6 @@
 /* shelf.js — the tracks she keeps: a list in the browser, newest first. No screen here, so it can be checked without one.
    A saved track is { id, code, pic }: the code is the same text the board itself is stored as, the picture a small jpeg. */
-import { decode } from './track.js?v=867af9430-20261230190818';
+import { decode } from './track.js?v=8d5ee62a1-20261230212355';
 
 export const KEY = 'marblelab.shelf.v1', ROOM = 12;
 

@@ -2,7 +2,7 @@
  * On a track: rolls along samplePath, gains speed downhill (gravity along the slope) and loses it to friction.
  * Off a track: a real fall. It keeps the speed and direction it left with, lands on tracks, board or table,
  * bounces lower each time and rolls on the way it was going until friction stops it. Nothing ever adds height. */
-import { route, samplePath, pieceRange, dirVec, LEVEL_H } from './track.js?v=867af9430-20261230190818';
+import { route, samplePath, pieceRange, dirVec, LEVEL_H } from './track.js?v=8d5ee62a1-20261230212355';
 
 const DT = 1 / 120, G = 9.8, R = 0.15, SPACING = 0.32, QUEUE_GAP = 0.45;
 const ROLL_G = G * 5 / 7;                       // a solid ball that rolls gains 5/7 of what a sliding one would

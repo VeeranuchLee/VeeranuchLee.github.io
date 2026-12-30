@@ -15,14 +15,14 @@
      is hair.object's parent with an identity transform, so the piece is dropped there.
    - The bars and trays are normal-flow grid rows, so the canvas already is the free area
      and stage.resize gets 0/0 insets. */
-import * as THREE from '../vendor/three.module.min.js?v=867af9430-20261230190818';
-import { createStage } from './scene.js?v=867af9430-20261230190818';
-import { createDoll } from './doll.js?v=867af9430-20261230190818';
-import { Hair } from './hair.js?v=867af9430-20261230190818';
-import { STYLES } from './style.js?v=867af9430-20261230190818';
-import { COLOURS } from './colours.js?v=867af9430-20261230190818';
-import { CLIPS, makeClip } from './clips.js?v=867af9430-20261230190818';
-import { sound } from './sound.js?v=867af9430-20261230190818';
+import * as THREE from '../vendor/three.module.min.js?v=8d5ee62a1-20261230212355';
+import { createStage } from './scene.js?v=8d5ee62a1-20261230212355';
+import { createDoll } from './doll.js?v=8d5ee62a1-20261230212355';
+import { Hair } from './hair.js?v=8d5ee62a1-20261230212355';
+import { STYLES } from './style.js?v=8d5ee62a1-20261230212355';
+import { COLOURS } from './colours.js?v=8d5ee62a1-20261230212355';
+import { CLIPS, makeClip } from './clips.js?v=8d5ee62a1-20261230212355';
+import { sound } from './sound.js?v=8d5ee62a1-20261230212355';
 
 /* ---------- small shared bits ---------- */
 const store = typeof SafeStorage !== 'undefined' && SafeStorage && SafeStorage.local
@@ -45,7 +45,7 @@ const peekEl = document.getElementById('peek');
 const undoBtn = document.getElementById('undo');
 const redoBtn = document.getElementById('redo');
 const turnBtns = [document.getElementById('turnL'), document.getElementById('turnR')];
-const cutLineEl = document.getElementById('cutLine'), demoEl = document.getElementById('demo');
+const cutLineEl = document.getElementById('cutLine'), demoEl = document.getElementById('demo'), bladesEl = document.getElementById('blades');
 const soundBtn = document.getElementById('soundBtn');
 const cameraBtn = document.getElementById('camera');
 const toolBtns = {
@@ -292,6 +292,48 @@ function snipLine() {
   commit(before); sound.snip(); setTimeout(() => sound.snip(), 130); saveSoon(); markDirty(); refreshCut();
   return any;
 }
+/* ---------- little snips: the finger is the scissors, and only what it touches is cut ---------- */
+const REACH = 0.17;                                    // about two or three strands
+let straight = false, stroke = null;                   // stroke: what one touch has cut so far (one Undo)
+function hairInFront(x, y) {                           // null over her face or fringe, where the hair is behind
+  const hit = pickHair(x, y); if (!hit) return null;
+  const near = raycaster.intersectObjects([doll.object, hair.fringe], true)[0];
+  return near && near.distance < raycaster.ray.origin.distanceTo(hit.point) - 0.04 ? null : hit;
+}
+function snipAt(x, y) {
+  const hit = hairInFront(x, y); if (!hit) return 0;
+  let n = 0;
+  for (const { i, f } of hair.strandsAt(hit.point, REACH)) {
+    if (stroke.done.has(i)) continue;                  // one touch cuts a strand once, however the finger wanders
+    stroke.done.add(i);
+    const piece = hair.cutPieces(i, f);
+    if (!hair.cutAt(i, f, true)) continue;
+    if (piece) dropPiece(piece);
+    n++;
+  }
+  if (n) { stroke.n += n; hair.rebuildAll(); syncAnchors(); const now = performance.now(); if (now - stroke.heard > 140) { stroke.heard = now; sound.snip(); } markDirty(); }
+  return n;
+}
+function snipAlong(x, y) {                             // a quick finger must not skip strands
+  const k = Math.max(1, Math.ceil(Math.hypot(x - lastX, y - lastY) / 12));
+  for (let j = 1; j <= k; j++) snipAt(lastX + (x - lastX) * j / k, lastY + (y - lastY) * j / k);
+}
+function endSnip() {
+  if (!stroke) return;
+  const s = stroke; stroke = null; bladesEl.hidden = true;
+  if (s.n) { commit(s.before); saveSoon(); refreshCut(); } else hint('Touch the hair you want to cut');
+}
+function showBlades(x, y) { const r = stageEl.getBoundingClientRect(); bladesEl.hidden = false; bladesEl.style.left = `${x - r.left}px`; bladesEl.style.top = `${y - r.top}px`; }
+function setStraight(on) {
+  straight = on;
+  for (const b of trayParts.cut.querySelectorAll('[data-way]')) { const me = (b.dataset.way === 'line') === on; b.classList.toggle('on', me); b.setAttribute('aria-pressed', String(me)); }
+  for (const b of trayParts.cut.querySelectorAll('.line-only')) b.hidden = !on;
+  cutLineEl.hidden = !on || tool !== 'cut' || clean; refreshCut();
+  if (tool !== 'cut') return;
+  if (on) { yaw = Math.round(yaw / (Math.PI * 2)) * Math.PI * 2; lineY = lineAt().shoulder; }
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (on) setLine(lineY); showDemo(on ? 'cut' : 'snips'); }));
+  hint(on ? 'Move the line, then tap Snip!' : 'Touch the hair you want to cut');
+}
 function refreshCut() { const g = document.getElementById('grow'); if (g) g.disabled = !hair.canGrow; }
 
 /* ---------- pointer: brush the hair, move the line, place a clip, or turn her ---------- */
@@ -313,6 +355,7 @@ function brushAt(x, y, dx, dy) {
   markDirty();
 }
 function cancelDrag() {
+  endSnip();
   dragging = false;
   activePointer = -1;
 }
@@ -325,8 +368,9 @@ canvas.addEventListener('pointerdown', (e) => {
   try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* keep going without it */ }
   const hit = pickHair(lastX, lastY);
   if (tool === 'cut') {
-    dragMode = 'cut';
-    setLine(screenToLine(lastY));
+    if (straight) { dragMode = 'cut'; setLine(screenToLine(lastY)); }
+    else if (hairInFront(lastX, lastY)) { dragMode = 'snip'; stroke = { before: fullState(), done: new Set(), n: 0, heard: 0 }; showBlades(lastX, lastY); snipAt(lastX, lastY); }
+    else dragMode = 'turn';                             // beside her hair a drag turns her
   } else if (tool === 'clips') {
     dragMode = 'clip';
   } else {
@@ -340,13 +384,16 @@ canvas.addEventListener('pointermove', (e) => {
   if (dragMode === 'turn') { yaw += dx * 0.011; yawVel = dx * 0.011; markDirty(); }
   else if (dragMode === 'brush') brushAt(x, y, dx, dy);
   else if (dragMode === 'cut') setLine(screenToLine(y));
+  else if (dragMode === 'snip') { showBlades(x, y); snipAlong(x, y); }
   else if (dragMode === 'clip' && moved) { dragMode = 'turn'; }
   lastX = x; lastY = y;
 });
 canvas.addEventListener('pointerup', (e) => {
   if (!dragging || e.pointerId !== activePointer) return;
   dragging = false; activePointer = -1;
-  if (dragMode === 'cut') {
+  if (dragMode === 'snip') endSnip();
+  else if (dragMode === 'turn' && tool === 'cut' && !moved) hint('Touch the hair you want to cut');
+  else if (dragMode === 'cut') {
     /* the line stays where she left it */
   } else if (dragMode === 'clip' && !moved) {
     const placed = pickPlacedClip(lastX, lastY);
@@ -433,8 +480,11 @@ function buildCutTray() {
   row.className = 'tray-row'; row.hidden = true; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Cut her hair');
   const mk = (label, cls, svg, fn, id) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; if (id) b.id = id; b.innerHTML = svg + `<span>${label}</span>`; b.addEventListener('click', fn); row.appendChild(b); return b; };
   const pic = (len) => svg64(`<path d="M32 7C20 7 15 16 15.5 26v${len}h9V24h15v${2 + len}h9V26C49 16 44 7 32 7z" fill="${HAIR_C}"/>${FACE}${DOME}`);
-  for (const [k, len, label] of [['short', 12, 'Short'], ['shoulder', 21, 'Middle'], ['long', 31, 'Long']]) mk(label, 'pic', pic(len), () => { setLine(lineAt()[k]); hideDemo(); sound.pop(); });
-  mk('Snip!', 'act big', svg24('<circle cx="6" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6" cy="17.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.4 8.3 20 18.5M8.4 15.7 20 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'), () => { hideDemo(); snipLine(); }, 'snip');
+  const blades = '<circle cx="6" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6" cy="17.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.4 8.3 20 18.5M8.4 15.7 20 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>';
+  mk('Little snips', 'way', svg24(blades), () => { setStraight(false); sound.pop(); }, 'way-snips').dataset.way = 'snips';
+  mk('Straight cut', 'way', svg24('<path d="M11.5 12H23" fill="none" stroke="currentColor" stroke-width="2.8" stroke-dasharray="3 2"/><g transform="translate(-1 4) scale(.66)" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="6" cy="6.5" r="3"/><circle cx="6" cy="17.5" r="3"/><path d="M8.4 8.3 19 16M8.4 15.7 19 8"/></g>'), () => { setStraight(true); sound.pop(); }, 'way-line').dataset.way = 'line';
+  for (const [k, len, label] of [['short', 12, 'Short'], ['shoulder', 21, 'Middle'], ['long', 31, 'Long']]) mk(label, 'pic line-only', pic(len), () => { setLine(lineAt()[k]); hideDemo(); sound.pop(); });
+  mk('Snip!', 'act big line-only', svg24('<circle cx="6" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6" cy="17.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.4 8.3 20 18.5M8.4 15.7 20 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'), () => { hideDemo(); snipLine(); }, 'snip');
   mk('Grow back', 'act', svg24('<path d="M12 21V8M12 8 6.5 13.5M12 8l5.5 5.5M5 3.5h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'), () => { growNow(); setTimeout(refreshCut, 900); }, 'grow');
   trayEl.appendChild(row); trayParts.cut = row;
 }
@@ -522,8 +572,8 @@ function setTool(name) {
     if (b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', String(on && trayName === k));
   }
   stageEl.classList.toggle('cutmode', tool === 'cut');
-  cutLineEl.hidden = tool !== 'cut';
-  if (tool === 'cut') { if (hair.getState().style === 'bun') chooseStyle('loose'); lineY = lineAt().shoulder; yaw = Math.round(yaw / (Math.PI * 2)) * Math.PI * 2; refreshCut(); requestAnimationFrame(() => requestAnimationFrame(() => { setLine(lineY); showDemo('cut'); })); hint('Move the scissors, then tap Snip!'); }
+  cutLineEl.hidden = true;
+  if (tool === 'cut') { if (hair.getState().style === 'bun') chooseStyle('loose'); setStraight(straight); }
   else if (tool === 'brush') { showDemo('brush'); hint('Brush her hair with your finger'); }
   else { hideDemo(); if (tool === 'clips') hint('Tap one to put it on'); }
 }
@@ -546,7 +596,7 @@ function setClean(on) {
   clean = on;
   topbarEl.hidden = on;
   for (const b of turnBtns) b.hidden = on;
-  cutLineEl.hidden = on || tool !== 'cut'; hideDemo();
+  cutLineEl.hidden = on || tool !== 'cut' || !straight; hideDemo();
   dockEl.hidden = on;
   trayName = null;
   trayEl.hidden = true;
@@ -606,7 +656,7 @@ function loadAll() {
 function layout() {
   const w = stageEl.clientWidth, h = stageEl.clientHeight;
   if (w > 0 && h > 0) stage.resize(w, h, 0, 0);
-  if (tool === 'cut') setLine(lineY);
+  if (tool === 'cut' && straight) setLine(lineY);
   markDirty();
 }
 function layoutSoon() { requestAnimationFrame(layout); }
@@ -671,7 +721,7 @@ window.__hair = {
     markDirty();
     return true;
   },
-  undo, redo, grow: growNow, snipLine, line(y) { setLine(y); return lineY; },
+  undo, redo, grow: growNow, snipLine, hairAt: (x, y) => !!hairInFront(x, y), line(y) { setLine(y); return lineY; },
   yaw: () => yaw, lineAt: () => lineY,
   lowest() { let m = 9; for (let i = 0; i < LOCK_COUNT; i++) m = Math.min(m, hair.anchor(i, 1).position.y); return +m.toFixed(2); },
   turn(radians) { yaw = Number(radians) || 0; yawVel = 0; intro = null; markDirty(); },

@@ -1,4 +1,4 @@
-import { num, roundBaht } from "./money.js?v=867af9430-20261230190818";
+import { num, roundBaht } from "./money.js?v=8d5ee62a1-20261230212356";
 
 /**
  * Flat-rate hire purchase charges interest on the original principal for the

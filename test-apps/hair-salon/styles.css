@@ -139,3 +139,20 @@ html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;user-se
 
 .tray{min-height:108px;align-items:center}
 @media (max-height:840px){.tray{min-height:98px}}
+
+/* ---- little snips: the scissors ride beside her finger; two ways to cut in one row ---- */
+.way{min-width:112px;height:76px;border-radius:24px;border:3px solid #fff;padding:4px 10px;cursor:pointer;touch-action:manipulation;font:inherit;
+  display:grid;place-items:center;align-content:center;gap:2px;background:#fff;color:#7a4a8c;box-shadow:0 4px 0 var(--edge)}
+.way span{font-size:16px;font-weight:800;line-height:1.05}.way svg{width:32px;height:32px}
+.way.on{background:linear-gradient(160deg,#b98be0,#8d5bc0);color:#fff}
+.way:active{transform:translateY(3px)}
+.line-only[hidden]{display:none}
+.blades{position:absolute;width:76px;height:76px;margin:-38px 0 0 -84px;z-index:4;pointer-events:none;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 3px 5px rgba(120,30,80,.4))}
+.blades svg{width:100%;height:100%;overflow:visible}
+.blades .up,.blades .dn{transform-origin:13px 12px;animation:snipUp .3s ease-in-out infinite alternate}.blades .dn{animation-name:snipDn}
+@keyframes snipUp{to{transform:rotate(18deg)}}@keyframes snipDn{to{transform:rotate(-18deg)}}
+.demo.snips{left:64%;top:52%;animation:demoSnips 1.7s ease-in-out infinite}
+@keyframes demoSnips{0%,100%{transform:translate(-26px,0)}50%{transform:translate(30px,26px)}}
+@media (max-height:840px){.way{height:66px}}
+@media (orientation:portrait){.way{min-width:88px;padding:4px 6px}.way span{font-size:14px}.act.big{min-width:120px}.act{min-width:96px;padding:0 8px}.act span{font-size:15px}.act.big span{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.blades g{animation:none!important}}

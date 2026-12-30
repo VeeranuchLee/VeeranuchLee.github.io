@@ -1,10 +1,10 @@
 /* app.js — the screen and all handling. */
-import * as track from './track.js?v=867af9430-20261230190818';
-import { createScene } from './scene.js?v=867af9430-20261230190818';
-import { createSim } from './marbles.js?v=867af9430-20261230190818';
-import { createSound } from './sound.js?v=867af9430-20261230190818';
-import { createShelf } from './shelf.js?v=867af9430-20261230190818';
-import { choices, toward, arrows, works } from './helper.js?v=867af9430-20261230190818';
+import * as track from './track.js?v=8d5ee62a1-20261230212355';
+import { createScene } from './scene.js?v=8d5ee62a1-20261230212355';
+import { createSim } from './marbles.js?v=8d5ee62a1-20261230212355';
+import { createSound } from './sound.js?v=8d5ee62a1-20261230212355';
+import { createShelf } from './shelf.js?v=8d5ee62a1-20261230212355';
+import { choices, toward, arrows, works } from './helper.js?v=8d5ee62a1-20261230212355';
 
 const KEY_BUILD = 'marblelab.build.v1';
 const KEY_DREW = 'marblelab.drew.v1';

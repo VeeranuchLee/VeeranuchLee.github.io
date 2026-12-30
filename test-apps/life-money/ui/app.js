@@ -1,7 +1,7 @@
-import { baht, esc, percent, plain } from "./format.js?v=867af9430-20261230190818";
-import { RATE, dress, inDollars, setDollars, shown } from "./currency.js?v=867af9430-20261230190818";
-import { playClick, setSound } from "./audio.js?v=867af9430-20261230190818";
-import { drawSparkline } from "./charts.js?v=867af9430-20261230190818";
+import { baht, esc, percent, plain } from "./format.js?v=8d5ee62a1-20261230212356";
+import { RATE, dress, inDollars, setDollars, shown } from "./currency.js?v=8d5ee62a1-20261230212356";
+import { playClick, setSound } from "./audio.js?v=8d5ee62a1-20261230212356";
+import { drawSparkline } from "./charts.js?v=8d5ee62a1-20261230212356";
 import {
   HUSTLES,
   acceptDeal,
@@ -48,21 +48,21 @@ import {
   takeHandshake,
   takeTitleLoan,
   timeReport,
-} from "../sim/engine.js?v=867af9430-20261230190818";
-import { dealById } from "../sim/deals.js?v=867af9430-20261230190818";
-import { eventById } from "../sim/events.js?v=867af9430-20261230190818";
-import { INSTRUMENTS, instrumentById } from "../sim/instruments.js?v=867af9430-20261230190818";
-import { formatMultiple, quoteFlat } from "../sim/loans.js?v=867af9430-20261230190818";
-import { inflation } from "../sim/money.js?v=867af9430-20261230190818";
+} from "../sim/engine.js?v=8d5ee62a1-20261230212356";
+import { dealById } from "../sim/deals.js?v=8d5ee62a1-20261230212356";
+import { eventById } from "../sim/events.js?v=8d5ee62a1-20261230212356";
+import { INSTRUMENTS, instrumentById } from "../sim/instruments.js?v=8d5ee62a1-20261230212356";
+import { formatMultiple, quoteFlat } from "../sim/loans.js?v=8d5ee62a1-20261230212356";
+import { inflation } from "../sim/money.js?v=8d5ee62a1-20261230212356";
 import {
   EDUCATION_PATHS,
   FAMILIES,
   FIELDS,
   PROVINCES,
   professionById,
-} from "../sim/professions.js?v=867af9430-20261230190818";
-import { deserialize, serialize } from "../sim/saves.js?v=867af9430-20261230190818";
-import { SPEND_STYLES } from "../sim/costs.js?v=867af9430-20261230190818";
+} from "../sim/professions.js?v=8d5ee62a1-20261230212356";
+import { deserialize, serialize } from "../sim/saves.js?v=8d5ee62a1-20261230212356";
+import { SPEND_STYLES } from "../sim/costs.js?v=8d5ee62a1-20261230212356";
 
 const SAVE_KEY = "baht-life-save-v1";
 

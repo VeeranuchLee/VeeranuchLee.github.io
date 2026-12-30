@@ -1,4 +1,4 @@
-import { inflation, roundBaht } from "./money.js?v=867af9430-20261230190818";
+import { inflation, roundBaht } from "./money.js?v=8d5ee62a1-20261230212356";
 
 /**
  * Essential bills are the Gate's bar: a modest roof, a food floor, transport,

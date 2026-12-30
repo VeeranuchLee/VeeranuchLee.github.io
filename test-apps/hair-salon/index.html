@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#f3eaf4">
   <meta name="description" content="Hair Salon — brush, cut, style and clip a doll's long shiny hair.">
   <title>Hair Salon</title>
-  <link rel="stylesheet" href="./styles.css?v=867af9430-20261230190818">
-  <link rel="stylesheet" href="./cg-back.css?v=867af9430-20261230190818">
-  <script src="./safe-storage.js?v=867af9430-20261230190818"></script>
+  <link rel="stylesheet" href="./styles.css?v=8d5ee62a1-20261230212355">
+  <link rel="stylesheet" href="./cg-back.css?v=8d5ee62a1-20261230212355">
+  <script src="./safe-storage.js?v=8d5ee62a1-20261230212355"></script>
 </head>
 <body>
   <a class="cg-back" href="../" aria-label="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -38,6 +38,7 @@
       <button id="turnL" class="turn" type="button" aria-label="Turn her left"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 14C30 8 12 9 10 24c0 3 1 6 3 9M10 24l-5-6M10 24l7-4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turn</span></button>
       <button id="turnR" class="turn" type="button" aria-label="Turn her right"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14C18 8 36 9 38 24c0 3-1 6-3 9M38 24l5-6M38 24l-7-4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turn</span></button>
       <div id="cutLine" class="cut-line" hidden><div class="cut-dash"></div><div class="cut-handle" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6" cy="17.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.4 8.3 20 18.5M8.4 15.7 20 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><i>&#9650;</i><i>&#9660;</i></div></div>
+      <div id="blades" class="blades" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><g fill="none" stroke="#e8367f" stroke-width="2.4" stroke-linecap="round"><g class="up"><circle cx="6" cy="17.5" r="3"/><path d="M8.4 15.7 20 5.5"/></g><g class="dn"><circle cx="6" cy="6.5" r="3"/><path d="M8.4 8.3 20 18.5"/></g></g></svg></div>
       <div id="demo" class="demo" aria-hidden="true" hidden><svg viewBox="0 0 48 56"><path d="M18 30V9a5 5 0 0 1 10 0v15l11 3c3 1 4 3 4 6l-2 12c-1 5-4 8-9 8h-7c-4 0-6-1-9-5L6 34c-2-3 2-7 6-4z" fill="#fff" stroke="#6a4a78" stroke-width="3" stroke-linejoin="round"/></svg></div>
       <div id="hint" class="hint" aria-live="polite"></div>
     </section>
@@ -67,7 +68,7 @@
        the buttons back. Itself pinch-zoom so a two-finger gesture is never eaten. -->
   <div id="peek" class="peek" hidden></div>
 
-  <script src="./tap-zoom-guard.js?v=867af9430-20261230190818"></script>
-  <script type="module" src="./js/app.js?v=867af9430-20261230190818"></script>
+  <script src="./tap-zoom-guard.js?v=8d5ee62a1-20261230212355"></script>
+  <script type="module" src="./js/app.js?v=8d5ee62a1-20261230212355"></script>
 </body>
 </html>
