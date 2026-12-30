@@ -1,6 +1,7 @@
-/* Paint-palette helper. Pose and speech bubble. No name. */
+/* Paint-palette helper. Pose and speech bubble. No name. The Guide switch shows or hides it. */
 
-const STORAGE_KEY = 'art-studio-helper';
+const STORAGE_KEY = 'art-studio-guide';
+const OLD_KEY = 'art-studio-helper';
 const HAPPY_MS = 2500;
 
 const POSES = {
@@ -23,20 +24,20 @@ const TIPS = {
 };
 
 const TOUCH_TIPS = {
-  brush: 'Brush: drag your finger or pencil to paint. Use \'Paint with\' to switch to your second colour.',
-  pencil: 'Pencil: drag your finger or pencil for a thin line. Use \'Paint with\' to switch to your second colour.',
-  eraser: 'Eraser: rub with your finger or pencil. It only clears this layer.',
-  fill: 'Fill: tap inside a shape to pour colour. Use \'Paint with\' to pour your second colour.',
-  line: 'Line: drag between two points.',
-  rectangle: 'Rectangle: drag across the page. Turn on Filled shape for a solid block.',
-  ellipse: 'Ellipse: drag to draw a round shape. Turn on Filled shape for a solid block.',
-  text: 'Text: tap the canvas, type, then press Enter.',
-  sticker: 'Sticker: choose one below, then tap the canvas to stamp it.',
-  picker: 'Colour picker: tap a colour on the canvas to catch it. Use \'Paint with\' to catch it as your second colour.',
+  brush: 'Brush: drag on the page to paint.',
+  pencil: 'Pencil: drag on the page for a thin line.',
+  eraser: 'Eraser: rub out on this sheet only.',
+  fill: 'Fill: tap inside a shape to pour colour.',
+  line: 'Line: drag from one end to the other.',
+  rectangle: 'Rectangle: drag to make it bigger.',
+  ellipse: 'Oval: drag to make it bigger.',
+  text: 'Words: tap the page, type, then tap return.',
+  sticker: 'Stickers: pick one, then tap the page.',
+  picker: 'Catch colour: tap a colour on your page to use it.',
 };
 
 const BUSY_DRAW = 'Drawing. Lift the button when the mark is done.';
-const BUSY_DRAW_TOUCH = 'Drawing. Lift your finger or pencil when the mark is done.';
+const BUSY_DRAW_TOUCH = 'Drawing...';
 
 function coarsePointer() {
   try {
@@ -46,18 +47,25 @@ function coarsePointer() {
   }
 }
 
-function readHidden() {
-  try { return localStorage.getItem(STORAGE_KEY) === 'hidden'; }
-  catch (err) { return false; }
+/** The Guide switch. A child who had chosen Hide helper keeps that choice. */
+function readOn() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'on' || saved === 'off') return saved === 'on';
+    if (localStorage.getItem(OLD_KEY) !== 'hidden') return true;
+    localStorage.setItem(STORAGE_KEY, 'off');
+    return false;
+  } catch (err) { return true; }
 }
 
-function storeHidden(hidden) {
-  try { localStorage.setItem(STORAGE_KEY, hidden ? 'hidden' : 'shown'); }
-  catch (err) { /* the button still shows the choice */ }
+function storeOn(on) {
+  try { localStorage.setItem(STORAGE_KEY, on ? 'on' : 'off'); }
+  catch (err) { /* remembered for this visit only */ }
 }
 
 export function createHelper(els) {
-  let hidden = readHidden();
+  let on = readOn();
+  let noticeTimer = 0;
   let tool = 'brush';
   let busy = false;
   let busyLine = '';
@@ -65,8 +73,8 @@ export function createHelper(els) {
   let happyTimer = 0;
 
   function paint() {
-    els.panel.hidden = hidden;
-    const label = hidden ? 'Show helper' : 'Hide helper';
+    els.panel.hidden = !on;
+    const label = on ? 'Hide helper' : 'Show helper';
     const span = els.button.querySelector('span');
     if (span) span.textContent = label;
     els.button.setAttribute('aria-label', label);
@@ -94,7 +102,20 @@ export function createHelper(els) {
     paint();
   }
 
-  function cheer(line) {
+  /* With the guide off, news that matters (saved, not saved, video ready) still shows. */
+  function notice(line) {
+    if (!els.notice) return;
+    if (noticeTimer) clearTimeout(noticeTimer);
+    els.notice.textContent = line;
+    els.notice.hidden = false;
+    noticeTimer = setTimeout(() => {
+      noticeTimer = 0;
+      els.notice.hidden = true;
+    }, HAPPY_MS);
+  }
+
+  function cheer(line, important) {
+    if (important && !els.tip.getClientRects().length) notice(line);
     busy = false;
     busyLine = '';
     happyLine = line;
@@ -107,9 +128,9 @@ export function createHelper(els) {
     paint();
   }
 
-  function toggle() {
-    hidden = !hidden;
-    storeHidden(hidden);
+  function setOn(value) {
+    on = !!value;
+    storeOn(on);
     paint();
   }
 
@@ -120,5 +141,5 @@ export function createHelper(els) {
     if (typeof query.addEventListener === 'function') query.addEventListener('change', onChange);
     else if (typeof query.addListener === 'function') query.addListener(onChange);
   } catch (err) { /* the tip already matches this load */ }
-  return { setTool, setBusy, cheer, toggle };
+  return { setTool, setBusy, cheer, setOn, isOn: () => on };
 }
