@@ -23,9 +23,17 @@
 //        file without the bump caches nothing, and index.html is precached, so an
 //        offline install would otherwise have a page that asks for a guard the cache
 //        never got. v3 was itself never published, so this rides an unpublished bump.
-const CACHE_NAME = "toy-box-v6";
+// v7 2026-12-30: the Bead Frame joins the shelf (owner 2026-12-29: "Beads ok").
+const CACHE_NAME = "toy-box-v7";
 
 const SHELL = [
+  "./assets/shelf-wide.webp",
+  "./assets/shelf-tall.webp",
+  "./assets/voice/v1218/build-pictures-with-shapes-6f25f8.m4a",
+  "./assets/voice/v1218/five-games-with-beads-and-pegs-d2a2d6.m4a",
+  "./assets/voice/v1218/pattern-blocks-3db48d.m4a",
+  "./assets/voice/v1218/pattern-pegs-beads-674e08.m4a",
+  "./assets/voice/v1218/pick-a-toy-and-play-5a7aaa.m4a",
   "./",
   "./index.html",
   "./tap-zoom-guard.js",
