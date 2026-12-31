@@ -17,3 +17,13 @@ dialog{border:5px solid #95603b;border-radius:28px;background:#fff9e9;color:var(
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.voice-focus{transform:none}}
 .guide-replay.playing{background:#ffe06f;border-color:#8b6a26;box-shadow:0 0 0 5px #85cdb4,0 1px 0 #9d6a2d;transform:translateY(2px)}
 .decoration.lantern{z-index:3;background-image:url("assets/objects/garden-lantern.webp");background-size:clamp(82px,11vw,120px);background-position:39% bottom}
+/* Baht or dollars: two signs in one button, the one in use is filled. In dollars everything from 2 up is a bill. */
+header{grid-template-columns:56px 1fr auto}
+.money-switch{height:56px;padding:0 6px;border:0;border-radius:28px;display:flex;align-items:center;gap:2px;background:#fff;box-shadow:0 4px 0 #d8a83c;color:var(--ink);font:inherit;touch-action:manipulation}
+.money-switch span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;opacity:.5}
+.money-switch:not(.is-usd) span:first-child,.money-switch.is-usd span:last-child{background:#f6c54d;opacity:1}
+.usd.d2{background:linear-gradient(135deg,#bfe6df,#6dbbae)}.usd.d5{background:linear-gradient(135deg,#f7dc9a,#dfae4a)}.usd.d10{background:linear-gradient(135deg,#f9c3a0,#e58b57)}
+.till .money.note.usd{width:88px;height:56px}.till .money.note.usd small{display:none}.till .money.note.usd b{grid-row:1/3;align-self:center}
+@media(orientation:portrait){.money-switch{height:52px;padding:0 4px}.money-switch span{width:36px;height:36px;font-size:21px}.till .money.note.usd{width:78px;height:52px}}
+@media(max-width:520px){.brand h1{display:none}.till .money.note.usd{width:62px;height:46px;min-height:46px}.till .money.coin.usd{width:46px;height:46px;min-width:46px;min-height:46px}}
+@media(max-width:520px){.change-bottom{grid-template-columns:.55fr 1.45fr}}

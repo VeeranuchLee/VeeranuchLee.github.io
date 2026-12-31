@@ -1,5 +1,6 @@
 const CACHE_PREFIX = "lemonade-stand-v";
-const CACHE_NAME = "lemonade-stand-v1";
+/* v2 2026-12-30: baht or dollars (owner: "lemonade ok"). */
+const CACHE_NAME = "lemonade-stand-v2";
 
 const SHELL = [
   "./",
@@ -113,7 +114,23 @@ const SHELL = [
   "./assets/voice/lines/that-would-go-too-far.m4a",
   "./assets/voice/lines/tap-this-one-next.m4a",
   "./assets/voice/lines/you-worked-out-change.m4a",
-  "./assets/voice/lines/no-change.m4a"
+  "./assets/voice/lines/no-change.m4a",
+  "./assets/voice/v1218/look-at-the-picture-and-try-this-part-ag-e497cf.m4a",
+  "./assets/voice/v1218/make-it-slushy-16575e.m4a",
+  "./assets/voice/v1218/what-goes-in-the-change-tray-next-a64fee.m4a",
+  "./assets/voice/v1218/next-customer-31f458.m4a",
+  "./assets/voice/v1218/lemon-bunting-4de4b3.m4a",
+  "./assets/voice/v1218/garden-lantern-f68380.m4a",
+  "./assets/voice/v1218/pink-iced-c97394.m4a",
+  "./assets/voice/v1218/sell-lemonade-a9693b.m4a",
+  "./assets/voice/v1218/choose-a-shop-day-d5b6db.m4a",
+  "./assets/voice/v1218/more-levels-coming-soon-dce2a7.m4a",
+  "./assets/voice/v1218/start-level-1-7d9a4f.m4a",
+  "./assets/voice/v1218/shop-day-complete-543bc8.m4a",
+  "./assets/voice/v1218/choose-a-decoration-9c889e.m4a",
+  "./assets/voice/v1218/shop-settings-322442.m4a",
+  "./assets/voice/v1218/cosy-day-take-all-the-time-you-need-f7e50c.m4a",
+  "./assets/voice/v1218/sparkle-day-be-quick-to-win-sparkles-0ef165.m4a"
 ];
 
 self.addEventListener("install", (event) => {

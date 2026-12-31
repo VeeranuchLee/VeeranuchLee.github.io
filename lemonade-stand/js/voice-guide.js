@@ -55,7 +55,7 @@
     var context;
     try { context = contextProvider(); } catch (_) { return 0; }
     if (!context || context.state === "closed") return 0;
-    try { if (context.state !== "running") await context.resume(); } catch (_) {}
+    try { if (context.state !== "running") await context.resume(); } catch (_) { return 0; }
     var byId = await clips();
     var sentences = await Promise.all(plan.map(async function (sentence) {
       var entries = (sentence.clips || []).map(function (id) { return byId.get(id); });
@@ -63,7 +63,7 @@
       var buffers = await Promise.all(entries.map(function (entry) { return decode(entry, context); }));
       return buffers.some(function (buffer) { return !buffer; }) ? null : { cue: sentence.cue, buffers: buffers };
     }));
-    if (mine !== generation || muted) return 0;
+    if (mine !== generation || muted || document.hidden || context.state !== "running") return 0;
 
     var start = Math.max(context.currentTime + 0.04, context.currentTime);
     var at = start;
