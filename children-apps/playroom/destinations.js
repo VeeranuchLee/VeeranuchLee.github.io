@@ -32,8 +32,8 @@
  *
  *   MAIN AREAS + BADGES (owner request 2026-10-09): the Discovery Room is a map of areas, not
  *     individual apps. Every active landmark names one `area`; all of that area's hotspots and its
- *     one always-visible badge open the category hub. The only direct-app exception is an area with
- *     exactly one app and no hub page (Space). Category-room badges remain per app.
+ *     one always-visible badge open the category hub. The only direct-app exceptions are areas with
+ *     exactly one app and no hub page (Space and the Toy Box). Category-room badges remain per app.
  *
  * `base` resolves app links and ./assets/ tiles. Empty here: this sits beside index.html in
  * children-apps/, so the links are the live cards' own relative ones. The Test Hub copy sets it
@@ -80,12 +80,15 @@ window.PLAYROOM = {
     { id: "music", name: "Music", tagline: "Play, listen & explore",
       href: "./music.html", landmarks: ["music"], badgeAt: [92.5, 39.1],
       tile: "./assets/music.webp" },
-    /* One app so far, so the stall opens it directly (like Space). When a second shop game
-       arrives, give this area an href and a hub page instead (owner 2026-11-24: Lemonade
+    /* Two shop games since 2026-12-30, so the stall opens their own room (owner 2026-11-24: Lemonade
        belongs with shop/business, not Math). */
     { id: "shop", name: "Shop", tagline: "Shops, money and making things",
-      app: "lemonade-stand", landmarks: ["shop"], badgeAt: [87.5, 63.0],
+      href: "./shop.html", landmarks: ["shop"], badgeAt: [87.5, 63.0],
       tile: "./assets/lemonade-stand.webp", cutout: true },
+    /* The toy shelf and the dinosaur open the Toy Box itself: it is already one room of toys. */
+    { id: "toys", name: "Toy Box", tagline: "Blocks, beads, marbles and an abacus",
+      app: "toy-box", landmarks: ["toy-box"], badgeAt: [29.0, 42.5],
+      tile: "./assets/toy-box.webp" },
     { id: "puzzles", name: "Puzzles", tagline: "Mazes, matching and games",
       href: "./puzzles.html", landmarks: ["arcade"], badgeAt: [65.0, 66.0],
       tile: "./assets/our-maze.webp" }
@@ -113,9 +116,9 @@ window.PLAYROOM = {
     { id: "music", area: "music", name: "Music", tagline: "Play, listen & explore", active: true,
       boxes: [[82.5, 35.5, 6.6, 20.3], [89.2, 38.2, 10.8, 12.0], [92.9, 50.2, 7.1, 9.2]] },   /* the piano with its sheet music and the two guitars */
     { id: "arcade", area: "puzzles", name: "Arcade", tagline: "Games to play", active: true,
-      boxes: [[56.6, 55.2, 18.4, 21.6], [55.2, 76.9, 11.9, 12.4]] },   /* the star arcade cabinet and its stool */
-    { id: "toy-box", name: "Toy Box", tagline: "Blocks, toys and building", active: false,
-      boxes: [[21.1, 40.5, 15.0, 9.9], [67.2, 77.2, 8.3, 12.6]] },   /* the toy blocks and stacking toy on the low shelf, and the dinosaur */
+      boxes: [[56.6, 55.2, 18.4, 21.6], [55.2, 76.9, 11.8, 12.4]] },   /* the star arcade cabinet and its stool */
+    { id: "toy-box", area: "toys", name: "Toy Box", tagline: "Blocks, toys and building", active: true,
+      boxes: [[21.1, 40.5, 15.0, 9.9], [67.1, 77.2, 8.4, 12.6]] },   /* the toy blocks and stacking toy on the low shelf, and the dinosaur */
     { id: "shop", area: "shop", name: "Shop / Business", tagline: "Shops, money and making things", active: true,
       boxes: [[75.5, 60.0, 24.5, 31.6]] }   /* the market stall with the striped awning and cash register */
   ],
@@ -128,6 +131,7 @@ window.PLAYROOM = {
     homework:        { name: "การบ้านปิดเทอม",   tagline: "Holiday homework" },
     maths:           { name: "Math",            tagline: "Choose a maths game and play" },
     music:           { name: "Music",           tagline: "Play, listen & explore" },
+    shop:            { name: "Shop",            tagline: "Shops, money and making things" },
     puzzles:         { name: "Puzzles",         tagline: "Mazes and matching" },
     "science-world": { name: "Science & World", tagline: "Elements, flags and the world" }
   },
@@ -179,6 +183,8 @@ window.PLAYROOM = {
           points: [[2.1,48.3],[30.7,48.3],[30.7,93.0],[2.1,93.0]] },
         { app: "grammar-game", badgeAt: [52.6, 86.0],
           points: [[34.2,59.4],[71.1,59.4],[71.1,85.6],[34.2,85.6]] },
+        { app: "animal-book", badgeAt: [50.0, 52.0],
+          points: [[42.0,44.7],[55.5,44.7],[58.5,46.0],[61.0,50.0],[61.8,55.5],[63.0,57.5],[62.0,59.2],[38.5,59.2],[37.5,57.8],[38.0,51.0],[39.5,46.0]] },
         { app: "bookshelf", badgeAt: [85.3, 90.0],
           points: [[71.8,47.0],[100.0,47.0],[100.0,96.7],[71.8,96.7]] }
       ],
@@ -262,9 +268,37 @@ window.PLAYROOM = {
           points: [[65.5,28.7],[82.3,28.8],[85.0,31.5],[84.8,56.5],[82.5,60.5],[64.0,59.0],[61.7,56.0]] },
         { app: "our-maze",
           badgeAt: [42.0, 71.0],
-          points: [[1.0,76.0],[5.0,68.0],[14.0,60.0],[28.0,55.0],[45.0,52.5],[62.0,53.5],[73.0,57.0],[77.0,63.0],[76.0,71.0],[79.0,78.0],[73.0,85.0],[61.0,90.5],[46.0,94.0],[31.0,92.5],[20.0,88.0],[11.0,86.0],[5.0,82.0]] }
+          points: [[1.0,76.0],[5.0,68.0],[14.0,60.0],[28.0,55.0],[45.0,52.5],[62.0,53.5],[73.0,57.0],[77.0,63.0],[76.0,71.0],[76.3,78.0],[73.0,85.0],[61.0,90.5],[46.0,94.0],[31.0,92.5],[20.0,88.0],[11.0,86.0],[5.0,82.0]] },
+        { app: "petal-kingdom",
+          badgeAt: [33.0, 26.0],
+          points: [[31.5,14.5],[34.5,15.5],[36.5,18.5],[38.0,20.5],[39.8,23.5],[39.6,28.5],[38.0,30.5],[39.3,31.5],[39.7,34.0],[38.0,35.2],[28.2,35.2],[26.3,33.0],[26.5,28.0],[28.0,24.0],[28.0,20.0],[29.5,18.0]] },
+        { app: "memory-echo",
+          badgeAt: [46.5, 24.0],
+          points: [[44.5,14.5],[48.5,15.0],[51.5,19.0],[52.0,24.0],[51.0,29.0],[50.8,30.8],[52.6,31.5],[52.5,33.5],[51.5,34.5],[41.3,34.5],[40.5,33.0],[40.8,31.5],[42.0,30.7],[41.2,28.0],[40.7,23.0],[41.5,18.0]] },
+        { app: "number-lab",
+          badgeAt: [58.8, 24.5],
+          points: [[55.5,15.4],[61.8,15.4],[63.5,17.0],[63.7,28.7],[62.8,30.0],[64.3,30.0],[64.3,32.0],[62.8,32.4],[62.8,33.9],[61.0,33.9],[60.8,32.5],[56.0,32.5],[55.8,33.9],[54.0,33.9],[54.0,32.4],[53.2,32.0],[53.2,30.0],[54.2,29.7],[54.2,17.5]] },
+        { app: "kingdom-chess",
+          badgeAt: [87.0, 91.0],
+          points: [[78.5,73.0],[99.0,74.0],[99.8,86.0],[96.0,93.5],[75.6,88.5],[75.6,84.0]] },
+        /* The snow globe on its stool was painted in for Help Santa, 2026-12-30. */
+        { app: "help-santa",
+          badgeAt: [46.4, 50.5],
+          points: [[46.4,34.7],[48.7,36.0],[50.1,39.7],[50.2,43.6],[49.4,46.5],[49.6,49.6],[50.2,50.3],[50.2,51.9],[49.8,54.2],[43.0,54.2],[42.6,51.9],[42.6,50.3],[43.2,49.6],[43.3,46.5],[42.6,43.6],[42.7,39.7],[44.1,36.0]] }
       ],
-      unmatched: ["jigsaw tray", "shape sorter", "dinosaur card", "teddy", "shelves"]
+      unmatched: ["shape sorter", "dinosaur card", "teddy", "shelves"]
+    },
+    shop: {
+      /* Codex image generation, 2026-12-30; see shop-room/PROVENANCE.md. */
+      image: "./shop-room/scene.webp",
+      width: 1448, height: 1086, fit: true,
+      objects: [
+        { app: "lemonade-stand", badgeAt: [25, 58],
+          points: [[5, 14], [9, 8], [41, 8], [45.5, 24], [46, 72], [48, 78], [40, 85], [12, 85], [1, 76], [5, 62]] },
+        { app: "money-plan", badgeAt: [75.5, 49],
+          points: [[56, 36], [74, 30], [82, 20], [92, 20], [99, 40], [99, 78], [88, 86], [63, 86], [51.5, 76], [52, 50]] }
+      ],
+      unmatched: []
     },
     "science-world": {
       image: "./science-world-room/scene.webp",
@@ -285,6 +319,10 @@ window.PLAYROOM = {
       href: "../magic-math/", tile: "./assets/magic-math.webp", tone: ["#a855c7", "#7b3a90", "#f8e8fb"] },
     { id: "lemonade-stand", landmark: "shop", name: "Lemonade Stand", desc: "Make drinks and count up to give change",
       href: "../lemonade-stand/", tile: "./assets/lemonade-stand.webp", cutout: true, tone: ["#e0a72d", "#9c6b1e", "#fff3c7"] },
+    { id: "money-plan", landmark: "shop", name: "Money Plan", desc: "Plan your money, year by year",
+      href: "../money-plan/", tile: "./assets/money-plan.webp", tone: ["#1f7a80", "#14545a", "#e2f4f3"] },
+    { id: "toy-box", landmark: "toy-box", name: "Toy Box", desc: "Blocks, beads, marbles and an abacus",
+      href: "../toy-room/", tile: "./assets/toy-box.webp", tone: ["#d9852a", "#ab6212", "#fff0dc"] },
     { id: "word-book", landmark: "words", name: "Our Word Book", desc: "Read, spell, write and discover words",
       href: "../word-book/", tile: "./assets/our-word-book.webp", tone: ["#c2557d", "#93325a", "#ffe9f1"] },
     { id: "music", landmark: "music", name: "Music", desc: "Play, listen & explore",
@@ -308,13 +346,13 @@ window.PLAYROOM = {
     /* Live at /reading/ (Reading Tree) but not on the card hub; it joins the book corner. */
     { id: "bookshelf", landmark: "words", name: "Bookshelf", desc: "Picture books to read and listen to",
       href: "../reading/", tile: "./playroom/tiles/bookshelf.webp", cutout: true, tone: ["#5b64c9", "#3b429c", "#eceeff"] },
-    { id: "magic-spelling", landmark: "words", cards: false, name: "Spelling", desc: "Letters and words, grade by grade",
+    { id: "magic-spelling", landmark: "words", name: "Spelling", desc: "Letters and words, grade by grade",
       href: "../magic-math/magic-spelling.html", tile: "./assets/magic-spelling.webp", tone: ["#6967d9", "#4543a4", "#eeedff"] },
-    { id: "writing-book", landmark: "words", cards: false, name: "Writing Book", desc: "Trace letters and practise writing",
+    { id: "writing-book", landmark: "words", name: "Writing Book", desc: "Trace letters and practise writing",
       href: "../writing-book/", tile: "./assets/writing-book.webp", tone: ["#d99b32", "#9e691e", "#fff3da"] },
-    { id: "spelling-exam", landmark: "words", cards: false, name: "Spelling Exam", desc: "Listen and spell the word",
+    { id: "spelling-exam", landmark: "words", name: "Spelling Exam", desc: "Listen and spell the word",
       href: "../spelling-exam/", tile: "./assets/spelling-exam.webp", tone: ["#e46f6f", "#a74747", "#ffeded"] },
-    { id: "grammar-game", landmark: "words", cards: false, name: "Grammar Game", desc: "Pick the word that fits the sentence",
+    { id: "grammar-game", landmark: "words", name: "Grammar Game", desc: "Pick the word that fits the sentence",
       href: "../word-book/grammar-game.html", tile: "./assets/grammar-game.webp", tone: ["#7d8ee8", "#4a5bc0", "#eef0ff"] },
     { id: "shadow-matching", landmark: "arcade", name: "Shadow Matching", desc: "Look at the picture, find its shadow",
       href: "../shadow-matching/", tile: "./assets/shadow-matching.webp", tone: ["#2d5d7c", "#1b3e56", "#e4eff6"] },
@@ -324,8 +362,10 @@ window.PLAYROOM = {
       href: "../memory-echo/", tile: "./assets/memory-echo.webp", tone: ["#29a8df", "#1676a8", "#e8f8ff"] },
     { id: "number-lab", landmark: "arcade", name: "Number Lab", desc: "Match numbers and grow bigger pieces",
       href: "../number-lab/", tile: "./assets/number-lab.webp", tone: ["#2f8bd8", "#1c568f", "#edf7ff"] },
-    { id: "kingdom-chess", landmark: "arcade", name: "Kingdom Chess", desc: "Pick two kingdoms and play chess",   /* 2026-12-07: Cards only; the Puzzles room paints no chess board */
+    { id: "kingdom-chess", landmark: "arcade", name: "Kingdom Chess", desc: "Pick two kingdoms and play chess",
       href: "../kingdom-chess/", tile: "./assets/kingdom-chess.webp", tone: ["#7a4a9e", "#4f2c6b", "#f4ecfa"] },
+    { id: "help-santa", landmark: "arcade", name: "Help Santa", desc: "Ten jobs in Santa's village, then the sleigh flies",
+      href: "../help-santa/", tile: "./assets/help-santa.webp", tone: ["#b3282d", "#7d1a1f", "#fdeceb"] },
     { id: "flags", landmark: "world", name: "Flags", desc: "Explore flags and name the country",
       href: "../flags/", tile: "./assets/flags.webp", tone: ["#c0392b", "#8e2a20", "#fdecea"] },
     { id: "periodic-table", landmark: "science", name: "Periodic Table",

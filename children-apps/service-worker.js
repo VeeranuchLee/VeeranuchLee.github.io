@@ -172,8 +172,12 @@
  *                  Owner, 2026-12-12: "A" (Art room, next to Color Garden, Jewel Studio and
  *                  Dress Up). Little Color Garden's polygon now stops at the easel. Tile
  *                  `assets/art-studio.webp` is the app's own icon at 192px; it joins the shell.
+ *   v54 (still unpublished) also, 2026-12-30: the Shop stall opens its own painted room with
+ *                  Lemonade Stand and the new Money Plan, and the toy shelf and dinosaur open
+ *                  the Toy Box (owner: "Prepare all three"). Help Santa joins the Puzzles room: a snow
+ *                  globe on a stool was painted into it.
  */
-const CACHE_NAME = "children-apps-v53";
+const CACHE_NAME = "children-apps-v54";
 
 /* Everything needed to render the hub with no network at all. Keep in step with
    index.html — a missing entry fails install and ships a broken offline page. */
@@ -200,6 +204,9 @@ const SHELL = [
   "./assets/color-lab.webp",
   "./assets/jewel-studio.svg",
   "./assets/lemonade-stand.webp",
+  "./assets/money-plan.webp",
+  "./assets/toy-box.webp",
+  "./assets/help-santa.webp",
   "./assets/princess-dress-up.webp",
   "./assets/art-studio.webp",
   "./assets/memory-echo.webp",
@@ -220,7 +227,6 @@ const SHELL = [
   "./playroom/category.js",
   "./playroom/discovery-room.webp",
   "./playroom/inactive-computer-moderate.webp",
-  "./playroom/inactive-toy-box-moderate.webp",
   "./playroom/inactive-shop-moderate.webp",
   "./playroom/tiles/bookshelf.webp",
   "./art.html",
@@ -229,6 +235,7 @@ const SHELL = [
   "./maths.html",
   "./music.html",
   "./puzzles.html",
+  "./shop.html",
   "./science-world.html",
   "./maths-room/scene.webp",
   "./art-room/scene.webp",
@@ -236,6 +243,7 @@ const SHELL = [
   "./homework-room/scene.webp",
   "./music-room/scene.webp",
   "./puzzles-room/scene.webp",
+  "./shop-room/scene.webp",
   "./science-world-room/scene.webp",
   "./tap-zoom-guard.js",
   "./assets/app-192.png",

@@ -3,7 +3,7 @@
 :root{font-family:ui-rounded,"Avenir Next Rounded","Arial Rounded MT Bold",system-ui,sans-serif;color:#4d302d;--cream:#fff8e9;--coral:#eb6f7f;--lav:#9b75d7;--wood:#c78346;--green:#5f9b75;--cg-back-ink:#7d4a36}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;touch-action:manipulation}
-body{height:100svh;background:#efd1b4 url('assets/painted-room.webp?v=432914944-20261229234717') center/cover no-repeat}
+body{height:100svh;background:#efd1b4 url('assets/painted-room.webp') center/cover no-repeat}
 button,select{font:inherit;color:inherit}
 button{border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,select:focus-visible,.bead-hit:focus-visible{outline:5px solid #285bc5;outline-offset:3px}
@@ -38,7 +38,7 @@ header{display:grid;grid-template-columns:64px 1fr 64px;align-items:center}
 .play-top{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;text-align:center}
 .step-name{font-size:15px;font-weight:850;color:#784b43}
 .prompt{display:inline-block;background:#fff8e9e8;border:3px solid #e0a060;border-radius:24px;padding:5px 22px;font-size:clamp(22px,3.6vw,38px);font-weight:900;box-shadow:0 4px 0 #b56e45}
-.board{container-type:size;--bead-h:8.2cqh;--slot:var(--bead-h);--hit-h:var(--bead-h);--travel:5.2cqh;--bar-h:3.7cqh;--bar-top:29.7%;min-height:0;position:relative;display:flex;align-items:stretch;justify-content:center;gap:0;padding:0 10%;border-radius:42px;background:#fff5de url('assets/wooden-frame.webp?v=432914944-20261229234717') center/100% 100% no-repeat;filter:drop-shadow(0 10px 12px #5d3b2e42);touch-action:manipulation}
+.board{container-type:size;--bead-h:8.2cqh;--slot:var(--bead-h);--hit-h:var(--bead-h);--travel:5.2cqh;--bar-h:3.7cqh;--bar-top:29.7%;min-height:0;position:relative;display:flex;align-items:stretch;justify-content:center;gap:0;padding:0 10%;border-radius:42px;background:#fff5de url('assets/wooden-frame.webp') center/100% 100% no-repeat;filter:drop-shadow(0 10px 12px #5d3b2e42);touch-action:manipulation}
 /* The opening of the painted frame is 16.3% to 79.8% down and 8.8% to 91.2% across. One heaven
    bead, the bar and five earth slots fill it exactly, and the bar reaches both posts. */
 .board::before{content:"";position:absolute;left:8.6%;right:8.6%;top:var(--bar-top);height:var(--bar-h);background:linear-gradient(#e8ae74,#c07843 55%,#9c5831);box-shadow:inset 0 2px #f6cf9c,0 3px 4px #59311e55;z-index:1}
