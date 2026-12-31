@@ -37,6 +37,7 @@ const FILES = {
 // Where a sticker's picture comes from. Arrows & Boxes have no file: the drawing's
 // currentColor becomes `colour` inside a data: URL (Color Garden's default purple if none).
 export function stickerSrc(item, colour) {
+  if (item.kind === 'mine') return item.src;
   if (item.kind === 'shape') {
     const paint = /^#[0-9a-f]{6}$/i.test(colour || '') ? colour : '#60439b';
     const parts = String(item.shape.viewBox).trim().split(/\s+/).map(Number);
@@ -55,6 +56,8 @@ function readable(slug) {
 }
 
 export const STICKER_GROUPS = [
+  /* Cut from the child's own pictures (js/my-pictures.js); empty until one is chosen. */
+  { id: 'mine', label: 'My pictures' },
   { id: 'shapes', label: 'Arrows & Boxes' },
   { id: 'space', label: 'Space' },
   { id: 'princess', label: 'Princess' },
@@ -81,6 +84,26 @@ export const STICKER_GROUPS = [
 
 export const STICKERS = [];
 
+/** Her cut-out stickers travel with the drawing, so an animation can be carried on another day. */
+export function myStickers() {
+  return STICKERS.filter((item) => item.kind === 'mine').slice(0, 8).map(({ id, name, src }) => ({ id, name, src }));
+}
+
+export function restoreMyStickers(list) {
+  (Array.isArray(list) ? list : []).slice().reverse().forEach((saved) => {
+    if (!saved || !/^mine-/.test(saved.id) || !/^data:image\/png;base64,/.test(saved.src || '')) return;
+    if (STICKERS.some((item) => item.id === saved.id)) return;
+    STICKERS.unshift({ id: saved.id, file: '', group: 'mine', name: String(saved.name || 'My picture'), kind: 'mine', src: saved.src });
+  });
+}
+
+/** A picture the child cut out joins the first pack, newest first. */
+export function addMySticker(src, name) {
+  const item = { id: 'mine-' + Date.now().toString(36), file: '', group: 'mine', name: name || 'My picture', kind: 'mine', src };
+  STICKERS.unshift(item);
+  return item;
+}
+
 const SHAPES = (typeof window !== 'undefined' && Array.isArray(window.BLANK_SHAPES)) ? window.BLANK_SHAPES : [];
 
 for (let g = 0; g < STICKER_GROUPS.length; g += 1) {
@@ -92,7 +115,7 @@ for (let g = 0; g < STICKER_GROUPS.length; g += 1) {
     }
     continue;
   }
-  const names = FILES[group];
+  const names = FILES[group] || [];
   for (let i = 0; i < names.length; i += 1) {
     const id = group + '-' + names[i];
     STICKERS.push({

@@ -2,7 +2,7 @@
 // v1 2026-12-12: first publication (owner 2026-12-12: "art studio ->approve.").
 // v2 2026-12-23: music from My tunes on videos, Mix a colour, a guide voice, 9.7" iPad fit.
 // v3 2026-12-29: Show me guide, easier touch screen, 22 sticker packs; the guide voice now works offline too (owner: "art studio -> ok").
-const CACHE_NAME = "art-studio-v3";
+const CACHE_NAME = "art-studio-v4";
 const CACHE_PREFIX = "art-studio-v";
 
 const SHELL = [
@@ -354,6 +354,7 @@ const SHELL = [
   "./js/helper.js",
   "./js/sound.js",
   "./js/music.js",
+  "./js/my-pictures.js",
   "./js/stickers.js",
   "./js/store.js",
   "./js/touch.js",

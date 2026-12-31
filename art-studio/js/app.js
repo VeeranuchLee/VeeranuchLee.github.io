@@ -42,7 +42,8 @@ import {
   normalizeHex,
   pencilWidth,
 } from './draw.js';
-import { STICKERS, STICKER_GROUPS, stickerSrc } from './stickers.js';
+import { STICKERS, STICKER_GROUPS, addMySticker, myStickers, restoreMyStickers, stickerSrc } from './stickers.js';
+import { cutSticker, fitInside, listMyPictures } from './my-pictures.js';
 import { openLibrary } from './store.js';
 import { createHelper } from './helper.js';
 import { createVoice } from './voice.js';
@@ -202,6 +203,7 @@ const swatchHold = {
 let swallowSwatchClick = false;
 
 const stickerCache = new Map();
+const PICTURE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="#fff" stroke="#2a241c" stroke-width="1.6"/><circle cx="8.5" cy="9.5" r="1.9" fill="#ffc83d"/><path d="M4 18l5-5 3 3 4-5 4 5v2z" fill="#5cb85c" stroke="#2a241c" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const helper = createHelper({
   img: $('helper-img'),
   tip: $('helper-tip'),
@@ -332,6 +334,7 @@ function markDirty() {
   state.needsDraft = true;
   if (/^\d{2}:\d{2}$/.test(state.savedLabel)) state.savedLabel = 'unsaved';
   noteAction();
+  autosaveSoon();
 }
 
 function noteAction() {
@@ -695,6 +698,16 @@ function renderStickers() {
   stickerGrid.dataset.colour = state.primary;
   stickerGrid.replaceChildren();
   const list = STICKERS.filter((item) => item.group === state.stickerGroup);
+  if (state.stickerGroup === 'mine') {
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'add-mine';
+    add.dataset.action = 'myPictures';
+    add.setAttribute('aria-label', 'Choose a picture');
+    add.title = 'Choose a picture';
+    add.innerHTML = PICTURE_ICON + '<span>Choose</span>';
+    stickerGrid.append(add);
+  }
   for (let i = 0; i < list.length; i += 1) {
     const item = list[i];
     const btn = document.createElement('button');
@@ -1279,7 +1292,46 @@ function relocate(from, to) {
   project.activeLayer = to;
 }
 
+function drawPicture(ctx, img) {
+  const box = fitInside(img.naturalWidth, img.naturalHeight, W, H);
+  ctx.drawImage(img, box.x, box.y, box.w, box.h);
+}
+
+/** Put a picture on the bottom sheet, under the drawing, of this page or of every page. */
+function placePicture(img, everyPage) {
+  if (state.playing) stop();
+  const frames = everyPage ? project.frames.map((_, i) => i) : [project.activeFrame];
+  const items = frames.map((frame) => {
+    const canvas = buffers[frame][0];
+    const ctx = ctx2d(canvas);
+    /* An empty sheet needs no copy to go back to: a long animation would fill the iPad's memory. */
+    const before = canvasHasInk(canvas) ? ctx.getImageData(0, 0, W, H) : null;
+    drawPicture(ctx, img);
+    return { frame, before };
+  });
+  project.layers[0].visible = true;
+  const shot = takeShot(project.activeFrame);
+  history.push({ type: 'picture', img, items, shot });
+  pushShot(shot);
+  markDirty();
+  renderAll();
+  playSticker();
+}
+
 function applyEntry(entry, dir) {
+  if (entry.type === 'picture') {
+    entry.items.forEach(({ frame, before }) => {
+      const ctx = ctx2d(buffers[frame][0]);
+      if (dir > 0) drawPicture(ctx, entry.img);
+      else {
+        ctx.clearRect(0, 0, W, H);
+        if (before) ctx.putImageData(before, 0, 0);
+      }
+    });
+    if (dir < 0) removeShot(entry.shot);
+    else pushShot(entry.shot);
+    return;
+  }
   if (entry.type === 'pixels') {
     ctx2d(buffers[entry.frame][entry.layer]).putImageData(dir < 0 ? entry.before : entry.after, 0, 0);
     project.activeFrame = entry.frame;
@@ -1823,6 +1875,7 @@ function snapshotPayload() {
     font: state.font,
     stickerGroup: state.stickerGroup,
     stickerId: state.stickerId,
+    mine: myStickers(),
     fps: project.fps,
     onion: project.onion,
     loop: project.loop,
@@ -1831,6 +1884,15 @@ function snapshotPayload() {
     layers: project.layers.map((layer) => ({ id: layer.id, name: layer.name, visible: layer.visible })),
     frames,
   };
+}
+
+/** Every page, small, so the gallery card can play the animation. */
+function reel() {
+  return project.frames.length > 1 ? project.frames.map((_, i) => thumbnailDataURL(i)) : [];
+}
+
+function pagesText(count) {
+  return count > 1 ? 'Animation, ' + count + ' pages' : 'Picture';
 }
 
 function thumbnailDataURL(frameIndex) {
@@ -1897,8 +1959,10 @@ async function applyPayload(payload) {
   if (payload.opacity != null) state.opacity = Math.max(10, Math.min(100, payload.opacity | 0));
   if (payload.font && FONTS[payload.font]) state.font = payload.font;
   if (payload.filled != null) state.filled = !!payload.filled;
+  restoreMyStickers(payload.mine);
   if (payload.stickerGroup) state.stickerGroup = payload.stickerGroup;
   if (payload.stickerId) state.stickerId = payload.stickerId;
+  if (!resolveSticker(state.stickerId)) { state.stickerGroup = 'animals'; state.stickerId = 'animals-bunny'; }
   if (payload.title) state.title = payload.title;
   if (payload.titleChosen != null) state.titleChosen = !!payload.titleChosen;
   if (payload.projectId !== undefined) state.projectId = payload.projectId;
@@ -1921,11 +1985,13 @@ async function writePiece() {
       title: state.title || 'My art',
       updated: new Date().toISOString(),
       thumbnail: thumbnailDataURL(project.activeFrame),
+      reel: reel(),
       width: W,
       height: H,
       fps: project.fps,
       layers: payload.layers,
       frames: payload.frames,
+      mine: payload.mine,
       activeLayer: project.activeLayer,
       activeFrame: project.activeFrame,
       onion: project.onion,
@@ -1942,7 +2008,7 @@ async function writePiece() {
     await library.saveDraft(payload);
     syncControls();
     playChime();
-    helper.cheer('Saved to your gallery!', true);
+    helper.cheer(project.frames.length > 1 ? 'Saved! All ' + project.frames.length + ' pages are in your gallery.' : 'Saved to your gallery!', true);
     speak('save-picture', { once: true });
     return record.id;
   } catch (err) {
@@ -2015,8 +2081,123 @@ function doNew() {
   renderAll();
 }
 
+let cardTimers = [];
+function stopCards() {
+  cardTimers.forEach(clearInterval);
+  cardTimers = [];
+}
+
+function playCard(img, pictures, fps) {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let at = 0;
+  cardTimers.push(setInterval(() => {
+    at = (at + 1) % pictures.length;
+    img.src = pictures[at];
+  }, 1000 / (fps || 6)));
+}
+
+/* ---- My pictures: Color Garden's My Art album, or a photo from the iPad ---- */
+let myPictures = [];
+let myUrls = [];
+let chosenPicture = null;
+
+function releasePictures() {
+  myUrls.forEach((url) => URL.revokeObjectURL(url));
+  myUrls = [];
+  myPictures = [];
+}
+
+function showPictureList() {
+  chosenPicture = null;
+  $('pictures-choose').hidden = true;
+  $('pictures-list').hidden = false;
+  $('pictures-title').textContent = 'My pictures';
+}
+
+async function openPictures(wanted) {
+  const dialog = $('pictures-dialog');
+  if (!dialog.open) dialog.showModal();
+  if ($('gallery-dialog').open) $('gallery-dialog').close();
+  closeMore();
+  showPictureList();
+  releasePictures();
+  const root = $('pictures-grid');
+  root.replaceChildren();
+  $('pictures-note').textContent = 'Looking for your pictures…';
+  const found = await listMyPictures(location.pathname);
+  if (!dialog.open) return;
+  myPictures = found;
+  $('pictures-note').textContent = found.length
+    ? 'These are from My Art in Color Garden. Tap one.'
+    : 'No pictures here yet. In Color Garden, tap Save to My Art. Then come back.';
+  found.forEach((item, i) => {
+    const url = URL.createObjectURL(item.blob);
+    myUrls.push(url);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.action = 'pickPicture';
+    btn.dataset.index = String(i);
+    btn.setAttribute('aria-label', item.title);
+    const img = document.createElement('img');
+    img.alt = '';
+    img.loading = 'lazy';
+    img.src = url;
+    btn.append(img);
+    root.append(btn);
+  });
+  const at = wanted ? found.findIndex((item) => item.key === wanted) : -1;
+  if (at >= 0) pickPicture(at);
+}
+
+async function choosePicture(url, title) {
+  try {
+    const img = await loadImage(url);
+    if (!$('pictures-dialog').open) return;
+    chosenPicture = { img, title };
+    $('pictures-big').src = url;
+    $('pictures-list').hidden = true;
+    $('pictures-choose').hidden = false;
+    $('pictures-title').textContent = 'What shall it be?';
+    $('picture-every').hidden = project.frames.length < 2;
+    $('picture-page').querySelector('span').textContent = project.frames.length < 2 ? 'Background' : 'Background, this page';
+  } catch (err) {
+    $('pictures-note').textContent = 'That picture did not open. Try another one.';
+  }
+}
+
+function pickPicture(index) {
+  if (myPictures[index]) choosePicture(myUrls[index], myPictures[index].title);
+}
+
+function pickPhoto(file) {
+  if (!file || !/^image[/]/.test(file.type)) return;
+  const url = URL.createObjectURL(file);
+  myUrls.push(url);
+  choosePicture(url, 'My photo');
+}
+
+function usePicture(how) {
+  if (!chosenPicture) return;
+  const { img, title } = chosenPicture;
+  $('pictures-dialog').close();
+  if (how !== 'sticker') {
+    placePicture(img, how === 'every');
+    helper.cheer(how === 'every' ? 'Your picture is on every page. Draw on top!' : 'Your picture is the background. Draw on top!', true);
+    return;
+  }
+  const item = addMySticker(cutSticker(img), title);
+  state.stickerGroup = 'mine';
+  state.stickerId = item.id;
+  setTool('sticker');
+  setSize(22);
+  renderStickers();
+  syncControls();
+  helper.cheer('Your picture is a sticker. Tap the page. Move it a bit on each page to make it go!', true);
+}
+
 async function refreshGallery() {
   const root = $('gallery-list');
+  stopCards();
   root.replaceChildren();
   let items = [];
   try {
@@ -2042,9 +2223,14 @@ async function refreshGallery() {
     img.alt = '';
     const title = document.createElement('h3');
     title.textContent = item.title || 'My art';
+    const kind = document.createElement('p');
+    const pages = (item.frames || []).length;
+    kind.className = 'card-kind' + (pages > 1 ? ' is-animation' : '');
+    kind.textContent = pagesText(pages);
+    if (item.reel && item.reel.length > 1) playCard(img, item.reel, item.fps);
     const when = document.createElement('p');
     when.textContent = formatWhen(item.updated);
-    card.append(img, title, when, labelledButton('Open', 'open', item.id), labelledButton('Download PNG', 'downloadSaved', item.id), labelledButton('Delete', 'deleteSaved', item.id));
+    card.append(img, title, kind, when, labelledButton('Open', 'open', item.id), labelledButton('Download PNG', 'downloadSaved', item.id), labelledButton('Delete', 'deleteSaved', item.id));
     root.append(card);
   }
 }
@@ -2084,6 +2270,7 @@ async function open(id) {
   await applyPayload({
     layers: record.layers,
     frames: record.frames,
+    mine: record.mine,
     fps: record.fps,
     onion: record.onion,
     loop: record.loop,
@@ -2158,17 +2345,52 @@ function askDelete(id) {
   });
 }
 
+let draftPending = false;
+let autosaveTimer = 0;
+let autosaveCost = 0;
+
+function hasPages(draft) {
+  return !!(draft && draft.payload && draft.payload.frames && draft.payload.frames.length);
+}
+
+async function takeLateDraft(draft) {
+  if (!hasPages(draft)) return;
+  if (canvasPristine && !state.dirty) {
+    await applyPayload(draft.payload);
+    canvasPristine = false;
+    renderAll();
+    return;
+  }
+  /* She has already begun something new: her old picture goes to the gallery, not away. */
+  const old = draft.payload;
+  await library.savePiece({
+    id: old.projectId || makeId(), title: old.title || 'My art', updated: new Date().toISOString(),
+    thumbnail: (old.frames[0].layers || []).slice(-1)[0] || '', reel: [], width: W, height: H, fps: old.fps,
+    layers: old.layers, frames: old.frames, mine: old.mine, activeLayer: old.activeLayer, activeFrame: old.activeFrame,
+    onion: old.onion, loop: old.loop,
+  });
+}
+
+/** Keep the work a few seconds after the last change. A long animation takes longer to write,
+    so it waits for a longer pause and never stops her drawing. */
+function autosaveSoon() {
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(autosave, Math.max(3000, Math.min(20000, autosaveCost * 15)));
+}
+
 async function autosave() {
-  if (!ready || !state.needsDraft || gesture.kind || textSession) return;
+  if (!ready || draftPending || state.playing || !state.needsDraft || gesture.kind || textSession) return;
   try {
+    const began = performance.now();
     const payload = snapshotPayload();
+    autosaveCost = performance.now() - began;
+    state.needsDraft = false;
     if (state.savedLabel === 'not yet' || state.savedLabel === 'unsaved') payload.savedLabel = 'draft';
     payload.dirty = true;
     await library.saveDraft(payload);
-    state.needsDraft = false;
     if (state.savedLabel === 'not yet' || state.savedLabel === 'unsaved') state.savedLabel = 'draft';
     renderStatus();
-  } catch (err) { /* the next interval tries again */ }
+  } catch (err) { state.needsDraft = true; /* the next interval tries again */ }
 }
 
 function chosenRepeat() {
@@ -2597,6 +2819,13 @@ function runAction(action, btn) {
   }
   else if (action === 'new') requestNew();
   else if (action === 'gallery') openGallery();
+  else if (action === 'myPictures') openPictures();
+  else if (action === 'pickPicture') pickPicture(Number(btn.dataset.index));
+  else if (action === 'picturesBack') showPictureList();
+  else if (action === 'closePictures') $('pictures-dialog').close();
+  else if (action === 'pictureSticker') usePicture('sticker');
+  else if (action === 'picturePage') usePicture('page');
+  else if (action === 'pictureEvery') usePicture('every');
   else if (action === 'save') save();
   else if (action === 'exportPNG') exportPNG();
   else if (action === 'openVideo') openVideo();
@@ -2894,6 +3123,13 @@ function bindEvents() {
     if (activeRecord) cancelVideo();
   });
   window.addEventListener('resize', placeTextInput);
+  $('gallery-dialog').addEventListener('close', stopCards);
+  $('pictures-dialog').addEventListener('close', releasePictures);
+  $('picture-file').addEventListener('change', (e) => {
+    pickPhoto(e.target.files && e.target.files[0]);
+    e.target.value = '';
+  });
+  window.addEventListener('pagehide', () => { autosave(); });
   document.addEventListener('visibilitychange', () => {
     clearBlankTimer();
     undoTimes = [];
@@ -2953,8 +3189,15 @@ async function init() {
   resetArtwork();
   try {
     // Never let a blocked or slow IndexedDB keep the studio from starting (reviewer, 2026-12-12).
-    const draft = await Promise.race([library.loadDraft(), new Promise((resolve) => setTimeout(() => resolve(null), 2000))]);
-    if (draft && draft.payload && draft.payload.frames && draft.payload.frames.length) {
+    // A long animation on an old iPad can take longer than the wait: it is put back when it
+    // arrives (2026-12-30; before, it was dropped and the next autosave wrote over it).
+    const loading = library.loadDraft();
+    const late = {};
+    const draft = await Promise.race([loading, new Promise((resolve) => setTimeout(() => resolve(late), 4000))]);
+    if (draft === late) {
+      draftPending = true;
+      loading.then(takeLateDraft, () => {}).then(() => { draftPending = false; });
+    } else if (hasPages(draft)) {
       await applyPayload(draft.payload);
     }
   } catch (err) { /* a blank picture is still usable */ }
@@ -2967,6 +3210,14 @@ async function init() {
   armBlankTimer();
   setInterval(autosave, 30000);
   preloadStickers();
+  /* Ask the browser not to clear her saved pictures when the device runs short of room. */
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  /* Color Garden's Animate it button comes here with the picture's name. */
+  const wanted = new URLSearchParams(location.search).get('my-art');
+  if (wanted) {
+    window.history.replaceState(null, '', location.pathname);
+    openPictures(wanted);
+  }
 }
 
 init();
