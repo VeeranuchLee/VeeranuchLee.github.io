@@ -1,0 +1,171 @@
+/* Hair Salon -- screen chrome (Worker C). iPad 9.7" first: 768x1024 and 1024x768.
+   html/body are touch-action: manipulation, the 3D canvas is pinch-zoom only, so a
+   one-finger drag brushes, cuts or turns and a pinch always reaches Safari
+   (INTERACTION-DIRECTION.md). [hidden] always wins over any display rule here. */
+:root{
+  --ink:#6a4a78; --pink:#f48cc0; --plum:#9b6be3; --pink-deep:#c4579a;
+  --card:rgba(255,255,255,.82); --edge:#f0e3f5; --shadow:rgba(176,122,192,.25);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;user-select:none;
+  -webkit-user-select:none;color:var(--ink);
+  font-family:ui-rounded,"SF Pro Rounded","Nunito","Trebuchet MS",system-ui,sans-serif;
+  background:radial-gradient(120% 90% at 50% 32%,#fdf7fa 0%,#f0e7f2 45%,#d9d2dc 100%)}
+[hidden]{display:none!important}
+
+.app{height:100%;display:grid;grid-template-rows:auto 1fr auto auto;gap:6px;
+  padding:calc(4px + env(safe-area-inset-top)) 14px calc(8px + env(safe-area-inset-bottom))}
+
+/* ---- top row: undo, redo, grow back, sound, clean-look camera ---- */
+.topbar{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:8px;
+  min-height:64px;padding-left:76px}
+.title{position:absolute;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;
+  font-size:clamp(20px,3.4vw,30px);font-weight:900;letter-spacing:.5px;color:var(--pink-deep);
+  text-shadow:0 3px 0 #fff;pointer-events:none}
+.actions{display:flex;gap:8px}
+.round-btn{width:56px;height:56px;border-radius:50%;border:3px solid #fff;cursor:pointer;
+  background:linear-gradient(160deg,#fff,#f4e8fa);color:#8a4f9c;display:grid;place-items:center;
+  box-shadow:0 4px 0 #d7b9ea,0 8px 16px var(--shadow);touch-action:manipulation}
+.round-btn svg{width:28px;height:28px}
+.round-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d7b9ea}
+.round-btn:disabled{opacity:.4}
+/* Start again: a word, not only an arrow, because it changes the whole doll. Undo brings her back. */
+.reset-btn{height:56px;padding:0 18px 0 14px;border-radius:28px;border:3px solid #fff;cursor:pointer;margin-right:8px;
+  background:linear-gradient(160deg,#ffe9f3,#ffd3e6);color:#a13a72;display:flex;align-items:center;gap:8px;
+  font:inherit;font-size:18px;font-weight:800;white-space:nowrap;box-shadow:0 4px 0 #efa9c9,0 8px 16px var(--shadow);touch-action:manipulation}
+.reset-btn svg{width:26px;height:26px;flex:none}
+.reset-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #efa9c9}
+.reset-btn:disabled{opacity:.4}
+#soundBtn .ic-off{display:none}
+#soundBtn.muted .ic-on{display:none}
+#soundBtn.muted .ic-off{display:block}
+#camera[aria-pressed="true"]{background:linear-gradient(160deg,#c98af0,#9b6be3);color:#fff}
+
+/* ---- the doll ---- */
+.stage{position:relative;min-height:0;border-radius:26px;overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pinch-zoom;
+  -webkit-touch-callout:none}
+.stage.cutmode #view{cursor:crosshair}
+.hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);pointer-events:none;
+  max-width:92%;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.9);
+  font-weight:800;font-size:18px;color:#7a4a8c;opacity:0;transition:opacity .35s}
+.hint.show{opacity:1}
+
+/* ---- trays (only one is ever open) ---- */
+.tray{display:flex;justify-content:center;min-height:0}
+.tray-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;
+  padding:8px 10px;border-radius:22px;background:var(--card);box-shadow:0 4px 14px var(--shadow);
+  max-width:720px}
+.pic{width:72px;height:72px;border-radius:18px;border:3px solid transparent;background:#fff;
+  cursor:pointer;display:grid;place-items:center;padding:4px;box-shadow:0 4px 0 var(--edge);
+  touch-action:manipulation}
+.pic svg{width:60px;height:60px;display:block}
+.pic.on{background:linear-gradient(160deg,#c98af0,#9b6be3);border-color:#fff;box-shadow:0 4px 0 #7a4fc0}
+.pic:active{transform:translateY(2px)}
+.pic-clip svg{width:46px;height:46px}
+.pot{width:56px;height:56px;border-radius:50%;border:4px solid #fff;cursor:pointer;
+  touch-action:manipulation;
+  box-shadow:0 4px 0 rgba(0,0,0,.14),inset 0 -7px 10px rgba(0,0,0,.18),inset 0 6px 8px rgba(255,255,255,.45)}
+.pot.on{outline:4px solid #9b6be3;outline-offset:2px}
+.pot:active{transform:translateY(2px)}
+
+/* ---- the tool dock ---- */
+.dock{display:flex;gap:10px;justify-content:center;align-items:center}
+.tool{width:68px;height:68px;border-radius:20px;border:3px solid transparent;background:var(--card);
+  color:#8a4f9c;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 #e7d3f2;
+  touch-action:manipulation}
+.tool svg{width:38px;height:38px}
+.tool.on{background:linear-gradient(160deg,#c98af0,#9b6be3);color:#fff;border-color:#fff;
+  box-shadow:0 4px 0 #7a4fc0}
+.tool:active{transform:translateY(3px)}
+
+/* ---- clean look: the whole-screen invisible tap layer ---- */
+.peek{position:fixed;inset:0;z-index:500;background:transparent;cursor:pointer;touch-action:pinch-zoom}
+
+/* ---- short screens (landscape iPad): keep the doll's window as tall as possible ---- */
+@media (max-height:840px){
+  .app{gap:4px}
+  .topbar{min-height:56px}
+  .round-btn{width:52px;height:52px}
+  .reset-btn{height:52px}
+  .round-btn svg{width:26px;height:26px}
+  .title{font-size:20px}
+  .pic{width:64px;height:64px}
+  .pic svg{width:52px;height:52px}
+  .pic-clip svg{width:40px;height:40px}
+  .pot{width:52px;height:52px}
+  .tool{width:64px;height:64px}
+  .tool svg{width:36px;height:36px}
+  .tray-row{padding:6px 8px}
+}
+/* portrait is narrow: five round buttons and a title do not both fit, and the title is
+   decoration only, so it steps aside rather than shrink under 18px. */
+@media (max-width:840px){.title{display:none}}
+
+/* Fixed places in the grid, so hiding the buttons never moves the doll's window. */
+.topbar{grid-row:1}.stage{grid-row:2}.tray{grid-row:3}.dock{grid-row:4}
+/* Fourteen pots: one row across, two rows of seven upright. */
+.pots{max-width:none}
+@media (orientation:portrait){.pots{max-width:480px}}
+
+/* ---- 2026-12-30: every tool says its name, she turns with arrows, one line does the cutting ---- */
+.tool{width:92px;height:80px;grid-template-rows:auto auto;align-content:center;gap:2px;padding:4px}
+.tool span,.pic span,.act span{font-size:16px;font-weight:800;line-height:1.05}
+.tool svg{width:36px;height:36px}
+.pic{width:86px;height:92px;grid-template-rows:auto auto;align-content:center;gap:2px;color:#7a4a8c;font:inherit}
+.pic span{font-size:14px}
+.pic.on{color:#fff}
+.pic svg,.pic-clip svg{width:54px;height:54px}
+.turn{position:absolute;top:50%;transform:translateY(-50%);width:88px;height:96px;border-radius:28px;border:3px solid #fff;
+  background:linear-gradient(160deg,#fff,#f7e6f5);color:#c4579a;cursor:pointer;display:grid;place-items:center;align-content:center;
+  font:800 17px/1 ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;box-shadow:0 4px 0 #e6c3e2,0 8px 16px var(--shadow);touch-action:manipulation;z-index:3}
+.turn svg{width:52px;height:52px}.turn:active{transform:translateY(calc(-50% + 3px));box-shadow:0 1px 0 #e6c3e2}
+#turnL{left:12px}#turnR{right:12px}
+.cut-line{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;z-index:2}
+.cut-dash{position:absolute;left:21%;right:21%;top:-3px;height:0;border-top:6px dashed #e8367f;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}
+.cut-handle{position:absolute;left:calc(21% - 34px);top:-36px;width:72px;height:72px;border-radius:50%;background:#e8367f;color:#fff;border:4px solid #fff;
+  display:grid;place-items:center;box-shadow:0 5px 14px rgba(150,30,90,.4)}
+.cut-handle svg{width:40px;height:40px}
+.cut-handle i{position:absolute;left:50%;transform:translateX(-50%);font:normal 20px/1 system-ui;color:#e8367f;text-shadow:0 0 4px #fff,0 0 4px #fff}
+.cut-handle i:first-of-type{top:-26px}.cut-handle i:last-of-type{bottom:-26px}
+.act{min-width:128px;height:76px;border-radius:24px;border:3px solid #fff;padding:0 18px;cursor:pointer;touch-action:manipulation;font:inherit;
+  display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#7a4a8c;box-shadow:0 4px 0 var(--edge)}
+.act span{font-size:20px}.act svg{width:34px;height:34px}
+.act.big{background:linear-gradient(160deg,#ff7db6,#e8367f);color:#fff;box-shadow:0 5px 0 #b51f5f;min-width:180px}.act.big span{font-size:28px}
+.act:active{transform:translateY(3px)}.act:disabled{opacity:.45}
+.demo{position:absolute;width:64px;height:74px;z-index:4;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(80,40,90,.35))}
+.demo svg{width:100%;height:100%}
+.demo.cut{left:calc(21% - 18px);animation:demoCut 1.8s ease-in-out infinite}
+.demo.brush{left:58%;top:36%;animation:demoBrush 1.6s ease-in-out infinite}
+.demo.clips{left:58%;top:20%;animation:demoTap 1.3s ease-in-out infinite}
+@keyframes demoCut{0%,100%{transform:translateY(-46px)}50%{transform:translateY(54px)}}
+@keyframes demoBrush{0%{transform:translateY(-60px)}75%,100%{transform:translateY(120px)}}
+@keyframes demoTap{0%,100%{transform:translateY(16px)}50%{transform:translateY(0) scale(.88)}}
+@media (max-height:840px){.tool{height:74px}.tool svg{width:32px;height:32px}.pic{width:82px;height:82px}.pic svg,.pic-clip svg{width:46px;height:46px}.act{height:66px}}
+@media (orientation:portrait){.tray-row{max-width:700px}.tool{width:104px;height:88px}}
+@media (prefers-reduced-motion:reduce){.demo{animation:none!important}}
+
+.tray{min-height:108px;align-items:center}
+@media (max-height:840px){.tray{min-height:98px}}
+
+/* ---- little snips: the scissors ride beside her finger; two ways to cut in one row ---- */
+.way{min-width:112px;height:76px;border-radius:24px;border:3px solid #fff;padding:4px 10px;cursor:pointer;touch-action:manipulation;font:inherit;
+  display:grid;place-items:center;align-content:center;gap:2px;background:#fff;color:#7a4a8c;box-shadow:0 4px 0 var(--edge)}
+.way span{font-size:16px;font-weight:800;line-height:1.05}.way svg{width:32px;height:32px}
+.way.on{background:linear-gradient(160deg,#b98be0,#8d5bc0);color:#fff}
+.way:active{transform:translateY(3px)}
+.line-only[hidden]{display:none}
+.blades{position:absolute;width:76px;height:76px;margin:-38px 0 0 -84px;z-index:4;pointer-events:none;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 3px 5px rgba(120,30,80,.4))}
+.blades svg{width:100%;height:100%;overflow:visible}
+.blades .up,.blades .dn{transform-origin:13px 12px;animation:snipUp .3s ease-in-out infinite alternate}.blades .dn{animation-name:snipDn}
+@keyframes snipUp{to{transform:rotate(18deg)}}@keyframes snipDn{to{transform:rotate(-18deg)}}
+.demo.snips{left:64%;top:52%;animation:demoSnips 1.7s ease-in-out infinite}
+@keyframes demoSnips{0%,100%{transform:translate(-26px,0)}50%{transform:translate(30px,26px)}}
+@media (max-height:840px){.way{height:66px}}
+@media (orientation:portrait){.way{min-width:88px;padding:4px 6px}.way span{font-size:14px}.act.big{min-width:120px}.act{min-width:96px;padding:0 8px}.act span{font-size:15px}.act.big span{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.blades g{animation:none!important}}
+/* Twelve crowns: one row lying down, two rows of six upright. */
+@media (orientation:landscape){.tray-row.crowns{flex-wrap:nowrap;gap:5px}.tray-row.crowns .pic{width:75px}}
+@media (orientation:landscape){.tray-row.crowns{max-width:none}}
+.tray-row.crowns .pic span{font-size:13.5px}
+@media (orientation:portrait){.tray-row.crowns{max-width:600px}}

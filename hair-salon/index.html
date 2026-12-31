@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- No user-scalable=no: iOS ignores it, Android honours it (INTERACTION-DIRECTION.md). -->
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3eaf4">
+  <meta name="description" content="Hair Salon — brush, cut, style and clip a doll's long shiny hair.">
+  <title>Hair Salon</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./cg-back.css">
+  <script src="./safe-storage.js"></script>
+  <script src="./cg-update.js" defer></script>
+</head>
+<body>
+  <a class="cg-back" href="../toy-room/" aria-label="Back to the Toy Box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <main class="app" aria-label="Hair Salon">
+    <header class="topbar" id="topbar">
+      <h1 class="title">Hair Salon</h1>
+      <div class="actions">
+        <button id="reset" class="reset-btn" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M18.6 2.6v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start again</span>
+        </button>
+        <button id="undo" class="round-btn" type="button" aria-label="Undo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h9a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </button>
+        <button id="redo" class="round-btn" type="button" aria-label="Redo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 9h-9a6 6 0 0 0 0 12h3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </button>
+        <button id="soundBtn" class="round-btn" type="button" aria-label="Sound on" aria-pressed="true">
+          <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l6 6m0-6l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="camera" class="round-btn" type="button" aria-label="Hide the buttons for a clean look" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.5 10 3.5h4l1.4 2H19a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="stage" id="stage" aria-label="The doll. Brush, cut, style, colour and clip her hair.">
+      <canvas id="view"></canvas>
+      <button id="turnL" class="turn" type="button" aria-label="Turn her left"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 14C30 8 12 9 10 24c0 3 1 6 3 9M10 24l-5-6M10 24l7-4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turn</span></button>
+      <button id="turnR" class="turn" type="button" aria-label="Turn her right"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14C18 8 36 9 38 24c0 3-1 6-3 9M38 24l5-6M38 24l-7-4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turn</span></button>
+      <div id="cutLine" class="cut-line" hidden><div class="cut-dash"></div><div class="cut-handle" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6" cy="17.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.4 8.3 20 18.5M8.4 15.7 20 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><i>&#9650;</i><i>&#9660;</i></div></div>
+      <div id="blades" class="blades" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><g fill="none" stroke="#e8367f" stroke-width="2.4" stroke-linecap="round"><g class="up"><circle cx="6" cy="17.5" r="3"/><path d="M8.4 15.7 20 5.5"/></g><g class="dn"><circle cx="6" cy="6.5" r="3"/><path d="M8.4 8.3 20 18.5"/></g></g></svg></div>
+      <div id="demo" class="demo" aria-hidden="true" hidden><svg viewBox="0 0 48 56"><path d="M18 30V9a5 5 0 0 1 10 0v15l11 3c3 1 4 3 4 6l-2 12c-1 5-4 8-9 8h-7c-4 0-6-1-9-5L6 34c-2-3 2-7 6-4z" fill="#fff" stroke="#6a4a78" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div id="hint" class="hint" aria-live="polite"></div>
+    </section>
+
+    <div class="tray" id="tray" hidden></div>
+
+    <nav class="dock" id="dock" aria-label="Salon tools">
+      <button id="tool-style" class="tool" type="button" aria-label="Hairstyles" aria-pressed="false" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.2 14.4v2.8M13.8 14.4v2.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7.5 20.4h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Styles</span>
+      </button>
+      <button id="tool-colour" class="tool" type="button" aria-label="Hair colours" aria-pressed="false" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14l-1.3 7.2a2.2 2.2 0 0 1-2.2 1.8H8.5a2.2 2.2 0 0 1-2.2-1.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 11 15 4.5a2 2 0 0 1 2.8 2.8L12.5 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Colours</span>
+      </button>
+      <button id="tool-cut" class="tool" type="button" aria-label="Scissors" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6" cy="17.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.4 8.3 20 18.5M8.4 15.7 20 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Cut</span>
+      </button>
+      <button id="tool-clips" class="tool" type="button" aria-label="Hair clips" aria-pressed="false" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C9.4 8.2 3.4 7.2 3.4 12s6 3.8 8.6 0z" fill="currentColor"/><path d="M12 12c2.6-3.8 8.6-4.8 8.6 0s-6 3.8-8.6 0z" fill="currentColor"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/></svg><span>Clips</span>
+      </button>
+      <button id="tool-crowns" class="tool" type="button" aria-label="Tiaras and crowns" aria-pressed="false" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5 3 7.5l5 4L12 5l4 6.5 5-4-1 10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 20.5h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Crowns</span>
+      </button>
+      <button id="tool-brush" class="tool" type="button" aria-label="Brush" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.5" y="3" width="10.5" height="7.5" rx="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 5.6v1.8M16.2 5.6v1.8M19.4 5.6v1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.2 10.5 5 17.7a3 3 0 0 0 4.3 4.3l7.2-7.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Brush</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- The invisible until-tapped layer of clean (camera) mode: any tap on it brings
+       the buttons back. Itself pinch-zoom so a two-finger gesture is never eaten. -->
+  <div id="peek" class="peek" hidden></div>
+
+  <script src="./tap-zoom-guard.js"></script>
+  <script type="module" src="./js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./service-worker.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
