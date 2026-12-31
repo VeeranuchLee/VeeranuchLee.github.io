@@ -72,6 +72,43 @@
       </svg>`,
     },
     {
+      id: 'marble-lab',
+      title: 'Marble Lab',
+      subtitle: 'Build a track and drop marbles',
+      href: '../marble-lab/',
+      art: `<svg viewBox="0 0 240 184" aria-hidden="true">
+        <defs><linearGradient id="mw" x2="0" y2="1"><stop stop-color="#ffdca8"/><stop offset="1" stop-color="#c98440"/></linearGradient>
+        <radialGradient id="mp" cx=".35" cy=".3"><stop stop-color="#ffd3e4"/><stop offset=".55" stop-color="#ef5b95"/><stop offset="1" stop-color="#a92763"/></radialGradient>
+        <radialGradient id="mt" cx=".35" cy=".3"><stop stop-color="#d3fbf4"/><stop offset=".55" stop-color="#35b8ac"/><stop offset="1" stop-color="#157a75"/></radialGradient>
+        <radialGradient id="my" cx=".35" cy=".3"><stop stop-color="#fff6cf"/><stop offset=".55" stop-color="#ffc53d"/><stop offset="1" stop-color="#c98a10"/></radialGradient></defs>
+        <g fill="#c98440"><rect x="34" y="60" width="11" height="112" rx="5"/><rect x="196" y="98" width="11" height="74" rx="5"/><rect x="112" y="118" width="11" height="54" rx="5"/></g>
+        <g fill="none" stroke-linecap="round"><path d="M22 52C80 52 92 92 150 92S206 92 218 92" stroke="#9c5e27" stroke-width="22"/><path d="M22 50C80 50 92 90 150 90S206 90 218 90" stroke="url(#mw)" stroke-width="16"/>
+        <path d="M218 136C160 136 120 160 30 160" stroke="#9c5e27" stroke-width="22"/><path d="M218 134C160 134 120 158 30 158" stroke="url(#mw)" stroke-width="16"/></g>
+        <circle cx="52" cy="31" r="19" fill="url(#mp)"/><circle cx="136" cy="66" r="17" fill="url(#mt)"/><circle cx="96" cy="131" r="16" fill="url(#my)"/>
+      </svg>`,
+    },
+    {
+      id: 'hair-salon',
+      title: 'Hair Salon',
+      subtitle: 'Brush, snip and style her hair',
+      href: '../hair-salon/',
+      art: `<svg viewBox="0 0 240 184" aria-hidden="true">
+        <defs><linearGradient id="hh" x2="0" y2="1"><stop stop-color="#ffe08a"/><stop offset="1" stop-color="#e0a030"/></linearGradient>
+        <linearGradient id="hb" x2="0" y2="1"><stop stop-color="#cba4ff"/><stop offset="1" stop-color="#8a5bd6"/></linearGradient>
+        <linearGradient id="hs" x2="0" y2="1"><stop stop-color="#ff9cc4"/><stop offset="1" stop-color="#e0447f"/></linearGradient></defs>
+        <path d="M92 12C38 12 50 70 38 104C28 128 40 142 32 170C62 162 122 162 152 170C144 142 156 128 146 104C134 70 146 12 92 12Z" fill="url(#hh)"/>
+        <path d="M80 108H104V130C104 140 80 140 80 130Z" fill="#f6c3a4"/><path d="M44 172C46 135 68 129 80 127C86 135 98 135 104 127C116 129 138 135 140 172Z" fill="url(#hs)"/>
+        <path d="M92 40C64 40 58 62 59 82C60 106 78 120 92 120C106 120 124 106 125 82C126 62 120 40 92 40Z" fill="#ffd9c0"/>
+        <g fill="#ffa9a4" opacity=".6"><ellipse cx="69" cy="97" rx="7" ry="4.6"/><ellipse cx="115" cy="97" rx="7" ry="4.6"/></g>
+        <g><ellipse cx="77" cy="82" rx="8.6" ry="9.4" fill="#fff"/><circle cx="77" cy="83" r="6.8" fill="#2f8fe0"/><circle cx="77" cy="83.4" r="3.6" fill="#17233f"/><circle cx="79.4" cy="80" r="2.2" fill="#fff"/><path d="M68 78C71 70 83 70 86 78" fill="none" stroke="#5b3a2c" stroke-width="2.6" stroke-linecap="round"/><path d="M71 65C75 62.5 79 62.5 83 65" fill="none" stroke="#c98a45" stroke-width="2.4" stroke-linecap="round"/></g><g><ellipse cx="107" cy="82" rx="8.6" ry="9.4" fill="#fff"/><circle cx="107" cy="83" r="6.8" fill="#2f8fe0"/><circle cx="107" cy="83.4" r="3.6" fill="#17233f"/><circle cx="109.4" cy="80" r="2.2" fill="#fff"/><path d="M98 78C101 70 113 70 116 78" fill="none" stroke="#5b3a2c" stroke-width="2.6" stroke-linecap="round"/><path d="M101 65C105 62.5 109 62.5 113 65" fill="none" stroke="#c98a45" stroke-width="2.4" stroke-linecap="round"/></g><path d="M89.5 95Q92 97 94.5 95" fill="none" stroke="#e29a80" stroke-width="2.2" stroke-linecap="round"/><path d="M83 104Q92 112 101 104" fill="none" stroke="#d2506a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M92 22C62 24 54 48 55 80C62 66 82 58 92 34C102 58 122 66 129 80C130 48 122 24 92 22Z" fill="url(#hh)"/>
+        <g fill="none" stroke="#c98a22" stroke-width="2.8" stroke-linecap="round"><path d="M50 84C48 108 44 128 46 156"/><path d="M134 84C136 108 140 128 138 156"/><path d="M84 30C74 42 66 50 61 62"/><path d="M100 30C110 42 118 50 123 62"/></g>
+        <path d="M122 40C114 28 100 32 104 44C107 54 117 50 123 43C131 50 141 51 141 41C141 30 128 28 122 40Z" fill="url(#hs)"/><circle cx="122.5" cy="41" r="4.6" fill="#ffd3e4"/>
+        <g transform="rotate(18 192 92)"><rect x="185" y="92" width="15" height="78" rx="7" fill="url(#hb)"/><ellipse cx="192" cy="58" rx="27" ry="42" fill="url(#hb)"/><ellipse cx="192" cy="58" rx="18" ry="32" fill="#ffe6f1"/>
+        <g fill="#c95a90"><circle cx="184" cy="42" r="3.4"/><circle cx="200" cy="42" r="3.4"/><circle cx="184" cy="58" r="3.4"/><circle cx="200" cy="58" r="3.4"/><circle cx="184" cy="74" r="3.4"/><circle cx="200" cy="74" r="3.4"/><circle cx="192" cy="50" r="3.4"/><circle cx="192" cy="66" r="3.4"/></g></g>
+      </svg>`,
+    },
+    {
       id: 'soroban-garden',
       title: 'Soroban Garden',
       subtitle: 'Make numbers on an abacus',

@@ -24,7 +24,8 @@
 //        offline install would otherwise have a page that asks for a guard the cache
 //        never got. v3 was itself never published, so this rides an unpublished bump.
 // v7 2026-12-30: the Bead Frame joins the shelf (owner 2026-12-29: "Beads ok").
-const CACHE_NAME = "toy-box-v7";
+// v8 2026-12-30: Marble Lab and Hair Salon join the shelf (owner 2026-12-30: "marble -> ok", "Both ok").
+const CACHE_NAME = "toy-box-v8";
 
 const SHELL = [
   "./assets/shelf-wide.webp",
