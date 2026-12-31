@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- No user-scalable=no: iOS ignores it and Android Chrome honours it, which locks
+         zoom on one platform and does nothing on the other (INTERACTION-DIRECTION.md). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3e3da" />
+    <meta name="description" content="Marble Lab — build a marble run and drop marbles through it." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Marble Lab" />
+    <title>Marble Lab</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./cg-back.css" />
+    <script src="./cg-update.js" defer></script>
+    <script src="./safe-storage.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <main class="ml-screen">
+      <a id="toy-back" class="cg-back" href="../toy-room/" aria-label="Back to the Toy Box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button id="toy-sound" class="ml-sound" type="button" aria-label="Sound on or off" aria-pressed="true">
+        <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <canvas id="ml-canvas" class="ml-canvas"></canvas>
+
+      <button id="ml-turnL" class="ml-side is-left" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v6h6M4 12a8.5 8.5 0 1 1 2.6 6.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turn</span></button>
+      <button id="ml-turnR" class="ml-side is-right" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v6h-6M20 12a8.5 8.5 0 1 0-2.6 6.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turn</span></button>
+
+      <button id="ml-shelf-open" class="ml-side is-shelf" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.500h18M3 20.500h18M5 10V4.500h5V10M13 10V6h6v4M6 20v-5.500h6V20M15 20v-4h4v4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>My tracks</span></button>
+
+      <div id="ml-rail" class="ml-rail">
+        <button id="ml-drop" class="ml-drop" type="button"><span class="ml-drop-ball" aria-hidden="true"></span><span class="ml-word">Marble</span></button>
+        <button id="ml-undo" class="ml-side" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h9a6 6 0 010 12h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Undo</span></button>
+        <button id="ml-clear" class="ml-side" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>New</span></button>
+      </div>
+
+      <div id="ml-hand" class="ml-hand" hidden aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M17 27V9a4.500 4.500 0 0 1 9 0v14l12 3c4 1 5.500 3.500 5 7.500l-1.500 11C41 49 38.500 52 34 52H24c-3.500 0-5.500-1.500-7.500-4.500L7 34c-2.500-4 2-7.500 5.500-4.500z" fill="#fff" stroke="#4a3a30" stroke-width="3" stroke-linejoin="round"/></svg></div>
+
+      <div id="ml-tray" class="ml-tray" role="toolbar" aria-label="Special pieces">
+        <button id="ml-new" class="ml-new" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span>New track</span></button>
+        <button id="ml-magic" class="ml-slot ml-magic" type="button"><span class="ml-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.200 6.300L20.500 10.500l-6.300 2.200L12 19l-2.200-6.300L3.500 10.500l6.300-2.200zM19 15l.9 2.600 2.600.9-2.600.9L19 22l-.9-2.600-2.600-.9 2.600-.9z" fill="currentColor"/></svg></span><span class="ml-word">Surprise</span></button>
+      </div>
+
+      <div id="ml-piece-menu" class="ml-piece-menu" hidden>
+        <button id="ml-piece-remove" class="ml-menu-btn" type="button">Take away</button>
+      </div>
+
+      <div id="ml-shelf" class="ml-shelf" role="dialog" aria-modal="true" aria-labelledby="ml-shelf-title" hidden>
+        <div class="ml-shelf-box">
+          <div class="ml-shelf-head">
+            <h2 id="ml-shelf-title">My tracks</h2>
+            <button id="ml-shelf-close" class="ml-side" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Close</span></button>
+          </div>
+          <div id="ml-shelf-list" class="ml-shelf-list"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Guard first (zoom fix C), then storage, then the module app. -->
+    <script src="./tap-zoom-guard.js"></script>
+    <script type="module" src="./js/app.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./service-worker.js').catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>
