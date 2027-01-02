@@ -1,0 +1,708 @@
+{
+  "$purpose": "Corpus/raster CALIBRATION for the coloring fill's POCKET_MAX and TAPPABLE_RADIUS. Not UX constants and not timeless: valid for exactly these corpora (sha256 below), the 724x1086 mosaic canvas with the min-scale centered bilinear pipeline, the pages' natural sizes, and the alpha>90 / R+G+B<430 boundary predicate. Refresh ONLY via: python3 coloring-app/tools/check-mosaic-fill.py --refresh-calibration, after the full harness passes on new art.",
+  "canvas": {
+    "width": 724,
+    "height": 1086
+  },
+  "pipeline": "art scaled by min(724/w, 1086/h), centered, bilinear (mirrors app.js loadPage)",
+  "boundary_predicate": {
+    "min_alpha": 90,
+    "max_channel_sum": 430
+  },
+  "pocket_max": 1815,
+  "pocket_max_provenance": {
+    "measured_basis": {
+      "largest_pocket_px": 1723,
+      "largest_pocket_sheet": "sweet-ice-cream.webp",
+      "smallest_region_above_px": 1906,
+      "smallest_region_above_sheet": "princess-crown.webp"
+    },
+    "clearance_band": {
+      "min_ratio": 0.05,
+      "meaning": "no region may sit within this ratio of pocket_max"
+    }
+  },
+  "tappable_radius": 3,
+  "tappable_radius_provenance": {
+    "measured_basis": {
+      "largest_thin_refused_radius": 2,
+      "smallest_compact_fill_radius": 3,
+      "owner_named_cells_2026_09_21": {
+        "smiling-sunflower-tongue": {
+          "px": 1293,
+          "radius": 13
+        },
+        "happy-rocket-segments": {
+          "px": 1304,
+          "radius": 13
+        },
+        "space-planet-details": {
+          "px": 1165,
+          "radius": 14
+        },
+        "sea-turtle-shell-scales": {
+          "px": 229,
+          "radius": 4
+        }
+      }
+    },
+    "meaning": "a region at or under pocket_max still fills when its inscribed radius reaches this value; every measured thin sliver is below it"
+  },
+  "corpus": [
+    {
+      "file": "abstract-bands.webp",
+      "sha256": "ec988505d074f5d30bc3629d199e342a9586c29ccbf1e772b5280930aec4e2e7",
+      "mask_px": 155090,
+      "cells": 27,
+      "pockets": 0,
+      "compact_fills": 0,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": null,
+      "largest_pocket_px": 0,
+      "smallest_cell_px": 5275
+    },
+    {
+      "file": "abstract-centerstone.webp",
+      "sha256": "d5fd4e45b5f56d76c207dea04eaeff99b6846da6198a6610dc7dc8908ecb5c70",
+      "mask_px": 141977,
+      "cells": 44,
+      "pockets": 1,
+      "compact_fills": 0,
+      "largest_refused_radius": 1,
+      "smallest_compact_radius": null,
+      "largest_pocket_px": 1,
+      "smallest_cell_px": 2078
+    },
+    {
+      "file": "abstract-crazy-paving.webp",
+      "sha256": "8d6c41b31689dcf5c3492610ba66bd4cd5999f4b204f2d1af567a0740b5edbaa",
+      "mask_px": 131585,
+      "cells": 68,
+      "pockets": 1,
+      "compact_fills": 0,
+      "largest_refused_radius": 1,
+      "smallest_compact_radius": null,
+      "largest_pocket_px": 1,
+      "smallest_cell_px": 2626
+    },
+    {
+      "file": "abstract-fine-100.webp",
+      "sha256": "314d6cfad24032974302290038ebede0fae59efff90546b4072d1ef71b1fdb0d",
+      "mask_px": 179196,
+      "cells": 30,
+      "pockets": 0,
+      "compact_fills": 0,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": null,
+      "largest_pocket_px": 0,
+      "smallest_cell_px": 15484
+    },
+    {
+      "file": "abstract-fine-130.webp",
+      "sha256": "c41f01d4f939db27a5f9086332af45a8c898d117412f15258cda713863ade2ff",
+      "mask_px": 179196,
+      "cells": 38,
+      "pockets": 0,
+      "compact_fills": 0,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": null,
+      "largest_pocket_px": 0,
+      "smallest_cell_px": 11797
+    },
+    {
+      "file": "abstract-fine-160.webp",
+      "sha256": "dd6f55a264710ab35709ed0574ccf65ec2acc90a05f4e3e99d67a1f6013813d8",
+      "mask_px": 179196,
+      "cells": 46,
+      "pockets": 0,
+      "compact_fills": 0,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": null,
+      "largest_pocket_px": 0,
+      "smallest_cell_px": 10259
+    },
+    {
+      "file": "abstract-fine-180.webp",
+      "sha256": "e609e6b498f6a68cec6815e1ff51c0d26719cde99840c1989a98db6b609080b6",
+      "mask_px": 179196,
+      "cells": 54,
+      "pockets": 0,
+      "compact_fills": 0,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": null,
+      "largest_pocket_px": 0,
+      "smallest_cell_px": 8432
+    },
+    {
+      "file": "abstract-fine-200.webp",
+      "sha256": "c2a1f26e01d001519d51230f5480b875a3325e9780e5e2d95a932b9b5b5439e5",
+      "mask_px": 179196,
+      "cells": 62,
+      "pockets": 0,
+      "compact_fills": 0,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": null,
+      "largest_pocket_px": 0,
+      "smallest_cell_px": 7512
+    },
+    {
+      "file": "abstract-pebbles.webp",
+      "sha256": "38a002fc69c265de2871e910bccb849d3f65c7a6f2efbc6df9db19cd3d3fc6f0",
+      "mask_px": 130748,
+      "cells": 27,
+      "pockets": 0,
+      "compact_fills": 0,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": null,
+      "largest_pocket_px": 0,
+      "smallest_cell_px": 9541
+    },
+    {
+      "file": "abstract-rings.webp",
+      "sha256": "92bfa5e772cae9f34c6e39d55dd6e9d6adf5a01f7e2a40397e96d14cc127a6c3",
+      "mask_px": 138381,
+      "cells": 38,
+      "pockets": 0,
+      "compact_fills": 0,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": null,
+      "largest_pocket_px": 0,
+      "smallest_cell_px": 5255
+    },
+    {
+      "file": "abstract-shards.webp",
+      "sha256": "d8e6080758b4d070a1094bcb6bc896c94c4ccf05cae51d155a3a3c3241bc703d",
+      "mask_px": 132193,
+      "cells": 69,
+      "pockets": 2,
+      "compact_fills": 0,
+      "largest_refused_radius": 1,
+      "smallest_compact_radius": null,
+      "largest_pocket_px": 1,
+      "smallest_cell_px": 3327
+    },
+    {
+      "file": "animal-bunny.webp",
+      "sha256": "1ac4b0eea76780bd6b7bede7c7100e89fc1cb592b7f604c7667c9a80a2244404",
+      "mask_px": 163265,
+      "cells": 24,
+      "pockets": 0,
+      "compact_fills": 45,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": 5,
+      "largest_pocket_px": 1694,
+      "smallest_cell_px": 2304
+    },
+    {
+      "file": "animal-butterfly.webp",
+      "sha256": "b14e8f1b8863b48deaa34ce14d1485bb8030ca53f7a3382a5c75b37afa8d1743",
+      "mask_px": 147654,
+      "cells": 44,
+      "pockets": 0,
+      "compact_fills": 17,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1411,
+      "smallest_cell_px": 2203
+    },
+    {
+      "file": "animal-kitten.webp",
+      "sha256": "0a4468a5ba2a8bce255607782293fee2c16bd908340b3ef0d7e6906c5a183560",
+      "mask_px": 218333,
+      "cells": 20,
+      "pockets": 2,
+      "compact_fills": 15,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1654,
+      "smallest_cell_px": 1958
+    },
+    {
+      "file": "animal-puppy.webp",
+      "sha256": "98c9eba58a8150ff9dc6b9aad2ff4778ec24f250159de43acca30b9897fefd7e",
+      "mask_px": 162525,
+      "cells": 12,
+      "pockets": 2,
+      "compact_fills": 14,
+      "largest_refused_radius": 1,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1299,
+      "smallest_cell_px": 3363
+    },
+    {
+      "file": "happy-rocket.webp",
+      "sha256": "bbc46dea3f63831706a756ed1fa67625ca4cf90da940184c52379fe322332232",
+      "mask_px": 185104,
+      "cells": 32,
+      "pockets": 1,
+      "compact_fills": 4,
+      "largest_refused_radius": 1,
+      "smallest_compact_radius": 4,
+      "largest_pocket_px": 1446,
+      "smallest_cell_px": 4092
+    },
+    {
+      "file": "mermaid-friend.webp",
+      "sha256": "57c15b8fa5d2ed3154f119007ae2451bb46082d327ea7b792090f644113ed6fa",
+      "mask_px": 145705,
+      "cells": 55,
+      "pockets": 16,
+      "compact_fills": 23,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1570,
+      "smallest_cell_px": 2046
+    },
+    {
+      "file": "princess-castle.webp",
+      "sha256": "d3151eea8bee7a0c9142914ef75aee284856b18b1722e50cb61e4c64777c8ba8",
+      "mask_px": 186227,
+      "cells": 21,
+      "pockets": 0,
+      "compact_fills": 21,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": 5,
+      "largest_pocket_px": 944,
+      "smallest_cell_px": 1978
+    },
+    {
+      "file": "princess-crown.webp",
+      "sha256": "77a85029b323b416e73743e40313bd5c5f954e0ab476c6aa9e7dc90975cb3e67",
+      "mask_px": 135410,
+      "cells": 61,
+      "pockets": 1,
+      "compact_fills": 0,
+      "largest_refused_radius": 1,
+      "smallest_compact_radius": null,
+      "largest_pocket_px": 2,
+      "smallest_cell_px": 1906
+    },
+    {
+      "file": "princess-fairy.webp",
+      "sha256": "e9d119503cd77f37f6f14ec527533b9b28e38242ca2e9de1b9fc46e3997218c3",
+      "mask_px": 165004,
+      "cells": 33,
+      "pockets": 8,
+      "compact_fills": 25,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1608,
+      "smallest_cell_px": 1956
+    },
+    {
+      "file": "princess-gown.webp",
+      "sha256": "7255442b13734bbbd8c6b9dbc28e20b10d75ebda8399458b3ddbe91b938526d0",
+      "mask_px": 141845,
+      "cells": 31,
+      "pockets": 4,
+      "compact_fills": 26,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1696,
+      "smallest_cell_px": 2265
+    },
+    {
+      "file": "princess-mermaid.webp",
+      "sha256": "d137148c877209ae6fb4c9fd26770c99016ea772d80cd8b3a9b495d59f772092",
+      "mask_px": 131524,
+      "cells": 60,
+      "pockets": 12,
+      "compact_fills": 13,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1691,
+      "smallest_cell_px": 2013
+    },
+    {
+      "file": "princess-seashells.webp",
+      "sha256": "59a1c0ed1610ac3721c4c82399d5a7ca525fd00ab944a3358c0f58b3047b5064",
+      "mask_px": 131269,
+      "cells": 74,
+      "pockets": 1,
+      "compact_fills": 3,
+      "largest_refused_radius": 1,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1608,
+      "smallest_cell_px": 2232
+    },
+    {
+      "file": "princess-unicorn.webp",
+      "sha256": "b2555b5be60cccf442df3152adc0185858ef34e38aa4cb9f90d6ab787d430966",
+      "mask_px": 153425,
+      "cells": 22,
+      "pockets": 4,
+      "compact_fills": 28,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1704,
+      "smallest_cell_px": 2582
+    },
+    {
+      "file": "sea-fish.webp",
+      "sha256": "45ea207f05505aa2fcef503dda696bbbce122735b99ca56dc2773bcc590d83fa",
+      "mask_px": 205733,
+      "cells": 36,
+      "pockets": 0,
+      "compact_fills": 6,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": 4,
+      "largest_pocket_px": 683,
+      "smallest_cell_px": 1949
+    },
+    {
+      "file": "sea-octopus.webp",
+      "sha256": "898462f594d8ae7315af2cf196962ab693f61aad26741da74d42cadd83e58682",
+      "mask_px": 148229,
+      "cells": 21,
+      "pockets": 2,
+      "compact_fills": 10,
+      "largest_refused_radius": 1,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1574,
+      "smallest_cell_px": 2872
+    },
+    {
+      "file": "sea-turtle.webp",
+      "sha256": "8f536548907cc102a2085ca230105d7b47fca97c0c149e0a721ae82785ac7e8b",
+      "mask_px": 206827,
+      "cells": 52,
+      "pockets": 6,
+      "compact_fills": 18,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1685,
+      "smallest_cell_px": 1943
+    },
+    {
+      "file": "smiling-sunflower.webp",
+      "sha256": "3335b9c3b9ac6b2537adeaacf466880e497cfdb07be10f9712971bf538f14575",
+      "mask_px": 146046,
+      "cells": 32,
+      "pockets": 0,
+      "compact_fills": 1,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": 13,
+      "largest_pocket_px": 1293,
+      "smallest_cell_px": 2375
+    },
+    {
+      "file": "space-astronaut.webp",
+      "sha256": "0ee7c8c997efd5f9db5d97c020f6d6012a5cdfe32af7b5c9536fbc984921f198",
+      "mask_px": 132212,
+      "cells": 51,
+      "pockets": 2,
+      "compact_fills": 12,
+      "largest_refused_radius": 1,
+      "smallest_compact_radius": 4,
+      "largest_pocket_px": 1601,
+      "smallest_cell_px": 1921
+    },
+    {
+      "file": "space-moon.webp",
+      "sha256": "81b16461cb1e4110b5514377bad4f1bbf72b0440d517c0dbb6902d17a6e64acd",
+      "mask_px": 171363,
+      "cells": 19,
+      "pockets": 0,
+      "compact_fills": 8,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": 5,
+      "largest_pocket_px": 1636,
+      "smallest_cell_px": 2423
+    },
+    {
+      "file": "space-planet.webp",
+      "sha256": "465dd882bf0041a8a5e620397cd319f78f6c5efe7f72186c52c0fa035ea1a16c",
+      "mask_px": 142256,
+      "cells": 32,
+      "pockets": 1,
+      "compact_fills": 3,
+      "largest_refused_radius": 1,
+      "smallest_compact_radius": 10,
+      "largest_pocket_px": 1654,
+      "smallest_cell_px": 1961
+    },
+    {
+      "file": "space-rocket.webp",
+      "sha256": "3915e000ad752eeb55de5edbdc4cef17b92ab471bba8fb5cd382f839d531627c",
+      "mask_px": 139637,
+      "cells": 37,
+      "pockets": 3,
+      "compact_fills": 7,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1083,
+      "smallest_cell_px": 2436
+    },
+    {
+      "file": "sweet-cake.webp",
+      "sha256": "5ef9b5c2d71f328a45499500a1261af7009e9ca7f43d0c59485c2353112e051d",
+      "mask_px": 132203,
+      "cells": 41,
+      "pockets": 0,
+      "compact_fills": 4,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 1527,
+      "smallest_cell_px": 2146
+    },
+    {
+      "file": "sweet-cupcake.webp",
+      "sha256": "d4e0bb2fad34a663e5dc947e64d146767a8fb972541fefcd9b6a41d7ed994375",
+      "mask_px": 133705,
+      "cells": 38,
+      "pockets": 4,
+      "compact_fills": 7,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3,
+      "largest_pocket_px": 996,
+      "smallest_cell_px": 2319
+    },
+    {
+      "file": "sweet-donut.webp",
+      "sha256": "75df487ae3dde316947adb441257023b9ddcd8ee255edf1525028d6284bb4c63",
+      "mask_px": 206132,
+      "cells": 19,
+      "pockets": 0,
+      "compact_fills": 12,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": 4,
+      "largest_pocket_px": 1093,
+      "smallest_cell_px": 3378
+    },
+    {
+      "file": "sweet-ice-cream.webp",
+      "sha256": "be1697a0ba13a09eb39159dc9db3d3adb4510e3fd3baccd366613678d7ee789d",
+      "mask_px": 138474,
+      "cells": 32,
+      "pockets": 2,
+      "compact_fills": 5,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 7,
+      "largest_pocket_px": 1723,
+      "smallest_cell_px": 2597
+    },
+    {
+      "file": "sweet-lollipop.webp",
+      "sha256": "a24181b4645fc7cfd92833964a7700b1183b088e790a9280ebcc757f1976b3a1",
+      "mask_px": 173842,
+      "cells": 27,
+      "pockets": 0,
+      "compact_fills": 8,
+      "largest_refused_radius": 0,
+      "smallest_compact_radius": 4,
+      "largest_pocket_px": 801,
+      "smallest_cell_px": 2176
+    }
+  ],
+  "pages_corpus": [
+    {
+      "file": "bird-princess.webp",
+      "sha256": "78487734a5fa604a3af39fabef7fbccf303dd1938d8a68d7b5997048dd26689d",
+      "width": 724,
+      "height": 1086,
+      "regions": 36,
+      "fills": 0,
+      "compact_fills": 15,
+      "refused": 21,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "blue-pea.webp",
+      "sha256": "57ba241f30e38e1968608cd3d8a4f1acf649f3fc156433c7253e9ee23c8f4f08",
+      "width": 745,
+      "height": 1055,
+      "regions": 57,
+      "fills": 11,
+      "compact_fills": 5,
+      "refused": 41,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "ginger-lily.webp",
+      "sha256": "422650c3c040edb95b61b77d2e6a4cd460bc4d459aa036c2e9d3f1a639dcf2b1",
+      "width": 745,
+      "height": 1055,
+      "regions": 9,
+      "fills": 0,
+      "compact_fills": 0,
+      "refused": 9,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": null
+    },
+    {
+      "file": "hibiscus.webp",
+      "sha256": "51fbeccf60590d64ef7b6e872f1b14651c875f8ae14e40bf87d1d736f7823ac7",
+      "width": 745,
+      "height": 1055,
+      "regions": 8,
+      "fills": 0,
+      "compact_fills": 2,
+      "refused": 6,
+      "largest_refused_radius": 1,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "magic-princess.webp",
+      "sha256": "9ee156bf4716b3828e66b488ee885da53b005a1af5023c933a4fb9a86aa11f03",
+      "width": 724,
+      "height": 1086,
+      "regions": 27,
+      "fills": 0,
+      "compact_fills": 3,
+      "refused": 24,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "mars-rover.webp",
+      "sha256": "53fa34a2ea03252d98ab7d05799df43c0703d756b9ad6f3fc02e4b78edefd4b9",
+      "width": 724,
+      "height": 1086,
+      "regions": 422,
+      "fills": 13,
+      "compact_fills": 118,
+      "refused": 291,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "mermaid-dolphin.webp",
+      "sha256": "aadebdb3173e8389ec62f297f4f33f1de98e707ef28bc94fac4190af4464e23d",
+      "width": 745,
+      "height": 894,
+      "regions": 298,
+      "fills": 50,
+      "compact_fills": 126,
+      "refused": 122,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "mermaid-flower.webp",
+      "sha256": "69db2c9adfe920e05f23eae92949b60b2a2b2a38148ecc8b2601a357eaef8455",
+      "width": 745,
+      "height": 894,
+      "regions": 267,
+      "fills": 32,
+      "compact_fills": 123,
+      "refused": 112,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "mermaid-princess.webp",
+      "sha256": "b7203c2ec61afc3eb87d34b56387e7821e68667dab505e7627ecd13f4a2f99dd",
+      "width": 724,
+      "height": 1086,
+      "regions": 64,
+      "fills": 2,
+      "compact_fills": 20,
+      "refused": 42,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "moon-flag.webp",
+      "sha256": "ffd9f63a80dc4924eba3a16c7cce01ee3af00f8f969f7b86cc97578b8cedc98e",
+      "width": 724,
+      "height": 1086,
+      "regions": 115,
+      "fills": 14,
+      "compact_fills": 40,
+      "refused": 61,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "pink-princess.webp",
+      "sha256": "751434d1b232b65f602a503286b2716a194f7b483940751869bc950a91299f75",
+      "width": 724,
+      "height": 1086,
+      "regions": 15,
+      "fills": 0,
+      "compact_fills": 0,
+      "refused": 15,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": null
+    },
+    {
+      "file": "solar-system.webp",
+      "sha256": "4a2a77acd5570fb12efe5a48685881bac200066e68c131a84c421e6549ce86bb",
+      "width": 724,
+      "height": 1086,
+      "regions": 179,
+      "fills": 12,
+      "compact_fills": 77,
+      "refused": 90,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "space-cat.webp",
+      "sha256": "46ba61c5611e4adbeafeb35b48b53ee5a0f3a9ced048516bd1c2bfce4fe326e9",
+      "width": 745,
+      "height": 931,
+      "regions": 246,
+      "fills": 31,
+      "compact_fills": 177,
+      "refused": 38,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "space-kid.webp",
+      "sha256": "000c439df19956d982fb3721677e7602aacf5823553c01e1fd345ef7049bb7ae",
+      "width": 724,
+      "height": 1086,
+      "regions": 94,
+      "fills": 18,
+      "compact_fills": 39,
+      "refused": 37,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "space-ufo.webp",
+      "sha256": "df8ef465b6bc1b61866fc354884916fe646ff3f09ce1c15537e858491792ad78",
+      "width": 745,
+      "height": 931,
+      "regions": 173,
+      "fills": 34,
+      "compact_fills": 108,
+      "refused": 31,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "star-astronaut.webp",
+      "sha256": "f663b047af6a2f7d849cce32219750b0230a17c83f069355afddf06a2a93c3a0",
+      "width": 745,
+      "height": 931,
+      "regions": 242,
+      "fills": 37,
+      "compact_fills": 145,
+      "refused": 60,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": 3
+    },
+    {
+      "file": "ylang-ylang.webp",
+      "sha256": "988f3c55ef33698e7b06c5edfd1cbf8a463870d69b97c10fec506b2fb9a56a7f",
+      "width": 745,
+      "height": 1055,
+      "regions": 12,
+      "fills": 0,
+      "compact_fills": 0,
+      "refused": 12,
+      "largest_refused_radius": 2,
+      "smallest_compact_radius": null
+    }
+  ],
+  "generated": {
+    "date": "2026-12-12",
+    "by": "tools/check-mosaic-fill.py --refresh-calibration",
+    "commit": "3ec504442b4c1e4ec51d39dbdfcafa88d57a096e"
+  }
+}
